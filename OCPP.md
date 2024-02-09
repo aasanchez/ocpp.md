@@ -1,9 +1,19 @@
-# Terminology and Conventions
+# Open Charge Point Protocol 1.6
+
+## Scope
+
+This document defines the protocol used between a **Charge Point** and **Central System**. If the protocol requires a
+certain action or response from one side or the other, then this will be stated in this document.
+
+The specification does not define the communication technology. Any technology will do, as long as it supports TCP/IP
+connectivity.
+
+## Terminology and Conventions
 
 ## Conventions
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and
-"OPTIONAL" in this document are to be interpreted as described in [RFC2119](#), subject to the following additional
+"OPTIONAL" in this document are to be interpreted as described in **RFC2119**, subject to the following additional
 clarification clause:
 
 The phrase "valid reasons in particular circumstances" relating to the usage of the terms "SHOULD", "SHOULD NOT",
@@ -29,7 +39,7 @@ This section contains the terminology that is used throughout this document.
 | Charging Session            | A Charging Session is started when first interaction with user or EV occurs. This can be a card swipe, remote start of transaction, connection of cable and/or EV, parking bay occupancy detector, etc.                                                                                                                                                                                                        |
 | Composite Charging Schedule | The charging schedule as calculated by the Charge Point. It is the result of the calculation of all active schedules and possible local limits present in the Charge Point. Local Limits might be taken into account.                                                                                                                                                                                          |
 | Connector                   | The term "Connector", as used in this specification, refers to an independently operated and managed electrical outlet on a Charge Point. This usually corresponds to a single physical connector, but in some cases a single outlet may have multiple physical socket types and/or tethered cable/connector arrangements to facilitate different vehicle types (e.g. four-wheeled EVs and electric scooters). |
-| Control Pilot signal        | Signal used by a Charge Point to inform EV of maximum Charging power or current limit, as defined by [IEC61851-1](#).                                                                                                                                                                                                                                                                                          |
+| Control Pilot signal        | Signal used by a Charge Point to inform EV of maximum Charging power or current limit, as defined by **IEC61851-1**.                                                                                                                                                                                                                                                                                          |
 | Energy Offer Period         | Energy Offer Period starts when the EVSE is ready and willing to supply energy.                                                                                                                                                                                                                                                                                                                                |
 | Energy Offer SuspendPeriod  | During a transaction, there may be periods the EnergyOffer to EV is suspended by the EVSE, for instance due to Smart Charging or local balancing.                                                                                                                                                                                                                                                              |
 | Energy Transfer Period      | Time during which an EV chooses to take offered energy, or return it. Multiple Energy Transfer Periods are possible during a Transaction.                                                                                                                                                                                                                                                                      |
@@ -49,7 +59,7 @@ This section contains the terminology that is used throughout this document.
 | DNS     | Domain Name System                                                           |
 | DST     | Daylight Saving Time                                                         |
 | EV      | Electrical Vehicle, this can be BEV (battery EV) or PHEV (plug-in hybrid EV) |
-| EVSE    | Electric Vehicle Supply Equipment [IEC61851-1]                               |
+| EVSE    | Electric Vehicle Supply Equipment **IEC61851-1**                             |
 | FTP(S)  | File Transport Protocol (Secure)                                             |
 | HTTP(S) | HyperText Transport Protocol (Secure)                                        |
 | ICCID   | Integrated Circuit Card Identifier                                           |
@@ -68,3 +78,13 @@ This section contains the terminology that is used throughout this document.
 | TSR     | 3 phase power connection, Reversed 120 degree rotation                       |
 | UTC     | Coordinated Universal Time                                                   |
 
+## References
+
+|            |                                                                                                                                                                                     |
+|------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| IEC61851-1 | "IEC 61851-1 2010: Electric vehicle conductive charging system - Part 1: General requirements" [https://webstore.iec.ch/publication/6029](https://webstore.iec.ch/publication/6029) |
+| OCPP1.5    | "OCPP 1.5: Open Charge Proint Protocol 1.5" [http://www.openchargealliance.org/downloads/](http://www.openchargealliance.org/downloads/)                                            |
+| OCPP_1.6CT | "OCPP 1.6 Compliance testing" [http://www.openchargealliance.org/downloads/](http://www.openchargealliance.org/downloads/)                                                          |
+| OCPP_IMP_J | "OCPP JSON Specification" [http://www.openchargealliance.org/downloads/](http://www.openchargealliance.org/downloads/)                                                              |
+| OCPP_IMP_S | "OCPP SOAP Specification" [http://www.openchargealliance.org/downloads/](http://www.openchargealliance.org/downloads/)                                                              |
+| RFC2119    | "Key words for use in RFCs to Indicate Requirement Levels". S. Bradner. March 1997. [http://www.ietf.org/rfc/rfc2119.txt](http://www.ietf.org/rfc/rfc2119.txt)                      |
