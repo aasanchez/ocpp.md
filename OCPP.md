@@ -34,7 +34,7 @@ This section contains the terminology that is used throughout this document.
 | Central System              | Charge Point Management System: the central system that manages Charge Points and has the information for authorizing users for using its Charge Points.                                                                                                                                                                                                                                                       |
 | CiString                    | Case Insensitive String. Only printable ASCII allowed.                                                                                                                                                                                                                                                                                                                                                         |
 | Charge Point                | The Charge Point is the physical system where an electric vehicle can be charged. A Charge Point has one or more connectors.                                                                                                                                                                                                                                                                                   |
-| Charging Profile            | Generic Charging Profile, used for different types of Profiles. Contains information about the Profile and holds the Charging Schedule. In future versions of OCPP it might hold more than 1 Charging Schedule.                                                                                                                                                                                                |
+| Charging Profile            | Generic Charging Profile, used for different types of Profiles. Contains information about the Profile and holds the [Charging Schedule](#713-chargingschedule). In future versions of OCPP it might hold more than 1 [Charging Schedule](#713-chargingschedule).                                                                                                                                              |
 | Charging Schedule           | Part of a Charging Profile. Defines a block of charging Power or Current limits. Can contain a start time and length.                                                                                                                                                                                                                                                                                          |
 | Charging Session            | A Charging Session is started when first interaction with user or EV occurs. This can be a card swipe, remote start of transaction, connection of cable and/or EV, parking bay occupancy detector, etc.                                                                                                                                                                                                        |
 | Composite Charging Schedule | The charging schedule as calculated by the Charge Point. It is the result of the calculation of all active schedules and possible local limits present in the Charge Point. Local Limits might be taken into account.                                                                                                                                                                                          |
@@ -113,9 +113,33 @@ types are described in chapter: [Types](#7-types). Defined configuration keys ar
 
 ### 3.1. Edition 2
 
+This document is OCPP 1.6 edition 2. This document still describes the same protocol: OCPP 1.6, only the documentation
+is improved. On message level there are no changes compared to the original release of OCPP 1.6 of October 2015. All
+known errata (previously published in a separate document) have been merged into this document, making it easier for
+the implementers to work with the specification. When there is doubt about the way OCPP 1.6 should be implemented,
+this document over rules the original document.
+
 ### 3.2. Document structure
 
+With the introduction of OCPP 1.6, there are two different flavours of OCPP; next to the SOAP based implementations,
+there is the possibility to use the much more compact JSON alternative. To avoid confusion in communication on the
+type of implementation we recommend using the distinct suffixes -J and -S to indicate JSON or SOAP. In generic terms
+this would be OCPP-J for JSON and OCPP-S for SOAP.
+
+To support the different flavours, the OCPP standard is divided in multiple documents. The base document (the one you
+are reading now) contains the technical protocol specification. The technical protocol specification must be used with
+one of the transport protocol specifications. the **OCPP SOAP Specification** contains the implementation specification
+needed to make a OCPP-S implementation. For OCPP-J, the **OCPP JSON Specification** must be used.
+
+For improved interoperabillity between the Central Systems and Charge Points, it is adviced to meet the requirements
+stated in the **OCPP 1.6 Compliance testing** documentation.
+
 ### 3.3. Feature Profiles
+
+This section is normative.
+
+In OCPP 1.6 features and associated messages are grouped in *profiles*. Depending on the required functionality,
+implementers can choose to implement one or more of the following profiles.
 
 ### 3.4. General views of operation
 
