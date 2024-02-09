@@ -25,3 +25,5 @@ json_files=$(find "$directory" -type f -name "*.json")
 for file in $json_files; do
   jq '.' "$file" > "$file.tmp" && mv "$file.tmp" "$file"
 done
+
+rm "$file_name"

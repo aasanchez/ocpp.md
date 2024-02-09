@@ -91,6 +91,26 @@ This section contains the terminology that is used throughout this document.
 
 ## 3. Introduction
 
+This is the specification for OCPP version 1.6.
+
+OCPP is a standard open protocol for communication between Charge Points and a Central System and is designed to
+accommodate any type of charging technique.
+
+OCPP 1.6 introduces new features to accommodate the market: Smart Charging, OCPP using JSON over Websockets, better
+diagnostics possibilities ([Reason](#736-reason)), more Charge Point [Statuses](#77-chargepointstatus) and
+[TriggerMessage](#517-trigger-message). OCPP 1.6 is based on OCPP 1.5, with some new features and a lot of textual
+improvements, clarifications and fixes for all known ambiguities. Due to improvements and new features, OCPP 1.6 is not
+backward compatible with OCPP 1.5.
+
+For a full list of changes, see: [New in OCPP 1.6](#appendix-a-new-in-ocpp-16).
+
+Some basic concepts are explained in the sections below in this introductory chapter. The chapters:
+[Operations Initiated by Charge Point](#4-operations-initiated-by-charge-point) and
+[Operations Initiated by Central System](#5-operations-initiated-by-central-system) describe the operations supported by
+the protocol. The exact messages and their parameters are detailed in the chapter: [Messages](#6-messages) and data
+types are described in chapter: [Types](#7-types). Defined configuration keys are described in the chapter:
+[Standard Configuration Key Names & Values](#9-standard-configuration-key-names--values).
+
 ### 3.1. Edition 2
 
 ### 3.2. Document structure
