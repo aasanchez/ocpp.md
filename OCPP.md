@@ -195,6 +195,18 @@ The support for the specific feature profiles is reported by the [`SupportedFeat
 
 ### 3.4. General views of operation
 
+This section is informative.
+
+The following figures describe the general views of the operations between Charge Point and Central System for two
+cases:
+
+1. a Charge Point requesting authentication of a card and sending charge transaction status,
+2. Central System requesting a Charge Point to update its firmware.
+
+The arrow labels in the following figures indicate the PDUs exchanged during the invocations of the operations.
+
+These PDUs are defined in detail in the Messages section.
+
 ### 3.5. Local Authorization & Offline Behavior
 
 ### 3.6. Transaction in relation to Energy Transfer Period

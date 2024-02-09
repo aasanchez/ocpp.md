@@ -27,3 +27,20 @@ for file in $json_files; do
 done
 
 rm "$file_name"
+
+rm -rf img
+mkdir img
+directory="plantuml"
+json_files=$(find "$directory" -type f -name "*.plantuml")
+
+for file in $json_files; do
+  # Extract the directory path and filename without extension
+  file_dir=$(dirname "$file")
+  base_name=$(basename "$file" .plantuml)
+
+  # Run PlantUML Docker container with specified output file location
+  docker run --rm -v "$(pwd):/work" plantuml/plantuml -tsvg -o "/work/$file_dir" "/work/$file"
+
+  # If you want to specify a custom name for the SVG, you can rename the file after generation
+  mv "$file_dir/$base_name.svg" "img/$base_name.svg"
+done
