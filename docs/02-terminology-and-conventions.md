@@ -42,3 +42,29 @@ This section contains the terminology that is used throughout this document.
 
 ## Abbreviations
 
+|         |                                                                              |
+|---------|------------------------------------------------------------------------------|
+| CSL     | Comma Separated List                                                         |
+| CPO     | Charge Point Operator                                                        |
+| DNS     | Domain Name System                                                           |
+| DST     | Daylight Saving Time                                                         |
+| EV      | Electrical Vehicle, this can be BEV (battery EV) or PHEV (plug-in hybrid EV) |
+| EVSE    | Electric Vehicle Supply Equipment [IEC61851-1]                               |
+| FTP(S)  | File Transport Protocol (Secure)                                             |
+| HTTP(S) | HyperText Transport Protocol (Secure)                                        |
+| ICCID   | Integrated Circuit Card Identifier                                           |
+| IMSI    | International Mobile Subscription Identity                                   |
+| JSON    | JavaScript Object Notation                                                   |
+| NAT     | Native Address Translation                                                   |
+| PDU     | Protocol Data Unit                                                           |
+| SC      | Smart Charging                                                               |
+| SOAP    | Simple Object Access Protocol                                                |
+| URL     | Uniform Resource Locator                                                     |
+| RST     | 3 phase power connection, Standard Reference Phasing                         |
+| RTS     | 3 phase power connection, Reversed Reference Phasing                         |
+| SRT     | 3 phase power connection, Reversed 240 degree rotation                       |
+| STR     | 3 phase power connection, Standard 120 degree rotation                       |
+| TRS     | 3 phase power connection, Standard 240 degree rotation                       |
+| TSR     | 3 phase power connection, Reversed 120 degree rotation                       |
+| UTC     | Coordinated Universal Time                                                   |
+
