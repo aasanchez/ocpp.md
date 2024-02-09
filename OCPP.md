@@ -141,6 +141,58 @@ This section is normative.
 In OCPP 1.6 features and associated messages are grouped in *profiles*. Depending on the required functionality,
 implementers can choose to implement one or more of the following profiles.
 
+| PROFILE NAME               | DESCRIPTION                                                                                                                                                      |
+|----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Core                       | Basic Charge Point functionality comparable with OCPP 1.5 **OCPP1.5** without support for firmware updates, local authorization list management and reservations |
+| Firmware Management        | Support for firmware update management and diagnostic log file download.                                                                                         |
+| Local Auth List Management | Features to manage the local authorization list in Charge Points.                                                                                                |
+| Reservation                | Support for reservation of a Charge Point.                                                                                                                       |
+| Smart Charging             | Support for basic Smart Charging, for instance using control pilot.                                                                                              |
+| Remote Trigger             | Support for remote triggering of Charge Point initiated messages                                                                                                 |
+
+These profiles can be used by a customer to determine if a OCPP 1.6 product has the required functionality for their
+business case. Compliance testing will test per profile if a product is compliant with the OCPP 1.6 specification.
+
+Implementation of the Core profile is required. Other profiles are optional.
+
+When the profiles **Core**, **Firmware Management**, **Local Auth List Management** and **Reservation** are implemented,
+all functions originating from OCPP 1.5 **OCPP1.5** are covered.
+
+The grouping of all messages in their profiles can be found in the table below.
+
+| MESSAGE                                                                | CORE | FIRMWARE MANAGEMENT | LOCAL AUTH LIST MANAGEMENT | REMOTE TRIGGER | RESERVATION | SMART CHARGING |
+|------------------------------------------------------------------------|:----:|:-------------------:|:--------------------------:|:--------------:|:-----------:|:--------------:|
+| [Authorize](#61-authorizereq)                                          |  X   |                     |                            |                |             |                |
+| [BootNotification](#63-bootnotificationreq)                            |  X   |                     |                            |                |             |                |
+| [ChangeAvailability](#67-changeavailabilityreq)                        |  X   |                     |                            |                |             |                |
+| [ChangeConfiguration](#69-changeconfigurationreq)                      |  X   |                     |                            |                |             |                |
+| [ClearCache](#611-clearcachereq)                                       |  X   |                     |                            |                |             |                |
+| [DataTransfer](#615-datatransferreq)                                   |  X   |                     |                            |                |             |                |
+| [GetConfiguration](#623-getconfigurationreq)                           |  X   |                     |                            |                |             |                |
+| [Heartbeat](#629-heartbeatreq)                                         |  X   |                     |                            |                |             |                |
+| [MeterValues](#631-metervaluesreq)                                     |  X   |                     |                            |                |             |                |
+| [RemoteStartTransaction](#633-remotestarttransactionreq)               |  X   |                     |                            |                |             |                |
+| [RemoteStopTransaction](#635-remotestoptransactionreq)                 |  X   |                     |                            |                |             |                |
+| [Reset](#639-resetreq)                                                 |  X   |                     |                            |                |             |                |
+| [StartTransaction](#645-starttransactionreq)                           |  X   |                     |                            |                |             |                |
+| [StatusNotification](#647-statusnotificationreq)                       |  X   |                     |                            |                |             |                |
+| [StopTransaction](#649-stoptransactionreq)                             |  X   |                     |                            |                |             |                |
+| [UnlockConnector](#653-unlockconnectorreq)                             |  X   |                     |                            |                |             |                |
+| [GetDiagnostics](#625-getdiagnosticsreq)                               |      |          X          |                            |                |             |                |
+| [DiagnosticsStatusNotification](#617-diagnosticsstatusnotificationreq) |      |          X          |                            |                |             |                |
+| [FirmwareStatusNotification](#627-getlocallistversionreq)              |      |          X          |                            |                |             |                |
+| [UpdateFirmware](#655-updatefirmwarereq)                               |      |          X          |                            |                |             |                |
+| [GetLocalListVersion](#641-sendlocallistreq)                           |      |                     |             X              |                |             |                |
+| [SendLocalList](#641-sendlocallistreq)                                 |      |                     |             X              |                |             |                |
+| [CancelReservation](#65-cancelreservationreq)                          |      |                     |                            |       X        |             |                |
+| [ReserveNow](#637-reservenowreq)                                       |      |                     |                            |       X        |             |                |
+| [ClearChargingProfile](#613-clearchargingprofilereq)                   |      |                     |                            |                |      X      |                |
+| [GetCompositeSchedule](#621-getcompositeschedulereq)                   |      |                     |                            |                |      X      |                |
+| [SetChargingProfile](#643-setchargingprofilereq)                       |      |                     |                            |                |      X      |                |
+| [TriggerMessage](#651-triggermessagereq)                               |      |                     |                            |                |             |       X        |
+
+The support for the specific feature profiles is reported by the [`SupportedFeatureProfiles`](#9129-supportedfeatureprofiles) configuration key.
+
 ### 3.4. General views of operation
 
 ### 3.5. Local Authorization & Offline Behavior
@@ -446,6 +498,8 @@ implementers can choose to implement one or more of the following profiles.
 ## 9. Standard Configuration Key Names & Values
 
 ### 9.1. Core Profile
+
+#### 9.1.29. SupportedFeatureProfiles
 
 ### 9.2. Local Auth List Management Profile
 
