@@ -1,3 +1,19 @@
 @startuml
-Bob -> Alice : hello
+participant "Charge Point" as CP
+participant "Central System" as CS
+
+CP -> CS : UpdateFirmware.req(location, retrieveDate, [retries], [retryInterval])
+CS --> CP : UpdateFirmware.conf()
+
+note left of CP: Downloading firmware...
+CP -> CS : FirmwareStatusNotification.req( status: Downloaded )
+CS --> CP : FirmwareStatusNotification.conf()
+
+note left of CP: Installing...
+CP -> CS : FirmwareStatusNotification.req( status: Installed )
+CS --> CP : FirmwareStatusNotification.conf()
+
+note left of CP: Reboot
+CP -> CS : BootNotification.req(chargePointModel, chargePointVendor, [chargeBoxSerialNumber], [chargePointSerialNumber],[firmwareVersion], [iccid], [imsi], [meterSerialNumber], [meterType])
+CS --> CP : BootNotification.conf(currentTime, heartbeatInterval, status)
 @enduml

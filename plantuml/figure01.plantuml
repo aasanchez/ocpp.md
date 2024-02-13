@@ -1,3 +1,19 @@
 @startuml
-Bob -> Alice : hello
+participant "Charge Point" as CP
+participant "Central System" as CS
+
+CP -> CS : Authorize.req(idTag)
+CS --> CP : Authorize.conf(idTagInfo)
+
+note left of CP: Start Charging
+CP -> CS : StartTransaction.req(connectorId, idTag, meterStart, timestamp, [reservationId])
+CS --> CP : StartTransaction.conf(idTagInfo, transactionId)
+
+note left of CP: Charging...
+CP -> CS : Authorize.req(idTag)
+CS --> CP : Authorize.conf(idTagInfo)
+
+note left of CP: Stop Charging
+CP -> CS : StopTransaction.req(meterStop, timestamp, transactionId, [reason], [idTag], [transactionData])
+CS --> CP : StopTransaction.conf(idTagInfo)
 @enduml

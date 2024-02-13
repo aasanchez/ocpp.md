@@ -205,9 +205,128 @@ cases:
 
 The arrow labels in the following figures indicate the PDUs exchanged during the invocations of the operations.
 
-These PDUs are defined in detail in the Messages section.
+These PDUs are defined in detail in the [Messages](#6-messages) section
+
+![figure01](img/figure01.svg)
+*Figure 1. Sequence Diagram: Example of starting and stopping a transaction*
+
+When a Charge Point needs to charge an electric vehicle, it needs to authenticate the user first before the charging
+can be started. If the user is authorized the Charge Point informs the Central System that it has started with
+charging.
+
+When a user wishes to unplug the electric vehicle from the Charge Point, the Charge Point needs to verify that the user
+is either the one that initiated the charging or that the user is in the same group and thus allowed to terminate the
+charging. Once authorized, the Charge Point informs the Central System that the charging has been stopped.
+
+> A Charge Point MUST NOT send an Authorize.req before stopping a transaction if the presented idTag is the same as
+> the idTag presented to start the transaction.
+
+![figure02](img/figure01.svg)
+Figure 2. Sequence Diagram: Example of a firmware update
+
+When a Charge Point needs to be updated with new firmware, the Central System informs the Charge Point of the time at
+which the Charge Point can start downloading the new firmware. The Charge Point SHALL notify the Central System after
+each step as it downloads and installs the new firmware.
 
 ### 3.5. Local Authorization & Offline Behavior
+
+This section is normative.
+
+In the event of unavailability of the communications or even of the Central System, the Charge Point is designed to
+operate stand-alone. In that situation, the Charge Point is said to be *offline*.
+
+To improve the experience for users, a Charge Point MAY support local authorization of identifiers, using an
+[Authorization Cache](#351-authorization-cache) and/or a [Local Authorization List](#352-local-authorization-list).
+
+This allows (a) authorization of a user when offline, and (b) faster (apparent) authorization response time when
+communication between Charge Point and Central System is slow.
+
+The [LocalAuthorizeOffline](#9112-localauthorizeoffline) configuration key controls whether a Charge Point will
+authorize a user when offline using the Authorization Cache and/or the Local Authorization List.
+
+The [LocalPreAuthorize] configuration key controls whether a Charge Point will use the Authorization Cache
+and/or the Local Authorization List to start a transaction without waiting for an authorization response from the
+Central System.
+
+A Charge Point MAY support the (automatic) auth#orization of any presented identifier when *offline*, to avoid
+refusal of charging to bona-fide users that cannot be explicitly authorized by Local Authorization List/Authorization
+Cache entries. This functionality is explained in more detail in
+[Unknown Offline Authorization](#354-unknown-offline-authorization).
+
+#### 3.5.1. Authorization Cache
+
+A Charge Point MAY implement an *Authorization Cache* that autonomously maintains a record of previously presented
+identifiers that have been successfully authorized by the Central System. (*Successfully* meaning: a response received
+on a message containing an idTag).
+
+If implemented, the Authorization Cache SHOULD conform to the following semantics:
+
+* The Cache contains all the latest received identifiers (i.e. valid and NOT-valid).
+* The Cache is updated using all received IdTagInfo (from Authorize.conf, StartTransaction.conf and StopTransaction.conf)
+* When the validity of a Cache entry expires, it SHALL be changed to expired in the Cache.
+* When an IdTagInfo is received for an identifier in the Cache, it SHALL be updated.
+* If new identifier authorization data is received and the Authorization Cache is full, the Charge Point SHALL remove
+  any NOT-valid entries, and then, if necessary, the oldest valid entries to make space for the new entry.
+* Cache values SHOULD be stored in non-volatile memory, and SHOULD be persisted across reboots and power outages.
+* When an identifier is presented that is stored in the cache as NOT-valid, and the Charge Point is online: an
+  Authorize.req SHOULD be sent to the central System to check the current state of the identifier.
+
+Operation of the Authorization Cache, when present, is reported (and controlled, where possible) by the
+[AuthorizationCacheEnabled](#912-authorizationcacheenabled) configuration key.
+
+#### 3.5.2. Local Authorization List
+
+The Local Authorization List is a li st of identifiers that can be synchronized with the Central System.
+
+The list contains the authorization status of all (or a selection of) identifiers and the authorization
+status/expiration date.
+
+Identifiers in the Local Authorization list can be marked as **valid**, **expired**, **(temporarily) blocked**, or
+**blacklisted**, corresponding to [IdTagInfo](#727-idtaginfo) status values *Accepted/ConcurrentTx*, *Expired*,
+*Blocked*, and *Invalid*, respectively.
+
+These values may be used to provide more fine grained information to users (e.g. by display message) during local
+authorization.
+
+The Local Authorization List SHOULD be maintained by the Charge Point in non-volatile memory, and SHOULD be persisted
+across reboots and power outages.
+
+A Charge Point that supports Local Authorization List SHOULD implement the configuration key:
+[LocalAuthListMaxLength](#922-localauthlistmaxlength) This gives the Central System a way to known the the maximum
+possible number of Local Authorization List elements in Charge Point
+
+The Charge Point indicates whether the Local Authorization List is supported by the presence or absence of the
+`LocalAuthListManagement` element in the value of the SupportedFeatureProfiles configuration key.
+13Whether the Local Authorization List is enabled is reported and controlled by the LocalAuthListEnabled
+configuration key.
+
+The Central System can synchronize this list by either (1) sending a complete list of identifiers to replace the
+Local Authorization List or (2) by sending a list of changes (add, update, delete) to apply to the Local
+Authorization List. The operations to support this are Get Local List Version and Send Local List.
+
+![figure03](img/figure01.svg)
+*Figure 3. Sequence Diagram: Example of a full local authorization list update*
+
+![figure04](img/figure01.svg)
+*Figure 3. Sequence Diagram: Example of a full local authorization list update*
+
+The Charge Point SHALL NOT modify the contents of the Authorization List by any other means than upon a the receipt of
+a SendLocalList PDU from the Central System.
+
+Conflicts between the local authorization list and the validity reported in, for instance, a
+[StartTransaction.conf](#646-starttransactionconf) message might occur. When this happens the Charge Point SHALL inform
+the Central System by sending a [StatusNotification](#49-status-notification) with ConnectorId set to 0, and ErrorCode
+set to 'LocalListConflict'.
+
+#### 3.5.3. Relation between Authorization Cache and Local Authorization List
+
+The Authorization Cache and Local Authorization List are distinct logical data structures. Identifiers known in the
+Local Authorization List SHALL NOT be added to the Authorization Cache.
+
+Where both Authorization Cache and Local Authorization List are supported, a Charge Point SHALL treat Local
+Authorization List entries as having priority over Authorization Cache entries for the same identifiers.
+
+#### 3.5.4. Unknown Offline Authorization
 
 ### 3.6. Transaction in relation to Energy Transfer Period
 
@@ -235,7 +354,7 @@ These PDUs are defined in detail in the Messages section.
 
 ### 4.1. Authorize
 
-### 4.2. Boot Notification
+### 4.2. Boot Notification  
 
 ### 4.3. Data Transfer
 
@@ -511,9 +630,17 @@ These PDUs are defined in detail in the Messages section.
 
 ### 9.1. Core Profile
 
+#### 9.1.2. AuthorizationCacheEnabled
+
+#### 9.1.12. LocalAuthorizeOffline
+
+#### 9.1.13. LocalPreAuthorize
+
 #### 9.1.29. SupportedFeatureProfiles
 
 ### 9.2. Local Auth List Management Profile
+
+#### 9.2.2. LocalAuthListMaxLength
 
 ### 9.3. Reservation Profile
 
