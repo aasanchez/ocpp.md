@@ -539,7 +539,7 @@ to trickle charge. Some Charge Point don't even have a electrical meter.
 
 ### 3.16. Metering Data
 
-### 4. Operations Initiated by Charge Point
+## 4. Operations Initiated by Charge Point
 
 ### 4.1. Authorize
 
