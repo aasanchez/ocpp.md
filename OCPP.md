@@ -275,7 +275,8 @@ The grouping of all messages in their profiles can be found in the table below.
 | [SetChargingProfile](#643-setchargingprofilereq)                       |      |                     |                            |                |      X      |                |
 | [TriggerMessage](#651-triggermessagereq)                               |      |                     |                            |                |             |       X        |
 
-The support for the specific feature profiles is reported by the [`SupportedFeatureProfiles`](#9129-supportedfeatureprofiles) configuration key.
+The support for the specific feature profiles is reported by the [`SupportedFeatureProfiles`](#9129-supportedfeatureprofiles)
+configuration key.
 
 ### 3.4. General views of operation
 
@@ -328,9 +329,9 @@ communication between Charge Point and Central System is slow.
 The [`LocalAuthorizeOffline`](#9112-localauthorizeoffline) configuration key controls whether a Charge Point will
 authorize a user when *offline* using the Authorization Cache and/or the Local Authorization List.
 
-The [`LocalPreAuthorize`](#9113-localpreauthorize) configuration key controls whether a Charge Point will use the Authorization Cache
-and/or the Local Authorization List to start a transaction without waiting for an authorization response from the
-Central System.
+The [`LocalPreAuthorize`](#9113-localpreauthorize) configuration key controls whether a Charge Point will use the
+Authorization Cache and/or the Local Authorization List to start a transaction without waiting for an authorization
+response from the Central System.
 
 A Charge Point MAY support the (automatic) auth#orization of any presented identifier when *offline*, to avoid
 refusal of charging to bona-fide users that cannot be explicitly authorized by Local Authorization List/Authorization
@@ -381,19 +382,20 @@ A Charge Point that supports Local Authorization List SHOULD implement the confi
 possible number of Local Authorization List elements in Charge Point
 
 The Charge Point indicates whether the Local Authorization List is supported by the presence or absence of the
-`LocalAuthListManagement` element in the value of the SupportedFeatureProfiles configuration key.
-13Whether the Local Authorization List is enabled is reported and controlled by the LocalAuthListEnabled
-configuration key.
+`LocalAuthListManagement` element in the value of the [SupportedFeatureProfiles](#9129-supportedfeatureprofiles)
+configuration key. Whether the Local Authorization List is enabled is reported and controlled by the
+[LocalAuthListEnabled](#921-localauthlistenabled) configuration key.
 
 The Central System can synchronize this list by either (1) sending a complete list of identifiers to replace the
 Local Authorization List or (2) by sending a list of changes (add, update, delete) to apply to the Local
-Authorization List. The operations to support this are Get Local List Version and Send Local List.
+Authorization List. The operations to support this are [Get Local List Version](#510-get-local-list-version) and
+[Send Local List](#515-send-local-list).
 
 ![figure03](img/figure01.svg)
 *Figure 3. Sequence Diagram: Example of a full local authorization list update*
 
 ![figure04](img/figure01.svg)
-*Figure 3. Sequence Diagram: Example of a full local authorization list update*
+*Figure 4. Sequence Diagram: Example of a differential local authorization list update*
 
 The Charge Point SHALL NOT modify the contents of the Authorization List by any other means than upon a the receipt of
 a SendLocalList PDU from the Central System.
@@ -419,7 +421,7 @@ Authorization List that have a status other than "Accepted" (Invalid, Blocked, E
 that were valid but are apparently expired due to passage of time MUST also be rejected.
 
 Operation of the Unknown Offline Authorization capability, when supported, is reported (and controlled, where possible)
-by the [AllowOfflineTxForUnknownId](#911-allowofflinetxforunknownid) configuration key.
+by the [`AllowOfflineTxForUnknownId`](#911-allowofflinetxforunknownid) configuration key.
 
 When connection to the Central Server is restored, the Charge Point SHALL send a [Start Transaction](#48-start-transaction)
 request for any transaction that was authorized *offline*, as required by
@@ -427,17 +429,17 @@ request for any transaction that was authorized *offline*, as required by
 [StartTransaction.conf](#646-starttransactionconf) is not *Accepted*, and the transaction is still ongoing, the Charge
 Point SHOULD:
 
-* when [StopTransactionOnInvalidId](#9124-stoptransactiononinvalidid) is set to true: stop the transaction normally as
+* when [`StopTransactionOnInvalidId`](#9124-stoptransactiononinvalidid) is set to *true*: stop the transaction normally as
   stated in [Stop Transaction](#410-stop-transaction). The [Reason](#736-reason) field in the
-  [Stop Transaction](#410-stop-transaction) request should be set to DeAuthorized. If the Charge Point has the
+  [Stop Transaction](#410-stop-transaction) request should be set to *DeAuthorized*. If the Charge Point has the
   possibility to lock the Charging Cable, it SHOULD keep the Charging Cable locked until the owner presents his
   identifier.
-* when [StopTransactionOnInvalidId](#9124-stoptransactiononinvalidid) is set to *false*: only stop energy delivery to
+* when [`StopTransactionOnInvalidId`](#9124-stoptransactiononinvalidid) is set to *false*: only stop energy delivery to
   the vehicle.
 
 > In the case of an invalid identifier, an operator MAY choose to charge the EV with a minimum amount of energy so the
 > EV is able to drive away. This amount is controlled by the optional configuration key:
-> [MaxEnergyOnInvalidId](#9114-maxenergyoninvalidid).
+> [`MaxEnergyOnInvalidId`](#9114-maxenergyoninvalidid).
 
 ### 3.6. Transaction in relation to Energy Transfer Period
 
@@ -771,6 +773,8 @@ to trickle charge. Some Charge Point don't even have a electrical meter.
 #### 9.1.29. SupportedFeatureProfiles
 
 ### 9.2. Local Auth List Management Profile
+
+#### 9.2.1. LocalAuthListEnabled
 
 #### 9.2.2. LocalAuthListMaxLength
 
