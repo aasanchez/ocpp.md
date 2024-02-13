@@ -10,7 +10,7 @@ connectivity.
 
 ## 2. Terminology and Conventions
 
-## 2.1. Conventions
+### 2.1. Conventions
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and
 "OPTIONAL" in this document are to be interpreted as described in **RFC2119**, subject to the following additional
@@ -25,32 +25,100 @@ use.
 All sections and appendixes, except "Scope" and "Terminology and Conventions", are normative, unless they are explicitly
 indicated to be informative.
 
-## 2.2. Definitions
+### 2.2. Definitions
 
 This section contains the terminology that is used throughout this document.
 
-| Terminology                 | Description                                                                                                                                                                                                                                                                                                                                                                                                    |
-|-----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Central System              | Charge Point Management System: the central system that manages Charge Points and has the information for authorizing users for using its Charge Points.                                                                                                                                                                                                                                                       |
-| CiString                    | Case Insensitive String. Only printable ASCII allowed.                                                                                                                                                                                                                                                                                                                                                         |
-| Charge Point                | The Charge Point is the physical system where an electric vehicle can be charged. A Charge Point has one or more connectors.                                                                                                                                                                                                                                                                                   |
-| Charging Profile            | Generic Charging Profile, used for different types of Profiles. Contains information about the Profile and holds the [Charging Schedule](#713-chargingschedule). In future versions of OCPP it might hold more than 1 [Charging Schedule](#713-chargingschedule).                                                                                                                                              |
-| Charging Schedule           | Part of a Charging Profile. Defines a block of charging Power or Current limits. Can contain a start time and length.                                                                                                                                                                                                                                                                                          |
-| Charging Session            | A Charging Session is started when first interaction with user or EV occurs. This can be a card swipe, remote start of transaction, connection of cable and/or EV, parking bay occupancy detector, etc.                                                                                                                                                                                                        |
-| Composite Charging Schedule | The charging schedule as calculated by the Charge Point. It is the result of the calculation of all active schedules and possible local limits present in the Charge Point. Local Limits might be taken into account.                                                                                                                                                                                          |
-| Connector                   | The term "Connector", as used in this specification, refers to an independently operated and managed electrical outlet on a Charge Point. This usually corresponds to a single physical connector, but in some cases a single outlet may have multiple physical socket types and/or tethered cable/connector arrangements to facilitate different vehicle types (e.g. four-wheeled EVs and electric scooters). |
-| Control Pilot signal        | Signal used by a Charge Point to inform EV of maximum Charging power or current limit, as defined by **IEC61851-1**.                                                                                                                                                                                                                                                                                           |
-| Energy Offer Period         | Energy Offer Period starts when the EVSE is ready and willing to supply energy.                                                                                                                                                                                                                                                                                                                                |
-| Energy Offer SuspendPeriod  | During a transaction, there may be periods the EnergyOffer to EV is suspended by the EVSE, for instance due to Smart Charging or local balancing.                                                                                                                                                                                                                                                              |
-| Energy Transfer Period      | Time during which an EV chooses to take offered energy, or return it. Multiple Energy Transfer Periods are possible during a Transaction.                                                                                                                                                                                                                                                                      |
-| Local Controller            | Optional device in a smart charging infrastructure. Located on the premises with a number of Charge Points connected to it. Sits between the Charge Points and Central System. Understands and speaks OCPP messages. Controls the Power or Current in other Charge Point by using OCPP smart charging messages. Can be a Charge Point itself.                                                                  |
-| OCPP-J                      | OCPP via JSON over WebSocket                                                                                                                                                                                                                                                                                                                                                                                   |
-| OCPP-S                      | OCPP via SOAP                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Phase Rotation              | Defines the wiring order of the phases between the electrical meter (or if absent, the grid connection), and the Charge Point connector.                                                                                                                                                                                                                                                                       |
-| Transaction                 | The part of the charging process that starts when all relevant preconditions (e.g. authorization, plug inserted) are met, and ends at the moment when the Charge Point irrevocably leaves this state.                                                                                                                                                                                                          |
-| String                      | Case Sensitive String. Only printable ASCII allowed. All strings in messages and enumerations are case sensitive, unless explicitly stated otherwise.                                                                                                                                                                                                                                                          |
+#### 2.2.1. Central System
 
-## 2.3. Abbreviations
+Charge Point Management System: the central system that manages Charge Points and has the information for authorizing
+users for using its Charge Points.
+
+#### 2.2.2. CiString
+
+Case Insensitive String. Only printable ASCII allowed.
+
+#### 2.2.3. Charge Point
+
+The Charge Point is the physical system where an electric vehicle can be charged. A Charge Point has one or more
+connectors.
+
+#### 2.2.4. Charging Profile
+
+Generic Charging Profile, used for different types of Profiles. Contains information about the Profile and holds the
+[Charging Schedule](#713-chargingschedule). In future versions of OCPP it might hold more than 1
+[Charging Schedule](#713-chargingschedule).
+
+#### 2.2.5. Charging Schedule
+
+Part of a Charging Profile. Defines a block of charging Power or Current limits. Can contain a start time and length.
+
+#### 2.2.6. Charging Session
+
+A Charging Session is started when first interaction with user or EV occurs. This can be a card swipe, remote start of
+transaction, connection of cable and/or EV, parking bay occupancy detector, etc.
+
+#### 2.2.7. Composite Charging Schedule
+
+The charging schedule as calculated by the Charge Point. It is the result of the calculation of all active schedules and
+possible local limits present in the Charge Point. Local Limits might be taken into account.
+
+#### 2.2.8. Connector
+
+The term "Connector", as used in this specification, refers to an independently operated and managed electrical outlet
+on a Charge Point. This usually corresponds to a single physical connector, but in some cases a single outlet may have
+multiple physical socket types and/or tethered cable/connector arrangements to facilitate different vehicle types
+(e.g. four-wheeled EVs and electric scooters).
+
+#### 2.2.9. Control Pilot signal
+
+Signal used by a Charge Point to inform EV of maximum Charging power or current limit, as defined by
+[IEC61851-1](#241-iec61851-1).
+
+#### 2.2.10. Energy Offer Period
+
+Energy Offer Period starts when the EVSE is ready and willing to supply energy.
+
+#### 2.2.11. Energy Offer SuspendPeriod
+
+During a transaction, there may be periods the EnergyOffer to EV is suspended by the EVSE, for instance due to Smart
+Charging or local balancing.
+
+#### 2.2.12. Energy Transfer Period
+
+Time during which an EV chooses to take offered energy, or return it. Multiple Energy Transfer Periods are possible
+during a Transaction.
+
+#### 2.2.13. Local Controller
+
+Optional device in a smart charging infrastructure. Located on the premises with a number of Charge Points connected to
+it. Sits between the Charge Points and Central System. Understands and speaks OCPP messages. Controls the Power or
+Current in other Charge Point by using OCPP smart charging messages. Can be a Charge Point itself.
+
+#### 2.2.14. OCPP-J
+
+OCPP via JSON over WebSocket
+
+#### 2.2.15. OCPP-S
+
+OCPP via SOAP
+
+#### 2.2.16. Phase Rotation
+
+Defines the wiring order of the phases between the electrical meter (or if absent, the grid connection), and the Charge
+Point connector.
+
+#### 2.2.17. Transaction
+
+The part of the charging process that starts when all relevant preconditions (e.g. authorization, plug inserted) are
+met, and ends at the moment when the Charge Point irrevocably leaves this state.
+
+#### 2.2.18. String
+
+Case Sensitive String. Only printable ASCII allowed. All strings in messages and enumerations are case sensitive, unless
+explicitly stated otherwise.
+
+### 2.3. Abbreviations
 
 | Abbreviation | Description                                                                  |
 |--------------|------------------------------------------------------------------------------|
@@ -59,7 +127,7 @@ This section contains the terminology that is used throughout this document.
 | DNS          | Domain Name System                                                           |
 | DST          | Daylight Saving Time                                                         |
 | EV           | Electrical Vehicle, this can be BEV (battery EV) or PHEV (plug-in hybrid EV) |
-| EVSE         | Electric Vehicle Supply Equipment **IEC61851-1**                             |
+| EVSE         | Electric Vehicle Supply Equipment [IEC61851-1](#241-iec61851-1)              |
 | FTP(S)       | File Transport Protocol (Secure)                                             |
 | HTTP(S)      | HyperText Transport Protocol (Secure)                                        |
 | ICCID        | Integrated Circuit Card Identifier                                           |
@@ -78,16 +146,31 @@ This section contains the terminology that is used throughout this document.
 | TSR          | 3 phase power connection, Reversed 120 degree rotation                       |
 | UTC          | Coordinated Universal Time                                                   |
 
-## 2.4. References
+### 2.4. References
 
-| Reference  | Description                                                                                                                              |
-|------------|------------------------------------------------------------------------------------------------------------------------------------------|
-| IEC61851-1 | [IEC 61851-1 2010: Electric vehicle conductive charging system - Part 1: General requirements](https://webstore.iec.ch/publication/6029) |
-| OCPP1.5    | [OCPP 1.5: Open Charge Proint Protocol 1.5](http://www.openchargealliance.org/downloads/)                                                |
-| OCPP_1.6CT | [OCPP 1.6 Compliance testing](http://www.openchargealliance.org/downloads/)                                                              |
-| OCPP_IMP_J | [OCPP JSON Specification](http://www.openchargealliance.org/downloads/)                                                                  |
-| OCPP_IMP_S | [OCPP SOAP Specification](http://www.openchargealliance.org/downloads/)                                                                  |
-| RFC2119    | [Key words for use in RFCs to Indicate Requirement Levels](http://www.ietf.org/rfc/rfc2119.txt). S. Bradner. March 1997.                 |
+#### 2.4.1. IEC61851-1
+
+[IEC 61851-1 2010: Electric vehicle conductive charging system - Part 1: General requirements](https://webstore.iec.ch/publication/6029)
+
+#### 2.4.2. OCPP1.5
+
+[OCPP 1.5: Open Charge Proint Protocol 1.5](http://www.openchargealliance.org/downloads/)
+
+#### 2.4.3. OCPP_1.6CT
+
+[OCPP 1.6 Compliance testing](http://www.openchargealliance.org/downloads/)
+
+#### 2.4.4. OCPP_IMP_J
+
+[OCPP JSON Specification](http://www.openchargealliance.org/downloads/)
+
+#### 2.4.5. OCPP_IMP_S
+
+[OCPP SOAP Specification](http://www.openchargealliance.org/downloads/)
+
+#### 2.4.6. RFC2119
+
+[Key words for use in RFCs to Indicate Requirement Levels](http://www.ietf.org/rfc/rfc2119.txt). S. Bradner. March 1997.
 
 ## 3. Introduction
 
@@ -355,6 +438,21 @@ Point SHOULD:
 > [MaxEnergyOnInvalidId](#9114-maxenergyoninvalidid).
 
 ### 3.6. Transaction in relation to Energy Transfer Period
+
+This section is informative.
+
+The Energy Transfer Period is a period of time during wich energy is transferred between the EV and the EVSE.
+There MAY be multiple Energy Transfer Periods during a Transaction.
+Multiple Energy Transfer Periods can be separated by either:
+
+* an EVSE-initiated supense of transfer during which de EVSE does not offer energy transfer
+* an EV-initiated suspense of transfer during which the EV remains electrically connected to the EVSE
+* an EV-initiated suspense of transfer during which the EV is not electrically connected to the EVSE.
+
+A Central System MAY deduce the start and end of an Energy Transfer Period from: the MeterValues that are
+sent during the Transaction, the status notifications: Charging, SuspendedEV and/or SuspendedEVSE. etc.
+Central System implementations need to take into account factors such as: Some EVs don't go to state
+SuspendedEV: they might continue to trickle charge. Some Charge Point don't even have a electrical meter.
 
 ### 3.7. Transaction-related messages
 
