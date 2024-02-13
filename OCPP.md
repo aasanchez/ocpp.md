@@ -325,10 +325,10 @@ To improve the experience for users, a Charge Point MAY support local authorizat
 This allows (a) authorization of a user when *offline*, and (b) faster (apparent) authorization response time when
 communication between Charge Point and Central System is slow.
 
-The [LocalAuthorizeOffline](#9112-localauthorizeoffline) configuration key controls whether a Charge Point will
+The [`LocalAuthorizeOffline`](#9112-localauthorizeoffline) configuration key controls whether a Charge Point will
 authorize a user when *offline* using the Authorization Cache and/or the Local Authorization List.
 
-The [LocalPreAuthorize] configuration key controls whether a Charge Point will use the Authorization Cache
+The [`LocalPreAuthorize`](#9113-localpreauthorize) configuration key controls whether a Charge Point will use the Authorization Cache
 and/or the Local Authorization List to start a transaction without waiting for an authorization response from the
 Central System.
 
@@ -357,7 +357,7 @@ If implemented, the Authorization Cache SHOULD conform to the following semantic
   [Authorize.req](#61-authorizereq) SHOULD be sent to the central System to check the current state of the identifier.
 
 Operation of the Authorization Cache, when present, is reported (and controlled, where possible) by the
-[AuthorizationCacheEnabled](#912-authorizationcacheenabled) configuration key.
+[`AuthorizationCacheEnabled`](#912-authorizationcacheenabled) configuration key.
 
 #### 3.5.2. Local Authorization List
 
@@ -377,7 +377,7 @@ The Local Authorization List SHOULD be maintained by the Charge Point in non-vol
 across reboots and power outages.
 
 A Charge Point that supports Local Authorization List SHOULD implement the configuration key:
-[LocalAuthListMaxLength](#922-localauthlistmaxlength) This gives the Central System a way to known the the maximum
+[`LocalAuthListMaxLength`](#922-localauthlistmaxlength) This gives the Central System a way to known the the maximum
 possible number of Local Authorization List elements in Charge Point
 
 The Charge Point indicates whether the Local Authorization List is supported by the presence or absence of the
