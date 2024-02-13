@@ -211,11 +211,12 @@ this would be OCPP-J for JSON and OCPP-S for SOAP.
 
 To support the different flavours, the OCPP standard is divided in multiple documents. The base document (the one you
 are reading now) contains the technical protocol specification. The technical protocol specification must be used with
-one of the transport protocol specifications. the **OCPP SOAP Specification** contains the implementation specification
-needed to make a OCPP-S implementation. For OCPP-J, the **OCPP JSON Specification** must be used.
+one of the transport protocol specifications. the OCPP [SOAP Specification](#245-ocpp_imp_s) contains the implementation
+specification needed to make a OCPP-S implementation. For OCPP-J, the OCPP [JSON Specification](#244-ocpp_imp_j) must be
+used.
 
 For improved interoperabillity between the Central Systems and Charge Points, it is adviced to meet the requirements
-stated in the **OCPP 1.6 Compliance testing** documentation.
+stated in the [OCPP 1.6 Compliance testing](#243-ocpp_16ct) documentation.
 
 ### 3.3. Feature Profiles
 
@@ -224,14 +225,14 @@ This section is normative.
 In OCPP 1.6 features and associated messages are grouped in *profiles*. Depending on the required functionality,
 implementers can choose to implement one or more of the following profiles.
 
-| PROFILE NAME               | DESCRIPTION                                                                                                                                                      |
-|----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Core                       | Basic Charge Point functionality comparable with OCPP 1.5 **OCPP1.5** without support for firmware updates, local authorization list management and reservations |
-| Firmware Management        | Support for firmware update management and diagnostic log file download.                                                                                         |
-| Local Auth List Management | Features to manage the local authorization list in Charge Points.                                                                                                |
-| Reservation                | Support for reservation of a Charge Point.                                                                                                                       |
-| Smart Charging             | Support for basic Smart Charging, for instance using control pilot.                                                                                              |
-| Remote Trigger             | Support for remote triggering of Charge Point initiated messages                                                                                                 |
+| PROFILE NAME               | DESCRIPTION                                                                                                                                                                 |
+|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Core                       | Basic Charge Point functionality comparable with OCPP 1.5 [OCPP1.5](#242-ocpp15) without support for firmware updates, local authorization list management and reservations |
+| Firmware Management        | Support for firmware update management and diagnostic log file download.                                                                                                    |
+| Local Auth List Management | Features to manage the local authorization list in Charge Points.                                                                                                           |
+| Reservation                | Support for reservation of a Charge Point.                                                                                                                                  |
+| Smart Charging             | Support for basic Smart Charging, for instance using control pilot.                                                                                                         |
+| Remote Trigger             | Support for remote triggering of Charge Point initiated messages                                                                                                            |
 
 These profiles can be used by a customer to determine if a OCPP 1.6 product has the required functionality for their
 business case. Compliance testing will test per profile if a product is compliant with the OCPP 1.6 specification.
@@ -239,7 +240,7 @@ business case. Compliance testing will test per profile if a product is complian
 Implementation of the Core profile is required. Other profiles are optional.
 
 When the profiles **Core**, **Firmware Management**, **Local Auth List Management** and **Reservation** are implemented,
-all functions originating from OCPP 1.5 **OCPP1.5** are covered.
+all functions originating from OCPP 1.5 [OCPP1.5](#242-ocpp15) are covered.
 
 The grouping of all messages in their profiles can be found in the table below.
 
