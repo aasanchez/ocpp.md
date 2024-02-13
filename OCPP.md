@@ -313,10 +313,10 @@ Authorization List. The operations to support this are Get Local List Version an
 The Charge Point SHALL NOT modify the contents of the Authorization List by any other means than upon a the receipt of
 a SendLocalList PDU from the Central System.
 
-Conflicts between the local authorization list and the validity reported in, for instance, a
-[StartTransaction.conf](#646-starttransactionconf) message might occur. When this happens the Charge Point SHALL inform
-the Central System by sending a [StatusNotification](#49-status-notification) with ConnectorId set to 0, and ErrorCode
-set to 'LocalListConflict'.
+> Conflicts between the local authorization list and the validity reported in, for instance, a
+> [StartTransaction.conf](#646-starttransactionconf) message might occur. When this happens the Charge Point SHALL
+> inform the Central System by sending a [StatusNotification](#49-status-notification) with ConnectorId set to 0, and
+> ErrorCode set to 'LocalListConflict'.
 
 #### 3.5.3. Relation between Authorization Cache and Local Authorization List
 
@@ -327,6 +327,32 @@ Where both Authorization Cache and Local Authorization List are supported, a Cha
 Authorization List entries as having priority over Authorization Cache entries for the same identifiers.
 
 #### 3.5.4. Unknown Offline Authorization
+
+When *offline*, a Charge Point MAY allow automatic authorization of any "unknown" identifiers that cannot be explicitly
+authorized by Local Authorization List or Authorization Cache entries. Identifiers that are present in a Local
+Authorization List that have a status other than "Accepted" (Invalid, Blocked, Expired) MUST be rejected. Identifiers
+that were valid but are apparently expired due to passage of time MUST also be rejected.
+
+Operation of the Unknown Offline Authorization capability, when supported, is reported (and controlled, where possible)
+by the [AllowOfflineTxForUnknownId](#911-allowofflinetxforunknownid) configuration key.
+
+When connection to the Central Server is restored, the Charge Point SHALL send a [Start Transaction](#48-start-transaction)
+request for any transaction that was authorized *offline*, as required by
+[transaction-related message handling](#37-transaction-related-messages). When the authorization status in the
+[StartTransaction.conf](#646-starttransactionconf) is not *Accepted*, and the transaction is still ongoing, the Charge
+Point SHOULD:
+
+* when [StopTransactionOnInvalidId](#9124-stoptransactiononinvalidid) is set to true: stop the transaction normally as
+  stated in [Stop Transaction](#410-stop-transaction). The [Reason](#736-reason) field in the
+  [Stop Transaction](#410-stop-transaction) request should be set to DeAuthorized. If the Charge Point has the
+  possibility to lock the Charging Cable, it SHOULD keep the Charging Cable locked until the owner presents his
+  identifier.
+* when [StopTransactionOnInvalidId](#9124-stoptransactiononinvalidid) is set to *false*: only stop energy delivery to
+  the vehicle.
+
+> In the case of an invalid identifier, an operator MAY choose to charge the EV with a minimum amount of energy so the
+> EV is able to drive away. This amount is controlled by the optional configuration key:
+> [MaxEnergyOnInvalidId](#9114-maxenergyoninvalidid).
 
 ### 3.6. Transaction in relation to Energy Transfer Period
 
@@ -630,11 +656,17 @@ Authorization List entries as having priority over Authorization Cache entries f
 
 ### 9.1. Core Profile
 
+#### 9.1.1. AllowOfflineTxForUnknownId
+
 #### 9.1.2. AuthorizationCacheEnabled
 
 #### 9.1.12. LocalAuthorizeOffline
 
 #### 9.1.13. LocalPreAuthorize
+
+#### 9.1.14. MaxEnergyOnInvalidId
+
+#### 9.1.24. StopTransactionOnInvalidId
 
 #### 9.1.29. SupportedFeatureProfiles
 
