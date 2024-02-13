@@ -319,7 +319,7 @@ invocations of the operations.
 These PDUs are defined in detail in the [Messages](#6-messages) section
 
 ![figure01](img/figure01.svg)
-*Figure 1. Sequence Diagram: Example of starting and stopping a transaction*
+> *Figure 1. Sequence Diagram: Example of starting and stopping a transaction*
 
 When a Charge Point needs to charge an electric vehicle, it needs to authenticate the user first before the charging
 can be started. If the user is authorized the Charge Point informs the Central System that it has started with
@@ -333,7 +333,7 @@ charging. Once authorized, the Charge Point informs the Central System that the 
 > is the same as the idTag presented to start the transaction.
 
 ![figure02](img/figure01.svg)
-Figure 2. Sequence Diagram: Example of a firmware update
+> *Figure 2. Sequence Diagram: Example of a firmware update*
 
 When a Charge Point needs to be updated with new firmware, the Central System informs the Charge Point of the time at
 which the Charge Point can start downloading the new firmware. The Charge Point SHALL notify the Central System after
@@ -418,10 +418,10 @@ Authorization List. The operations to support this are [Get Local List Version](
 [Send Local List](#515-send-local-list).
 
 ![figure03](img/figure01.svg)
-*Figure 3. Sequence Diagram: Example of a full local authorization list update*
+> *Figure 3. Sequence Diagram: Example of a full local authorization list update*
 
 ![figure04](img/figure01.svg)
-*Figure 4. Sequence Diagram: Example of a differential local authorization list update*
+> *Figure 4. Sequence Diagram: Example of a differential local authorization list update*
 
 The Charge Point SHALL NOT modify the contents of the Authorization List by any other means than upon a the receipt of
 a SendLocalList PDU from the Central System.
@@ -486,7 +486,7 @@ implementations need to take into account factors such as: Some EVs don't go to 
 to trickle charge. Some Charge Point don't even have a electrical meter.
 
 ![figure05](img/figure01.svg)
-Figure 5. OCPP Charging Session and transaction definition
+>*Figure 5. OCPP Charging Session and transaction definition*
 
 ### 3.7. Transaction-related messages
 
