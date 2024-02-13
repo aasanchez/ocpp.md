@@ -20,12 +20,6 @@ fi
 unzip -o "$file_name"
 mv OCPP_1.6_documentation_2019_12 spec.d
 
-directory="spec.d/schemas/json"
-json_files=$(find "$directory" -type f -name "*.json")
-for file in $json_files; do
-  jq '.' "$file" > "$file.tmp" && mv "$file.tmp" "$file"
-done
-
 rm "$file_name"
 
 rm -rf img

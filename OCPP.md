@@ -302,8 +302,8 @@ When a user wishes to unplug the electric vehicle from the Charge Point, the Cha
 is either the one that initiated the charging or that the user is in the same group and thus allowed to terminate the
 charging. Once authorized, the Charge Point informs the Central System that the charging has been stopped.
 
-> A Charge Point MUST NOT send an Authorize.req before stopping a transaction if the presented idTag is the same as
-> the idTag presented to start the transaction.
+> A Charge Point MUST NOT send an [Authorize.req](#61-authorizereq) before stopping a transaction if the presented idTag
+> is the same as the idTag presented to start the transaction.
 
 ![figure02](img/figure01.svg)
 Figure 2. Sequence Diagram: Example of a firmware update
@@ -322,11 +322,11 @@ operate stand-alone. In that situation, the Charge Point is said to be *offline*
 To improve the experience for users, a Charge Point MAY support local authorization of identifiers, using an
 [Authorization Cache](#351-authorization-cache) and/or a [Local Authorization List](#352-local-authorization-list).
 
-This allows (a) authorization of a user when offline, and (b) faster (apparent) authorization response time when
+This allows (a) authorization of a user when *offline*, and (b) faster (apparent) authorization response time when
 communication between Charge Point and Central System is slow.
 
 The [LocalAuthorizeOffline](#9112-localauthorizeoffline) configuration key controls whether a Charge Point will
-authorize a user when offline using the Authorization Cache and/or the Local Authorization List.
+authorize a user when *offline* using the Authorization Cache and/or the Local Authorization List.
 
 The [LocalPreAuthorize] configuration key controls whether a Charge Point will use the Authorization Cache
 and/or the Local Authorization List to start a transaction without waiting for an authorization response from the
@@ -346,14 +346,15 @@ on a message containing an idTag).
 If implemented, the Authorization Cache SHOULD conform to the following semantics:
 
 * The Cache contains all the latest received identifiers (i.e. valid and NOT-valid).
-* The Cache is updated using all received IdTagInfo (from Authorize.conf, StartTransaction.conf and StopTransaction.conf)
+* The Cache is updated using all received [IdTagInfo](#727-idtaginfo) (from [Authorize.conf](#62-authorizeconf),
+  [StartTransaction.conf](#646-starttransactionconf) and [StopTransaction.conf](#650-stoptransactionconf))
 * When the validity of a Cache entry expires, it SHALL be changed to expired in the Cache.
-* When an IdTagInfo is received for an identifier in the Cache, it SHALL be updated.
+* When an [IdTagInfo](#727-idtaginfo) is received for an identifier in the Cache, it SHALL be updated.
 * If new identifier authorization data is received and the Authorization Cache is full, the Charge Point SHALL remove
   any NOT-valid entries, and then, if necessary, the oldest valid entries to make space for the new entry.
 * Cache values SHOULD be stored in non-volatile memory, and SHOULD be persisted across reboots and power outages.
-* When an identifier is presented that is stored in the cache as NOT-valid, and the Charge Point is online: an
-  Authorize.req SHOULD be sent to the central System to check the current state of the identifier.
+* When an identifier is presented that is stored in the cache as NOT-valid, and the Charge Point is *online*: an
+  [Authorize.req](#61-authorizereq) SHOULD be sent to the central System to check the current state of the identifier.
 
 Operation of the Authorization Cache, when present, is reported (and controlled, where possible) by the
 [AuthorizationCacheEnabled](#912-authorizationcacheenabled) configuration key.
@@ -450,10 +451,10 @@ Multiple Energy Transfer Periods can be separated by either:
 * an EV-initiated suspense of transfer during which the EV remains electrically connected to the EVSE
 * an EV-initiated suspense of transfer during which the EV is not electrically connected to the EVSE.
 
-A Central System MAY deduce the start and end of an Energy Transfer Period from: the MeterValues that are
-sent during the Transaction, the status notifications: Charging, SuspendedEV and/or SuspendedEVSE. etc.
-Central System implementations need to take into account factors such as: Some EVs don't go to state
-SuspendedEV: they might continue to trickle charge. Some Charge Point don't even have a electrical meter.
+A Central System MAY deduce the start and end of an Energy Transfer Period from: the MeterValues that are sent during
+the Transaction, the status notifications: Charging, SuspendedEV and/or SuspendedEVSE. etc. Central System
+implementations need to take into account factors such as: Some EVs don't go to state SuspendedEV: they might continue
+to trickle charge. Some Charge Point don't even have a electrical meter.
 
 ### 3.7. Transaction-related messages
 
