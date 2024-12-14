@@ -34,3 +34,18 @@ for file in $json_files; do
   docker run --rm -v "$(pwd):/work" plantuml/plantuml -tsvg -o "/work/$file_dir" "/work/$file"
   mv "$file_dir/$base_name.svg" "img/$base_name.svg"
 done
+
+
+# # Directory containing JSON files
+# JSON_DIR="spec.d/schemas/json"
+
+# # Loop through all JSON files in the directory
+# for file in "$JSON_DIR"/*.json; do
+#   if [ -f "$file" ]; then
+#     echo "Formatting $file..."
+#     # Use jq to format the JSON file and overwrite it
+#     jq . "$file" > "$file.tmp" && mv "$file.tmp" "$file"
+#   else
+#     echo "No JSON files found in $JSON_DIR"
+#   fi
+# done

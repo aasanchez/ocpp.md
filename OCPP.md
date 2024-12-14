@@ -1,5 +1,213 @@
 # Open Charge Point Protocol 1.6
 
+- [Open Charge Point Protocol 1.6](#open-charge-point-protocol-16)
+  - [1. Scope](#1-scope)
+  - [2. Terminology and Conventions](#2-terminology-and-conventions)
+    - [2.1. Conventions](#21-conventions)
+    - [2.2. Definitions](#22-definitions)
+      - [2.2.1. Central System](#221-central-system)
+      - [2.2.2. CiString](#222-cistring)
+      - [2.2.3. Charge Point](#223-charge-point)
+      - [2.2.4. Charging Profile](#224-charging-profile)
+      - [2.2.5. Charging Schedule](#225-charging-schedule)
+      - [2.2.6. Charging Session](#226-charging-session)
+      - [2.2.7. Composite Charging Schedule](#227-composite-charging-schedule)
+      - [2.2.8. Connector](#228-connector)
+      - [2.2.9. Control Pilot signal](#229-control-pilot-signal)
+      - [2.2.10. Energy Offer Period](#2210-energy-offer-period)
+      - [2.2.11. Energy Offer SuspendPeriod](#2211-energy-offer-suspendperiod)
+      - [2.2.12. Energy Transfer Period](#2212-energy-transfer-period)
+      - [2.2.13. Local Controller](#2213-local-controller)
+      - [2.2.14. OCPP-J](#2214-ocpp-j)
+      - [2.2.15. OCPP-S](#2215-ocpp-s)
+      - [2.2.16. Phase Rotation](#2216-phase-rotation)
+      - [2.2.17. Transaction](#2217-transaction)
+      - [2.2.18. String](#2218-string)
+    - [2.3. Abbreviations](#23-abbreviations)
+    - [2.4. References](#24-references)
+      - [2.4.1. IEC61851-1](#241-iec61851-1)
+      - [2.4.2. OCPP1.5](#242-ocpp15)
+      - [2.4.3. OCPP\_1.6CT](#243-ocpp_16ct)
+      - [2.4.4. OCPP\_IMP\_J](#244-ocpp_imp_j)
+      - [2.4.5. OCPP\_IMP\_S](#245-ocpp_imp_s)
+      - [2.4.6. RFC2119](#246-rfc2119)
+  - [3. Introduction](#3-introduction)
+    - [3.1. Edition 2](#31-edition-2)
+    - [3.2. Document structure](#32-document-structure)
+    - [3.3. Feature Profiles](#33-feature-profiles)
+    - [3.4. General views of operation](#34-general-views-of-operation)
+    - [3.5. Local Authorization \& Offline Behavior](#35-local-authorization--offline-behavior)
+      - [3.5.1. Authorization Cache](#351-authorization-cache)
+      - [3.5.2. Local Authorization List](#352-local-authorization-list)
+      - [3.5.3. Relation between Authorization Cache and Local Authorization List](#353-relation-between-authorization-cache-and-local-authorization-list)
+      - [3.5.4. Unknown Offline Authorization](#354-unknown-offline-authorization)
+    - [3.6. Transaction in relation to Energy Transfer Period](#36-transaction-in-relation-to-energy-transfer-period)
+    - [3.7. Transaction-related messages](#37-transaction-related-messages)
+      - [3.7.1. Error responses to transaction-related messages](#371-error-responses-to-transaction-related-messages)
+    - [3.8. Connector numbering](#38-connector-numbering)
+  - [3.9. ID Tokens](#39-id-tokens)
+    - [3.10. Parent idTag](#310-parent-idtag)
+    - [3.11. Reservations](#311-reservations)
+    - [3.12. Vendor-specific data transfer](#312-vendor-specific-data-transfer)
+    - [3.13. Smart Charging](#313-smart-charging)
+    - [3.14. Time zones](#314-time-zones)
+    - [3.15. Time notations](#315-time-notations)
+    - [3.16. Metering Data](#316-metering-data)
+  - [4. Operations Initiated by Charge Point](#4-operations-initiated-by-charge-point)
+    - [4.1. Authorize](#41-authorize)
+    - [4.2. Boot Notification](#42-boot-notification)
+    - [4.3. Data Transfer](#43-data-transfer)
+    - [4.4. Diagnostics Status Notification](#44-diagnostics-status-notification)
+    - [4.5. Firmware Status Notification](#45-firmware-status-notification)
+    - [4.6. Heartbeat](#46-heartbeat)
+    - [4.7. Meter Values](#47-meter-values)
+    - [4.8. Start Transaction](#48-start-transaction)
+    - [4.9. Status Notification](#49-status-notification)
+    - [4.10. Stop Transaction](#410-stop-transaction)
+  - [5. Operations Initiated by Central System](#5-operations-initiated-by-central-system)
+    - [5.1. Cancel Reservation](#51-cancel-reservation)
+    - [5.2. Change Availability](#52-change-availability)
+    - [5.3. Change Configuration](#53-change-configuration)
+    - [5.4. Clear Cache](#54-clear-cache)
+    - [5.5. Clear Charging Profile](#55-clear-charging-profile)
+    - [5.6. Data Transfer](#56-data-transfer)
+    - [5.7. Get Composite Schedule](#57-get-composite-schedule)
+    - [5.8. Get Configuration](#58-get-configuration)
+    - [5.9. Get Diagnostics](#59-get-diagnostics)
+    - [5.10. Get Local List Version](#510-get-local-list-version)
+    - [5.11. Remote Start Transaction](#511-remote-start-transaction)
+    - [5.12. Remote Stop Transaction](#512-remote-stop-transaction)
+    - [5.13. Reserve Now](#513-reserve-now)
+    - [5.14. Reset](#514-reset)
+    - [5.15. Send Local List](#515-send-local-list)
+    - [5.17. Trigger Message](#517-trigger-message)
+    - [5.18. Unlock Connector](#518-unlock-connector)
+    - [5.19. Update Firmware](#519-update-firmware)
+  - [6. Messages](#6-messages)
+    - [6.1. Authorize.req](#61-authorizereq)
+    - [6.2. Authorize.conf](#62-authorizeconf)
+    - [6.3. BootNotification.req](#63-bootnotificationreq)
+    - [6.4. BootNotification.conf](#64-bootnotificationconf)
+    - [6.5. CancelReservation.req](#65-cancelreservationreq)
+    - [6.6. CancelReservation.conf](#66-cancelreservationconf)
+    - [6.7. ChangeAvailability.req](#67-changeavailabilityreq)
+    - [6.8. ChangeAvailability.conf](#68-changeavailabilityconf)
+    - [6.9. ChangeConfiguration.req](#69-changeconfigurationreq)
+    - [6.10. ChangeConfiguration.conf](#610-changeconfigurationconf)
+    - [6.11. ClearCache.req](#611-clearcachereq)
+    - [6.12. ClearCache.conf](#612-clearcacheconf)
+    - [6.13. ClearChargingProfile.req](#613-clearchargingprofilereq)
+    - [6.14. ClearChargingProfile.conf](#614-clearchargingprofileconf)
+    - [6.15. DataTransfer.req](#615-datatransferreq)
+    - [6.16. DataTransfer.conf](#616-datatransferconf)
+    - [6.17. DiagnosticsStatusNotification.req](#617-diagnosticsstatusnotificationreq)
+    - [6.18. DiagnosticsStatusNotification.conf](#618-diagnosticsstatusnotificationconf)
+    - [6.19. FirmwareStatusNotification.req](#619-firmwarestatusnotificationreq)
+    - [6.20. FirmwareStatusNotification.conf](#620-firmwarestatusnotificationconf)
+    - [6.21. GetCompositeSchedule.req](#621-getcompositeschedulereq)
+    - [6.22. GetCompositeSchedule.conf](#622-getcompositescheduleconf)
+    - [6.23. GetConfiguration.req](#623-getconfigurationreq)
+    - [6.24. GetConfiguration.conf](#624-getconfigurationconf)
+    - [6.25. GetDiagnostics.req](#625-getdiagnosticsreq)
+    - [6.26. GetDiagnostics.conf](#626-getdiagnosticsconf)
+    - [6.27. GetLocalListVersion.req](#627-getlocallistversionreq)
+    - [6.28. GetLocalListVersion.conf](#628-getlocallistversionconf)
+    - [6.29. Heartbeat.req](#629-heartbeatreq)
+    - [6.30. Heartbeat.conf](#630-heartbeatconf)
+    - [6.31. MeterValues.req](#631-metervaluesreq)
+    - [6.32. MeterValues.conf](#632-metervaluesconf)
+    - [6.33. RemoteStartTransaction.req](#633-remotestarttransactionreq)
+    - [6.34. RemoteStartTransaction.conf](#634-remotestarttransactionconf)
+    - [6.35. RemoteStopTransaction.req](#635-remotestoptransactionreq)
+    - [6.36. RemoteStopTransaction.conf](#636-remotestoptransactionconf)
+    - [6.37. ReserveNow.req](#637-reservenowreq)
+    - [6.38. ReserveNow.conf](#638-reservenowconf)
+    - [6.39. Reset.req](#639-resetreq)
+    - [6.40. Reset.conf](#640-resetconf)
+    - [6.41. SendLocalList.req](#641-sendlocallistreq)
+    - [6.42. SendLocalList.conf](#642-sendlocallistconf)
+    - [6.43. SetChargingProfile.req](#643-setchargingprofilereq)
+    - [6.44. SetChargingProfile.conf](#644-setchargingprofileconf)
+    - [6.45. StartTransaction.req](#645-starttransactionreq)
+    - [6.46. StartTransaction.conf](#646-starttransactionconf)
+    - [6.47. StatusNotification.req](#647-statusnotificationreq)
+    - [6.49. StopTransaction.req](#649-stoptransactionreq)
+    - [6.50. StopTransaction.conf](#650-stoptransactionconf)
+    - [6.51. TriggerMessage.req](#651-triggermessagereq)
+    - [6.52. TriggerMessage.conf](#652-triggermessageconf)
+    - [6.53. UnlockConnector.req](#653-unlockconnectorreq)
+    - [6.54. UnlockConnector.conf](#654-unlockconnectorconf)
+    - [6.55. UpdateFirmware.req](#655-updatefirmwarereq)
+    - [6.56. UpdateFirmware.conf](#656-updatefirmwareconf)
+  - [7. Types](#7-types)
+    - [7.1. AuthorizationData](#71-authorizationdata)
+    - [7.2. AuthorizationStatus](#72-authorizationstatus)
+    - [7.3. AvailabilityStatus](#73-availabilitystatus)
+    - [7.4. AvailabilityType](#74-availabilitytype)
+    - [7.5. CancelReservationStatus](#75-cancelreservationstatus)
+    - [7.6. ChargePointErrorCode](#76-chargepointerrorcode)
+    - [7.7. ChargePointStatus](#77-chargepointstatus)
+    - [7.8. ChargingProfile](#78-chargingprofile)
+    - [7.9. ChargingProfileKindType](#79-chargingprofilekindtype)
+    - [7.10. ChargingProfilePurposeType](#710-chargingprofilepurposetype)
+    - [7.11. ChargingProfileStatus](#711-chargingprofilestatus)
+    - [7.12. ChargingRateUnitType](#712-chargingrateunittype)
+    - [7.13. ChargingSchedule](#713-chargingschedule)
+    - [7.14. ChargingSchedulePeriod](#714-chargingscheduleperiod)
+    - [7.15. CiString20Type](#715-cistring20type)
+    - [7.16. CiString25Type](#716-cistring25type)
+    - [7.17. CiString50Type](#717-cistring50type)
+    - [7.18. CiString255Type](#718-cistring255type)
+    - [7.19. CiString500Type](#719-cistring500type)
+    - [7.20. ClearCacheStatus](#720-clearcachestatus)
+    - [7.21. ClearChargingProfileStatus](#721-clearchargingprofilestatus)
+    - [7.22. ConfigurationStatus](#722-configurationstatus)
+    - [7.23. DataTransferStatus](#723-datatransferstatus)
+    - [7.24. DiagnosticsStatus](#724-diagnosticsstatus)
+    - [7.25. FirmwareStatus](#725-firmwarestatus)
+    - [7.26. GetCompositeScheduleStatus](#726-getcompositeschedulestatus)
+    - [7.27. IdTagInfo](#727-idtaginfo)
+    - [7.28. IdToken](#728-idtoken)
+    - [7.29. KeyValue](#729-keyvalue)
+    - [7.30. Location](#730-location)
+    - [7.31. Measurand](#731-measurand)
+    - [7.32. MessageTrigger](#732-messagetrigger)
+    - [7.33. MeterValue](#733-metervalue)
+    - [7.34. Phase](#734-phase)
+    - [7.35. ReadingContext](#735-readingcontext)
+    - [7.36. Reason](#736-reason)
+    - [7.37. RecurrencyKindType](#737-recurrencykindtype)
+    - [7.38. RegistrationStatus](#738-registrationstatus)
+    - [7.39. RemoteStartStopStatus](#739-remotestartstopstatus)
+    - [7.40. ReservationStatus](#740-reservationstatus)
+    - [7.41. ResetStatus](#741-resetstatus)
+    - [7.42. ResetType](#742-resettype)
+    - [7.44. TriggerMessageStatus](#744-triggermessagestatus)
+    - [7.45. UnitOfMeasure](#745-unitofmeasure)
+    - [7.46. UnlockStatus](#746-unlockstatus)
+    - [7.47. UpdateStatus](#747-updatestatus)
+    - [7.48. UpdateType](#748-updatetype)
+    - [7.49. ValueFormat](#749-valueformat)
+  - [8. Firmware and Diagnostics File Transfer](#8-firmware-and-diagnostics-file-transfer)
+    - [8.1. Download Firmware](#81-download-firmware)
+    - [8.2. Upload Diagnostics](#82-upload-diagnostics)
+  - [9. Standard Configuration Key Names \& Values](#9-standard-configuration-key-names--values)
+    - [9.1. Core Profile](#91-core-profile)
+      - [9.1.1. AllowOfflineTxForUnknownId](#911-allowofflinetxforunknownid)
+      - [9.1.2. AuthorizationCacheEnabled](#912-authorizationcacheenabled)
+      - [9.1.12. LocalAuthorizeOffline](#9112-localauthorizeoffline)
+      - [9.1.13. LocalPreAuthorize](#9113-localpreauthorize)
+      - [9.1.14. MaxEnergyOnInvalidId](#9114-maxenergyoninvalidid)
+      - [9.1.24. StopTransactionOnInvalidId](#9124-stoptransactiononinvalidid)
+      - [9.1.29. SupportedFeatureProfiles](#9129-supportedfeatureprofiles)
+    - [9.2. Local Auth List Management Profile](#92-local-auth-list-management-profile)
+      - [9.2.1. LocalAuthListEnabled](#921-localauthlistenabled)
+      - [9.2.2. LocalAuthListMaxLength](#922-localauthlistmaxlength)
+    - [9.3. Reservation Profile](#93-reservation-profile)
+    - [9.4. Smart Charging Profile](#94-smart-charging-profile)
+    - [Appendix A: New in OCPP 1.6](#appendix-a-new-in-ocpp-16)
+    - [A.1. Updated/New Messages](#a1-updatednew-messages)
+
 ## 1. Scope
 
 This document defines the protocol used between a **Charge Point** and
@@ -383,20 +591,20 @@ on a message containing an idTag).
 
 If implemented, the Authorization Cache SHOULD conform to the following semantics:
 
-* The Cache contains all the latest received identifiers (i.e. valid and NOT-valid).
-* The Cache is updated using all received [IdTagInfo](#727-idtaginfo) (from
+- The Cache contains all the latest received identifiers (i.e. valid and NOT-valid).
+- The Cache is updated using all received [IdTagInfo](#727-idtaginfo) (from
   [Authorize.conf](#62-authorizeconf), [StartTransaction.conf](#646-starttransactionconf)
   and [StopTransaction.conf](#650-stoptransactionconf))
-* When the validity of a Cache entry expires, it SHALL be changed to expired in
+- When the validity of a Cache entry expires, it SHALL be changed to expired in
   the Cache.
-* When an [IdTagInfo](#727-idtaginfo) is received for an identifier in the Cache,
+- When an [IdTagInfo](#727-idtaginfo) is received for an identifier in the Cache,
   it SHALL be updated.
-* If new identifier authorization data is received and the Authorization Cache
+- If new identifier authorization data is received and the Authorization Cache
   is full, the Charge Point SHALL remove any NOT-valid entries, and then, if
   necessary, the oldest valid entries to make space for the new entry.
-* Cache values SHOULD be stored in non-volatile memory, and SHOULD be persisted
+- Cache values SHOULD be stored in non-volatile memory, and SHOULD be persisted
   across reboots and power outages.
-* When an identifier is presented that is stored in the cache as NOT-valid, and
+- When an identifier is presented that is stored in the cache as NOT-valid, and
   the Charge Point is *online*: an [Authorize.req](#61-authorizereq) SHOULD be
   sent to the central System to check the current state of the identifier.
 
@@ -486,13 +694,14 @@ authorized *offline*, as required by [transaction-related message handling](#37-
 When the authorization status in the [StartTransaction.conf](#646-starttransactionconf)
 is not *Accepted*, and the transaction is still ongoing, the Charge Point SHOULD:
 
-* when [`StopTransactionOnInvalidId`](#9124-stoptransactiononinvalidid) is set to *true*: stop the transaction normally as
-  stated in [Stop Transaction](#410-stop-transaction). The [Reason](#736-reason) field in the
-  [Stop Transaction](#410-stop-transaction) request should be set to *DeAuthorized*. If the Charge Point has the
-  possibility to lock the Charging Cable, it SHOULD keep the Charging Cable locked until the owner presents his
-  identifier.
-* when [`StopTransactionOnInvalidId`](#9124-stoptransactiononinvalidid) is set to *false*: only stop energy delivery to
-  the vehicle.
+- when [`StopTransactionOnInvalidId`](#9124-stoptransactiononinvalidid) is set
+  to *true*: stop the transaction normally as stated in [Stop Transaction](#410-stop-transaction).
+  The [Reason](#736-reason) field in the [Stop Transaction](#410-stop-transaction)
+  request should be set to *DeAuthorized*. If the Charge Point has the possibility
+  to lock the Charging Cable, it SHOULD keep the Charging Cable locked until the
+  owner presents his identifier.
+- when [`StopTransactionOnInvalidId`](#9124-stoptransactiononinvalidid) is set
+  to *false*: only stop energy delivery to the vehicle.
 
 > In the case of an invalid identifier, an operator MAY choose to charge the EV with a minimum amount of energy so the
 > EV is able to drive away. This amount is controlled by the optional configuration key:
@@ -507,9 +716,9 @@ the EV and the EVSE. There MAY be multiple Energy Transfer Periods during a [Tra
 
 Multiple Energy Transfer Periods can be separated by either:
 
-* an EVSE-initiated supense of transfer during which de EVSE does not offer energy transfer
-* an EV-initiated suspense of transfer during which the EV remains electrically connected to the EVSE
-* an EV-initiated suspense of transfer during which the EV is not electrically connected to the EVSE.
+- an EVSE-initiated supense of transfer during which de EVSE does not offer energy transfer
+- an EV-initiated suspense of transfer during which the EV remains electrically connected to the EVSE
+- an EV-initiated suspense of transfer during which the EV is not electrically connected to the EVSE.
 
 A Central System MAY deduce the start and end of an Energy Transfer Period from: the MeterValues that are sent during
 the Transaction, the status notifications: Charging, SuspendedEV and/or SuspendedEVSE. etc. Central System
@@ -520,6 +729,65 @@ to trickle charge. Some Charge Point don't even have a electrical meter.
 >*Figure 5. OCPP Charging Session and transaction definition*
 
 ### 3.7. Transaction-related messages
+
+This section is normative.
+
+The Charge Point SHOULD deliver transaction-related messages to the Central
+System in chronological order as soon as possible. Transaction-related messages
+are StartTransaction.req, StopTransaction.req and periodic or clock-aligned
+MeterValues.req messages.
+
+When *offline*, the Charge Point MUST queue any transaction-related messages
+that it would have sent to the Central System if the Charge Point had been
+online.
+
+In the event that a Charge Point has transaction-related messages queued to be
+sent to the Central System, new messages that are not transaction-related MAY be
+delivered immediately without waiting for the queue to be emptied. It is
+therefore allowed to send, for example, an Authorize request or a Notifications
+request before the transaction-related message queue has been emptied, so that
+customers are not kept waiting and urgent notifications are not delayed.
+
+The delivery of new transaction-related messages SHALL wait until the queue has
+been emptied. This is to ensure that transaction-related messages are always
+delivered in chronological order.
+
+When the Central System receives a transaction-related message that was queued
+on the Charge Point for some time, the Central System will not be aware that
+this is a historical message, other than by inference given that the various
+timestamps are significantly in the past. It SHOULD process such a message as
+any other.
+
+#### 3.7.1. Error responses to transaction-related messages
+
+It is permissible for the Charge Point to skip a transaction-related message if and only if the Central System
+repeatedly reports a `failure to process the message'. Such a stipulation is necessary, because otherwise the
+requirement to deliver every transaction-related message in chronological order would entail that the Charge
+Point cannot deliver any transaction-related messages to the Central System after a software bug causes the
+Central System not to acknowledge one of the Charge Point’s transaction-related messages.
+
+What kind of response, or failure to respond, constitutes a `failure to process the message' is defined in the
+documents OCPP JSON Specification and OCPP SOAP Specification.
+
+The number of times and the interval with which the Charge Point should retry such failed transaction-related
+messages MAY be configured using the TransactionMessageAttempts and
+TransactionMessageRetryInterval configuration keys.
+
+When the Charge Point encounters a first failure to deliver a certain transaction-related message, it SHOULD
+send this message again as long as it keeps resulting in a failure to process the message and it has not yet
+encountered as many failures to process the message for this message as specified in its
+TransactionMessageAttempts configuration key. Before every retransmission, it SHOULD wait as many
+seconds as specified in its TransactionMessageRetryInterval key, multiplied by the number of preceding
+transmissions of this same message.
+
+As an example, consider a Charge Point that has the value "3" for the TransactionMessageAttempts
+configuration key and the value "60" for the TransactionMessageRetryInterval configuration key. It sends a
+StopTransaction message and detects a failure to process the message in the Central System. The Charge Point
+
+
+SHALL wait for 60 seconds, and resend the message. In the case when there is a second failure, the Charge Point
+SHALL wait for 120 seconds, before resending the message. If this final attempt fails, the Charge Point SHOULD
+discard the message and continue with the next transaction-related message, if there is any.
 
 ### 3.8. Connector numbering
 
