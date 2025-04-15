@@ -1,7 +1,3 @@
 MD013:
-  # Number of characters
-  line_length: 80
+  line_length: 72
   tables: false
-MD033:
-  # Allowed elements
-  allowed_elements: [br]

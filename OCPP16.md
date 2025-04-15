@@ -211,56 +211,94 @@
 
 Copyright © 2010 – 2017 Open Charge Alliance. All rights reserved.
 
-This document is made available under the *Creative Commons Attribution-NoDerivatives
-4.0 International Public License* (<https://creativecommons.org/licenses/by-nd/4.0/legalcode>).
+This document is made available under the *Creative Commons
+Attribution-NoDerivatives 4.0 International Public License*
+(<https://creativecommons.org/licenses/by-nd/4.0/legalcode>).
 
 ## Version History
 
-| VERSION       | DATE       | AUTHOR                                                                                                                                                                                                                                           | DESCRIPTION                                                                                                    |
-|---------------|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
-| 1.6 edition 2 | 2017-09-28 | Robert de Leeuw<br>*IHomer*<br><br>Brendan McMahon<br>*ESB ecars*<br><br>Klaas van Zuuren<br>*ElaadNL*                                                                                                                                           | OCPP 1.6 edition 2 Final release.<br> Contains all of the known erratas (including v3.0) and improved styling. |
-| 1.6           | 2015-10-08 | Reinier Lamers<br>**The New Motion**<br><br>Brendan McMahon<br>**ESB ecars**<br><br>Lambert Muhlenberg<br>**Alfen**<br><br>Patrick Rademakers<br>**IHomer**<br><br>Sergiu Tcaciuc<br>**smartlab**<br><br>Klaas van Zuuren<br>**ElaadNL**<br><br> | 1.6 Final Release<br>For changes relative to 1.5, see appendix [New in OCPP 1.6](#appendix-a-new-in-ocpp-16)   |
-| 1.5           | 2012-06-01 | Robert de Leeuw<br>*IHomer*<br><br>Brendan McMahon<br>*ESB ecars*<br><br>Klaas van Zuuren<br>*ElaadNL*                                                                                                                                           | OCPP 1.6 edition 2 Final release.<br> Contains all of the known erratas (including v3.0) and improved styling. |
-| 1.2           | 2011-02-21 | Robert de Leeuw<br>*IHomer*<br><br>Brendan McMahon<br>*ESB ecars*<br><br>Klaas van Zuuren<br>*ElaadNL*                                                                                                                                           | OCPP 1.6 edition 2 Final release.<br> Contains all of the known erratas (including v3.0) and improved styling. |
-| 1.0           | 2010-10-19 | Robert de Leeuw<br>*IHomer*<br><br>Brendan McMahon<br>*ESB ecars*<br><br>Klaas van Zuuren<br>*ElaadNL*                                                                                                                                           | OCPP 1.6 edition 2 Final release.<br> Contains all of the known erratas (including v3.0) and improved styling. |
+- Version: 1.6 edition 2
+  - Date: 2017-09-28
+  - Author:
+    - Robert de Leeuw *IHomer*
+    - Brendan McMahon *ESB ecars*
+    - Klaas van Zuuren *ElaadNL*
+  - Description: OCPP 1.6 edition 2 Final release. Contains all of
+    the known erratas (including v3.0) and improved styling.
+- Version: 1.6
+  - Date: 2015-10-08
+  - Author:
+    - Reinier Lamers *The New Motion*
+    - Brendan McMahon *ESB ecars*
+    - Lambert Muhlenberg *Alfen*
+    - Patrick Rademakers *IHomer*
+    - Sergiu Tcaciuc *smartlab*
+    - Klaas van Zuuren *ElaadNL*
+  - Description: OCPP 1.6 edition 2 Final release. Contains all of
+    the known erratas (including v3.0) and improved styling.
+- Version: 1.5
+  - Date: 2012-06-01
+  - Author:
+    - Robert de Leeuw *IHomer*
+    - Brendan McMahon *ESB ecars*
+    - Klaas van Zuuren *ElaadNL*
+  - Description: OCPP 1.6 edition 2 Final release. Contains all of
+    the known erratas (including v3.0) and improved styling.
+- Version: 1.2
+  - Date: 2011-02-21
+  - Author:
+  - Description: OCPP 1.6 edition 2 Final release. Contains all of
+    the known erratas (including v3.0) and improved styling.
+- Version: 1.0
+  - Date: 2010-10-19
+  - Author:
+    - Robert de Leeuw *IHomer*
+    - Brendan McMahon *ESB ecars*
+    - Klaas van Zuuren *ElaadNL*
+  - Description: OCPP 1.6 edition 2 Final release. Contains all of
+    the known erratas (including v3.0) and improved styling.
 
 ## 1. Scope
 
 This document defines the protocol used between a **Charge Point** and
-**Central System**. If the protocol requires a certain action or response from
-one side or the other, then this will be stated in this document.
+**Central System**. If the protocol requires a certain action or
+response from one side or the other, then this will be stated in this
+document.
 
-The specification does not define the communication technology. Any technology
-will do, as long as it supports TCP/IP connectivity.
+The specification does not define the communication technology. Any
+technology will do, as long as it supports TCP/IP connectivity.
 
 ## 2. Terminology and Conventions
 
 ### 2.1. Conventions
 
-The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD",
-"SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be
-interpreted as described in **RFC2119**, subject to the following additional
-clarification clause:
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+"SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this
+document are to be interpreted as described in **RFC2119**, subject to
+the following additional clarification clause:
 
-The phrase "valid reasons in particular circumstances" relating to the usage of
-the terms "SHOULD", "SHOULD NOT", "RECOMMENDED", and "NOT RECOMMENDED" is to be
-taken to mean technically valid reasons, such as the absence of necessary
-hardware to support a function from a charge point design: for the purposes of
-this specification it specifically excludes decisions made on commercial, or
-other non-technical grounds, such as cost of implementation, or likelihood of
-use.
+The phrase "valid reasons in particular circumstances" relating to the
+usage of the terms "SHOULD", "SHOULD NOT", "RECOMMENDED", and "NOT
+RECOMMENDED" is to be taken to mean technically valid reasons, such as
+the absence of necessary hardware to support a function from a charge
+point design: for the purposes of this specification it specifically
+excludes decisions made on commercial, or other non-technical grounds,
+such as cost of implementation, or likelihood of use.
 
-All sections and appendixes, except "Scope" and "Terminology and Conventions",
-are normative, unless they are explicitly indicated to be informative.
+All sections and appendixes, except "Scope" and "Terminology and
+Conventions", are normative, unless they are explicitly indicated to be
+informative.
 
 ### 2.2. Definitions
 
-This section contains the terminology that is used throughout this document.
+This section contains the terminology that is used throughout this
+document.
 
 #### 2.2.1. Central System
 
-Charge Point Management System: the central system that manages Charge Points
-and has the information for authorizing users for using its Charge Points.
+Charge Point Management System: the central system that manages Charge
+Points and has the information for authorizing users for using its
+Charge Points.
 
 #### 2.2.2. CiString
 
@@ -279,55 +317,59 @@ In future versions of OCPP it might hold more than 1 [Charging Schedule](#713-ch
 
 #### 2.2.5. Charging Schedule
 
-Part of a Charging Profile. Defines a block of charging Power or Current limits.
-Can contain a start time and length.
+Part of a Charging Profile. Defines a block of charging Power or Current
+limits. Can contain a start time and length.
 
 #### 2.2.6. Charging Session
 
-A Charging Session is started when first interaction with user or EV occurs.
-This can be a card swipe, remote start of transaction, connection of cable
-and/or EV, parking bay occupancy detector, etc.
+A Charging Session is started when first interaction with user or EV
+occurs. This can be a card swipe, remote start of transaction,
+connection of cable and/or EV, parking bay occupancy detector, etc.
 
 #### 2.2.7. Composite Charging Schedule
 
-The charging schedule as calculated by the Charge Point. It is the result of
-the calculation of all active schedules and possible local limits present in
-the Charge Point. Local Limits might be taken into account.
+The charging schedule as calculated by the Charge Point. It is the
+result of the calculation of all active schedules and possible local
+limits present in the Charge Point. Local Limits might be taken into
+account.
 
 #### 2.2.8. Connector
 
-The term "Connector", as used in this specification, refers to an independently
-operated and managed electrical outlet on a Charge Point. This usually corresponds
-to a single physical connector, but in some cases a single outlet may have
-multiple physical socket types and/or tethered cable/connector arrangements to
-facilitate different vehicle types (e.g. four-wheeled EVs and electric scooters).
+The term "Connector", as used in this specification, refers to an
+independently operated and managed electrical outlet on a Charge Point.
+This usually corresponds to a single physical connector, but in some
+cases a single outlet may have multiple physical socket types and/or
+tethered cable/connector arrangements to facilitate different vehicle
+types (e.g. four-wheeled EVs and electric scooters).
 
 #### 2.2.9. Control Pilot signal
 
-Signal used by a Charge Point to inform EV of maximum Charging power or current
-limit, as defined by [IEC61851-1](#241-iec61851-1).
+Signal used by a Charge Point to inform EV of maximum Charging power or
+current limit, as defined by [IEC61851-1](#241-iec61851-1).
 
 #### 2.2.10. Energy Offer Period
 
-Energy Offer Period starts when the EVSE is ready and willing to supply energy.
+Energy Offer Period starts when the EVSE is ready and willing to supply
+energy.
 
 #### 2.2.11. Energy Offer SuspendPeriod
 
-During a transaction, there may be periods the EnergyOffer to EV is suspended by
-the EVSE, for instance due to Smart Charging or local balancing.
+During a transaction, there may be periods the EnergyOffer to EV is
+suspended by the EVSE, for instance due to Smart Charging or local
+balancing.
 
 #### 2.2.12. Energy Transfer Period
 
-Time during which an EV chooses to take offered energy, or return it. Multiple
-Energy Transfer Periods are possible during a Transaction.
+Time during which an EV chooses to take offered energy, or return it.
+Multiple Energy Transfer Periods are possible during a Transaction.
 
 #### 2.2.13. Local Controller
 
-Optional device in a smart charging infrastructure. Located on the premises with
-a number of Charge Points connected to it. Sits between the Charge Points and
-Central System. Understands and speaks OCPP messages. Controls the Power or
-Current in other Charge Point by using OCPP smart charging messages. Can be a
-Charge Point itself.
+Optional device in a smart charging infrastructure. Located on the
+premises with a number of Charge Points connected to it. Sits between
+the Charge Points and Central System. Understands and speaks OCPP
+messages. Controls the Power or Current in other Charge Point by using
+OCPP smart charging messages. Can be a Charge Point itself.
 
 #### 2.2.14. OCPP-J
 
@@ -339,47 +381,47 @@ OCPP via SOAP
 
 #### 2.2.16. Phase Rotation
 
-Defines the wiring order of the phases between the electrical meter (or if
-absent, the grid connection), and the Charge Point connector.
+Defines the wiring order of the phases between the electrical meter (or
+if absent, the grid connection), and the Charge Point connector.
 
 #### 2.2.17. Transaction
 
-The part of the charging process that starts when all relevant preconditions
-(e.g. authorization, plug inserted) are met, and ends at the moment when the
-Charge Point irrevocably leaves this state.
+The part of the charging process that starts when all relevant
+preconditions (e.g. authorization, plug inserted) are met, and ends at
+the moment when the Charge Point irrevocably leaves this state.
 
 #### 2.2.18. String
 
-Case Sensitive String. Only printable ASCII allowed. All strings in messages and
-enumerations are case sensitive, unless explicitly stated otherwise.
+Case Sensitive String. Only printable ASCII allowed. All strings in
+messages and enumerations are case sensitive, unless explicitly stated
+otherwise.
 
 ### 2.3. Abbreviations
 
-| Abbreviation | Description                                                                  |
-|--------------|------------------------------------------------------------------------------|
-| CSL          | Comma Separated List                                                         |
-| CPO          | Charge Point Operator                                                        |
-| DNS          | Domain Name System                                                           |
-| DST          | Daylight Saving Time                                                         |
-| EV           | Electrical Vehicle, this can be BEV (battery EV) or PHEV (plug-in hybrid EV) |
-| EVSE         | Electric Vehicle Supply Equipment [IEC61851-1](#241-iec61851-1)              |
-| FTP(S)       | File Transport Protocol (Secure)                                             |
-| HTTP(S)      | HyperText Transport Protocol (Secure)                                        |
-| ICCID        | Integrated Circuit Card Identifier                                           |
-| IMSI         | International Mobile Subscription Identity                                   |
-| JSON         | JavaScript Object Notation                                                   |
-| NAT          | Native Address Translation                                                   |
-| PDU          | Protocol Data Unit                                                           |
-| SC           | Smart Charging                                                               |
-| SOAP         | Simple Object Access Protocol                                                |
-| URL          | Uniform Resource Locator                                                     |
-| RST          | 3 phase power connection, Standard Reference Phasing                         |
-| RTS          | 3 phase power connection, Reversed Reference Phasing                         |
-| SRT          | 3 phase power connection, Reversed 240 degree rotation                       |
-| STR          | 3 phase power connection, Standard 120 degree rotation                       |
-| TRS          | 3 phase power connection, Standard 240 degree rotation                       |
-| TSR          | 3 phase power connection, Reversed 120 degree rotation                       |
-| UTC          | Coordinated Universal Time                                                   |
+- **CPO:** Charge Point Operator
+- **CSL:** Comma Separated List
+- **DNS:** Domain Name System
+- **DST:** Daylight Saving Time
+- **EV:** Electrical Vehicle, this can be BEV (battery EV) or PHEV
+  (plug-in hybrid EV)
+- **EVSE:** Electric Vehicle Supply Equipment [IEC61851-1](#241-iec61851-1)
+- **FTP(S):** File Transport Protocol (Secure)
+- **HTTP(S):** HyperText Transport Protocol (Secure)
+- **ICCID:** Integrated Circuit Card Identifier
+- **IMSI:** International Mobile Subscription Identity
+- **JSON:** JavaScript Object Notation
+- **NAT:** Native Address Translation
+- **PDU:** Protocol Data Unit
+- **SC:** Smart Charging
+- **SOAP:** Simple Object Access Protocol
+- **URL:** Uniform Resource Locator
+- **RST:** 3 phase power connection, Standard Reference Phasing
+- **RTS:** 3 phase power connection, Reversed Reference Phasing
+- **SRT:** 3 phase power connection, Reversed 240 degree rotation
+- **STR:** 3 phase power connection, Standard 120 degree rotation
+- **TRS:** 3 phase power connection, Standard 240 degree rotation
+- **TSR:** 3 phase power connection, Reversed 120 degree rotation
+- **UTC:** Coordinated Universal Time
 
 ### 2.4. References
 
@@ -412,85 +454,97 @@ S. Bradner. March 1997.
 
 This is the specification for OCPP version 1.6.
 
-OCPP is a standard open protocol for communication between Charge Points and a
-Central System and is designed to accommodate any type of charging technique.
+OCPP is a standard open protocol for communication between Charge Points
+and a Central System and is designed to accommodate any type of charging
+technique.
 
-OCPP 1.6 introduces new features to accommodate the market: Smart Charging, OCPP
-using JSON over Websockets, better diagnostics possibilities ([Reason](#736-reason)),
-more Charge Point [Statuses](#77-chargepointstatus) and
-[TriggerMessage](#517-trigger-message). OCPP 1.6 is based on OCPP 1.5, with some
-new features and a lot of textual improvements, clarifications and fixes for all
-known ambiguities. Due to improvements and new features, OCPP 1.6 is not
-backward compatible with OCPP 1.5.
+OCPP 1.6 introduces new features to accommodate the market: Smart
+Charging, OCPP using JSON over Websockets, better diagnostics
+possibilities ([Reason](#736-reason)), more Charge Point
+[Statuses](#77-chargepointstatus) and [TriggerMessage](#517-trigger-message).
+OCPP 1.6 is based on OCPP 1.5, with some new features and a lot of
+textual improvements, clarifications and fixes for all known ambiguities.
+Due to improvements and new features, OCPP 1.6 is not backward compatible
+with OCPP 1.5.
 
 For a full list of changes, see: [New in OCPP 1.6](#appendix-a-new-in-ocpp-16).
 
-Some basic concepts are explained in the sections below in this introductory chapter.
-The chapters: [Operations Initiated by Charge Point](#4-operations-initiated-by-charge-point)
+Some basic concepts are explained in the sections below in this
+introductory chapter. The chapters: [Operations Initiated by Charge Point](#4-operations-initiated-by-charge-point)
 and [Operations Initiated by Central System](#5-operations-initiated-by-central-system)
-describe the operations supported by the protocol. The exact messages and their
-parameters are detailed in the chapter: [Messages](#6-messages) and data types
-are described in chapter: [Types](#7-types). Defined configuration keys are
-described in the chapter: [Standard Configuration Key Names & Values](#9-standard-configuration-key-names--values).
+describe the operations supported by the protocol. The exact messages
+and their parameters are detailed in the chapter: [Messages](#6-messages)
+and data types are described in chapter: [Types](#7-types). Defined
+configuration keys are described in the chapter:
+[Standard Configuration Key Names & Values](#9-standard-configuration-key-names--values).
 
 ### 3.1. Edition 2
 
-This document is OCPP 1.6 edition 2. This document still describes the same
-protocol: OCPP 1.6, only the documentation is improved. On message level there
-are no changes compared to the original release of OCPP 1.6 of October 2015. All
-known errata (previously published in a separate document) have been merged into
-this document, making it easier for the implementers to work with the specification.
-When there is doubt about the way OCPP 1.6 should be implemented, this document
-over rules the original document.
+This document is OCPP 1.6 edition 2. This document still describes the
+same protocol: OCPP 1.6, only the documentation is improved. On message
+level there are no changes compared to the original release of OCPP 1.6
+of October 2015. All known errata (previously published in a separate
+document) have been merged into this document, making it easier for the
+implementers to work with the specification. When there is doubt about
+the way OCPP 1.6 should be implemented, this document over rules the
+original document.
 
 ### 3.2. Document structure
 
-With the introduction of OCPP 1.6, there are two different flavours of OCPP; next
-to the SOAP based implementations, there is the possibility to use the much more
-compact JSON alternative. To avoid confusion in communication on the type of
-implementation we recommend using the distinct suffixes -J and -S to indicate
-JSON or SOAP. In generic terms this would be OCPP-J for JSON and OCPP-S for SOAP.
+With the introduction of OCPP 1.6, there are two different flavours of
+OCPP; next to the SOAP based implementations, there is the possibility
+to use the much more compact JSON alternative. To avoid confusion in
+communication on the type of implementation we recommend using the
+distinct suffixes -J and -S to indicate JSON or SOAP. In generic terms
+this would be OCPP-J for JSON and OCPP-S for SOAP.
 
-To support the different flavours, the OCPP standard is divided in multiple
-documents. The base document (the one you are reading now) contains the technical
-protocol specification. The technical protocol specification must be used with
-one of the transport protocol specifications. the OCPP
-[SOAP Specification](#245-ocpp_imp_s) contains the implementation specification
-needed to make a OCPP-S implementation. For OCPP-J, the OCPP
-[JSON Specification](#244-ocpp_imp_j) must be used.
+To support the different flavours, the OCPP standard is divided in
+multiple documents. The base document (the one you are reading now)
+contains the technical protocol specification. The technical protocol
+specification must be used with one of the transport protocol
+specifications. the OCPP [SOAP Specification](#245-ocpp_imp_s) contains
+the implementation specification needed to make a OCPP-S implementation.
+For OCPP-J, the OCPP [JSON Specification](#244-ocpp_imp_j) must be used.
 
-For improved interoperabillity between the Central Systems and Charge Points, it
-is adviced to meet the requirements stated in the
+For improved interoperabillity between the Central Systems and Charge
+Points, it is adviced to meet the requirements stated in the
 [OCPP 1.6 Compliance testing](#243-ocpp_16ct) documentation.
 
 ### 3.3. Feature Profiles
 
 This section is normative.
 
-In OCPP 1.6 features and associated messages are grouped in *profiles*. Depending
-on the required functionality, implementers can choose to implement one or more
-of the following profiles.
+In OCPP 1.6 features and associated messages are grouped in *profiles*.
+Depending on the required functionality, implementers can choose to
+implement one or more of the following profiles.
 
-| PROFILE NAME               | DESCRIPTION                                                                                                                                                                 |
-|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Core                       | Basic Charge Point functionality comparable with OCPP 1.5 [OCPP1.5](#242-ocpp15) without support for firmware updates, local authorization list management and reservations |
-| Firmware Management        | Support for firmware update management and diagnostic log file download.                                                                                                    |
-| Local Auth List Management | Features to manage the local authorization list in Charge Points.                                                                                                           |
-| Reservation                | Support for reservation of a Charge Point.                                                                                                                                  |
-| Smart Charging             | Support for basic Smart Charging, for instance using control pilot.                                                                                                         |
-| Remote Trigger             | Support for remote triggering of Charge Point initiated messages                                                                                                            |
+- **Core:** Basic Charge Point functionality comparable with OCPP 1.5
+  [OCPP1.5](#242-ocpp15) without support for firmware updates, local
+  authorization list management and reservations
+- **Firmware Management** Support for firmware update management and
+  diagnostic log file download.
+- **Local Auth List Management:** Features to manage the local
+  authorization list in Charge Points.
+- **Reservation:** Support for reservation of a Charge Point.
+- **Smart Charging:** Support for basic Smart Charging, for instance
+  using control pilot.
+- **Remote Trigger** Support for remote triggering of Charge Point
+  initiated messages
 
-These profiles can be used by a customer to determine if a OCPP 1.6 product has
-the required functionality for their business case. Compliance testing will test
-per profile if a product is compliant with the OCPP 1.6 specification.
+These profiles can be used by a customer to determine if a OCPP 1.6
+product has the required functionality for their business case.
+Compliance testing will test per profile if a product is compliant with
+the OCPP 1.6 specification.
 
-Implementation of the Core profile is required. Other profiles are optional.
+Implementation of the Core profile is required. Other profiles are
+optional.
 
 When the profiles **Core**, **Firmware Management**, **Local Auth List Management**
-and **Reservation** are implemented, all functions originating from OCPP 1.5
-[OCPP1.5](#242-ocpp15) are covered.
+and **Reservation** are implemented, all functions originating from OCPP
+1.5 [OCPP1.5](#242-ocpp15) are covered.
 
-The grouping of all messages in their profiles can be found in the table below.
+The grouping of all messages in their profiles can be found in the list
+below.
 
 | MESSAGE                                                                | CORE | FIRMWARE MANAGEMENT | LOCAL AUTH LIST MANAGEMENT | REMOTE TRIGGER | RESERVATION | SMART CHARGING |
 |------------------------------------------------------------------------|:----:|:-------------------:|:--------------------------:|:--------------:|:-----------:|:--------------:|
@@ -524,36 +578,39 @@ The grouping of all messages in their profiles can be found in the table below.
 | [TriggerMessage](#651-triggermessagereq)                               |      |                     |                            |                |             |       X        |
 
 The support for the specific feature profiles is reported by the
-[`SupportedFeatureProfiles`](#9129-supportedfeatureprofiles) configuration key.
+[`SupportedFeatureProfiles`](#9129-supportedfeatureprofiles)
+configuration key.
 
 ### 3.4. General views of operation
 
 This section is informative.
 
-The following figures describe the general views of the operations between
-Charge Point and Central System for two cases:
+The following figures describe the general views of the operations
+between Charge Point and Central System for two cases:
 
 1. a Charge Point requesting authentication of a card and sending charge
    transaction status,
 2. Central System requesting a Charge Point to update its firmware.
 
-The arrow labels in the following figures indicate the PDUs exchanged during the
-invocations of the operations.
+The arrow labels in the following figures indicate the PDUs exchanged
+during the invocations of the operations.
 
 These PDUs are defined in detail in the [Messages](#6-messages) section
 
 ![figure01](img/figure01.svg)
-> *Figure 1. Sequence Diagram: Example of starting and stopping a transaction*
+> *Figure 1. Sequence Diagram: Example of starting and stopping a
+> transaction*
 
-When a Charge Point needs to charge an electric vehicle, it needs to authenticate
-the user first before the charging can be started. If the user is authorized the
-Charge Point informs the Central System that it has started with charging.
+When a Charge Point needs to charge an electric vehicle, it needs to
+authenticate the user first before the charging can be started. If the
+user is authorized the Charge Point informs the Central System that it
+has started with charging.
 
-When a user wishes to unplug the electric vehicle from the Charge Point, the
-Charge Point needs to verify that the user is either the one that initiated the
-charging or that the user is in the same group and thus allowed to terminate the
-charging. Once authorized, the Charge Point informs the Central System that the
-charging has been stopped.
+When a user wishes to unplug the electric vehicle from the Charge Point,
+the Charge Point needs to verify that the user is either the one that
+initiated the charging or that the user is in the same group and thus
+allowed to terminate the charging. Once authorized, the Charge Point
+informs the Central System that the charging has been stopped.
 
 > A Charge Point MUST NOT send an [Authorize.req](#61-authorizereq) before
 > stopping a transaction if the presented idTag is the same as the idTag
@@ -562,124 +619,134 @@ charging has been stopped.
 ![figure02](img/figure01.svg)
 > *Figure 2. Sequence Diagram: Example of a firmware update*
 
-When a Charge Point needs to be updated with new firmware, the Central System
-informs the Charge Point of the time at which the Charge Point can start
-downloading the new firmware. The Charge Point SHALL notify the Central System
-after each step as it downloads and installs the new firmware.
+When a Charge Point needs to be updated with new firmware, the Central
+System informs the Charge Point of the time at which the Charge Point
+can start downloading the new firmware. The Charge Point SHALL notify
+the Central System after each step as it downloads and installs the new
+firmware.
 
 ### 3.5. Local Authorization & Offline Behavior
 
 This section is normative.
 
-In the event of unavailability of the communications or even of the Central
-System, the Charge Point is designed to operate stand-alone. In that situation,
-the Charge Point is said to be *offline*.
+In the event of unavailability of the communications or even of the
+Central System, the Charge Point is designed to operate stand-alone. In
+that situation, the Charge Point is said to be *offline*.
 
 To improve the experience for users, a Charge Point MAY support local
 authorization of identifiers, using an [Authorization Cache](#351-authorization-cache)
 and/or a [Local Authorization List](#352-local-authorization-list).
 
-This allows (a) authorization of a user when *offline*, and (b) faster (apparent)
-authorization response time when communication between Charge Point and Central
-System is slow.
+This allows (a) authorization of a user when *offline*, and (b) faster
+(apparent) authorization response time when communication between Charge
+Point and Central System is slow.
 
-The [`LocalAuthorizeOffline`](#9112-localauthorizeoffline) configuration key
-controls whether a Charge Point will authorize a user when *offline* using the
-Authorization Cache and/or the Local Authorization List.
+The [`LocalAuthorizeOffline`](#9112-localauthorizeoffline) configuration
+key controls whether a Charge Point will authorize a user when *offline*
+using the Authorization Cache and/or the Local Authorization List.
 
-The [`LocalPreAuthorize`](#9113-localpreauthorize) configuration key controls
-whether a Charge Point will use the Authorization Cache and/or the Local
-Authorization List to start a transaction without waiting for an authorization
-response from the Central System.
+The [`LocalPreAuthorize`](#9113-localpreauthorize) configuration key
+controls whether a Charge Point will use the Authorization Cache and/or
+the Local Authorization List to start a transaction without waiting for
+an authorization response from the Central System.
 
-A Charge Point MAY support the (automatic) auth#orization of any presented
-identifier when *offline*, to avoid refusal of charging to bona-fide users that
-cannot be explicitly authorized by Local Authorization List/Authorization
-Cache entries. This functionality is explained in more detail in
-[Unknown Offline Authorization](#354-unknown-offline-authorization).
+A Charge Point MAY support the (automatic) auth#orization of any
+presented identifier when *offline*, to avoid refusal of charging to
+bona-fide users that cannot be explicitly authorized by Local
+Authorization List/Authorization Cache entries. This functionality is
+explained in more detail in [Unknown Offline Authorization](#354-unknown-offline-authorization).
 
 #### 3.5.1. Authorization Cache
 
-A Charge Point MAY implement an *Authorization Cache* that autonomously maintains
-a record of previously presented identifiers that have been successfully
-authorized by the Central System. (*Successfully* meaning: a response received
-on a message containing an idTag).
+A Charge Point MAY implement an *Authorization Cache* that autonomously
+maintains a record of previously presented identifiers that have been
+successfully authorized by the Central System. (*Successfully* meaning:
+a response received on a message containing an idTag).
 
-If implemented, the Authorization Cache SHOULD conform to the following semantics:
+If implemented, the Authorization Cache SHOULD conform to the following
+semantics:
 
-- The Cache contains all the latest received identifiers (i.e. valid and NOT-valid).
-- The Cache is updated using all received [IdTagInfo](#727-idtaginfo) (from
-  [Authorize.conf](#62-authorizeconf), [StartTransaction.conf](#646-starttransactionconf)
+- The Cache contains all the latest received identifiers (i.e. valid and
+  NOT-valid).
+- The Cache is updated using all received [IdTagInfo](#727-idtaginfo)
+  (from [Authorize.conf](#62-authorizeconf), [StartTransaction.conf](#646-starttransactionconf)
   and [StopTransaction.conf](#650-stoptransactionconf))
-- When the validity of a Cache entry expires, it SHALL be changed to expired in
-  the Cache.
-- When an [IdTagInfo](#727-idtaginfo) is received for an identifier in the Cache,
-  it SHALL be updated.
-- If new identifier authorization data is received and the Authorization Cache
-  is full, the Charge Point SHALL remove any NOT-valid entries, and then, if
-  necessary, the oldest valid entries to make space for the new entry.
-- Cache values SHOULD be stored in non-volatile memory, and SHOULD be persisted
-  across reboots and power outages.
-- When an identifier is presented that is stored in the cache as NOT-valid, and
-  the Charge Point is *online*: an [Authorize.req](#61-authorizereq) SHOULD be
-  sent to the central System to check the current state of the identifier.
+- When the validity of a Cache entry expires, it SHALL be changed to
+  expired in the Cache.
+- When an [IdTagInfo](#727-idtaginfo) is received for an identifier in
+  the Cache, it SHALL be updated.
+- If new identifier authorization data is received and the Authorization
+  Cache is full, the Charge Point SHALL remove any NOT-valid entries,
+  and then, if necessary, the oldest valid entries to make space for the
+  new entry.
+- Cache values SHOULD be stored in non-volatile memory, and SHOULD be
+  persisted across reboots and power outages.
+- When an identifier is presented that is stored in the cache as
+  NOT-valid, and the Charge Point is *online*: an [Authorize.req](#61-authorizereq)
+  SHOULD be sent to the central System to check the current state of the
+  identifier.
 
-Operation of the Authorization Cache, when present, is reported (and controlled,
-where possible) by the [`AuthorizationCacheEnabled`](#912-authorizationcacheenabled)
+Operation of the Authorization Cache, when present, is reported (and
+controlled, where possible) by the [`AuthorizationCacheEnabled`](#912-authorizationcacheenabled)
 configuration key.
 
 #### 3.5.2. Local Authorization List
 
-The Local Authorization List is a li st of identifiers that can be synchronized
-with the Central System.
+The Local Authorization List is a li st of identifiers that can be
+synchronized with the Central System.
 
-The list contains the authorization status of all (or a selection of) identifiers
-and the authorization status/expiration date.
+The list contains the authorization status of all (or a selection of)
+identifiers and the authorization status/expiration date.
 
 Identifiers in the Local Authorization list can be marked as **valid**,
-**expired**, **(temporarily) blocked**, or **blacklisted**, corresponding to
-[IdTagInfo](#727-idtaginfo) status values *Accepted/ConcurrentTx*, *Expired*,
-*Blocked*, and *Invalid*, respectively.
+**expired**, **(temporarily) blocked**, or **blacklisted**,
+corresponding to [IdTagInfo](#727-idtaginfo) status values
+*Accepted/ConcurrentTx*, *Expired*, *Blocked*, and *Invalid*,
+respectively.
 
-These values may be used to provide more fine grained information to users (e.g.
-by display message) during local authorization.
+These values may be used to provide more fine grained information to
+users (e.g. by display message) during local authorization.
 
 The Local Authorization List SHOULD be maintained by the Charge Point in
-non-volatile memory, and SHOULD be persisted across reboots and power outages.
+non-volatile memory, and SHOULD be persisted across reboots and power
+outages.
 
-A Charge Point that supports Local Authorization List SHOULD implement the
-configuration key: [`LocalAuthListMaxLength`](#922-localauthlistmaxlength) This
-gives the Central System a way to known the the maximum possible number of Local
-Authorization List elements in Charge Point
+A Charge Point that supports Local Authorization List SHOULD implement
+the configuration key: [`LocalAuthListMaxLength`](#922-localauthlistmaxlength)
+This gives the Central System a way to known the the maximum possible
+number of Local Authorization List elements in Charge Point
 
-The Charge Point indicates whether the Local Authorization List is supported by
-the presence or absence of the `LocalAuthListManagement` element in the value of
-the [SupportedFeatureProfiles](#9129-supportedfeatureprofiles) configuration
-key. Whether the Local Authorization List is enabled is reported and controlled
-by the [LocalAuthListEnabled](#921-localauthlistenabled) configuration key.
+The Charge Point indicates whether the Local Authorization List is
+supported by the presence or absence of the `LocalAuthListManagement`
+element in the value of the [SupportedFeatureProfiles](#9129-supportedfeatureprofiles)
+configuration key. Whether the Local Authorization List is enabled is
+reported and controlled by the [LocalAuthListEnabled](#921-localauthlistenabled)
+configuration key.
 
-The Central System can synchronize this list by either (1) sending a complete
-list of identifiers to replace the Local Authorization List or (2) by sending a
-list of changes (add, update, delete) to apply to the Local Authorization List.
-The operations to support this are [Get Local List Version](#510-get-local-list-version)
-and [Send Local List](#515-send-local-list).
+The Central System can synchronize this list by either (1) sending a
+complete list of identifiers to replace the Local Authorization List or
+(2) by sending a list of changes (add, update, delete) to apply to the
+Local Authorization List. The operations to support this are
+[Get Local List Version](#510-get-local-list-version) and
+[Send Local List](#515-send-local-list).
 
 ![figure03](img/figure01.svg)
-> *Figure 3. Sequence Diagram: Example of a full local authorization list update*
-
-![figure04](img/figure01.svg)
-> *Figure 4. Sequence Diagram: Example of a differential local authorization
+> *Figure 3. Sequence Diagram: Example of a full local authorization
 > list update*
 
-The Charge Point SHALL NOT modify the contents of the Authorization List by any
-other means than upon a the receipt of a SendLocalList PDU from the Central
-System.
+![figure04](img/figure01.svg)
+> *Figure 4. Sequence Diagram: Example of a differential local
+> authorization list update*
 
-> Conflicts between the local authorization list and the validity reported in,
-> for instance, a [StartTransaction.conf](#646-starttransactionconf) message
-> might occur. When this happens the Charge Point SHALL inform the Central
-> System by sending a [StatusNotification](#49-status-notification) with
-> ConnectorId set to 0, and ErrorCode set to 'LocalListConflict'.
+The Charge Point SHALL NOT modify the contents of the Authorization List
+by any other means than upon a the receipt of a SendLocalList PDU from
+the Central System.
+
+> Conflicts between the local authorization list and the validity
+> reported in, for instance, a [StartTransaction.conf](#646-starttransactionconf)
+> message might occur. When this happens the Charge Point SHALL inform
+> the Central System by sending a [StatusNotification](#49-status-notification)
+> with ConnectorId set to 0, and ErrorCode set to 'LocalListConflict'.
 
 #### 3.5.3. Relation between Authorization Cache and Local Authorization List
 
@@ -807,9 +874,11 @@ TransactionMessageAttempts configuration key. Before every retransmission, it
 SHOULD wait as many seconds as specified in its TransactionMessageRetryInterval
 key, multiplied by the number of preceding transmissions of this same message.
 
-As an example, consider a Charge Point that has the value "3" for the TransactionMessageAttempts
-configuration key and the value "60" for the TransactionMessageRetryInterval configuration key. It sends a
-StopTransaction message and detects a failure to process the message in the Central System. The Charge Point
+As an example, consider a Charge Point that has the value "3" for the
+TransactionMessageAttempts configuration key and the value "60" for the
+TransactionMessageRetryInterval configuration key. It sends a StopTransaction
+message and detects a failure to process the message in the Central System. The
+Charge Point
 
 SHALL wait for 60 seconds, and resend the message. In the case when there is a second failure, the Charge Point
 SHALL wait for 120 seconds, before resending the message. If this final attempt fails, the Charge Point SHOULD
