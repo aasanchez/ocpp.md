@@ -1,6 +1,7 @@
 # Open Charge Point Protocol 1.6
 
 - [Open Charge Point Protocol 1.6](#open-charge-point-protocol-16)
+  - [Version History](#version-history)
   - [1. Scope](#1-scope)
   - [2. Terminology and Conventions](#2-terminology-and-conventions)
     - [2.1. Conventions](#21-conventions)
@@ -207,6 +208,21 @@
     - [9.4. Smart Charging Profile](#94-smart-charging-profile)
     - [Appendix A: New in OCPP 1.6](#appendix-a-new-in-ocpp-16)
     - [A.1. Updated/New Messages](#a1-updatednew-messages)
+
+Copyright © 2010 – 2017 Open Charge Alliance. All rights reserved.
+
+This document is made available under the *Creative Commons Attribution-NoDerivatives 4.0 International Public
+License* (<https://creativecommons.org/licenses/by-nd/4.0/legalcode>).
+
+## Version History
+
+| VERSION       | DATE       | AUTHOR                                                                                                 | DESCRIPTION                                                                                                    |
+|---------------|------------|--------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
+| 1.6 edition 2 | 2017-09-28 | Robert de Leeuw<br>*IHomer*<br><br>Brendan McMahon<br>*ESB ecars*<br><br>Klaas van Zuuren<br>*ElaadNL* | OCPP 1.6 edition 2 Final release.<br> Contains all of the known erratas (including v3.0) and improved styling. |
+| 1.6           | 2015-10-08 | Robert de Leeuw<br>*IHomer*<br><br>Brendan McMahon<br>*ESB ecars*<br><br>Klaas van Zuuren<br>*ElaadNL* | OCPP 1.6 edition 2 Final release.<br> Contains all of the known erratas (including v3.0) and improved styling. |
+| 1.5           | 2012-06-01 | Robert de Leeuw<br>*IHomer*<br><br>Brendan McMahon<br>*ESB ecars*<br><br>Klaas van Zuuren<br>*ElaadNL* | OCPP 1.6 edition 2 Final release.<br> Contains all of the known erratas (including v3.0) and improved styling. |
+| 1.2           | 2011-02-21 | Robert de Leeuw<br>*IHomer*<br><br>Brendan McMahon<br>*ESB ecars*<br><br>Klaas van Zuuren<br>*ElaadNL* | OCPP 1.6 edition 2 Final release.<br> Contains all of the known erratas (including v3.0) and improved styling. |
+| 1.0           | 2010-10-19 | Robert de Leeuw<br>*IHomer*<br><br>Brendan McMahon<br>*ESB ecars*<br><br>Klaas van Zuuren<br>*ElaadNL* | OCPP 1.6 edition 2 Final release.<br> Contains all of the known erratas (including v3.0) and improved styling. |
 
 ## 1. Scope
 
@@ -784,14 +800,49 @@ As an example, consider a Charge Point that has the value "3" for the Transactio
 configuration key and the value "60" for the TransactionMessageRetryInterval configuration key. It sends a
 StopTransaction message and detects a failure to process the message in the Central System. The Charge Point
 
-
 SHALL wait for 60 seconds, and resend the message. In the case when there is a second failure, the Charge Point
 SHALL wait for 120 seconds, before resending the message. If this final attempt fails, the Charge Point SHOULD
 discard the message and continue with the next transaction-related message, if there is any.
 
 ### 3.8. Connector numbering
 
+This section is normative.
+
+To enable Central System to be able to address all the connectors of a Charge Point, ConnectorIds MUST always be
+numbered in the same way.
+
+Connectors numbering (ConnectorIds) MUST be as follows:
+
+- ID of the first connector MUST be 1
+- Additional connectors MUST be sequentially numbered (no numbers may be skipped)
+- ConnectorIds MUST never be higher than the total number of connectors of a Charge Point
+- For operations intiated by the Central System, ConnectorId 0 is reserved for addressing the entire Charge Point.
+- For operations initiated by the Charge Point (when reporting), ConnectorId 0 is reserved for the Charge Point main
+- controller.
+
+Example: A Charge Point with 3 connectors: All connectors MUST be numbered with the IDs: 1, 2 and 3. It is
+advisable to number the connectors of a Charge Point in a logical way: from left to right, top to bottom
+incrementing
+
 ## 3.9. ID Tokens
+
+This section is normative.
+
+In most cases, [IdToken](#728-idtoken) data acquired via local token reader hardware is usually a (4 or 7 byte) UID
+value of a physical RFID card, typically represented as 8/14 hexadecimal digit characters.
+
+However, [IdTokens](#728-idtoken) sent to Charge Points by Central Systems for remotely initiated charging sessions may
+commonly be (single use) virtual transaction authorization codes, or virtual RFID tokens that deliberately use a
+non-standard UID format to avoid possible conflict with real UID values.
+
+Also, [IdTokens](#728-idtoken) data used as [ParentIds](#310-parent-idtag) may often use a shared central account
+identifier for the ParentId, instead of a UID of the first/master RFID card of an account.
+
+Therefore, message data elements of the [IdTokens](#728-idtoken) class (including ParentId) MAY contain any data,
+subject to the constraints of the data-type (CiString20Type), that is meaningful to a Central System (e.g. for the
+purpose of identifying the initiator of charging activity), and Charge Points MUST NOT make any presumptions as to the
+format or content of such data (e.g. by assuming that it is a UID-like value that must be hex characters only
+and/or an even number of digits).
 
 ### 3.10. Parent idTag
 
