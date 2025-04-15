@@ -546,36 +546,40 @@ and **Reservation** are implemented, all functions originating from OCPP
 The grouping of all messages in their profiles can be found in the list
 below.
 
-| MESSAGE                                                                | CORE | FIRMWARE MANAGEMENT | LOCAL AUTH LIST MANAGEMENT | REMOTE TRIGGER | RESERVATION | SMART CHARGING |
-|------------------------------------------------------------------------|:----:|:-------------------:|:--------------------------:|:--------------:|:-----------:|:--------------:|
-| [Authorize](#61-authorizereq)                                          |  X   |                     |                            |                |             |                |
-| [BootNotification](#63-bootnotificationreq)                            |  X   |                     |                            |                |             |                |
-| [ChangeAvailability](#67-changeavailabilityreq)                        |  X   |                     |                            |                |             |                |
-| [ChangeConfiguration](#69-changeconfigurationreq)                      |  X   |                     |                            |                |             |                |
-| [ClearCache](#611-clearcachereq)                                       |  X   |                     |                            |                |             |                |
-| [DataTransfer](#615-datatransferreq)                                   |  X   |                     |                            |                |             |                |
-| [GetConfiguration](#623-getconfigurationreq)                           |  X   |                     |                            |                |             |                |
-| [Heartbeat](#629-heartbeatreq)                                         |  X   |                     |                            |                |             |                |
-| [MeterValues](#631-metervaluesreq)                                     |  X   |                     |                            |                |             |                |
-| [RemoteStartTransaction](#633-remotestarttransactionreq)               |  X   |                     |                            |                |             |                |
-| [RemoteStopTransaction](#635-remotestoptransactionreq)                 |  X   |                     |                            |                |             |                |
-| [Reset](#639-resetreq)                                                 |  X   |                     |                            |                |             |                |
-| [StartTransaction](#645-starttransactionreq)                           |  X   |                     |                            |                |             |                |
-| [StatusNotification](#647-statusnotificationreq)                       |  X   |                     |                            |                |             |                |
-| [StopTransaction](#649-stoptransactionreq)                             |  X   |                     |                            |                |             |                |
-| [UnlockConnector](#653-unlockconnectorreq)                             |  X   |                     |                            |                |             |                |
-| [GetDiagnostics](#625-getdiagnosticsreq)                               |      |          X          |                            |                |             |                |
-| [DiagnosticsStatusNotification](#617-diagnosticsstatusnotificationreq) |      |          X          |                            |                |             |                |
-| [FirmwareStatusNotification](#627-getlocallistversionreq)              |      |          X          |                            |                |             |                |
-| [UpdateFirmware](#655-updatefirmwarereq)                               |      |          X          |                            |                |             |                |
-| [GetLocalListVersion](#641-sendlocallistreq)                           |      |                     |             X              |                |             |                |
-| [SendLocalList](#641-sendlocallistreq)                                 |      |                     |             X              |                |             |                |
-| [CancelReservation](#65-cancelreservationreq)                          |      |                     |                            |       X        |             |                |
-| [ReserveNow](#637-reservenowreq)                                       |      |                     |                            |       X        |             |                |
-| [ClearChargingProfile](#613-clearchargingprofilereq)                   |      |                     |                            |                |      X      |                |
-| [GetCompositeSchedule](#621-getcompositeschedulereq)                   |      |                     |                            |                |      X      |                |
-| [SetChargingProfile](#643-setchargingprofilereq)                       |      |                     |                            |                |      X      |                |
-| [TriggerMessage](#651-triggermessagereq)                               |      |                     |                            |                |             |       X        |
+- Core:
+  - [Authorize](#61-authorizereq)
+  - [BootNotification](#63-bootnotificationreq)
+  - [ChangeAvailability](#67-changeavailabilityreq)
+  - [ChangeConfiguration](#69-changeconfigurationreq)
+  - [ClearCache](#611-clearcachereq)
+  - [DataTransfer](#615-datatransferreq)
+  - [GetConfiguration](#623-getconfigurationreq)
+  - [Heartbeat](#629-heartbeatreq)
+  - [MeterValues](#631-metervaluesreq)
+  - [RemoteStartTransaction](#633-remotestarttransactionreq)
+  - [RemoteStopTransaction](#635-remotestoptransactionreq)
+  - [Reset](#639-resetreq)
+  - [StartTransaction](#645-starttransactionreq)
+  - [StatusNotification](#647-statusnotificationreq)
+  - [StopTransaction](#649-stoptransactionreq)
+  - [UnlockConnector](#653-unlockconnectorreq)
+- Firmware Management
+  - [GetDiagnostics](#625-getdiagnosticsreq)
+  - [DiagnosticsStatusNotification](#617-diagnosticsstatusnotificationreq)
+  - [FirmwareStatusNotification](#627-getlocallistversionreq)
+  - [UpdateFirmware](#655-updatefirmwarereq)
+- Local Auth List Management
+  - [GetLocalListVersion](#641-sendlocallistreq)
+  - [SendLocalList](#641-sendlocallistreq)
+- Remote Trigger
+  - [CancelReservation](#65-cancelreservationreq)
+  - [ReserveNow](#637-reservenowreq)
+- Reservation
+  - [ClearChargingProfile](#613-clearchargingprofilereq)
+  - [GetCompositeSchedule](#621-getcompositeschedulereq)
+  - [SetChargingProfile](#643-setchargingprofilereq)
+- Smart Charging
+  - [TriggerMessage](#651-triggermessagereq)
 
 The support for the specific feature profiles is reported by the
 [`SupportedFeatureProfiles`](#9129-supportedfeatureprofiles)
@@ -730,11 +734,96 @@ Local Authorization List. The operations to support this are
 [Get Local List Version](#510-get-local-list-version) and
 [Send Local List](#515-send-local-list).
 
-![figure03](img/figure01.svg)
+```text
++----------------+                                    +------------------+
+|  Charge Point  |                                    |  Central System  |
++----------------+                                    +------------------+
+       |                                                      |
+       |  UpdateFirmware.req(location, retrieveDate,          |
+       |           [retries], [retryInterval])                |
+       | ---------------------------------------------------> |
+       |                                                      |
+       |                UpdateFirmware.conf()                 |
+       | <--------------------------------------------------- |
+       |                                                      |
+       |   --- Downloading firmware...                        |
+       |                                                      |
+       |  FirmwareStatusNotification.req(status: Downloaded)  |
+       | ---------------------------------------------------> |
+       |                                                      |
+       |        FirmwareStatusNotification.conf()             |
+       | <--------------------------------------------------- |
+       |                                                      |
+       |   --- Installing...                                  |
+       |                                                      |
+       |  FirmwareStatusNotification.req(status: Installed)   |
+       | ---------------------------------------------------> |
+       |                                                      |
+       |        FirmwareStatusNotification.conf()             |
+       | <--------------------------------------------------- |
+       |                                                      |
+       |   --- Reboot                                         |
+       |                                                      |
+       |  BootNotification.req(chargePointModel,              |
+       |    chargePointVendor, [chargeBoxSerialNumber],       |
+       |    [chargePointSerialNumber], [firmwareVersion],     |
+       |    [iccid], [imsi], [meterSerialNumber], [meterType])|
+       | ---------------------------------------------------> |
+       |                                                      |
+       |  BootNotification.conf(currentTime,                  |
+       |                      heartbeatInterval, status)      |
+       | <--------------------------------------------------- |
+       |                                                      |
++----------------+                                    +------------------+
+|  Charge Point  |                                    |  Central System  |
++----------------+                                    +------------------+
+```
+
 > *Figure 3. Sequence Diagram: Example of a full local authorization
 > list update*
 
-![figure04](img/figure01.svg)
+```text
++----------------+                                    +------------------+
+|  Charge Point  |                                    |  Central System  |
++----------------+                                    +------------------+
+       |                                                      |
+       |         Authorize.req(idTag)                         |
+       | ---------------------------------------------------> |
+       |                                                      |
+       |         Authorize.conf(idTagInfo)                    |
+       | <--------------------------------------------------- |
+       |                                                      |
+       |   --- Start Charging                                 |
+       |                                                      |
+       |  StartTransaction.req(connectorId, idTag,            |
+       |      meterStart, timestamp, [reservationId])         |
+       | ---------------------------------------------------> |
+       |                                                      |
+       |  StartTransaction.conf(idTagInfo, transactionId)     |
+       | <--------------------------------------------------- |
+       |                                                      |
+       |   --- Charging...                                    |
+       |                                                      |
+       |              Authorize.req(idTag)                    |
+       | ---------------------------------------------------> |
+       |                                                      |
+       |              Authorize.conf(idTagInfo)               |
+       | <--------------------------------------------------- |
+       |                                                      |
+       |   --- Stop Charging                                  |
+       |                                                      |
+       | StopTransaction.req(meterStop, timestamp,            |
+       |  transactionId, [reason], [idTag], [transactionData])|
+       | ---------------------------------------------------> |
+       |                                                      |
+       |         StopTransaction.conf(idTagInfo)              |
+       | <--------------------------------------------------- |
+       |                                                      |
++----------------+                                    +------------------+
+|  Charge Point  |                                    |  Central System  |
++----------------+                                    +------------------+
+```
+
 > *Figure 4. Sequence Diagram: Example of a differential local
 > authorization list update*
 
@@ -750,69 +839,77 @@ the Central System.
 
 #### 3.5.3. Relation between Authorization Cache and Local Authorization List
 
-The Authorization Cache and Local Authorization List are distinct logical data
-structures. Identifiers known in the Local Authorization List SHALL NOT be added
-to the Authorization Cache.
+The Authorization Cache and Local Authorization List are distinct
+logical data structures. Identifiers known in the Local Authorization
+List SHALL NOT be added to the Authorization Cache.
 
-Where both Authorization Cache and Local Authorization List are supported, a
-Charge Point SHALL treat Local Authorization List entries as having priority
-over Authorization Cache entries for the same identifiers.
+Where both Authorization Cache and Local Authorization List are
+supported, a Charge Point SHALL treat Local Authorization List entries
+as having priority over Authorization Cache entries for the same
+identifiers.
 
 #### 3.5.4. Unknown Offline Authorization
 
 When *offline*, a Charge Point MAY allow automatic authorization of any
 "unknown" identifiers that cannot be explicitly authorized by Local
-Authorization List or Authorization Cache entries. Identifiers that are present
-in a Local Authorization List that have a status other than "Accepted" (Invalid,
-Blocked, Expired) MUST be rejected. Identifiers that were valid but are
-apparently expired due to passage of time MUST also be rejected.
+Authorization List or Authorization Cache entries. Identifiers that are
+present in a Local Authorization List that have a status other than
+"Accepted" (Invalid, Blocked, Expired) MUST be rejected. Identifiers
+that were valid but are apparently expired due to passage of time MUST
+also be rejected.
 
-Operation of the Unknown Offline Authorization capability, when supported, is
-reported (and controlled, where possible) by the
-[`AllowOfflineTxForUnknownId`](#911-allowofflinetxforunknownid) configuration key.
+Operation of the Unknown Offline Authorization capability, when
+supported, is reported (and controlled, where possible) by the
+[`AllowOfflineTxForUnknownId`](#911-allowofflinetxforunknownid)
+configuration key.
 
-When connection to the Central Server is restored, the Charge Point SHALL send a
-[Start Transaction](#48-start-transaction) request for any transaction that was
-authorized *offline*, as required by [transaction-related message handling](#37-transaction-related-messages).
+When connection to the Central Server is restored, the Charge Point
+SHALL send a [Start Transaction](#48-start-transaction) request for any
+transaction that was authorized *offline*, as required by
+[transaction-related message handling](#37-transaction-related-messages).
 When the authorization status in the [StartTransaction.conf](#646-starttransactionconf)
-is not *Accepted*, and the transaction is still ongoing, the Charge Point SHOULD:
+is not *Accepted*, and the transaction is still ongoing, the Charge
+Point SHOULD:
 
-- when [`StopTransactionOnInvalidId`](#9124-stoptransactiononinvalidid) is set
-  to *true*: stop the transaction normally as stated in [Stop Transaction](#410-stop-transaction).
-  The [Reason](#736-reason) field in the [Stop Transaction](#410-stop-transaction)
-  request should be set to *DeAuthorized*. If the Charge Point has the possibility
-  to lock the Charging Cable, it SHOULD keep the Charging Cable locked until the
-  owner presents his identifier.
-- when [`StopTransactionOnInvalidId`](#9124-stoptransactiononinvalidid) is set
-  to *false*: only stop energy delivery to the vehicle.
+- when [`StopTransactionOnInvalidId`](#9124-stoptransactiononinvalidid)
+  is set to *true*: stop the transaction normally as stated in
+  [Stop Transaction](#410-stop-transaction). The [Reason](#736-reason)
+  field in the [Stop Transaction](#410-stop-transaction)
+  request should be set to *DeAuthorized*. If the Charge Point has the
+  possibility to lock the Charging Cable, it SHOULD keep the Charging
+  Cable locked until the owner presents his identifier.
+- when [`StopTransactionOnInvalidId`](#9124-stoptransactiononinvalidid)
+  is set to *false*: only stop energy delivery to the vehicle.
 
-> In the case of an invalid identifier, an operator MAY choose to charge the EV
-> with a minimum amount of energy so the EV is able to drive away. This amount
-> is controlled by the optional configuration key: [`MaxEnergyOnInvalidId`](#9114-maxenergyoninvalidid).
+> In the case of an invalid identifier, an operator MAY choose to charge
+> the EV with a minimum amount of energy so the EV is able to drive away.
+> This amount is controlled by the optional configuration key:
+> [`MaxEnergyOnInvalidId`](#9114-maxenergyoninvalidid).
 
 ### 3.6. Transaction in relation to Energy Transfer Period
 
 This section is informative.
 
-The [Energy Transfer Period](#2212-energy-transfer-period) is a period of time
-during wich energy is transferred between the EV and the EVSE. There MAY be
-multiple Energy Transfer Periods during a [Transaction](#2217-transaction).
+The [Energy Transfer Period](#2212-energy-transfer-period) is a period
+of time during wich energy is transferred between the EV and the EVSE.
+There MAY be multiple Energy Transfer Periods during a
+[Transaction](#2217-transaction).
 
 Multiple Energy Transfer Periods can be separated by either:
 
-- an EVSE-initiated supense of transfer during which de EVSE does not offer
-  energy transfer
-- an EV-initiated suspense of transfer during which the EV remains electrically
-  connected to the EVSE
-- an EV-initiated suspense of transfer during which the EV is not electrically
-  connected to the EVSE.
+- an EVSE-initiated supense of transfer during which de EVSE does not
+  offer energy transfer
+- an EV-initiated suspense of transfer during which the EV remains
+  electrically connected to the EVSE
+- an EV-initiated suspense of transfer during which the EV is not
+  electrically connected to the EVSE.
 
-A Central System MAY deduce the start and end of an Energy Transfer Period from:
-the MeterValues that are sent during the Transaction, the status notifications:
-Charging, SuspendedEV and/or SuspendedEVSE. etc. Central System implementations
-need to take into account factors such as: Some EVs don't go to state
-SuspendedEV: they might continue to trickle charge. Some Charge Point don't even
-have a electrical meter.
+A Central System MAY deduce the start and end of an Energy Transfer
+Period from: the MeterValues that are sent during the Transaction, the
+status notifications: Charging, SuspendedEV and/or SuspendedEVSE. etc.
+Central System implementations need to take into account factors such
+as: Some EVs don't go to state SuspendedEV: they might continue to
+trickle charge. Some Charge Point don't even have a electrical meter.
 
 ![figure05](img/figure01.svg)
 >*Figure 5. OCPP Charging Session and transaction definition*
@@ -821,108 +918,125 @@ have a electrical meter.
 
 This section is normative.
 
-The Charge Point SHOULD deliver transaction-related messages to the Central
-System in chronological order as soon as possible. Transaction-related messages
-are StartTransaction.req, StopTransaction.req and periodic or clock-aligned
-MeterValues.req messages.
+The Charge Point SHOULD deliver transaction-related messages to the
+Central System in chronological order as soon as possible.
+Transaction-related messages are StartTransaction.req,
+StopTransaction.req and periodic or clock-aligned MeterValues.req
+messages.
 
-When *offline*, the Charge Point MUST queue any transaction-related messages
-that it would have sent to the Central System if the Charge Point had been
-online.
+When *offline*, the Charge Point MUST queue any transaction-related
+messages that it would have sent to the Central System if the Charge
+Point had been online.
 
-In the event that a Charge Point has transaction-related messages queued to be
-sent to the Central System, new messages that are not transaction-related MAY be
-delivered immediately without waiting for the queue to be emptied. It is
-therefore allowed to send, for example, an Authorize request or a Notifications
-request before the transaction-related message queue has been emptied, so that
-customers are not kept waiting and urgent notifications are not delayed.
+In the event that a Charge Point has transaction-related messages queued
+to be sent to the Central System, new messages that are not
+transaction-related MAY be delivered immediately without waiting for the
+queue to be emptied. It is therefore allowed to send, for example, an
+Authorize request or a Notifications request before the
+transaction-related message queue has been emptied, so that customers
+are not kept waiting and urgent notifications are not delayed.
 
-The delivery of new transaction-related messages SHALL wait until the queue has
-been emptied. This is to ensure that transaction-related messages are always
-delivered in chronological order.
+The delivery of new transaction-related messages SHALL wait until the
+queue has been emptied. This is to ensure that transaction-related
+messages are always delivered in chronological order.
 
-When the Central System receives a transaction-related message that was queued
-on the Charge Point for some time, the Central System will not be aware that
-this is a historical message, other than by inference given that the various
-timestamps are significantly in the past. It SHOULD process such a message as
-any other.
+When the Central System receives a transaction-related message that was
+queued on the Charge Point for some time, the Central System will not
+be aware that this is a historical message, other than by inference
+given that the various timestamps are significantly in the past. It
+SHOULD process such a message as any other.
 
 #### 3.7.1. Error responses to transaction-related messages
 
-It is permissible for the Charge Point to skip a transaction-related message if
-and only if the Central System repeatedly reports a `failure to process the
-message'. Such a stipulation is necessary, because otherwise the requirement to
-deliver every transaction-related message in chronological order would entail
-that the Charge Point cannot deliver any transaction-related messages to the
-Central System after a software bug causes the Central System not to acknowledge
-one of the Charge Point’s transaction-related messages.
+It is permissible for the Charge Point to skip a transaction-related
+message if and only if the Central System repeatedly reports a `failure
+to process the message'. Such a stipulation is necessary, because
+otherwise the requirement to deliver every transaction-related message
+in chronological order would entail that the Charge Point cannot deliver
+any transaction-related messages to the Central System after a software
+bug causes the Central System not to acknowledge one of the Charge
+Point’s transaction-related messages.
 
-What kind of response, or failure to respond, constitutes a `failure to process
-the message' is defined in the documents OCPP JSON Specification and OCPP SOAP
-Specification.
+What kind of response, or failure to respond, constitutes a `failure to
+process the message' is defined in the documents OCPP JSON Specification
+and OCPP SOAP Specification.
 
-The number of times and the interval with which the Charge Point should retry
-such failed transaction-related messages MAY be configured using the
-TransactionMessageAttempts and TransactionMessageRetryInterval configuration
-keys.
+The number of times and the interval with which the Charge Point should
+retry such failed transaction-related messages MAY be configured using
+the TransactionMessageAttempts and TransactionMessageRetryInterval
+configuration keys.
 
 When the Charge Point encounters a first failure to deliver a certain
-transaction-related message, it SHOULD send this message again as long as it
-keeps resulting in a failure to process the message and it has not yet encountered
-as many failures to process the message for this message as specified in its
-TransactionMessageAttempts configuration key. Before every retransmission, it
-SHOULD wait as many seconds as specified in its TransactionMessageRetryInterval
-key, multiplied by the number of preceding transmissions of this same message.
+transaction-related message, it SHOULD send this message again as long
+as it keeps resulting in a failure to process the message and it has not
+yet encountered as many failures to process the message for this message
+as specified in its TransactionMessageAttempts configuration key. Before
+every retransmission, it SHOULD wait as many seconds as specified in its
+TransactionMessageRetryInterval key, multiplied by the number of
+preceding transmissions of this same message.
 
 As an example, consider a Charge Point that has the value "3" for the
 TransactionMessageAttempts configuration key and the value "60" for the
-TransactionMessageRetryInterval configuration key. It sends a StopTransaction
-message and detects a failure to process the message in the Central System. The
-Charge Point
+TransactionMessageRetryInterval configuration key. It sends a
+StopTransaction message and detects a failure to process the message in
+the Central System. The Charge Point
 
-SHALL wait for 60 seconds, and resend the message. In the case when there is a second failure, the Charge Point
-SHALL wait for 120 seconds, before resending the message. If this final attempt fails, the Charge Point SHOULD
-discard the message and continue with the next transaction-related message, if there is any.
+SHALL wait for 60 seconds, and resend the message. In the case when
+there is a second failure, the Charge Point SHALL wait for 120 seconds,
+before resending the message. If this final attempt fails, the Charge
+Point SHOULD discard the message and continue with the next
+transaction-related message, if there is any.
 
 ### 3.8. Connector numbering
 
 This section is normative.
 
-To enable Central System to be able to address all the connectors of a Charge Point, ConnectorIds MUST always be
-numbered in the same way.
+To enable Central System to be able to address all the connectors of a
+Charge Point, ConnectorIds MUST always be numbered in the same way.
 
 Connectors numbering (ConnectorIds) MUST be as follows:
 
 - ID of the first connector MUST be 1
-- Additional connectors MUST be sequentially numbered (no numbers may be skipped)
-- ConnectorIds MUST never be higher than the total number of connectors of a Charge Point
-- For operations intiated by the Central System, ConnectorId 0 is reserved for addressing the entire Charge Point.
-- For operations initiated by the Charge Point (when reporting), ConnectorId 0 is reserved for the Charge Point main
+- Additional connectors MUST be sequentially numbered (no numbers may be
+  skipped)
+- ConnectorIds MUST never be higher than the total number of connectors
+  of a Charge Point
+- For operations intiated by the Central System, ConnectorId 0 is
+  reserved for addressing the entire Charge Point.
+- For operations initiated by the Charge Point (when reporting),
+  ConnectorId 0 is reserved for the Charge Point main
 - controller.
 
-Example: A Charge Point with 3 connectors: All connectors MUST be numbered with the IDs: 1, 2 and 3. It is
-advisable to number the connectors of a Charge Point in a logical way: from left to right, top to bottom
-incrementing
+Example: A Charge Point with 3 connectors: All connectors MUST be
+numbered with the IDs: 1, 2 and 3. It is advisable to number the
+connectors of a Charge Point in a logical way: from left to right, top
+to bottom incrementing
 
 ## 3.9. ID Tokens
 
 This section is normative.
 
-In most cases, [IdToken](#728-idtoken) data acquired via local token reader hardware is usually a (4 or 7 byte) UID
-value of a physical RFID card, typically represented as 8/14 hexadecimal digit characters.
+In most cases, [IdToken](#728-idtoken) data acquired via local token
+reader hardware is usually a (4 or 7 byte) UID value of a physical RFID
+card, typically represented as 8/14 hexadecimal digit characters.
 
-However, [IdTokens](#728-idtoken) sent to Charge Points by Central Systems for remotely initiated charging sessions may
-commonly be (single use) virtual transaction authorization codes, or virtual RFID tokens that deliberately use a
-non-standard UID format to avoid possible conflict with real UID values.
+However, [IdTokens](#728-idtoken) sent to Charge Points by Central
+Systems for remotely initiated charging sessions may commonly be (single
+use) virtual transaction authorization codes, or virtual RFID tokens
+that deliberately use a non-standard UID format to avoid possible
+conflict with real UID values.
 
-Also, [IdTokens](#728-idtoken) data used as [ParentIds](#310-parent-idtag) may often use a shared central account
-identifier for the ParentId, instead of a UID of the first/master RFID card of an account.
+Also, [IdTokens](#728-idtoken) data used as [ParentIds](#310-parent-idtag)
+may often use a shared central account identifier for the ParentId,
+instead of a UID of the first/master RFID card of an account.
 
-Therefore, message data elements of the [IdTokens](#728-idtoken) class (including ParentId) MAY contain any data,
-subject to the constraints of the data-type (CiString20Type), that is meaningful to a Central System (e.g. for the
-purpose of identifying the initiator of charging activity), and Charge Points MUST NOT make any presumptions as to the
-format or content of such data (e.g. by assuming that it is a UID-like value that must be hex characters only
-and/or an even number of digits).
+Therefore, message data elements of the [IdTokens](#728-idtoken) class
+(including ParentId) MAY contain any data, subject to the constraints of
+the data-type (CiString20Type), that is meaningful to a Central System
+(e.g. for the purpose of identifying the initiator of charging activity),
+and Charge Points MUST NOT make any presumptions as to the format or
+content of such data (e.g. by assuming that it is a UID-like value that
+must be hex characters only and/or an even number of digits).
 
 ### 3.10. Parent idTag
 
