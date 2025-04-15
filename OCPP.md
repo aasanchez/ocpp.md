@@ -211,18 +211,18 @@
 
 Copyright © 2010 – 2017 Open Charge Alliance. All rights reserved.
 
-This document is made available under the *Creative Commons Attribution-NoDerivatives 4.0 International Public
-License* (<https://creativecommons.org/licenses/by-nd/4.0/legalcode>).
+This document is made available under the *Creative Commons Attribution-NoDerivatives
+4.0 International Public License* (<https://creativecommons.org/licenses/by-nd/4.0/legalcode>).
 
 ## Version History
 
-| VERSION       | DATE       | AUTHOR                                                                                                 | DESCRIPTION                                                                                                    |
-|---------------|------------|--------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
-| 1.6 edition 2 | 2017-09-28 | Robert de Leeuw<br>*IHomer*<br><br>Brendan McMahon<br>*ESB ecars*<br><br>Klaas van Zuuren<br>*ElaadNL* | OCPP 1.6 edition 2 Final release.<br> Contains all of the known erratas (including v3.0) and improved styling. |
-| 1.6           | 2015-10-08 | Robert de Leeuw<br>*IHomer*<br><br>Brendan McMahon<br>*ESB ecars*<br><br>Klaas van Zuuren<br>*ElaadNL* | OCPP 1.6 edition 2 Final release.<br> Contains all of the known erratas (including v3.0) and improved styling. |
-| 1.5           | 2012-06-01 | Robert de Leeuw<br>*IHomer*<br><br>Brendan McMahon<br>*ESB ecars*<br><br>Klaas van Zuuren<br>*ElaadNL* | OCPP 1.6 edition 2 Final release.<br> Contains all of the known erratas (including v3.0) and improved styling. |
-| 1.2           | 2011-02-21 | Robert de Leeuw<br>*IHomer*<br><br>Brendan McMahon<br>*ESB ecars*<br><br>Klaas van Zuuren<br>*ElaadNL* | OCPP 1.6 edition 2 Final release.<br> Contains all of the known erratas (including v3.0) and improved styling. |
-| 1.0           | 2010-10-19 | Robert de Leeuw<br>*IHomer*<br><br>Brendan McMahon<br>*ESB ecars*<br><br>Klaas van Zuuren<br>*ElaadNL* | OCPP 1.6 edition 2 Final release.<br> Contains all of the known erratas (including v3.0) and improved styling. |
+| VERSION       | DATE       | AUTHOR                                                                                                                                                                                                                                           | DESCRIPTION                                                                                                    |
+|---------------|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
+| 1.6 edition 2 | 2017-09-28 | Robert de Leeuw<br>*IHomer*<br><br>Brendan McMahon<br>*ESB ecars*<br><br>Klaas van Zuuren<br>*ElaadNL*                                                                                                                                           | OCPP 1.6 edition 2 Final release.<br> Contains all of the known erratas (including v3.0) and improved styling. |
+| 1.6           | 2015-10-08 | Reinier Lamers<br>**The New Motion**<br><br>Brendan McMahon<br>**ESB ecars**<br><br>Lambert Muhlenberg<br>**Alfen**<br><br>Patrick Rademakers<br>**IHomer**<br><br>Sergiu Tcaciuc<br>**smartlab**<br><br>Klaas van Zuuren<br>**ElaadNL**<br><br> | 1.6 Final Release<br>For changes relative to 1.5, see appendix [New in OCPP 1.6](#appendix-a-new-in-ocpp-16)   |
+| 1.5           | 2012-06-01 | Robert de Leeuw<br>*IHomer*<br><br>Brendan McMahon<br>*ESB ecars*<br><br>Klaas van Zuuren<br>*ElaadNL*                                                                                                                                           | OCPP 1.6 edition 2 Final release.<br> Contains all of the known erratas (including v3.0) and improved styling. |
+| 1.2           | 2011-02-21 | Robert de Leeuw<br>*IHomer*<br><br>Brendan McMahon<br>*ESB ecars*<br><br>Klaas van Zuuren<br>*ElaadNL*                                                                                                                                           | OCPP 1.6 edition 2 Final release.<br> Contains all of the known erratas (including v3.0) and improved styling. |
+| 1.0           | 2010-10-19 | Robert de Leeuw<br>*IHomer*<br><br>Brendan McMahon<br>*ESB ecars*<br><br>Klaas van Zuuren<br>*ElaadNL*                                                                                                                                           | OCPP 1.6 edition 2 Final release.<br> Contains all of the known erratas (including v3.0) and improved styling. |
 
 ## 1. Scope
 
@@ -719,27 +719,33 @@ is not *Accepted*, and the transaction is still ongoing, the Charge Point SHOULD
 - when [`StopTransactionOnInvalidId`](#9124-stoptransactiononinvalidid) is set
   to *false*: only stop energy delivery to the vehicle.
 
-> In the case of an invalid identifier, an operator MAY choose to charge the EV with a minimum amount of energy so the
-> EV is able to drive away. This amount is controlled by the optional configuration key:
-> [`MaxEnergyOnInvalidId`](#9114-maxenergyoninvalidid).
+> In the case of an invalid identifier, an operator MAY choose to charge the EV
+> with a minimum amount of energy so the EV is able to drive away. This amount
+> is controlled by the optional configuration key: [`MaxEnergyOnInvalidId`](#9114-maxenergyoninvalidid).
 
 ### 3.6. Transaction in relation to Energy Transfer Period
 
 This section is informative.
 
-The [Energy Transfer Period](#2212-energy-transfer-period) is a period of time during wich energy is transferred between
-the EV and the EVSE. There MAY be multiple Energy Transfer Periods during a [Transaction](#2217-transaction).
+The [Energy Transfer Period](#2212-energy-transfer-period) is a period of time
+during wich energy is transferred between the EV and the EVSE. There MAY be
+multiple Energy Transfer Periods during a [Transaction](#2217-transaction).
 
 Multiple Energy Transfer Periods can be separated by either:
 
-- an EVSE-initiated supense of transfer during which de EVSE does not offer energy transfer
-- an EV-initiated suspense of transfer during which the EV remains electrically connected to the EVSE
-- an EV-initiated suspense of transfer during which the EV is not electrically connected to the EVSE.
+- an EVSE-initiated supense of transfer during which de EVSE does not offer
+  energy transfer
+- an EV-initiated suspense of transfer during which the EV remains electrically
+  connected to the EVSE
+- an EV-initiated suspense of transfer during which the EV is not electrically
+  connected to the EVSE.
 
-A Central System MAY deduce the start and end of an Energy Transfer Period from: the MeterValues that are sent during
-the Transaction, the status notifications: Charging, SuspendedEV and/or SuspendedEVSE. etc. Central System
-implementations need to take into account factors such as: Some EVs don't go to state SuspendedEV: they might continue
-to trickle charge. Some Charge Point don't even have a electrical meter.
+A Central System MAY deduce the start and end of an Energy Transfer Period from:
+the MeterValues that are sent during the Transaction, the status notifications:
+Charging, SuspendedEV and/or SuspendedEVSE. etc. Central System implementations
+need to take into account factors such as: Some EVs don't go to state
+SuspendedEV: they might continue to trickle charge. Some Charge Point don't even
+have a electrical meter.
 
 ![figure05](img/figure01.svg)
 >*Figure 5. OCPP Charging Session and transaction definition*
@@ -776,25 +782,30 @@ any other.
 
 #### 3.7.1. Error responses to transaction-related messages
 
-It is permissible for the Charge Point to skip a transaction-related message if and only if the Central System
-repeatedly reports a `failure to process the message'. Such a stipulation is necessary, because otherwise the
-requirement to deliver every transaction-related message in chronological order would entail that the Charge
-Point cannot deliver any transaction-related messages to the Central System after a software bug causes the
-Central System not to acknowledge one of the Charge Point’s transaction-related messages.
+It is permissible for the Charge Point to skip a transaction-related message if
+and only if the Central System repeatedly reports a `failure to process the
+message'. Such a stipulation is necessary, because otherwise the requirement to
+deliver every transaction-related message in chronological order would entail
+that the Charge Point cannot deliver any transaction-related messages to the
+Central System after a software bug causes the Central System not to acknowledge
+one of the Charge Point’s transaction-related messages.
 
-What kind of response, or failure to respond, constitutes a `failure to process the message' is defined in the
-documents OCPP JSON Specification and OCPP SOAP Specification.
+What kind of response, or failure to respond, constitutes a `failure to process
+the message' is defined in the documents OCPP JSON Specification and OCPP SOAP
+Specification.
 
-The number of times and the interval with which the Charge Point should retry such failed transaction-related
-messages MAY be configured using the TransactionMessageAttempts and
-TransactionMessageRetryInterval configuration keys.
+The number of times and the interval with which the Charge Point should retry
+such failed transaction-related messages MAY be configured using the
+TransactionMessageAttempts and TransactionMessageRetryInterval configuration
+keys.
 
-When the Charge Point encounters a first failure to deliver a certain transaction-related message, it SHOULD
-send this message again as long as it keeps resulting in a failure to process the message and it has not yet
-encountered as many failures to process the message for this message as specified in its
-TransactionMessageAttempts configuration key. Before every retransmission, it SHOULD wait as many
-seconds as specified in its TransactionMessageRetryInterval key, multiplied by the number of preceding
-transmissions of this same message.
+When the Charge Point encounters a first failure to deliver a certain
+transaction-related message, it SHOULD send this message again as long as it
+keeps resulting in a failure to process the message and it has not yet encountered
+as many failures to process the message for this message as specified in its
+TransactionMessageAttempts configuration key. Before every retransmission, it
+SHOULD wait as many seconds as specified in its TransactionMessageRetryInterval
+key, multiplied by the number of preceding transmissions of this same message.
 
 As an example, consider a Charge Point that has the value "3" for the TransactionMessageAttempts
 configuration key and the value "60" for the TransactionMessageRetryInterval configuration key. It sends a
