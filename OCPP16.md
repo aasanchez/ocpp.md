@@ -312,8 +312,9 @@ charged. A Charge Point has one or more connectors.
 #### 2.2.4. Charging Profile
 
 Generic Charging Profile, used for different types of Profiles. Contains
-information about the Profile and holds the [Charging Schedule](#713-chargingschedule).
-In future versions of OCPP it might hold more than 1 [Charging Schedule](#713-chargingschedule).
+information about the Profile and holds the
+[Charging Schedule](#713-chargingschedule). In future versions of OCPP
+it might hold more than 1 [Charging Schedule](#713-chargingschedule).
 
 #### 2.2.5. Charging Schedule
 
@@ -539,9 +540,9 @@ the OCPP 1.6 specification.
 Implementation of the Core profile is required. Other profiles are
 optional.
 
-When the profiles **Core**, **Firmware Management**, **Local Auth List Management**
-and **Reservation** are implemented, all functions originating from OCPP
-1.5 [OCPP1.5](#242-ocpp15) are covered.
+When the profiles **Core**, **Firmware Management**,
+**Local Auth List Management** and **Reservation** are implemented, all
+functions originating from OCPP 1.5 [OCPP1.5](#242-ocpp15) are covered.
 
 The grouping of all messages in their profiles can be found in the list
 below.
@@ -616,9 +617,9 @@ initiated the charging or that the user is in the same group and thus
 allowed to terminate the charging. Once authorized, the Charge Point
 informs the Central System that the charging has been stopped.
 
-> A Charge Point MUST NOT send an [Authorize.req](#61-authorizereq) before
-> stopping a transaction if the presented idTag is the same as the idTag
-> presented to start the transaction.
+> A Charge Point MUST NOT send an [Authorize.req](#61-authorizereq)
+> before stopping a transaction if the presented idTag is the same as
+> the idTag presented to start the transaction.
 
 ![figure02](img/figure01.svg)
 > *Figure 2. Sequence Diagram: Example of a firmware update*
@@ -1040,7 +1041,41 @@ must be hex characters only and/or an even number of digits).
 
 ### 3.10. Parent idTag
 
+This section is normative.
+
+A Central System has the ability to treat a set of identity tokens as a
+"group”, thereby allowing any one token in the group to start a
+transaction and for the same token, or another token in the same group,
+to stop the transaction. This supports the common use-cases of families
+or businesses with multiple drivers using one or more shared electric
+vehicles on a single recharging contract account.
+
+Tokens (idTags) are grouped for authorization purposes by specifying a
+common group identifier in the optional ParentId element in
+[IdTagInfo](#727-idtaginfo): two idTags are considered to be in the same
+group if their ParentIdTags match.
+
+> Even though the ParentId has the same nominal data type
+> ([IdTokens](#728-idtoken)) as an idTag, the value of this element may
+> not be in the common format of [IdTokens](#728-idtoken)s and/or may
+> not represent an actual valid [IdTokens](#728-idtoken) (e.g. it may
+> be a common shared "account number"): therefore, the ParentId value
+> SHOULD NOT be used for comparison against a presented Token value
+> (unless it also occurs as an idTag value).
+
 ### 3.11. Reservations
+
+This section is informative.
+
+Reservation of a Charge Point is possible using the
+[Reserve Now](#513-reserve-now) operation. This operation reserves the
+Charge Point until a certain expiry time for a specific idTag. A parent
+idTag may be included in the reservation to support ‘group’ reservations.
+It is possible to reserve a specific connector on a Charge Point or to
+reserve any connector on a Charge Point. A reservation is released when
+the reserved idTag is used on the reserved connector (when specified) or
+on any connector (when unspecified) or when the expiry time is reached
+or when the reservation is explicitly canceled.
 
 ### 3.12. Vendor-specific data transfer
 
