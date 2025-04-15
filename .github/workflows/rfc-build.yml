@@ -27,6 +27,13 @@ jobs:
       run: |
         kramdown-rfc2629 OCPP16.md > OCPP16.xml
 
+    - name: Upload Generated Files
+      uses: actions/upload-artifact@v4
+      with:
+        name: rfc-files
+        path: |
+          OCPP16.xml
+
     - name: Set up Python for xml2rfc
       uses: actions/setup-python@v4
       with:
