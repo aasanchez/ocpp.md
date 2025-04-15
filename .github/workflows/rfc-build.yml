@@ -3,7 +3,7 @@ name: Build RFC from Markdown
 on:
   push:
     paths:
-      - 'ocpp.md'
+      - OCPP16.md
   workflow_dispatch:
 
 jobs:
@@ -25,7 +25,7 @@ jobs:
 
     - name: Convert Markdown to XML (RFC2629)
       run: |
-        kramdown-rfc2629 ocpp.md > ocpp.xml
+        kramdown-rfc2629 OCPP16.md > OCPP16.xml
 
     - name: Set up Python for xml2rfc
       uses: actions/setup-python@v4
@@ -37,13 +37,13 @@ jobs:
 
     - name: Convert XML to TXT and HTML
       run: |
-        xml2rfc ocpp.xml --text --html
+        xml2rfc OCPP16.xml --text --html
 
     - name: Upload Generated Files
       uses: actions/upload-artifact@v4
       with:
         name: rfc-files
         path: |
-          ocpp.xml
-          ocpp.txt
-          ocpp.html
+          OCPP16.xml
+          OCPP16.txt
+          OCPP16.html
