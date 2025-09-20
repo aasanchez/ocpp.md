@@ -51,6 +51,11 @@
     - [3.11. Reservations](#311-reservations)
     - [3.12. Vendor-specific data transfer](#312-vendor-specific-data-transfer)
     - [3.13. Smart Charging](#313-smart-charging)
+      - [3.13.1. Charging profile purposes](#3131-charging-profile-purposes)
+        - [ChargePointMaxProfile](#chargepointmaxprofile)
+        - [TxDefaultProfile](#txdefaultprofile)
+        - [TxProfile](#txprofile)
+      - [3.13.2. Stacking charging profiles](#3132-stacking-charging-profiles)
     - [3.14. Time zones](#314-time-zones)
     - [3.15. Time notations](#315-time-notations)
     - [3.16. Metering Data](#316-metering-data)
@@ -1079,9 +1084,112 @@ or when the reservation is explicitly canceled.
 
 ### 3.12. Vendor-specific data transfer
 
+This section is informative.
+
+The mechanism of vendor-specific data transfer allows for the exchange
+of data or messages not standardized in OCPP . As such, it offers a
+framework within OCPP for experimental functionality that may find its
+way into future OCPP versions. Experimenting can be done without creating
+new (possibly incompatible) OCPP dialects. Secondly, it offers a
+possibility to implement additional functionality agreed upon between
+specific Central System and Charge Point vendors.
+
+The operation Vendor Specific Data MAY be initiated either by the Central
+System or by the Charge Point.
+
+> Please use with extreme caution and only for optional functionality,
+> since it will impact your compatibility with other systems that do not
+> make use of this option. We recommend mentioning the usage explicitly
+> in your documentation and/or communication. Please consider consulting
+> the Open Charge Alliance before turning to this option to add
+> functionality.
+
 ### 3.13. Smart Charging
 
+This section is normative.
+
+With Smart Charging a Central System gains the ability to influence the
+charging power or current of a specific EV, or the total allowed energy
+consumption on an entire Charge Point / a group of Charge Points, for
+instance, based on a grid connection, energy availability on the gird or
+the wiring of a building. Influencing the charge power or current is
+based on energy transfer limits at specific points in time. Those limits
+are combined in a Charging Profile
+
+#### 3.13.1. Charging profile purposes
+
+A charging profile consists of a charging schedule, which is basically a
+list of time intervals with their maximum charge power or current, and
+some values to specify the time period and recurrence of the schedule.
+
+There are three different types of charging profiles, depending on their
+purpose:
+
+##### ChargePointMaxProfile
+
+In load balancing scenarios, the Charge Point has one or more local
+charging profiles that limit the power or current to be shared by all
+connectors of the Charge Point. The Central System SHALL configure such
+a profile with ChargingProfilePurpose set to “ChargePointMaxProfile”.
+ChargePointMaxProfile can only be set at Charge Point ConnectorId 0.
+
+##### TxDefaultProfile
+
+Default schedules for new transactions MAY be used to impose charging
+policies. An example could be a policy that prevents charging during the
+day. For schedules of this purpose, ChargingProfilePurpose SHALL be set
+to
+
+*If TxDefaultProfile is set to ConnectorId 0, the TxDefaultProfile is
+applicable to all Connectors.*
+
+*If ConnectorId is set >0, it only applies to that specific connector.*
+
+*In the event a TxDefaultProfile for connector 0 is installed, and the
+Central System sends a new profile with ConnectorId >0, the
+TxDefaultProfile SHALL be replaced only for that specific connector.*
+
+##### TxProfile
+
+If a transaction-specific profile with purpose TxProfile is present, it
+SHALL overrule the default charging profile with purpose
+[TxDefaultProfile](#txdefaultprofile) for the duration of the current
+transaction only. After the transaction is stopped, the profile SHOULD
+be deleted. If there is no transaction active on the connector specified
+in a charging profile of type TxProfile, then the Charge Point SHALL
+discard it and return an error status in
+[SetChargingProfile.conf](#644-setchargingprofileconf).
+
+#### 3.13.2. Stacking charging profiles
+
+It is allowed to stack charging profiles of the same charging profile
+purpose in order to describe complex calendars. For example, one can
+define a charging profile of purpose [TxDefaultProfile](#txdefaultprofile)
+with a duration and recurrence of one week that allows full power or
+current charging on weekdays from 23:00h to 06:00h and from 00:00h to
+24:00h in weekends and reduced power or current charging at other times.
+On top of that, one can define other [TxDefaultProfiles](#txdefaultprofile)
+that define exception to this rule, for example for holidays.
+
+Precedence of charging profiles is determined by the value of their
+StackLevel parameter. At any point in time the prevailing charging
+rofile SHALL be the charging profile with the highest stackLevel among
+the profiles that are valid at that point in time, as determined by
+their validFrom and validTo parameters.
+
+To avoid conflicts, the existence of multiple Charging Profiles with the
+same stackLevel and Purposes in a Charge Point is not allowed. Whenever
+a Charge Point receives a Charging Profile with a stackLevel and Purpose
+that already exists in the Charge Point, the Charge Point SHALL replace
+the existing profile.
+
 ### 3.14. Time zones
+
+The final schedule constraints that apply to a transaction are determined
+by merging the profiles with purposes ChargePointMaxProfile with the
+profile TxProfile or the [TxDefaultProfile](#txdefaultprofile) in case
+no profile of purpose TxProfile is provided. TxProfile SHALL only be set
+at Charge Point ConnectorId >0.
 
 ### 3.15. Time notations
 
