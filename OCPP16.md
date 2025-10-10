@@ -332,12 +332,12 @@ would be OCPP-J for JSON and OCPP-S for SOAP.
 
 To support the different flavours, the OCPP standard is divided in multiple documents. The base document (the one you
 are reading now) contains the technical protocol specification. The technical protocol specification must be used with
-one of the transport protocol specifications. the OCPP [SOAP Specification](#245-ocpp_imp_s) contains the implementation
-specification needed to make a OCPP-S implementation. For OCPP-J, the OCPP [JSON Specification](#244-ocpp_imp_j) must be
+one of the transport protocol specifications. the OCPP **SOAP Specification** contains the implementation
+specification needed to make a OCPP-S implementation. For OCPP-J, the OCPP **JSON Specification** must be
 used.
 
 For improved interoperabillity between the Central Systems and Charge Points, it is adviced to meet the requirements
-stated in the [OCPP 1.6 Compliance testing](#243-ocpp_16ct) documentation.
+stated in the **OCPP 1.6 Compliance testing** documentation.
 
 ### 3.3. Feature Profiles
 
@@ -346,7 +346,7 @@ This section is normative.
 In OCPP 1.6 features and associated messages are grouped in *profiles*. Depending on the required functionality,
 implementers can choose to implement one or more of the following profiles.
 
-- **Core:** Basic Charge Point functionality comparable with OCPP 1.5 [OCPP1.5](#242-ocpp15) without support for
+- **Core:** Basic Charge Point functionality comparable with OCPP 1.5 **OCPP1.5** without support for
   firmware updates, local authorization list management and reservations
 - **Firmware Management** Support for firmware update management and diagnostic log file download.
 - **Local Auth List Management:** Features to manage the local authorization list in Charge Points.
@@ -360,196 +360,201 @@ business case. Compliance testing will test per profile if a product is complian
 Implementation of the Core profile is required. Other profiles are optional.
 
 When the profiles **Core**, **Firmware Management**, **Local Auth List Management** and **Reservation** are implemented,
-all functions originating from OCPP 1.5 [OCPP1.5](#242-ocpp15) are covered.
+all functions originating from **OCPP1.5** are covered.
 
 The grouping of all messages in their profiles can be found in the list below.
 
-| Definition                                                             | Core | Firmware Management | Local Auth List Management |
-|------------------------------------------------------------------------|:----:|:-------------------:|:--------------------------:|
-| [Authorize](#61-authorizereq)                                          |  x   |                     |                            |
-| [BootNotification](#63-bootnotificationreq)                            |  x   |                     |                            |
-| [ChangeAvailability](#67-changeavailabilityreq)                        |  x   |                     |                            |
-| [ChangeConfiguration](#69-changeconfigurationreq)                      |  x   |                     |                            |
-| [ClearCache](#611-clearcachereq)                                       |  x   |                     |                            |
-| [DataTransfer](#615-datatransferreq)                                   |  x   |                     |                            |
-| [GetConfiguration](#623-getconfigurationreq)                           |  x   |                     |                            |
-| [Heartbeat](#629-heartbeatreq)                                         |  x   |                     |                            |
-| [MeterValues](#631-metervaluesreq)                                     |  x   |                     |                            |
-| [RemoteStartTransaction](#633-remotestarttransactionreq)               |  x   |                     |                            |
-| [RemoteStopTransaction](#635-remotestoptransactionreq)                 |  x   |                     |                            |
-| [Reset](#639-resetreq)                                                 |  x   |                     |                            |
-| [StartTransaction](#645-starttransactionreq)                           |  x   |                     |                            |
-| [StatusNotification](#647-statusnotificationreq)                       |  x   |                     |                            |
-| [StopTransaction](#649-stoptransactionreq)                             |  x   |                     |                            |
-| [UnlockConnector](#653-unlockconnectorreq)                             |  x   |                     |                            |
-| [GetDiagnostics](#625-getdiagnosticsreq)                               |      |          X          |                            |
-| [DiagnosticsStatusNotification](#617-diagnosticsstatusnotificationreq) |      |          X          |                            |
-| [FirmwareStatusNotification](#627-getlocallistversionreq)              |      |          X          |                            |
-| [UpdateFirmware](#655-updatefirmwarereq)                               |      |          X          |                            |
-| [GetLocalListVersion](#641-sendlocallistreq)                           |      |                     |             x              |
-| [SendLocalList](#641-sendlocallistreq)                                 |      |                     |             x              |
+| Definition                                                             | Core | Firmware Management | Local Auth List Management | Remote Trigger | Reservation | Smart Charging |
+|------------------------------------------------------------------------|:----:|:-------------------:|:--------------------------:|:--------------:|:-----------:|:--------------:|
+| [Authorize](#61-authorizereq)                                          |  X   |                     |                            |                |             |                |
+| [BootNotification](#63-bootnotificationreq)                            |  X   |                     |                            |                |             |                |
+| [ChangeAvailability](#67-changeavailabilityreq)                        |  X   |                     |                            |                |             |                |
+| [ChangeConfiguration](#69-changeconfigurationreq)                      |  X   |                     |                            |                |             |                |
+| [ClearCache](#611-clearcachereq)                                       |  X   |                     |                            |                |             |                |
+| [DataTransfer](#615-datatransferreq)                                   |  X   |                     |                            |                |             |                |
+| [GetConfiguration](#623-getconfigurationreq)                           |  X   |                     |                            |                |             |                |
+| [Heartbeat](#629-heartbeatreq)                                         |  X   |                     |                            |                |             |                |
+| [MeterValues](#631-metervaluesreq)                                     |  X   |                     |                            |                |             |                |
+| [RemoteStartTransaction](#633-remotestarttransactionreq)               |  X   |                     |                            |                |             |                |
+| [RemoteStopTransaction](#635-remotestoptransactionreq)                 |  X   |                     |                            |                |             |                |
+| [Reset](#639-resetreq)                                                 |  X   |                     |                            |                |             |                |
+| [StartTransaction](#645-starttransactionreq)                           |  X   |                     |                            |                |             |                |
+| [StatusNotification](#647-statusnotificationreq)                       |  X   |                     |                            |                |             |                |
+| [StopTransaction](#649-stoptransactionreq)                             |  X   |                     |                            |                |             |                |
+| [UnlockConnector](#653-unlockconnectorreq)                             |  X   |                     |                            |                |             |                |
+| [GetDiagnostics](#625-getdiagnosticsreq)                               |      |          X          |                            |                |             |                |
+| [DiagnosticsStatusNotification](#617-diagnosticsstatusnotificationreq) |      |          X          |                            |                |             |                |
+| [FirmwareStatusNotification](#627-getlocallistversionreq)              |      |          X          |                            |                |             |                |
+| [UpdateFirmware](#655-updatefirmwarereq)                               |      |          X          |                            |                |             |                |
+| [GetLocalListVersion](#641-sendlocallistreq)                           |      |                     |             X              |                |             |                |
+| [SendLocalList](#641-sendlocallistreq)                                 |      |                     |             X              |                |             |                |
+| [CancelReservation](#65-cancelreservationreq)                          |      |                     |                            |       X        |             |                |
+| [ReserveNow](#637-reservenowreq)                                       |      |                     |                            |       X        |             |                |
+| [ClearChargingProfile](#613-clearchargingprofilereq)                   |      |                     |                            |                |      X      |                |
+| [GetCompositeSchedule](#621-getcompositeschedulereq)                   |      |                     |                            |                |      X      |                |
+| [SetChargingProfile](#643-setchargingprofilereq)                       |      |                     |                            |                |      X      |                |
+| [TriggerMessage](#651-triggermessagereq)                               |      |                     |                            |                |             |       X        |
 
-- Remote Trigger
-  - [CancelReservation](#65-cancelreservationreq)
-  - [ReserveNow](#637-reservenowreq)
-- Reservation
-  - [ClearChargingProfile](#613-clearchargingprofilereq)
-  - [GetCompositeSchedule](#621-getcompositeschedulereq)
-  - [SetChargingProfile](#643-setchargingprofilereq)
-- Smart Charging
-  - [TriggerMessage](#651-triggermessagereq)
-
-The support for the specific feature profiles is reported by the
-[`SupportedFeatureProfiles`](#9129-supportedfeatureprofiles)
+The support for the specific feature profiles is reported by the [SupportedFeatureProfiles](#9129-supportedfeatureprofiles)
 configuration key.
 
 ### 3.4. General views of operation
 
 This section is informative.
 
-The following figures describe the general views of the operations
-between Charge Point and Central System for two cases:
+The following figures describe the general views of the operations between Charge Point and Central System for two cases:
 
-1. a Charge Point requesting authentication of a card and sending charge
-   transaction status,
-2. Central System requesting a Charge Point to update its firmware.
+1. a Charge Point requesting authentication of a card and sending charge transaction status,
+1. Central System requesting a Charge Point to update its firmware.
 
-The arrow labels in the following figures indicate the PDUs exchanged
-during the invocations of the operations.
+The arrow labels in the following figures indicate the PDUs exchanged during the invocations of the operations.
 
 These PDUs are defined in detail in the [Messages](#6-messages) section
 
-![figure01](img/figure01.svg)
-> *Figure 1. Sequence Diagram: Example of starting and stopping a
-> transaction*
+```mermaid
+sequenceDiagram
+    participant CP as Charge Point
+    participant CS as Central System
 
-When a Charge Point needs to charge an electric vehicle, it needs to
-authenticate the user first before the charging can be started. If the
-user is authorized the Charge Point informs the Central System that it
-has started with charging.
+    CP->>CS: Authorize.req(idTag)
+    CS-->>CP: Authorize.conf(idTagInfo)
 
-When a user wishes to unplug the electric vehicle from the Charge Point,
-the Charge Point needs to verify that the user is either the one that
-initiated the charging or that the user is in the same group and thus
-allowed to terminate the charging. Once authorized, the Charge Point
-informs the Central System that the charging has been stopped.
+    Note over CP: Start Charging
+    CP->>CS: StartTransaction.req(connectorId, idTag, meterStart, timestamp, [reservationId])
+    CS-->>CP: StartTransaction.conf(idTagInfo, transactionId)
 
-> A Charge Point MUST NOT send an [Authorize.req](#61-authorizereq)
-> before stopping a transaction if the presented idTag is the same as
-> the idTag presented to start the transaction.
+    Note over CP: Charging...
+    CP->>CS: Authorize.req(idTag)
+    CS-->>CP: Authorize.conf(idTagInfo)
 
-![figure02](img/figure01.svg)
+    Note over CP: Stop Charging
+    CP->>CS: StopTransaction.req(meterStop, timestamp, transactionId, [reason], [idTag], [transactionData])
+    CS-->>CP: StopTransaction.conf(idTagInfo)
+```
+
+> *Figure 1. Sequence Diagram: Example of starting and stopping a transaction*
+
+When a Charge Point needs to charge an electric vehicle, it needs to authenticate the user first before the charging can
+be started. If the user is authorized the Charge Point informs the Central System that it has started with charging.
+
+When a user wishes to unplug the electric vehicle from the Charge Point, the Charge Point needs to verify that the user
+is either the one that initiated the charging or that the user is in the same group and thus allowed to terminate the
+charging. Once authorized, the Charge Point informs the Central System that the charging has been stopped.
+
+> A Charge Point MUST NOT send an [Authorize.req](#61-authorizereq) before stopping a transaction if the presented idTag
+> is the same as the idTag presented to start the transaction.
+
+```mermaid
+sequenceDiagram
+    participant CP as Charge Point
+    participant CS as Central System
+
+    Note over CP: Update Firmware
+    CP->>CS: UpdateFirmware.req(location, retrieveDate, [retries], [retryInterval])
+    activate CS
+    CS-->>CP: UpdateFirmware.conf()
+    deactivate CS
+
+    Note over CP: Downloading firmware...
+    CP->>CS: FirmwareStatusNotification.req(status: Downloaded)
+    activate CS
+    CS-->>CP: FirmwareStatusNotification.conf()
+    deactivate CS
+
+    Note over CP: Installing...
+    CP->>CS: FirmwareStatusNotification.req(status: Installed)
+    activate CS
+    CS-->>CP: FirmwareStatusNotification.conf()
+    deactivate CS
+
+    Note over CP: Reboot
+    CP->>CS: BootNotification.req(chargePointModel, chargePointVendor, [chargeBoxSerialNumber], [chargePointSerialNumber], [firmwareVersion], [iccid], [imsi], [meterSerialNumber], [meterType])
+    activate CS
+    CS-->>CP: BootNotification.conf(currentTime, heartbeatInterval, status)
+    deactivate CS
+```
+
 > *Figure 2. Sequence Diagram: Example of a firmware update*
 
-When a Charge Point needs to be updated with new firmware, the Central
-System informs the Charge Point of the time at which the Charge Point
-can start downloading the new firmware. The Charge Point SHALL notify
-the Central System after each step as it downloads and installs the new
-firmware.
+When a Charge Point needs to be updated with new firmware, the Central System informs the Charge Point of the time at
+which the Charge Point can start downloading the new firmware. The Charge Point SHALL notify the Central System after
+each step as it downloads and installs the new firmware.
 
 ### 3.5. Local Authorization & Offline Behavior
 
 This section is normative.
 
-In the event of unavailability of the communications or even of the
-Central System, the Charge Point is designed to operate stand-alone. In
-that situation, the Charge Point is said to be *offline*.
+In the event of unavailability of the communications or even of the Central System, the Charge Point is designed to
+operate stand-alone. In that situation, the Charge Point is said to be *offline*.
 
-To improve the experience for users, a Charge Point MAY support local
-authorization of identifiers, using an [Authorization Cache](#351-authorization-cache)
-and/or a [Local Authorization List](#352-local-authorization-list).
+To improve the experience for users, a Charge Point MAY support local authorization of identifiers, using an
+[Authorization Cache](#351-authorization-cache) and/or a [Local Authorization List](#352-local-authorization-list).
 
-This allows (a) authorization of a user when *offline*, and (b) faster
-(apparent) authorization response time when communication between Charge
-Point and Central System is slow.
+This allows (a) authorization of a user when *offline*, and (b) faster (apparent) authorization response time when
+communication between Charge Point and Central System is slow.
 
-The [`LocalAuthorizeOffline`](#9112-localauthorizeoffline) configuration
-key controls whether a Charge Point will authorize a user when *offline*
-using the Authorization Cache and/or the Local Authorization List.
+The [`LocalAuthorizeOffline`](#9112-localauthorizeoffline) configuration key controls whether a Charge Point will
+authorize a user when *offline* using the Authorization Cache and/or the Local Authorization List.
 
-The [`LocalPreAuthorize`](#9113-localpreauthorize) configuration key
-controls whether a Charge Point will use the Authorization Cache and/or
-the Local Authorization List to start a transaction without waiting for
-an authorization response from the Central System.
+The [`LocalPreAuthorize`](#9113-localpreauthorize) configuration key controls whether a Charge Point will use the
+Authorization Cache and/or the Local Authorization List to start a transaction without waiting for an authorization
+response from the Central System.
 
-A Charge Point MAY support the (automatic) auth#orization of any
-presented identifier when *offline*, to avoid refusal of charging to
-bona-fide users that cannot be explicitly authorized by Local
-Authorization List/Authorization Cache entries. This functionality is
-explained in more detail in [Unknown Offline Authorization](#354-unknown-offline-authorization).
+A Charge Point MAY support the (automatic) auth#orization of any presented identifier when *offline*, to avoid refusal
+of charging to bona-fide users that cannot be explicitly authorized by Local Authorization List/Authorization Cache
+entries. This functionality is explained in more detail in [Unknown Offline Authorization](#354-unknown-offline-authorization).
 
 #### 3.5.1. Authorization Cache
 
-A Charge Point MAY implement an *Authorization Cache* that autonomously
-maintains a record of previously presented identifiers that have been
-successfully authorized by the Central System. (*Successfully* meaning:
-a response received on a message containing an idTag).
+A Charge Point MAY implement an *Authorization Cache* that autonomously maintains a record of previously presented
+identifiers that have been successfully authorized by the Central System. (*Successfully* meaning: a response received
+on a message containing an idTag).
 
-If implemented, the Authorization Cache SHOULD conform to the following
-semantics:
+If implemented, the Authorization Cache SHOULD conform to the following semantics:
 
-- The Cache contains all the latest received identifiers (i.e. valid and
-  NOT-valid).
-- The Cache is updated using all received [IdTagInfo](#727-idtaginfo)
-  (from [Authorize.conf](#62-authorizeconf), [StartTransaction.conf](#646-starttransactionconf)
-  and [StopTransaction.conf](#650-stoptransactionconf))
-- When the validity of a Cache entry expires, it SHALL be changed to
-  expired in the Cache.
-- When an [IdTagInfo](#727-idtaginfo) is received for an identifier in
-  the Cache, it SHALL be updated.
-- If new identifier authorization data is received and the Authorization
-  Cache is full, the Charge Point SHALL remove any NOT-valid entries,
-  and then, if necessary, the oldest valid entries to make space for the
-  new entry.
-- Cache values SHOULD be stored in non-volatile memory, and SHOULD be
-  persisted across reboots and power outages.
-- When an identifier is presented that is stored in the cache as
-  NOT-valid, and the Charge Point is *online*: an [Authorize.req](#61-authorizereq)
-  SHOULD be sent to the central System to check the current state of the
-  identifier.
+- The Cache contains all the latest received identifiers (i.e. valid and NOT-valid).
+- The Cache is updated using all received [IdTagInfo](#727-idtaginfo) (from [Authorize.conf](#62-authorizeconf),
+  [StartTransaction.conf](#646-starttransactionconf) and [StopTransaction.conf](#650-stoptransactionconf))
+- When the validity of a Cache entry expires, it SHALL be changed to expired in the Cache.
+- When an [IdTagInfo](#727-idtaginfo) is received for an identifier in the Cache, it SHALL be updated.
+- If new identifier authorization data is received and the Authorization Cache is full, the Charge Point SHALL remove
+  any NOT-valid entries, and then, if necessary, the oldest valid entries to make space for the new entry.
+- Cache values SHOULD be stored in non-volatile memory, and SHOULD be persisted across reboots and power outages.
+- When an identifier is presented that is stored in the cache as NOT-valid, and the Charge Point is *online*: an
+  [Authorize.req](#61-authorizereq) SHOULD be sent to the central System to check the current state of the identifier.
 
-Operation of the Authorization Cache, when present, is reported (and
-controlled, where possible) by the [`AuthorizationCacheEnabled`](#912-authorizationcacheenabled)
-configuration key.
+Operation of the Authorization Cache, when present, is reported (and controlled, where possible) by the
+[`AuthorizationCacheEnabled`](#912-authorizationcacheenabled) configuration key.
 
 #### 3.5.2. Local Authorization List
 
-The Local Authorization List is a li st of identifiers that can be
-synchronized with the Central System.
+The Local Authorization List is a li st of identifiers that can be synchronized with the Central System.
 
-The list contains the authorization status of all (or a selection of)
-identifiers and the authorization status/expiration date.
+The list contains the authorization status of all (or a selection of) identifiers and the authorization
+status/expiration date.
 
-Identifiers in the Local Authorization list can be marked as **valid**,
-**expired**, **(temporarily) blocked**, or **blacklisted**,
-corresponding to [IdTagInfo](#727-idtaginfo) status values
-*Accepted/ConcurrentTx*, *Expired*, *Blocked*, and *Invalid*,
-respectively.
+Identifiers in the Local Authorization list can be marked as **valid**, **expired**, **(temporarily) blocked**, or
+**blacklisted**, corresponding to [IdTagInfo](#727-idtaginfo) status values *Accepted/ConcurrentTx*, *Expired*,
+*Blocked*, and *Invalid*, respectively.
 
-These values may be used to provide more fine grained information to
-users (e.g. by display message) during local authorization.
+These values may be used to provide more fine grained information to users (e.g. by display message) during local
+authorization.
 
-The Local Authorization List SHOULD be maintained by the Charge Point in
-non-volatile memory, and SHOULD be persisted across reboots and power
-outages.
+The Local Authorization List SHOULD be maintained by the Charge Point in non-volatile memory, and SHOULD be persisted
+across reboots and power outages.
 
-A Charge Point that supports Local Authorization List SHOULD implement
-the configuration key: [`LocalAuthListMaxLength`](#922-localauthlistmaxlength)
-This gives the Central System a way to known the the maximum possible
-number of Local Authorization List elements in Charge Point
+A Charge Point that supports Local Authorization List SHOULD implement the configuration key:
+[`LocalAuthListMaxLength`](#922-localauthlistmaxlength) This gives the Central System a way to known the the maximum
+possible number of Local Authorization List elements in Charge Point
 
-The Charge Point indicates whether the Local Authorization List is
-supported by the presence or absence of the `LocalAuthListManagement`
-element in the value of the [SupportedFeatureProfiles](#9129-supportedfeatureprofiles)
-configuration key. Whether the Local Authorization List is enabled is
-reported and controlled by the [LocalAuthListEnabled](#921-localauthlistenabled)
-configuration key.
+The Charge Point indicates whether the Local Authorization List is supported by the presence or absence of the
+`LocalAuthListManagement` element in the value of the [SupportedFeatureProfiles](#9129-supportedfeatureprofiles)
+configuration key. Whether the Local Authorization List is enabled is reported and controlled by the
+[LocalAuthListEnabled](#921-localauthlistenabled) configuration key.
 
-The Central System can synchronize this list by either (1) sending a
-complete list of identifiers to replace the Local Authorization List or
-(2) by sending a list of changes (add, update, delete) to apply to the
-Local Authorization List. The operations to support this are
-[Get Local List Version](#510-get-local-list-version) and
+The Central System can synchronize this list by either (1) sending a complete list of identifiers to replace the Local
+Authorization List or (2) by sending a list of changes (add, update, delete) to apply to the Local Authorization List.
+The operations to support this are [Get Local List Version](#510-get-local-list-version) and
 [Send Local List](#515-send-local-list).
 
 ```text
@@ -708,10 +713,10 @@ Point SHOULD:
 
 This section is informative.
 
-The [Energy Transfer Period](#2212-energy-transfer-period) is a period
+The **Energy Transfer Period** is a period
 of time during wich energy is transferred between the EV and the EVSE.
 There MAY be multiple Energy Transfer Periods during a
-[Transaction](#2217-transaction).
+**Transaction**.
 
 Multiple Energy Transfer Periods can be separated by either:
 
