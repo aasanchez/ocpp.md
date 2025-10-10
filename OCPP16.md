@@ -450,9 +450,9 @@ sequenceDiagram
     participant CS as Central System
 
     Note over CP: Update Firmware
-    CP->>CS: UpdateFirmware.req(location, retrieveDate, [retries], [retryInterval])
+    CS->>CP: UpdateFirmware.req(location, retrieveDate, [retries], [retryInterval])
     activate CS
-    CS-->>CP: UpdateFirmware.conf()
+    CP-->>CS: UpdateFirmware.conf()
     deactivate CS
 
     Note over CP: Downloading firmware...
@@ -557,182 +557,98 @@ Authorization List or (2) by sending a list of changes (add, update, delete) to 
 The operations to support this are [Get Local List Version](#510-get-local-list-version) and
 [Send Local List](#515-send-local-list).
 
-```text
-+----------------+                                    +------------------+
-|  Charge Point  |                                    |  Central System  |
-+----------------+                                    +------------------+
-       |                                                      |
-       |  UpdateFirmware.req(location, retrieveDate,          |
-       |           [retries], [retryInterval])                |
-       | ---------------------------------------------------> |
-       |                                                      |
-       |                UpdateFirmware.conf()                 |
-       | <--------------------------------------------------- |
-       |                                                      |
-       |   --- Downloading firmware...                        |
-       |                                                      |
-       |  FirmwareStatusNotification.req(status: Downloaded)  |
-       | ---------------------------------------------------> |
-       |                                                      |
-       |        FirmwareStatusNotification.conf()             |
-       | <--------------------------------------------------- |
-       |                                                      |
-       |   --- Installing...                                  |
-       |                                                      |
-       |  FirmwareStatusNotification.req(status: Installed)   |
-       | ---------------------------------------------------> |
-       |                                                      |
-       |        FirmwareStatusNotification.conf()             |
-       | <--------------------------------------------------- |
-       |                                                      |
-       |   --- Reboot                                         |
-       |                                                      |
-       |  BootNotification.req(chargePointModel,              |
-       |    chargePointVendor, [chargeBoxSerialNumber],       |
-       |    [chargePointSerialNumber], [firmwareVersion],     |
-       |    [iccid], [imsi], [meterSerialNumber], [meterType])|
-       | ---------------------------------------------------> |
-       |                                                      |
-       |  BootNotification.conf(currentTime,                  |
-       |                      heartbeatInterval, status)      |
-       | <--------------------------------------------------- |
-       |                                                      |
-+----------------+                                    +------------------+
-|  Charge Point  |                                    |  Central System  |
-+----------------+                                    +------------------+
+```mermaid
+sequenceDiagram
+    participant CP as Charge Point
+    participant CS as Central System
+
+    CS->>CP: SendLocalList.req(listVersion: 234, updateType: Full, [localAuthorizationList])
+    activate CS
+    CP-->>CS: SendLocalList.conf(status: Accepted)
+    deactivate CS
 ```
 
-> *Figure 3. Sequence Diagram: Example of a full local authorization
-> list update*
+> *Figure 3. Sequence Diagram: Example of a full local authorization list update*
 
-```text
-+----------------+                                    +------------------+
-|  Charge Point  |                                    |  Central System  |
-+----------------+                                    +------------------+
-       |                                                      |
-       |         Authorize.req(idTag)                         |
-       | ---------------------------------------------------> |
-       |                                                      |
-       |         Authorize.conf(idTagInfo)                    |
-       | <--------------------------------------------------- |
-       |                                                      |
-       |   --- Start Charging                                 |
-       |                                                      |
-       |  StartTransaction.req(connectorId, idTag,            |
-       |      meterStart, timestamp, [reservationId])         |
-       | ---------------------------------------------------> |
-       |                                                      |
-       |  StartTransaction.conf(idTagInfo, transactionId)     |
-       | <--------------------------------------------------- |
-       |                                                      |
-       |   --- Charging...                                    |
-       |                                                      |
-       |              Authorize.req(idTag)                    |
-       | ---------------------------------------------------> |
-       |                                                      |
-       |              Authorize.conf(idTagInfo)               |
-       | <--------------------------------------------------- |
-       |                                                      |
-       |   --- Stop Charging                                  |
-       |                                                      |
-       | StopTransaction.req(meterStop, timestamp,            |
-       |  transactionId, [reason], [idTag], [transactionData])|
-       | ---------------------------------------------------> |
-       |                                                      |
-       |         StopTransaction.conf(idTagInfo)              |
-       | <--------------------------------------------------- |
-       |                                                      |
-+----------------+                                    +------------------+
-|  Charge Point  |                                    |  Central System  |
-+----------------+                                    +------------------+
+```mermaid
+sequenceDiagram
+    participant CP as Charge Point
+    participant CS as Central System
+
+    CS->>CP: GetLocalListVersion.req()
+    activate CS
+    CP-->>CS: GetLocalListVersion.conf(listVersion: 234)
+    deactivate CS
+
+    CS->>CP: SendLocalList.req(listVersion: 239, updateType: Differential, [AuthorisationData])
+    activate CS
+    CP-->>CS: SendLocalList.conf(status: Accepted)
+    deactivate CS
 ```
 
-> *Figure 4. Sequence Diagram: Example of a differential local
-> authorization list update*
+> *Figure 4. Sequence Diagram: Example of a differential local authorization list update*
 
-The Charge Point SHALL NOT modify the contents of the Authorization List
-by any other means than upon a the receipt of a SendLocalList PDU from
-the Central System.
+The Charge Point SHALL NOT modify the contents of the Authorization List by any other means than upon a the receipt of a
+SendLocalList PDU from the Central System.
 
-> Conflicts between the local authorization list and the validity
-> reported in, for instance, a [StartTransaction.conf](#646-starttransactionconf)
-> message might occur. When this happens the Charge Point SHALL inform
-> the Central System by sending a [StatusNotification](#49-status-notification)
-> with ConnectorId set to 0, and ErrorCode set to 'LocalListConflict'.
+> Conflicts between the local authorization list and the validity reported in, for instance, a
+> [StartTransaction.conf](#646-starttransactionconf) message might occur. When this happens the Charge Point SHALL
+> inform the Central System by sending a [StatusNotification](#49-status-notification) with ConnectorId set to 0, and
+> ErrorCode set to 'LocalListConflict'.
 
 #### 3.5.3. Relation between Authorization Cache and Local Authorization List
 
-The Authorization Cache and Local Authorization List are distinct
-logical data structures. Identifiers known in the Local Authorization
-List SHALL NOT be added to the Authorization Cache.
+The Authorization Cache and Local Authorization List are distinct logical data structures. Identifiers known in the
+Local Authorization List SHALL NOT be added to the Authorization Cache.
 
-Where both Authorization Cache and Local Authorization List are
-supported, a Charge Point SHALL treat Local Authorization List entries
-as having priority over Authorization Cache entries for the same
-identifiers.
+Where both Authorization Cache and Local Authorization List are supported, a Charge Point SHALL treat Local
+Authorization List entries as having priority over Authorization Cache entries for the same identifiers.
 
 #### 3.5.4. Unknown Offline Authorization
 
-When *offline*, a Charge Point MAY allow automatic authorization of any
-"unknown" identifiers that cannot be explicitly authorized by Local
-Authorization List or Authorization Cache entries. Identifiers that are
-present in a Local Authorization List that have a status other than
-"Accepted" (Invalid, Blocked, Expired) MUST be rejected. Identifiers
-that were valid but are apparently expired due to passage of time MUST
-also be rejected.
+When *offline*, a Charge Point MAY allow automatic authorization of any "unknown" identifiers that cannot be explicitly
+authorized by Local Authorization List or Authorization Cache entries. Identifiers that are present in a Local
+Authorization List that have a status other than "Accepted" (Invalid, Blocked, Expired) MUST be rejected. Identifiers
+that were valid but are apparently expired due to passage of time MUST also be rejected.
 
-Operation of the Unknown Offline Authorization capability, when
-supported, is reported (and controlled, where possible) by the
-[`AllowOfflineTxForUnknownId`](#911-allowofflinetxforunknownid)
-configuration key.
+Operation of the Unknown Offline Authorization capability, when supported, is reported (and controlled, where possible)
+by the [`AllowOfflineTxForUnknownId`](#911-allowofflinetxforunknownid) configuration key.
 
-When connection to the Central Server is restored, the Charge Point
-SHALL send a [Start Transaction](#48-start-transaction) request for any
-transaction that was authorized *offline*, as required by
-[transaction-related message handling](#37-transaction-related-messages).
-When the authorization status in the [StartTransaction.conf](#646-starttransactionconf)
-is not *Accepted*, and the transaction is still ongoing, the Charge
+When connection to the Central Server is restored, the Charge Point SHALL send a
+[Start Transaction](#48-start-transaction) request for any transaction that was authorized *offline*, as required by
+[transaction-related message handling](#37-transaction-related-messages). When the authorization status in the
+[StartTransaction.conf](#646-starttransactionconf) is not *Accepted*, and the transaction is still ongoing, the Charge
 Point SHOULD:
 
-- when [`StopTransactionOnInvalidId`](#9124-stoptransactiononinvalidid)
-  is set to *true*: stop the transaction normally as stated in
-  [Stop Transaction](#410-stop-transaction). The [Reason](#736-reason)
-  field in the [Stop Transaction](#410-stop-transaction)
-  request should be set to *DeAuthorized*. If the Charge Point has the
-  possibility to lock the Charging Cable, it SHOULD keep the Charging
-  Cable locked until the owner presents his identifier.
-- when [`StopTransactionOnInvalidId`](#9124-stoptransactiononinvalidid)
-  is set to *false*: only stop energy delivery to the vehicle.
+- When [`StopTransactionOnInvalidId`](#9124-stoptransactiononinvalidid) is set to *true*: stop the transaction normally
+  as stated in [Stop Transaction](#410-stop-transaction). The [Reason](#736-reason) field in the
+  [Stop Transaction](#410-stop-transaction) request should be set to *DeAuthorized*. If the Charge Point has the
+  possibility to lock the Charging Cable, it SHOULD keep the Charging Cable locked until the owner presents his
+  identifier.
+- When [`StopTransactionOnInvalidId`](#9124-stoptransactiononinvalidid) is set to *false*: only stop energy delivery to
+  the vehicle.
 
-> In the case of an invalid identifier, an operator MAY choose to charge
-> the EV with a minimum amount of energy so the EV is able to drive away.
-> This amount is controlled by the optional configuration key:
+> In the case of an invalid identifier, an operator MAY choose to charge the EV with a minimum amount of energy so the
+> EV is able to drive away. This amount is controlled by the optional configuration key:
 > [`MaxEnergyOnInvalidId`](#9114-maxenergyoninvalidid).
 
 ### 3.6. Transaction in relation to Energy Transfer Period
 
 This section is informative.
 
-The **Energy Transfer Period** is a period
-of time during wich energy is transferred between the EV and the EVSE.
-There MAY be multiple Energy Transfer Periods during a
-**Transaction**.
+The **Energy Transfer Period** is a period of time during wich energy is transferred between the EV and the EVSE. There
+MAY be multiple Energy Transfer Periods during a **Transaction**.
 
 Multiple Energy Transfer Periods can be separated by either:
 
-- an EVSE-initiated supense of transfer during which de EVSE does not
-  offer energy transfer
-- an EV-initiated suspense of transfer during which the EV remains
-  electrically connected to the EVSE
-- an EV-initiated suspense of transfer during which the EV is not
-  electrically connected to the EVSE.
+- An EVSE-initiated supense of transfer during which de EVSE does not offer energy transfer
+- An EV-initiated suspense of transfer during which the EV remains electrically connected to the EVSE
+- An EV-initiated suspense of transfer during which the EV is not electrically connected to the EVSE.
 
-A Central System MAY deduce the start and end of an Energy Transfer
-Period from: the MeterValues that are sent during the Transaction, the
-status notifications: Charging, SuspendedEV and/or SuspendedEVSE. etc.
-Central System implementations need to take into account factors such
-as: Some EVs don't go to state SuspendedEV: they might continue to
-trickle charge. Some Charge Point don't even have a electrical meter.
+A Central System MAY deduce the start and end of an Energy Transfer Period from: the MeterValues that are sent during
+the Transaction, the status notifications: Charging, SuspendedEV and/or SuspendedEVSE. etc. Central System
+implementations need to take into account factors such as: Some EVs don't go to state SuspendedEV: they might continue
+to trickle charge. Some Charge Point don't even have a electrical meter.
 
 ![figure05](img/figure01.svg)
 >*Figure 5. OCPP Charging Session and transaction definition*
