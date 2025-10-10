@@ -6,32 +6,8 @@
   - [2. Terminology and Conventions](#2-terminology-and-conventions)
     - [2.1. Conventions](#21-conventions)
     - [2.2. Definitions](#22-definitions)
-      - [2.2.1. Central System](#221-central-system)
-      - [2.2.2. CiString](#222-cistring)
-      - [2.2.3. Charge Point](#223-charge-point)
-      - [2.2.4. Charging Profile](#224-charging-profile)
-      - [2.2.5. Charging Schedule](#225-charging-schedule)
-      - [2.2.6. Charging Session](#226-charging-session)
-      - [2.2.7. Composite Charging Schedule](#227-composite-charging-schedule)
-      - [2.2.8. Connector](#228-connector)
-      - [2.2.9. Control Pilot signal](#229-control-pilot-signal)
-      - [2.2.10. Energy Offer Period](#2210-energy-offer-period)
-      - [2.2.11. Energy Offer SuspendPeriod](#2211-energy-offer-suspendperiod)
-      - [2.2.12. Energy Transfer Period](#2212-energy-transfer-period)
-      - [2.2.13. Local Controller](#2213-local-controller)
-      - [2.2.14. OCPP-J](#2214-ocpp-j)
-      - [2.2.15. OCPP-S](#2215-ocpp-s)
-      - [2.2.16. Phase Rotation](#2216-phase-rotation)
-      - [2.2.17. Transaction](#2217-transaction)
-      - [2.2.18. String](#2218-string)
     - [2.3. Abbreviations](#23-abbreviations)
     - [2.4. References](#24-references)
-      - [2.4.1. IEC61851-1](#241-iec61851-1)
-      - [2.4.2. OCPP1.5](#242-ocpp15)
-      - [2.4.3. OCPP\_1.6CT](#243-ocpp_16ct)
-      - [2.4.4. OCPP\_IMP\_J](#244-ocpp_imp_j)
-      - [2.4.5. OCPP\_IMP\_S](#245-ocpp_imp_s)
-      - [2.4.6. RFC2119](#246-rfc2119)
   - [3. Introduction](#3-introduction)
     - [3.1. Edition 2](#31-edition-2)
     - [3.2. Document structure](#32-document-structure)
@@ -217,367 +193,202 @@
 
 Copyright © 2010 – 2017 Open Charge Alliance. All rights reserved.
 
-This document is made available under the *Creative Commons
-Attribution-NoDerivatives 4.0 International Public License*
+This document is made available under the *Creative Commons Attribution-NoDerivatives 4.0 International Public License*
 (<https://creativecommons.org/licenses/by-nd/4.0/legalcode>).
 
 ## Version History
 
-- Version: 1.6 edition 2
-  - Date: 2017-09-28
-  - Author:
-    - Robert de Leeuw *IHomer*
-    - Brendan McMahon *ESB ecars*
-    - Klaas van Zuuren *ElaadNL*
-  - Description: OCPP 1.6 edition 2 Final release. Contains all of
-    the known erratas (including v3.0) and improved styling.
-- Version: 1.6
-  - Date: 2015-10-08
-  - Author:
-    - Reinier Lamers *The New Motion*
-    - Brendan McMahon *ESB ecars*
-    - Lambert Muhlenberg *Alfen*
-    - Patrick Rademakers *IHomer*
-    - Sergiu Tcaciuc *smartlab*
-    - Klaas van Zuuren *ElaadNL*
-  - Description: OCPP 1.6 edition 2 Final release. Contains all of
-    the known erratas (including v3.0) and improved styling.
-- Version: 1.5
-  - Date: 2012-06-01
-  - Author:
-    - Robert de Leeuw *IHomer*
-    - Brendan McMahon *ESB ecars*
-    - Klaas van Zuuren *ElaadNL*
-  - Description: OCPP 1.6 edition 2 Final release. Contains all of
-    the known erratas (including v3.0) and improved styling.
-- Version: 1.2
-  - Date: 2011-02-21
-  - Author:
-  - Description: OCPP 1.6 edition 2 Final release. Contains all of
-    the known erratas (including v3.0) and improved styling.
-- Version: 1.0
-  - Date: 2010-10-19
-  - Author:
-    - Robert de Leeuw *IHomer*
-    - Brendan McMahon *ESB ecars*
-    - Klaas van Zuuren *ElaadNL*
-  - Description: OCPP 1.6 edition 2 Final release. Contains all of
-    the known erratas (including v3.0) and improved styling.
+| Version       | Date       | Author                                                                                                                                                                       | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+|---------------|------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1.6 edition 2 | 2017-09-28 | Robert de Leeuw *IHomer*, Brendan McMahon *ESB ecars*, Klaas van Zuuren *ElaadNL*                                                                                            | OCPP 1.6 edition 2 Final release. Contains all of the known erratas (including v3.0) and improved styling.                                                                                                                                                                                                                                                                                                                                                                |
+| 1.6           | 2015-10-08 | Reinier Lamers *The New Motion*, Brendan McMahon *ESB ecars*, Lambert Muhlenberg *Alfen*, Patrick Rademakers *IHomer*, Sergiu Tcaciuc *smartlab*, Klaas van Zuuren *ElaadNL* | OCPP 1.6 Final Release. For changes relative to 1.5, see appendix [New in OCPP 1.6](#appendix-a-new-in-ocpp-16)                                                                                                                                                                                                                                                                                                                                                           |
+| 1.5           | 2012-06-01 | Franc Buve                                                                                                                                                                   | Specification ready for release. Includes: CR-01 Authentication/authorization lists, CR-02 Interval meter readings, CR-03 Charge point reservation, CR-04 Generic data transfer, CR-05 More detailed status notifications, CR-06 Query configuration parameters, CR-07 Timestamp in BootNotification mandatory, CR-08 Response to StartTransaction.req with status other than Accepted is not clearly defined, CR-09 Increase size of firmwareVersion in BootNotification |
+| 1.2           | 2011-02-21 | Franc Buve                                                                                                                                                                   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| 1.0           | 2010-10-19 | Franc Buve                                                                                                                                                                   | Final version approved by e-laad.nl. Identical to version 0.12.                                                                                                                                                                                                                                                                                                                                                                                                           |
 
 ## 1. Scope
 
-This document defines the protocol used between a **Charge Point** and
-**Central System**. If the protocol requires a certain action or
-response from one side or the other, then this will be stated in this
-document.
+This document defines the protocol used between a **Charge Point** and **Central System**. If the protocol requires a
+certain action or response from one side or the other, then this will be stated in this document.
 
-The specification does not define the communication technology. Any
-technology will do, as long as it supports TCP/IP connectivity.
+The specification does not define the communication technology. Any technology will do, as long as it supports TCP/IP
+connectivity.
 
 ## 2. Terminology and Conventions
 
 ### 2.1. Conventions
 
-The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
-"SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this
-document are to be interpreted as described in **RFC2119**, subject to
-the following additional clarification clause:
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and
+"OPTIONAL" in this document are to be interpreted as described in **RFC2119**, subject to the following additional
+clarification clause:
 
-The phrase "valid reasons in particular circumstances" relating to the
-usage of the terms "SHOULD", "SHOULD NOT", "RECOMMENDED", and "NOT
-RECOMMENDED" is to be taken to mean technically valid reasons, such as
-the absence of necessary hardware to support a function from a charge
-point design: for the purposes of this specification it specifically
-excludes decisions made on commercial, or other non-technical grounds,
-such as cost of implementation, or likelihood of use.
+The phrase "valid reasons in particular circumstances" relating to the usage of the terms "SHOULD", "SHOULD NOT",
+"RECOMMENDED", and "NOT RECOMMENDED" is to be taken to mean technically valid reasons, such as the absence of necessary
+hardware to support a function from a charge point design: for the purposes of this specification it specifically
+excludes decisions made on commercial, or other non-technical grounds, such as cost of implementation, or likelihood of
+use.
 
-All sections and appendixes, except "Scope" and "Terminology and
-Conventions", are normative, unless they are explicitly indicated to be
-informative.
+All sections and appendixes, except "Scope" and "Terminology and Conventions", are normative, unless they are explicitly
+indicated to be informative.
 
 ### 2.2. Definitions
 
-This section contains the terminology that is used throughout this
-document.
+This section contains the terminology that is used throughout this document.
 
-#### 2.2.1. Central System
-
-Charge Point Management System: the central system that manages Charge
-Points and has the information for authorizing users for using its
-Charge Points.
-
-#### 2.2.2. CiString
-
-Case Insensitive String. Only printable ASCII allowed.
-
-#### 2.2.3. Charge Point
-
-The Charge Point is the physical system where an electric vehicle can be
-charged. A Charge Point has one or more connectors.
-
-#### 2.2.4. Charging Profile
-
-Generic Charging Profile, used for different types of Profiles. Contains
-information about the Profile and holds the
-[Charging Schedule](#713-chargingschedule). In future versions of OCPP
-it might hold more than 1 [Charging Schedule](#713-chargingschedule).
-
-#### 2.2.5. Charging Schedule
-
-Part of a Charging Profile. Defines a block of charging Power or Current
-limits. Can contain a start time and length.
-
-#### 2.2.6. Charging Session
-
-A Charging Session is started when first interaction with user or EV
-occurs. This can be a card swipe, remote start of transaction,
-connection of cable and/or EV, parking bay occupancy detector, etc.
-
-#### 2.2.7. Composite Charging Schedule
-
-The charging schedule as calculated by the Charge Point. It is the
-result of the calculation of all active schedules and possible local
-limits present in the Charge Point. Local Limits might be taken into
-account.
-
-#### 2.2.8. Connector
-
-The term "Connector", as used in this specification, refers to an
-independently operated and managed electrical outlet on a Charge Point.
-This usually corresponds to a single physical connector, but in some
-cases a single outlet may have multiple physical socket types and/or
-tethered cable/connector arrangements to facilitate different vehicle
-types (e.g. four-wheeled EVs and electric scooters).
-
-#### 2.2.9. Control Pilot signal
-
-Signal used by a Charge Point to inform EV of maximum Charging power or
-current limit, as defined by [IEC61851-1](#241-iec61851-1).
-
-#### 2.2.10. Energy Offer Period
-
-Energy Offer Period starts when the EVSE is ready and willing to supply
-energy.
-
-#### 2.2.11. Energy Offer SuspendPeriod
-
-During a transaction, there may be periods the EnergyOffer to EV is
-suspended by the EVSE, for instance due to Smart Charging or local
-balancing.
-
-#### 2.2.12. Energy Transfer Period
-
-Time during which an EV chooses to take offered energy, or return it.
-Multiple Energy Transfer Periods are possible during a Transaction.
-
-#### 2.2.13. Local Controller
-
-Optional device in a smart charging infrastructure. Located on the
-premises with a number of Charge Points connected to it. Sits between
-the Charge Points and Central System. Understands and speaks OCPP
-messages. Controls the Power or Current in other Charge Point by using
-OCPP smart charging messages. Can be a Charge Point itself.
-
-#### 2.2.14. OCPP-J
-
-OCPP via JSON over WebSocket
-
-#### 2.2.15. OCPP-S
-
-OCPP via SOAP
-
-#### 2.2.16. Phase Rotation
-
-Defines the wiring order of the phases between the electrical meter (or
-if absent, the grid connection), and the Charge Point connector.
-
-#### 2.2.17. Transaction
-
-The part of the charging process that starts when all relevant
-preconditions (e.g. authorization, plug inserted) are met, and ends at
-the moment when the Charge Point irrevocably leaves this state.
-
-#### 2.2.18. String
-
-Case Sensitive String. Only printable ASCII allowed. All strings in
-messages and enumerations are case sensitive, unless explicitly stated
-otherwise.
+| Definition                  | Explination                                                                                                                                                                                                                                                                                                                                                                                                    |
+|-----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Central System              | Charge Point Management System: the central system that manages Charge Points and has the information for authorizing users for using its Charge Points.                                                                                                                                                                                                                                                       |
+| Charge Point                | The Charge Point is the physical system where an electric vehicle can be charged. A Charge Point has one or more connectors.                                                                                                                                                                                                                                                                                   |
+| Charging Profile            | Generic Charging Profile, used for different types of Profiles. Contains information about the Profile and holds the [Charging Schedule](#713-chargingschedule). In future versions of OCPP it might hold more than 1 [Charging Schedule](#713-chargingschedule).                                                                                                                                              |
+| Charging Schedule           | Part of a Charging Profile. Defines a block of charging Power or Current limits. Can contain a start time and length.                                                                                                                                                                                                                                                                                          |
+| Charging Session            | A Charging Session is started when first interaction with user or EV occurs. This can be a card swipe, remote start of transaction, connection of cable and/or EV, parking bay occupancy detector, etc.                                                                                                                                                                                                        |
+| CiString                    | Case Insensitive String. Only printable ASCII allowed.                                                                                                                                                                                                                                                                                                                                                         |
+| Composite Charging Schedule | The charging schedule as calculated by the Charge Point. It is the result of the calculation of all active schedules and possible local limits present in the Charge Point. Local Limits might be taken into account.                                                                                                                                                                                          |
+| Connector                   | The term "Connector", as used in this specification, refers to an independently operated and managed electrical outlet on a Charge Point. This usually corresponds to a single physical connector, but in some cases a single outlet may have multiple physical socket types and/or tethered cable/connector arrangements to facilitate different vehicle types (e.g. four-wheeled EVs and electric scooters). |
+| Control Pilot signal        | Signal used by a Charge Point to inform EV of maximum Charging power or current limit, as defined by **IEC61851-1**.                                                                                                                                                                                                                                                                                           |
+| Energy Offer Period         | Energy Offer Period starts when the EVSE is ready and willing to supply energy.                                                                                                                                                                                                                                                                                                                                |
+| Energy Offer SuspendPeriod  | During a transaction, there may be periods the EnergyOffer to EV is suspended by the EVSE, for instance due to Smart Charging or local balancing.                                                                                                                                                                                                                                                              |
+| Energy Transfer Period      | Time during which an EV chooses to take offered energy, or return it. Multiple Energy Transfer Periods are possible during a Transaction.                                                                                                                                                                                                                                                                      |
+| Local Controller            | Optional device in a smart charging infrastructure. Located on the premises with a number of Charge Points connected to it. Sits between the Charge Points and Central System. Understands and speaks OCPP messages. Controls the Power or Current in other Charge Point by using OCPP smart charging messages. Can be a Charge Point itself.                                                                  |
+| OCPP-J                      | OCPP via JSON over WebSocket                                                                                                                                                                                                                                                                                                                                                                                   |
+| OCPP-S                      | OCPP via SOAP                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Phase Rotation              | Defines the wiring order of the phases between the electrical meter (or if absent, the grid connection), and the Charge Point connector.                                                                                                                                                                                                                                                                       |
+| String                      | Case Sensitive String. Only printable ASCII allowed. All strings in messages and enumerations are case sensitive, unless explicitly stated otherwise.                                                                                                                                                                                                                                                          |
+| Transaction                 | The part of the charging process that starts when all relevant preconditions (e.g. authorization, plug inserted) are met, and ends at the moment when the Charge Point irrevocably leaves this state.                                                                                                                                                                                                          |
 
 ### 2.3. Abbreviations
 
-- **CPO:** Charge Point Operator
-- **CSL:** Comma Separated List
-- **DNS:** Domain Name System
-- **DST:** Daylight Saving Time
-- **EV:** Electrical Vehicle, this can be BEV (battery EV) or PHEV
-  (plug-in hybrid EV)
-- **EVSE:** Electric Vehicle Supply Equipment [IEC61851-1](#241-iec61851-1)
-- **FTP(S):** File Transport Protocol (Secure)
-- **HTTP(S):** HyperText Transport Protocol (Secure)
-- **ICCID:** Integrated Circuit Card Identifier
-- **IMSI:** International Mobile Subscription Identity
-- **JSON:** JavaScript Object Notation
-- **NAT:** Native Address Translation
-- **PDU:** Protocol Data Unit
-- **SC:** Smart Charging
-- **SOAP:** Simple Object Access Protocol
-- **URL:** Uniform Resource Locator
-- **RST:** 3 phase power connection, Standard Reference Phasing
-- **RTS:** 3 phase power connection, Reversed Reference Phasing
-- **SRT:** 3 phase power connection, Reversed 240 degree rotation
-- **STR:** 3 phase power connection, Standard 120 degree rotation
-- **TRS:** 3 phase power connection, Standard 240 degree rotation
-- **TSR:** 3 phase power connection, Reversed 120 degree rotation
-- **UTC:** Coordinated Universal Time
+| Definition | Description                                                                  |
+|------------|------------------------------------------------------------------------------|
+| CPO        | Charge Point Operator                                                        |
+| CSL        | Comma Separated List                                                         |
+| DNS        | Domain Name System                                                           |
+| DST        | Daylight Saving Time                                                         |
+| EV         | Electrical Vehicle, this can be BEV (battery EV) or PHEV (plug-in hybrid EV) |
+| EVSE       | Electric Vehicle Supply Equipment **IEC61851-1**                             |
+| FTP(S)     | File Transport Protocol (Secure)                                             |
+| HTTP(S)    | HyperText Transport Protocol (Secure)                                        |
+| ICCID      | Integrated Circuit Card Identifier                                           |
+| IMSI       | International Mobile Subscription Identity                                   |
+| JSON       | JavaScript Object Notation                                                   |
+| NAT        | Native Address Translation                                                   |
+| PDU        | Protocol Data Unit                                                           |
+| SC         | Smart Charging                                                               |
+| SOAP       | Simple Object Access Protocol                                                |
+| URL        | Uniform Resource Locator                                                     |
+| RST        | 3 phase power connection, Standard Reference Phasing                         |
+| RTS        | 3 phase power connection, Reversed Reference Phasing                         |
+| SRT        | 3 phase power connection, Reversed 240 degree rotation                       |
+| STR        | 3 phase power connection, Standard 120 degree rotation                       |
+| TRS        | 3 phase power connection, Standard 240 degree rotation                       |
+| TSR        | 3 phase power connection, Reversed 120 degree rotation                       |
+| UTC        | Coordinated Universal Time                                                   |
 
 ### 2.4. References
 
-#### 2.4.1. IEC61851-1
-
-[IEC 61851-1 2010: Electric vehicle conductive charging system - Part 1: General requirements](https://webstore.iec.ch/publication/6029)
-
-#### 2.4.2. OCPP1.5
-
-[OCPP 1.5: Open Charge Proint Protocol 1.5](http://www.openchargealliance.org/downloads/)
-
-#### 2.4.3. OCPP_1.6CT
-
-[OCPP 1.6 Compliance testing](http://www.openchargealliance.org/downloads/)
-
-#### 2.4.4. OCPP_IMP_J
-
-[OCPP JSON Specification](http://www.openchargealliance.org/downloads/)
-
-#### 2.4.5. OCPP_IMP_S
-
-[OCPP SOAP Specification](http://www.openchargealliance.org/downloads/)
-
-#### 2.4.6. RFC2119
-
-[Key words for use in RFCs to Indicate Requirement Levels](http://www.ietf.org/rfc/rfc2119.txt).
-S. Bradner. March 1997.
+| Definition | Description                                                                                                              |
+|------------|--------------------------------------------------------------------------------------------------------------------------|
+| OCPP1.5    | "OCPP 1.5: Open Charge Proint Protocol 1.5 <http://www.openchargealliance.org/downloads/>                                |
+| OCPP_1.6CT | "OCPP 1.6 Compliance testing" <http://www.openchargealliance.org/downloads/>                                             |
+| OCPP_IMP_J | "OCPP JSON Specification" <http://www.openchargealliance.org/downloads/>                                                 |
+| OCPP_IMP_S | "OCPP SOAP Specification" <http://www.openchargealliance.org/downloads/>                                                 |
+| RFC2119    | "Key words for use in RFCs to Indicate Requirement Levels" S. Bradner. March 1997. <http://www.ietf.org/rfc/rfc2119.txt> |
 
 ## 3. Introduction
 
 This is the specification for OCPP version 1.6.
 
-OCPP is a standard open protocol for communication between Charge Points
-and a Central System and is designed to accommodate any type of charging
-technique.
+OCPP is a standard open protocol for communication between Charge Points and a Central System and is designed to
+accommodate any type of charging technique.
 
-OCPP 1.6 introduces new features to accommodate the market: Smart
-Charging, OCPP using JSON over Websockets, better diagnostics
-possibilities ([Reason](#736-reason)), more Charge Point
-[Statuses](#77-chargepointstatus) and [TriggerMessage](#517-trigger-message).
-OCPP 1.6 is based on OCPP 1.5, with some new features and a lot of
-textual improvements, clarifications and fixes for all known ambiguities.
-Due to improvements and new features, OCPP 1.6 is not backward compatible
-with OCPP 1.5.
+OCPP 1.6 introduces new features to accommodate the market: Smart Charging, OCPP using JSON over Websockets, better
+diagnostics possibilities ([Reason](#736-reason)), more Charge Point [Statuses](#77-chargepointstatus) and
+[TriggerMessage](#517-trigger-message). OCPP 1.6 is based on OCPP 1.5, with some new features and a lot of textual
+improvements, clarifications and fixes for all known ambiguities. Due to improvements and new features, OCPP 1.6 is not
+backward compatible with OCPP 1.5.
 
 For a full list of changes, see: [New in OCPP 1.6](#appendix-a-new-in-ocpp-16).
 
-Some basic concepts are explained in the sections below in this
-introductory chapter. The chapters: [Operations Initiated by Charge Point](#4-operations-initiated-by-charge-point)
-and [Operations Initiated by Central System](#5-operations-initiated-by-central-system)
-describe the operations supported by the protocol. The exact messages
-and their parameters are detailed in the chapter: [Messages](#6-messages)
-and data types are described in chapter: [Types](#7-types). Defined
-configuration keys are described in the chapter:
-[Standard Configuration Key Names & Values](#9-standard-configuration-key-names--values).
+Some basic concepts are explained in the sections below in this introductory chapter. The chapters:
+[Operations Initiated by Charge Point](#4-operations-initiated-by-charge-point) and [Operations Initiated by Central System](#5-operations-initiated-by-central-system)
+describe the operations supported by the protocol. The exact messages and their parameters are detailed in the chapter:
+[Messages](#6-messages) and data types are described in chapter: [Types](#7-types). Defined configuration keys are
+described in the chapter: [Standard Configuration Key Names & Values](#9-standard-configuration-key-names--values).
 
 ### 3.1. Edition 2
 
-This document is OCPP 1.6 edition 2. This document still describes the
-same protocol: OCPP 1.6, only the documentation is improved. On message
-level there are no changes compared to the original release of OCPP 1.6
-of October 2015. All known errata (previously published in a separate
-document) have been merged into this document, making it easier for the
-implementers to work with the specification. When there is doubt about
-the way OCPP 1.6 should be implemented, this document over rules the
-original document.
+This document is OCPP 1.6 edition 2. This document still describes the same protocol: OCPP 1.6, only the documentation
+is improved. On message level there are no changes compared to the original release of OCPP 1.6 of October 2015. All
+known errata (previously published in a separate document) have been merged into this document, making it easier for the
+implementers to work with the specification. When there is doubt about the way OCPP 1.6 should be implemented, this
+document over rules the original document.
 
 ### 3.2. Document structure
 
-With the introduction of OCPP 1.6, there are two different flavours of
-OCPP; next to the SOAP based implementations, there is the possibility
-to use the much more compact JSON alternative. To avoid confusion in
-communication on the type of implementation we recommend using the
-distinct suffixes -J and -S to indicate JSON or SOAP. In generic terms
-this would be OCPP-J for JSON and OCPP-S for SOAP.
+With the introduction of OCPP 1.6, there are two different flavours of OCPP; next to the SOAP based implementations,
+there is the possibility to use the much more compact JSON alternative. To avoid confusion in communication on the type
+of implementation we recommend using the distinct suffixes -J and -S to indicate JSON or SOAP. In generic terms this
+would be OCPP-J for JSON and OCPP-S for SOAP.
 
-To support the different flavours, the OCPP standard is divided in
-multiple documents. The base document (the one you are reading now)
-contains the technical protocol specification. The technical protocol
-specification must be used with one of the transport protocol
-specifications. the OCPP [SOAP Specification](#245-ocpp_imp_s) contains
-the implementation specification needed to make a OCPP-S implementation.
-For OCPP-J, the OCPP [JSON Specification](#244-ocpp_imp_j) must be used.
+To support the different flavours, the OCPP standard is divided in multiple documents. The base document (the one you
+are reading now) contains the technical protocol specification. The technical protocol specification must be used with
+one of the transport protocol specifications. the OCPP [SOAP Specification](#245-ocpp_imp_s) contains the implementation
+specification needed to make a OCPP-S implementation. For OCPP-J, the OCPP [JSON Specification](#244-ocpp_imp_j) must be
+used.
 
-For improved interoperabillity between the Central Systems and Charge
-Points, it is adviced to meet the requirements stated in the
-[OCPP 1.6 Compliance testing](#243-ocpp_16ct) documentation.
+For improved interoperabillity between the Central Systems and Charge Points, it is adviced to meet the requirements
+stated in the [OCPP 1.6 Compliance testing](#243-ocpp_16ct) documentation.
 
 ### 3.3. Feature Profiles
 
 This section is normative.
 
-In OCPP 1.6 features and associated messages are grouped in *profiles*.
-Depending on the required functionality, implementers can choose to
-implement one or more of the following profiles.
+In OCPP 1.6 features and associated messages are grouped in *profiles*. Depending on the required functionality,
+implementers can choose to implement one or more of the following profiles.
 
-- **Core:** Basic Charge Point functionality comparable with OCPP 1.5
-  [OCPP1.5](#242-ocpp15) without support for firmware updates, local
-  authorization list management and reservations
-- **Firmware Management** Support for firmware update management and
-  diagnostic log file download.
-- **Local Auth List Management:** Features to manage the local
-  authorization list in Charge Points.
+- **Core:** Basic Charge Point functionality comparable with OCPP 1.5 [OCPP1.5](#242-ocpp15) without support for
+  firmware updates, local authorization list management and reservations
+- **Firmware Management** Support for firmware update management and diagnostic log file download.
+- **Local Auth List Management:** Features to manage the local authorization list in Charge Points.
 - **Reservation:** Support for reservation of a Charge Point.
-- **Smart Charging:** Support for basic Smart Charging, for instance
-  using control pilot.
-- **Remote Trigger** Support for remote triggering of Charge Point
-  initiated messages
+- **Smart Charging:** Support for basic Smart Charging, for instance using control pilot.
+- **Remote Trigger** Support for remote triggering of Charge Point initiated messages
 
-These profiles can be used by a customer to determine if a OCPP 1.6
-product has the required functionality for their business case.
-Compliance testing will test per profile if a product is compliant with
-the OCPP 1.6 specification.
+These profiles can be used by a customer to determine if a OCPP 1.6 product has the required functionality for their
+business case. Compliance testing will test per profile if a product is compliant with the OCPP 1.6 specification.
 
-Implementation of the Core profile is required. Other profiles are
-optional.
+Implementation of the Core profile is required. Other profiles are optional.
 
-When the profiles **Core**, **Firmware Management**,
-**Local Auth List Management** and **Reservation** are implemented, all
-functions originating from OCPP 1.5 [OCPP1.5](#242-ocpp15) are covered.
+When the profiles **Core**, **Firmware Management**, **Local Auth List Management** and **Reservation** are implemented,
+all functions originating from OCPP 1.5 [OCPP1.5](#242-ocpp15) are covered.
 
-The grouping of all messages in their profiles can be found in the list
-below.
+The grouping of all messages in their profiles can be found in the list below.
 
-- Core:
-  - [Authorize](#61-authorizereq)
-  - [BootNotification](#63-bootnotificationreq)
-  - [ChangeAvailability](#67-changeavailabilityreq)
-  - [ChangeConfiguration](#69-changeconfigurationreq)
-  - [ClearCache](#611-clearcachereq)
-  - [DataTransfer](#615-datatransferreq)
-  - [GetConfiguration](#623-getconfigurationreq)
-  - [Heartbeat](#629-heartbeatreq)
-  - [MeterValues](#631-metervaluesreq)
-  - [RemoteStartTransaction](#633-remotestarttransactionreq)
-  - [RemoteStopTransaction](#635-remotestoptransactionreq)
-  - [Reset](#639-resetreq)
-  - [StartTransaction](#645-starttransactionreq)
-  - [StatusNotification](#647-statusnotificationreq)
-  - [StopTransaction](#649-stoptransactionreq)
-  - [UnlockConnector](#653-unlockconnectorreq)
-- Firmware Management
-  - [GetDiagnostics](#625-getdiagnosticsreq)
-  - [DiagnosticsStatusNotification](#617-diagnosticsstatusnotificationreq)
-  - [FirmwareStatusNotification](#627-getlocallistversionreq)
-  - [UpdateFirmware](#655-updatefirmwarereq)
-- Local Auth List Management
-  - [GetLocalListVersion](#641-sendlocallistreq)
-  - [SendLocalList](#641-sendlocallistreq)
+| Definition                                                             | Core | Firmware Management | Local Auth List Management |
+|------------------------------------------------------------------------|:----:|:-------------------:|:--------------------------:|
+| [Authorize](#61-authorizereq)                                          |  x   |                     |                            |
+| [BootNotification](#63-bootnotificationreq)                            |  x   |                     |                            |
+| [ChangeAvailability](#67-changeavailabilityreq)                        |  x   |                     |                            |
+| [ChangeConfiguration](#69-changeconfigurationreq)                      |  x   |                     |                            |
+| [ClearCache](#611-clearcachereq)                                       |  x   |                     |                            |
+| [DataTransfer](#615-datatransferreq)                                   |  x   |                     |                            |
+| [GetConfiguration](#623-getconfigurationreq)                           |  x   |                     |                            |
+| [Heartbeat](#629-heartbeatreq)                                         |  x   |                     |                            |
+| [MeterValues](#631-metervaluesreq)                                     |  x   |                     |                            |
+| [RemoteStartTransaction](#633-remotestarttransactionreq)               |  x   |                     |                            |
+| [RemoteStopTransaction](#635-remotestoptransactionreq)                 |  x   |                     |                            |
+| [Reset](#639-resetreq)                                                 |  x   |                     |                            |
+| [StartTransaction](#645-starttransactionreq)                           |  x   |                     |                            |
+| [StatusNotification](#647-statusnotificationreq)                       |  x   |                     |                            |
+| [StopTransaction](#649-stoptransactionreq)                             |  x   |                     |                            |
+| [UnlockConnector](#653-unlockconnectorreq)                             |  x   |                     |                            |
+| [GetDiagnostics](#625-getdiagnosticsreq)                               |      |          X          |                            |
+| [DiagnosticsStatusNotification](#617-diagnosticsstatusnotificationreq) |      |          X          |                            |
+| [FirmwareStatusNotification](#627-getlocallistversionreq)              |      |          X          |                            |
+| [UpdateFirmware](#655-updatefirmwarereq)                               |      |          X          |                            |
+| [GetLocalListVersion](#641-sendlocallistreq)                           |      |                     |             x              |
+| [SendLocalList](#641-sendlocallistreq)                                 |      |                     |             x              |
+
 - Remote Trigger
   - [CancelReservation](#65-cancelreservationreq)
   - [ReserveNow](#637-reservenowreq)
