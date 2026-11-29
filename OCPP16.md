@@ -244,6 +244,12 @@ Copyright © 2010 – 2017 Open Charge Alliance. All rights reserved.
 This document is made available under the *Creative Commons Attribution-NoDerivatives 4.0 International Public License*
 (<https://creativecommons.org/licenses/by-nd/4.0/legalcode>).
 
+> **About the errata notes.** This document is a Markdown copy of OCPP 1.6 Edition 2. The Edition 2 text is not
+> changed. Edition 2 already contains the errata up to errata sheet v3.0. The corrections that the *OCPP 1.6 Errata
+> sheet v4.0* (2019-10-23, `spec.d/ocpp-1.6-errata-sheet.pdf`) adds are shown as notes next to the text they correct.
+> Each note starts with "Errata v4.0, item" and the item number in the errata sheet. Where a note applies, the errata
+> text replaces or adds to the Edition 2 text.
+
 ## Version History
 
 | Version       | Date       | Author                                                                                                                                                                       | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
@@ -446,6 +452,16 @@ The grouping of all messages in their profiles can be found in the table below.
 | [SetChargingProfile](#643-setchargingprofilereq)                       |      |                     |                            |                |      X      |                |
 | [TriggerMessage](#651-triggermessagereq)                               |      |                     |                            |                |             |       X        |
 
+> **Errata v4.0, item 3.2: Feature Profiles should be normative**
+>
+> The table with messages per feature profiles the columns have been mixed in edition 2.
+>
+> | Old text | New text |
+> |---|---|
+> | REMOTE TRIGGER | RESERVATION |
+> | RESERVATION | SMART CHARGING |
+> | SMART CHARGING | REMOTE TRIGGER |
+
 The support for the specific feature profiles is reported by the
 [SupportedFeatureProfiles](#9129-supportedfeatureprofiles)
 configuration key.
@@ -577,6 +593,14 @@ If implemented, the Authorization Cache SHOULD conform to the following semantic
 - When an identifier is presented that is stored in the cache as NOT-valid, and the Charge Point is *online*: an
   [Authorize.req](#61-authorizereq) SHOULD be sent to the central System to check the current state of the identifier.
 
+> **Errata v4.0, item 3.4: Missing requirement, cache persists reset**
+>
+> *Old text:* Cache values SHOULD be stored in non-volatile memory, and SHOULD be persisted across reboots and power
+> outages.
+>
+> *New text:* Cache values SHOULD be stored in non-volatile memory, and SHOULD be persisted across reboots , resets and
+> power outages.
+
 Operation of the Authorization Cache, when present, is reported (and controlled, where possible) by the
 [`AuthorizationCacheEnabled`](#912-authorizationcacheenabled) configuration key.
 
@@ -682,9 +706,26 @@ Point SHOULD:
 - When [`StopTransactionOnInvalidId`](#9124-stoptransactiononinvalidid) is set to *false*: only stop energy delivery to
   the vehicle.
 
+> **Errata v4.0, item 3.5: For unlock cable after invalid id in StartTransaction.conf, same identifier should be used.**
+>
+> *Old text:* it SHOULD keep the Charging Cable locked until the owner presents his identifier.
+>
+> *New text:* it SHOULD keep the Charging Cable locked until the same identifier (or an identifier with the same
+> ParentIdTag) is used to start the transaction (StartTransaction.req) is presented.
+
+<!-- -->
+
 > In the case of an invalid identifier, an operator MAY choose to charge the EV with a minimum amount of energy so the
 > EV is able to drive away. This amount is controlled by the optional configuration key:
 > [`MaxEnergyOnInvalidId`](#9114-maxenergyoninvalidid).
+
+<!-- -->
+
+> **Errata v4.0, item 3.17: Unclear how to handle: StartTransaction.conf with idTagInfo not Accepted.**
+>
+> The text from "When the authorization status in the StartTransaction.conf is not Accepted" up to and including the
+> note about MaxEnergyOnInvalidId moves from this section to [4.8. Start Transaction](#48-start-transaction). See the
+> errata note there.
 
 ### 3.6. Transaction in relation to Energy Transfer Period
 
@@ -994,6 +1035,19 @@ applicable to all Connectors.*
 *In the event a TxDefaultProfile for connector 0 is installed, and the
 Central System sends a new profile with ConnectorId >0, the
 TxDefaultProfile SHALL be replaced only for that specific connector.*
+
+> **Errata v4.0, item 3.8: Effect of updating or deleting TxDefaultProfile during a transaction not defined**
+>
+> It was not clear that a new TxDefaultProfile not only applies to running transactions with a TxDefaultProfile, but
+> also to running transactions without a ChargingProfile. Furthermore, removing a TxDefaultProfile will cause running
+> transactions to continue without a TxDefaultProfile.
+>
+> *Additional text:* When an new or updated TxDefaultProfile is received and a transaction is ongoing that is not using
+> a ChargingProfile or using the current TxDefaultProfile, the transaction SHALL continue, but switch to using the new
+> or updated TxDefaultProfile.
+>
+> When TxDefaultProfile is removed, then running transactions, that started with that profile, SHALL continue without a
+> TxDefaultProfile.
 
 ##### TxProfile
 
@@ -1445,6 +1499,14 @@ intended purpose. There are two obvious use cases (but the use of meter values i
 Both types of meter readings MAY be reported in standalone [MeterValues.req](#631-metervaluesreq) messages (during a
 transaction) and/or as part of the transactionData element of the [StopTransaction.req](#649-stoptransactionreq) PDU.
 
+> **Errata v4.0, item 3.9: Missing advice to send meter register value if available**
+>
+> The errata sheet names section 3.1.6; the page (29) and the content are those of 3.16 Metering Data.
+>
+> *Additional text:* If a Charge Point contains a Meter that has a register that can be read (instead of counting pulses
+> or some other way of measuring the amount of energy etc.) It is RECOMMENDED to send this register value in every
+> MeterValue send instead of starting at 0 for every transaction.
+
 #### 3.16.1. Charging Session Meter Values
 
 Frequent (e.g. 1-5 minute interval) meter readings taken and transmitted (usually in "real time") to the Central System,
@@ -1547,6 +1609,19 @@ When the configuration keys: [StopTxnAlignedData](#9125-stoptxnaligneddata) and
 [StopTxnSampledData](#9127-stoptxnsampleddata) are set to an empty string, the Charge Point SHALL not put meter values
 in a [StopTransaction.req](#649-stoptransactionreq) PDU.
 
+> **Errata v4.0, item 3.14: Missing description of Start and Stop MeterValues in StopTransaction.req**
+>
+> Additional Section should have been added to 3.16:
+>
+> **3.16.6 Start and Stop MeterValues in StopTransaction.req**
+>
+> When the Charge Point is configured to provide metering data in the StopTransaction.req, the Charge Point is
+> RECOMMENDED to always provide the start (Transaction.Begin) and stop (Transaction.End) values of every measurand
+> configured.
+>
+> If the Charge Point has to drop meter values because it is running out of memory, it is RECOMMENDED not to drop the
+> start and stop values.
+
 ## 4. Operations Initiated by Charge Point
 
 ### 4.1. Authorize
@@ -1636,6 +1711,16 @@ A Charge Point Operator MAY choose to configure a Charge Point to accept transac
 accepted by a Central System. Parties who want to implement this such behavior should realize that it is uncertain if
 those transactions can ever be delivered to the Central System.
 
+> **Errata v4.0, item 4.7: Typo in description**
+>
+> The errata sheet names section 4.21; this is 4.2.1.
+>
+> *Old text:* Parties who want to implement this such behaviour must realize that it is uncertain if those transactions
+> can ever be delivered to the Central System.
+>
+> *New text:* Parties who want to implement this behaviour must realize that it is uncertain if those transactions can
+> ever be delivered to the Central System.
+
 After a restart (for instance due to a remote reset command, power outage, firmware update, software error etc.) the
 Charge Point MUST again contact the Central System and SHALL send a BootNotification request. If the Charge Point fails
 to receive a BootNotification.conf from the Central System, and has no in-built non-volatile real-time clock hardware
@@ -1723,6 +1808,12 @@ FirmwareStatusNotification.conf.
 The FirmwareStatusNotification.req PDUs SHALL be sent to keep the Central System updated with the status of the update
 process, started by the Central System with a FirmwareUpdate.req PDU.
 
+> **Errata v4.0, item 4.8: Wrong message name for UpdateFirmware**
+>
+> *Old text:* started by the Central System with a FirmwareUpdate.req PDU
+>
+> *New text:* started by the Central System with a UpdateFirmware.req PDU
+
 ### 4.6. Heartbeat
 
 ```mermaid
@@ -1770,6 +1861,16 @@ A Charge Point MAY sample the electrical meter or other sensor/transducer hardwa
 its meter values. It is up to the Charge Point to decide when it will send meter values. This can be configured using
 the ChangeConfiguration.req message to data acquisition intervals and specify data to be acquired & reported.
 
+> **Errata v4.0, item 3.15: make it more explicit that MeterValues are required if they are configured**
+>
+> The keyword "MAY" in this text suggests that it is optional to send MeterValues. However, when the value of the
+> configuration variable MeterValueSampleInterval has been set to a value greater than zero, then it is mandatory to
+> send MeterValues.
+>
+> *Additional text (after first section):* When the value of the configuration variable MeterValueSampleInterval and/or
+> ClockAlignedDataInterval has been set to a value greater than zero, the Charge Point SHALL send MeterValues at the
+> given interval(s).
+
 The Charge Point SHALL send a MeterValues.req PDU for offloading meter values. The request PDU SHALL contain for each
 sample:
 
@@ -1780,6 +1881,16 @@ sample:
    progress or if the values are taken from the main meter, then transaction id may be omitted.
 3. One or more **meterValue** elements, of type MeterValue, each representing a set of one or more data values taken at
    a particular point in time.
+
+> **Errata v4.0, item 3.16: Not 100% clear which transaction ID to use in a MeterValue (multiple transactions during
+> interval)**
+>
+> *Additional text (bullet 2):* The transactionId is always the ID of the Transaction that is ongoing (on that
+> connector) at the moment the meter value sample is taken. When the TransactionId is set, only MeterValues related to
+> that transaction can be reported. If the values are taken from the main energy meter, it is advised NOT to add a
+> transactionId.
+>
+> When reporting Meter Values for connectorId 0 (the main energy meter) it is RECOMMENDED NOT to add a TransactionId.
 
 Each MeterValue element contains a timestamp and a set of one or more individual sampledvalue elements, all captured at
 the same point in time. Each sampledValue element contains a single value datum. The nature of each **sampledValue** is
@@ -1857,6 +1968,35 @@ The outcome of such sanity checks SHOULD NOT ever cause the Central System to no
 Failing to respond with a StartTransaction.conf will only cause the Charge Point to try the same message again as
 specified in Error responses to transaction-related messages.
 
+> **Errata v4.0, item 3.17: Unclear how to handle: StartTransaction.conf with idTagInfo not Accepted.**
+>
+> It is not (clearly) defined what a Charge Point should do when it receives a StartTransaction.conf with authorization
+> status other then Accepted, when it is online. The following text should be moved from section
+> [3.5.4](#354-unknown-offline-authorization) to this section:
+>
+> "When the authorization status in the StartTransaction.conf is not Accepted, and the transaction is still ongoing, the
+> Charge Point SHOULD:
+>
+> - when StopTransactionOnInvalidId is set to true: stop the transaction normally as stated in Stop Transaction. The
+>   Reason field in the Stop Transaction request should be set to DeAuthorized. If the Charge Point has the possibility
+>   to lock the Charging Cable, it SHOULD keep the Charging Cable locked until the owner presents his identifier.
+> - when StopTransactionOnInvalidId is set to false: only stop energy delivery to the vehicle.
+>
+> Note: In the case of an invalid identifier, an operator MAY choose to charge the EV with a minimum amount of energy so
+> the EV is able to drive away. This amount is controlled by the optional configuration key: MaxEnergyOnInvalidId."
+
+<!-- -->
+
+> **Errata v4.0, item 3.18: How to deliver Transaction related messages when no transactionId is known.**
+>
+> *Additional text (at the end of section 4.8):* If the Charge Point was unable to deliver the StartTransaction.req
+> despite repeated attempts, or if the Central System was unable to deliver the StartTransaction.conf response, then the
+> Charge Point will not receive a transactionId.
+>
+> In that case, the Charge Point SHALL send any Transaction related messages for this transaction to the Central System
+> with a transactionId = -1. The Central System SHALL respond as if these messages refer to a valid transactionId, so
+> that the Charge Point is not blocked by this.
+
 ### 4.9. Status Notification
 
 ```mermaid
@@ -1873,6 +2013,15 @@ sequenceDiagram
 A Charge Point sends a notification to the Central System to inform the Central System about a status change or an error
 within the Charge Point. The following table depicts changes from a previous status (left column) to a new status (upper
 row) upon which a Charge Point MAY send a StatusNotification.req PDU to the Central System.
+
+> **Errata v4.0, item 3.19: Not defined that StatusNotification should always be send.**
+>
+> *Old text:* a Charge Point MAY send a StatusNotification.req PDU to the Central System.
+>
+> *New text:* a Charge Point SHALL send a StatusNotification.req PDU to the Central System, taking into account some
+> minimum status duration.
+
+<!-- -->
 
 > The *Occupied* state as defined in previous OCPP versions is no longer relevant. The *Occupied* state is split into
 > five new statuses: *Preparing, Charging, SuspendedEV, SuspendedEVSE* and *Finishing*.
@@ -1894,6 +2043,16 @@ The following table describes which status transitions are possible:
 | **G** Reserved      | **G1** | **G2** |        |        |        |        |        | **G8** | **G9** |
 | **H** Unavailable   | **H1** | **H2** | **H3** | **H4** | **H5** |        |        |        | **H9** |
 | **I** Faulted       | **I1** | **I2** | **I3** | **I4** | **I5** | **I6** | **I7** | **I8** |        |
+
+> **Errata v4.0, item 4.9: Typo in table: Preparing**
+>
+> The title of column 2 contains a typo.
+>
+> *Old text:* Prepairing
+>
+> *New text:* Preparing
+
+<!-- -->
 
 > The table above is only applicable to ConnectorId > 0. For ConnectorId 0, only a limited set is applicable, namely:
 > Available, Unavailable and Faulted.
@@ -2014,6 +2173,12 @@ status according to the following rules:
 4. The StatusNotification.req messages MUST be sent in the order in which the events that they describe occurred.
 
 Upon receipt of a StatusNotification.req PDU, the Central System SHALL respond with a StatusNotification.conf PDU.
+
+> **Errata v4.0, item 3.22: Not defined that StatusNotification should always be send after BootNotification accepted.**
+>
+> *Additional text:* After the Central System accept a Charge Point by sending a BootNotification.conf with a status
+> Accepted, the Charge Point SHALL send a StatusNotification.req PDU for connectorId 0 and all connectors with the
+> current status.
 
 ### 4.10. Stop Transaction
 
@@ -2196,6 +2361,11 @@ ClearCache.req PDU for clearing the Charge Point’s Authorization Cache.
 Upon receipt of a ClearCache.req PDU, the Charge Point SHALL respond with a ClearCache.conf PDU. The response PDU SHALL
 indicate whether the Charge Point was able to clear its Authorization Cache.
 
+> **Errata v4.0, item 3.23: Clear Cache when Cache is not implemented not defined.**
+>
+> *Additional text:* When the Authorization Cache is not implemented and the Charge Point receives a ClearCache.req
+> message. The Charge Point SHALL response with ClearCache.conf with the status: Rejected.
+
 ### 5.5. Clear Charging Profile
 
 ```mermaid
@@ -2214,6 +2384,12 @@ it SHALL use the ClearChargingProfile.req PDU.
 
 The Charge Point SHALL respond with a ClearChargingProfile.conf PDU specifying whether it was able to process the
 request.
+
+> **Errata v4.0, item 3.25: Unclear how to match fields in a ClearChargingProfile request**
+>
+> *Note to add at the end of this section:* If no fields are specified in the ClearChargingProfile.req message, then
+> Charge Point SHALL clear all ChargingProfiles. If one or more fields are specified in the ClearChargingProfile.req
+> message, then Charge Point SHALL clear all ChargingProfiles that match (logical AND) all of the provided fields.
 
 ### 5.6. Data Transfer
 
@@ -2256,6 +2432,15 @@ Upon receipt of a GetCompositeSchedule.req, the Charge Point SHALL calculate the
 from the moment the request PDU is received: Time X, up to X + Duration, and send them in the GetCompositeSchedule.conf
 PDU to the Central System.
 
+> **Errata v4.0, item 3.29: Get Composite Schedule: First sentences is not clear**
+>
+> *Old text:* Upon receipt of a GetCompositeSchedule.req, the Charge Point SHALL calculate the Composite Charging
+> Schedule intervals, from the moment the request PDU is received: Time X, up to X + Duration, and send them in the
+> GetCompositeSchedule.conf PDU to the central system.
+>
+> *New text:* Upon receipt of a GetCompositeSchedule.req, the Charge Point SHALL calculate the scheduled time intervals
+> from the moment of message receipt up to the Duration (in seconds) and send them to the central system.
+
 If the ConnectorId in the request is set to '0', the Charge Point SHALL report the total expected power or current the
 Charge Point expects to consume from the grid during the requested time period.
 
@@ -2265,6 +2450,14 @@ Charge Point expects to consume from the grid during the requested time period.
 
 If the Charge Point is not able to report the requested schedule, for instance if the connectorId is unknown, it SHALL
 respond with a status Rejected.
+
+> **Errata v4.0, item 3.24: Missing requirement about chargingRateUnit in GetCompositeSchedule**
+>
+> The errata sheet names section 5.8; the item is about Get Composite Schedule, which is 5.7 in this document.
+>
+> *Note to add at the end of this section:* If an invalid value is used for chargingRateUnit in
+> GetCompositeSchedule.req, e.g. when using a value for chargingRateUnit that is not 'A' or 'W', then Charge Point SHALL
+> respond with RPC Framework CALLERROR: PropertyConstraintViolation (JSON) or SOAP Fault: Sender, ProtocolError (SOAP).
 
 ### 5.8. Get Configuration
 
@@ -2603,6 +2796,12 @@ re-evaluate its collection of charge profiles to determine which charging profil
 that the updated charging profile applies only to the current transaction, the chargingProfilePurpose of the
 ChargingProfile MUST be set to TxProfile. (See section: Charging Profile Purposes)
 
+> **Errata v4.0, item 3.8: Effect of updating or deleting TxDefaultProfile during a transaction not defined**
+>
+> *Additional text:* When the ongoing transaction is not using a ChargingProfile or using the TxDefaultProfile, and a
+> new or updated TxDefaultProfile is received, the transaction SHALL continue, but switch to using the new or updated
+> TxDefaultProfile.
+
 #### 5.16.4. Setting a charging profile outside of a transaction
 
 The Central System MAY send charging profiles to a Charge Point that are to be used as default charging profiles. The
@@ -2638,11 +2837,54 @@ determine which charging profile will become active.
 
 <!-- -->
 
+> **Errata v4.0, item 4.13: Typo in note about first chargingSchedulePeriod**
+>
+> *Old text:* The StartSchedule of the first chargingSchedulePeriod in a chargingSchedule SHALL always be 0.
+>
+> *New text:* The startPeriod of the first chargingSchedulePeriod in a chargingSchedule SHALL always be 0.
+
+<!-- -->
+
 > When recurrencyKind is used in combination with a chargingSchedule *duration* shorter than the recurrencyKind period,
 > the Charge Point SHALL fall back to default behaviour after the chargingSchedule *duration* ends. This fall back means
 > that the Charge Point SHALL use a ChargingProfile with a lower stackLevel if available. If no other ChargingProfile is
 > available, the Charge Point SHALL allow charging as if no ChargingProfile is installed. If the chargingSchedulePeriod
 > and/or duration is longer then the recurrence period duration, the remainder periods SHALL not be executed.
+
+<!-- -->
+
+> **Errata v4.0, item 3.34: Not defined how a Charge Point should process a Charging Profile with more phases then being
+> used.**
+>
+> *Additional Text:* When the Charge Point receives a Charging Profile with 'numberPhases' higher then the currently
+> used amount of phases or maximum amount of phases this Charge Point can use, The Charge Point SHALL use the 'limit' as
+> is given, for the amount of phases that are/can be used for charging. The Charge Point SHALL NOT calculate a new
+> 'limit' based on the amount of phases possible and given in the 'numberPhases' field.
+
+<!-- -->
+
+> **Errata v4.0, item 3.37: Unclear ChargingProfiles should persist reboots**
+>
+> *Additional text:* ChargingProfiles set via SetChargingProfile.req SHALL be persistent across reboots/power cycles.
+
+<!-- -->
+
+> **Errata v4.0, item 3.38: Missing requirement about ChargingSchedule's ChargingRateUnit**
+>
+> *Note to add at the end of this section:* If an invalid value is used for an enumeration in ChargingProfile or
+> ChargingSchedule, e.g. when using a value for chargingRateUnit that is not 'A' or 'W', then Charge Point SHALL respond
+> with RPC Framework CALLERROR: PropertyConstraintViolation (JSON) or SOAP Fault: Sender, ProtocolError (SOAP).
+
+<!-- -->
+
+> **Errata v4.0, item 3.39: SetChargingProfile may be rejected**
+>
+> *Notes to add at the end of this section:* If an invalid value for connectorId is used in SetChargingProfile.req, then
+> the Charge Point SHALL respond with RPC Framework CALLERROR: PropertyConstraintViolation (JSON) or SOAP Fault: Sender,
+> ProtocolError (SOAP).
+>
+> If the Charge Point does not support smart charging, then it SHALL respond with RPC Framework CALLERROR: NotSupported
+> (JSON) or SOAP Fault: Receiver, NotSupported (SOAP).
 
 ### 5.17. Trigger Message
 
@@ -2704,6 +2946,21 @@ current information. A MeterValues.req message triggered in this way for instanc
 measurements for all measurands configured in configuration key `MeterValuesSampledData`. StartTransaction and
 StopTransaction have been left out of this mechanism because they are not state related, but by their nature describe a
 transition.
+
+> **Errata v4.0, item 3.35: TriggerMessage(BootNotification) after being accepted may be rejected**
+>
+> *Additional text:* After the Charge Point has received a BootNotification.conf(Accepted), until the next
+> reset/reboot/reconnect, the Charge Point is RECOMMENDED to Reject a TriggerMessage request for BootNotification.
+
+<!-- -->
+
+> **Errata v4.0, item 3.40: TriggerMessage(BootNotification) not allowed after BootNotificationResponse(Accepted)**
+>
+> The errata sheet names section 5.18; the item is about Trigger Message, which is 5.17 in this document.
+>
+> *Note to add at the end of this section:* Once a CSMS has sent a BootNotification.conf message with status
+> registrationStatus = Accepted to the Charge Point, then CSMS SHALL not send a TriggerMessage to request for a new
+> BootNotification until the Charge Point sends a BootNotification.req message.
 
 ### 5.18. Unlock Connector
 
@@ -2927,6 +3184,20 @@ The Central System can use this message to clear (remove) either a specific char
 selection of charging profiles that match with the values of the optional connectorId, stackLevel and
 chargingProfilePurpose fields. See also Clear Charging Profile
 
+> **Errata v4.0, item 3.26: Unclear how to match fields in a ClearChargingProfile request**
+>
+> *Old text:* The Central System can use this message to clear (remove) either a specific charging profile (denoted by
+> id) or a selection of charging profiles that match with the values of the optional connectorId, stackLevel and
+> chargingProfilePurpose fields.
+>
+> *New text:* The Central System can use this message to clear (remove) either a specific charging profile (denoted by
+> id) or a selection of charging profiles that match (logical AND) with the values of the optional connectorId,
+> stackLevel and chargingProfilePurpose fields.
+>
+> If no fields are provided, then all charging profiles will be cleared.
+>
+> If id is specified, then all other fields are ignored.
+
 | FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
 |---|---|---|---|
 | **id** | integer | 0..1 | Optional. The ID of the charging profile to clear. |
@@ -3050,6 +3321,16 @@ also Get Diagnostics
 | **retryInterval** | integer | 0..1 | Optional. The interval in seconds after which a retry may be attempted. If this field is not present, it is left to Charge Point to decide how long to wait between attempts. |
 | **startTime** | dateTime | 0..1 | Optional. This contains the date and time of the oldest logging information to include in the diagnostics. |
 | **stopTime** | dateTime | 0..1 | Optional. This contains the date and time of the latest logging information to include in the diagnostics. |
+
+> **Errata v4.0, item 3.50: Description of retries incorrect**
+>
+> In the description of the field retries the word "try" should be "retry".
+>
+> *Old text:* Optional. This specifies how many times Charge Point must try to upload the diagnostics before giving up.
+> If this field is not present, it is left to Charge Point to decide how many times it wants to retry.
+>
+> *New text:* Optional. This specifies how many times Charge Point must retry to upload the diagnostics before giving
+> up. If this field is not present, it is left to Charge Point to decide how many times it wants to retry.
 
 ### 6.26. GetDiagnostics.conf
 
@@ -3201,6 +3482,18 @@ the localAuthorizationList MUST be unique, no duplicate values are allowed. See 
 | **localAuthorizationList** | [AuthorizationData](#71-authorizationdata) | 0..* | Optional. In case of a full update this contains the list of values that form the new local authorization list. In case of a differential update it contains the changes to be applied to the local authorization list in the Charge Point. Maximum number of AuthorizationData elements is available in the configuration key: `SendLocalListMaxLength` |
 | **updateType** | [UpdateType](#748-updatetype) | 1..1 | Required. This contains the type of update (full or differential) of this request. |
 
+> **Errata v4.0, item 3.52: SendLocalList list version should never be 0**
+>
+> In GetLocalListVersion.conf listVersion = 0 and -1 have a special meaning, so they should not be used in
+> SetLocalList.req.
+>
+> *Old text:* Required. In case of a full update this is the version number of the full list. In case of a differential
+> update it is the version number of the list after the update has been applied.
+>
+> *New text:* Required. In case of a full update this is the version number of the full list. In case of a differential
+> update it is the version number of the list after the update has been applied. SHALL NOT be -1 or 0 as these have a
+> special meaning in GetLocalListVersion.conf
+
 ### 6.42. SendLocalList.conf
 
 This contains the field definition of the SendLocalList.conf PDU sent by the Charge Point to the Central System in
@@ -3220,6 +3513,14 @@ The Central System uses this message to send charging profiles to a Charge Point
 |---|---|---|---|
 | **connectorId** | integer | 1..1 | Required. The connector to which the charging profile applies. If connectorId = 0, the message contains an overall limit for the Charge Point. |
 | **csChargingProfiles** | [ChargingProfile](#78-chargingprofile) | 1..1 | Required. The charging profile to be set at the Charge Point. |
+
+> **Errata v4.0, item 3.53: Description connectorId = 0 in SetChargingProfile.req causes confusion**
+>
+> *Old text:* If connectorId = 0, the message contains an overall limit for the Charge Point.
+>
+> *New text:* If connectorId = 0, and the message contains a ChargePointMaxProfile it contains an overall limit for the
+> Charge Point. If connectorId = 0, and the message contains a TxDefaultProfile it contains limits that are to be used
+> for any new transaction on any connector of that Charge Point.
 
 ### 6.44. SetChargingProfile.conf
 
@@ -3252,6 +3553,16 @@ response to a StartTransaction.req PDU. See also Start Transaction
 |---|---|---|---|
 | **idTagInfo** | [IdTagInfo](#727-idtaginfo) | 1..1 | Required. This contains information about authorization status, expiry and parent id. |
 | **transactionId** | integer | 1..1 | Required. This contains the transaction id supplied by the Central System. |
+
+> **Errata v4.0, item 3.54: Useful values for Transaction ID not clear**
+>
+> *Old description:* Required. This contains the transaction id supplied by the Central System.
+>
+> *New description:* Required. This contains the transaction id supplied by the Central System. It is RECOMMENDED to use
+> unique positive numbers for transactionIds. Negative numbers and zero (0) are possible, but don't have any special
+> meaning to the Charge Point (they don't mean the transaction is rejected or something like that.) Note that the Charge
+> Point might use transactionId = -1 in transaction related message when the Charge Point was not able to successfully
+> deliver the StartTransaction.req.
 
 ### 6.47. StatusNotification.req
 
@@ -3463,6 +3774,18 @@ States considered Operative are: *Available*, *Preparing*, *Charging*, *Suspende
 | **Unavailable** | When a Connector becomes unavailable as the result of a Change Availability command or an event upon which the Charge Point transitions to unavailable at its discretion. Upon receipt of a Change Availability command, the status MAY change immediately or the change MAY be scheduled. When scheduled, the Status Notification shall be send when the availability change becomes effective (Inoperative) |
 | **Faulted** | When a Charge Point or connector has reported an error and is not available for energy delivery . (Inoperative). |
 
+> **Errata v4.0, item 3.55: Definition of SuspendedEV is too confusing**
+>
+> The new text for SuspendedEV is too confusing. The way it is written now implies that, even if the EVSE is in charging
+> state (C2 with contactor closed) and the EV is not consuming any power that the state should be SuspendedEV.
+>
+> *SuspendedEV, old text:* When the EV is connected to the EVSE and the EVSE is offering energy but the EV is not taking
+> any energy. (Operative)
+>
+> *SuspendedEV, new text:* When the EV is connected to the EVSE and the EVSE is willing and ready to offer energy, but
+> EV is not asking or taking energy. For example: A Charge Point using mode 3: if the EV is in B2 this also means
+> SuspendedEV. (Operative)
+
 ### 7.8. ChargingProfile
 
 Class
@@ -3530,6 +3853,19 @@ classDiagram
 | **validTo** | dateTime | 0..1 | Optional. Point in time at which the profile stops to be valid. If absent, the profile is valid until it is replaced by another profile. |
 | **chargingSchedule** | [ChargingSchedule](#713-chargingschedule) | 1..1 | Required. Contains limits for the available power or current over time. |
 
+> **Errata v4.0, item 3.56: recurrencyKind only to be used with chargingProfileKind: Recurring**
+>
+> There is no description/explanation that the field "recurrencyKind" should only be used when "chargingProfileKind" is
+> "Recurring"
+>
+> *Old description:* Optional. Indicates the start point of a recurrence.
+>
+> *New description:* Optional. Indicates the start point of a recurrence. SHALL only be used when the field:
+> recurrencyKind is set to: Recurring.
+>
+> Editor's note: the new description is copied as printed in the errata sheet. From the title and the explanation of the
+> item, the field it means is chargingProfileKind, not recurrencyKind.
+
 ### 7.9. ChargingProfileKindType
 
 Enumeration
@@ -3592,6 +3928,28 @@ ChargingProfile.
 | **chargingSchedulePeriod** | [ChargingSchedulePeriod](#714-chargingscheduleperiod) | 1..* | Required. List of ChargingSchedulePeriod elements defining maximum power or current usage over time. The startSchedule of the first ChargingSchedulePeriod SHALL always be 0. |
 | **minChargingRate** | decimal | 0..1 | Optional. Minimum charging rate supported by the electric vehicle. The unit of measure is defined by the chargingRateUnit. This parameter is intended to be used by a local smart charging algorithm to optimize the power allocation for in the case a charging process is inefficient at lower charging rates. Accepts at most one digit fraction (e.g. 8.1) |
 
+> **Errata v4.0, item 3.57: GetCompositeScheduleResponse unclear how/when to use which start field**
+>
+> The description of the field startSchedule must be replaced by the following.
+>
+> *Old text:* Optional. Starting point of an absolute schedule. If absent the schedule will be relative to start of
+> charging.
+>
+> *New text:* Optional. Starting point of an absolute schedule. If absent the schedule will be relative to start of
+> charging.
+>
+> When ChargingSchedule is used as part of a GetCompositeSchedule.conf message, then this field must be omitted.
+
+<!-- -->
+
+> **Errata v4.0, item 4.17: Typo in ChargingSchedule chargingSchedulePeriod description**
+>
+> There is a typo in the description of chargingSchedulePeriod.
+>
+> *Old text:* The startSchedule of the first ChargingSchedulePeriod SHALL always be 0.
+>
+> *New text:* The startPeriod of the first ChargingSchedulePeriod SHALL always be 0.
+
 ### 7.14. ChargingSchedulePeriod
 
 Class
@@ -3610,6 +3968,15 @@ Type
 
 Generic used case insensitive string of 20 characters.
 
+> **Errata v4.0, item 3.58: Improved definition of string types: CiString20Type.**
+>
+> Description of: CiString20Type can now be read as: "A String that has to be exactly 20 characters long." This is a
+> maximum length, not a required length.
+>
+> *Old text:* Generic used case insensitive string of 20 characters.
+>
+> *New text:* A case insensitive string with a maximum length of 20 characters.
+
 | FIELD TYPE | DESCRIPTION |
 |---|---|
 | CiString[20] | String is case insensitive. |
@@ -3617,6 +3984,15 @@ Generic used case insensitive string of 20 characters.
 ### 7.16. CiString25Type
 
 *Type* Generic used case insensitive string of 25 characters.
+
+> **Errata v4.0, item 3.59: Improved definition of string types: CiString25Type.**
+>
+> Description of: CiString25Type can now be read as: "A String that has to be exactly 25 characters long." This is a
+> maximum length, not a required length.
+>
+> *Old text:* Generic used case insensitive string of 25 characters.
+>
+> *New text:* A case insensitive string with a maximum length of 25 characters.
 
 | FIELD TYPE | DESCRIPTION |
 |---|---|
@@ -3628,6 +4004,15 @@ Type
 
 Generic used case insensitive string of 50 characters.
 
+> **Errata v4.0, item 3.60: Improved definition of string types: CiString50Type.**
+>
+> Description of: CiString50Type can now be read as: "A String that has to be exactly 50 characters long." This is a
+> maximum length, not a required length.
+>
+> *Old text:* Generic used case insensitive string of 50 characters.
+>
+> *New text:* A case insensitive string with a maximum length of 50 characters.
+
 | FIELD TYPE | DESCRIPTION |
 |---|---|
 | CiString[50] | String is case insensitive. |
@@ -3638,6 +4023,15 @@ Type
 
 Generic used case insensitive string of 255 characters.
 
+> **Errata v4.0, item 3.61: Improved definition of string types: CiString255Type.**
+>
+> Description of: CiString255Type can now be read as: "A String that has to be exactly 255 characters long." This is a
+> maximum length, not a required length.
+>
+> *Old text:* Generic used case insensitive string of 255 characters.
+>
+> *New text:* A case insensitive string with a maximum length of 255 characters.
+
 | FIELD TYPE | DESCRIPTION |
 |---|---|
 | CiString[255] | String is case insensitive. |
@@ -3647,6 +4041,15 @@ Generic used case insensitive string of 255 characters.
 Type
 
 Generic used case insensitive string of 500 characters.
+
+> **Errata v4.0, item 3.62: Improved definition of string types: CiString500Type.**
+>
+> Description of: CiString500Type can now be read as: "A String that has to be exactly 500 characters long." This is a
+> maximum length, not a required length.
+>
+> *Old text:* Generic used case insensitive string of 500 characters.
+>
+> *New text:* A case insensitive string with a maximum length of 500 characters.
 
 | FIELD TYPE | DESCRIPTION |
 |---|---|
@@ -4187,6 +4590,14 @@ ChangeConfiguration.
 | **Unit** | seconds |
 | **Description** | Size (in seconds) of the clock-aligned data interval. This is the size (in seconds) of the set of evenly spaced aggregation intervals per day, starting at 00:00:00 (midnight). For example, a value of 900 (15 minutes) indicates that every day should be broken into 96 15-minute intervals. When clock aligned data is being transmitted, the interval in question is identified by the start time and (optional) duration interval value, represented according to the ISO8601 standard. All "per-period" data (e.g. energy readings) should be accumulated (for "flow" type measurands such as energy), or averaged (for other values) across the entire interval (or partial interval, at the beginning or end of a Transaction), and transmitted (if so enabled) at the end of each interval, bearing the interval start time timestamp. A value of "0" (numeric zero), by convention, is to be interpreted to mean that no clock-aligned data should be transmitted. |
 
+> **Errata v4.0, item 3.75: Incorrect text about duration in MeterValue**
+>
+> There is some text in the description of the configuration key: ClockAlignedDataInterval, talking about MeterValue
+> duration. There is no duration of a MeterValue. This is old text from OCPP 1.5, which was already incorrect in OCPP
+> 1.5. This text should have been removed.
+>
+> *Ignore incorrect text:* " and (optional) duration interval value, represented according to the ISO8601 standard"
+
 #### 9.1.6. ConnectionTimeOut
 
 | Required/optional | required |
@@ -4197,6 +4608,19 @@ ChangeConfiguration.
 
 | Description | Interval *from beginning of status: 'Preparing' until incipient Transaction is automatically canceled, due to failure of EV driver to (correctly) insert the charging cable connector(s) into the appropriate socket(s). The Charge Point SHALL go back to the original state, probably: 'Available'. |
 |---|---|
+
+> **Errata v4.0, item 3.76: Improved description configuration key: "ConnectionTimeOut"**
+>
+> *Old text:* Interval from beginning of status: 'Preparing' until incipient session is automatically canceled, due to
+> failure of EV driver to (correctly) insert the charging cable connector(s) into the appropriate socket(s). The Charge
+> Point SHALL go back to the original state, probably: 'Available'
+>
+> *New text:* Interval from beginning of status: 'Preparing' until incipient session is automatically canceled, due to
+> failure of EV driver to (correctly) insert the charging cable connector(s) into the appropriate socket(s). The Charge
+> Point SHALL go back to the original state, typically: 'Available'
+>
+> Editor's note: the Edition 2 text above says "incipient Transaction" where the errata old text says "incipient
+> session".
 
 #### 9.1.7. ConnectorPhaseRotation
 
@@ -4269,6 +4693,22 @@ ChangeConfiguration.
 | **Unit** | Wh |
 | **Description** | Maximum energy in Wh delivered when an identifier is invalidated by the Central System after start of a transaction. |
 
+> **Errata v4.0, item 3.82: Missing standard Configuration Key for Message Timeout**
+>
+> OCPP does not define what the required message timeout is. As OCPP is used for a lot of different transport layers,
+> from 3G to fiber, timing can be very different. A CPO needs to be able to configure this, based on the network used.
+> But OCPP did not define a standard configuration key for this.
+>
+> New definition (the errata sheet numbers it 9.1.15; this document keeps the Edition 2 numbering):
+>
+> **MessageTimeout**
+>
+> | Required/optional | optional |
+> |---|---|
+> | **Accessibility** | RW |
+> | **Type** | integer |
+> | **Description** | Defines the OCPP Message timeout in seconds. If the Charge Point has not received a response to a request within this timeout, the Charge Point SHALL consider the request timed out. |
+
 #### 9.1.15. MeterValuesAlignedData
 
 | Required/optional | required |
@@ -4340,6 +4780,24 @@ ChangeConfiguration.
 | **Unit** | times |
 | **Description** | Number of times to retry an unsuccessful reset of the Charge Point. |
 
+> **Errata v4.0, item 3.89: Central System needs to known maximum amount of meter values in StopTransaction**
+>
+> When a Charge Point is configured to provide meter values in the StopTransaction via: StopTxnSampledData and/or
+> StopTxnAlignedData, and the Transaction takes really long (think: EV parked for days at an airport) or the interval in
+> configured to a low value in: ClockAlignedDataInterval or MeterValueSampleInterval, the Charge Point might collect
+> more meter values than it can store or send in a StopTransaction. In this case the Charge Point needs to drop
+> intermediate values to prevent crashes etc. But the Central System needs to known at what point this happens.
+>
+> New definition (the errata sheet numbers it 9.1.23; this document keeps the Edition 2 numbering):
+>
+> **StopTransactionMaxMeterValues**
+>
+> | Required/optional | optional |
+> |---|---|
+> | **Accessibility** | R |
+> | **Type** | integer |
+> | **Description** | The maximum amount of meter values that this Charge Point can report in the transactionData field of a StopTransaction.req. When the amount of meter values collected for a transaction exceeds: StopTransactionMaxMeterValues, the Charge Point MAY drop intermediate meter values, to prevent running out of memory, or being unable to send the StopTransaction.req (overrunning the transmit buffer size). The Start and Stop meter values SHALL never be dropped. When the Charge Point needs to store more intermediate values than: StopTransactionMaxMeterValues, it is RECOMMENDED not to start dropping messages from the start, or stop storing new values. It is better to drop intermediate messages first (1st message, 3th message, 5th message etc.), or uses a smart algorithm, for example remove duplicate values first. etc. |
+
 #### 9.1.23. StopTransactionOnEVSideDisconnect
 
 | Required/optional | required |
@@ -4347,6 +4805,17 @@ ChangeConfiguration.
 | **Accessibility** | RW |
 | **Type** | boolean |
 | **Description** | When set to *true*, the Charge Point SHALL administratively stop the transaction when the cable is unplugged from the EV. |
+
+> **Errata v4.0, item 3.79: Configuration key: "StopTransactionOnEVSideDisconnect" should not be required**
+>
+> It was added to OCPP to support EVs without lock at the car side. But this is now never the case, it was only the case
+> with the first version of the Mitsubishi Outlander PHEV. The German eichrect does not allow this configuration key to
+> be implemented.
+>
+> |  | Old value | New value |
+> |---|---|---|
+> | Required/optional | required | optional |
+> | Accessibility | RW | R or RW. Choice is up to Charge Point implementation. |
 
 #### 9.1.24. StopTransactionOnInvalidId
 
@@ -4400,6 +4869,14 @@ ChangeConfiguration.
 
 #### 9.1.30. SupportedFeatureProfilesMaxLength
 
+> **Errata v4.0, item 3.80: Unneeded configuration key: "SupportedFeatureProfilesMaxLength"**
+>
+> The description of the configuration key: SupportedFeatureProfilesMaxLength has no use. SupportedFeatureProfiles is a
+> readonly configuration key.
+>
+> *Additional text (before the table):* NOTE: This configuration key does not have to be implemented. It should not have
+> been part of OCPP 1.6, "SupportedFeatureProfiles" is a readonly configuration key.
+
 | Required/optional | optional |
 |---|---|
 | **Accessibility** | R |
@@ -4431,6 +4908,15 @@ ChangeConfiguration.
 | **Accessibility** | RW |
 | **Type** | boolean |
 | **Description** | When set to *true*, the Charge Point SHALL unlock the cable on Charge Point side when the cable is unplugged at the EV. |
+
+> **Errata v4.0, item 3.83: Unclear how to implement UnlockConnectorOnEVSideDisconnect with a Charge Point with a fixed
+> cable**
+>
+> In the table describing the variable UnlockConnectorOnEVSideDisconnect change the text of the following rows:
+>
+> | **Accessibility** | RW (RO in case of fixed cable) |
+> |---|---|
+> | **Description** | When set to true, the Charge Point SHALL unlock the cable on Charge Point side when the cable is unplugged at the EV. A Charge Point with a fixed cable SHALL always report this value as false and SHALL not allow this value to be changed. |
 
 #### 9.1.34. WebSocketPingInterval
 
@@ -4499,6 +4985,16 @@ ChangeConfiguration.
 | **Type** | CSL |
 | **Description** | A list of supported quantities for use in a ChargingSchedule. Allowed values: 'Current' and 'Power' |
 
+> **Errata v4.0, item 3.86: Configuration key: "ChargingScheduleAllowedChargingRateUnit" values confusing**
+>
+> The configuration key: ChargingScheduleAllowedChargingRateUnit has two allowed values: 'Current' and 'Power'. While
+> ChargingRateUnitType ([7.12](#712-chargingrateunittype)) has the possible values: 'A' and 'W'. This is confusing. For
+> OCPP 1.6 an extra explanation is added.
+>
+> *Additional description:* 'Current' means only ChargingSchedules with ChargingRateUnit: 'A' allowed
+>
+> 'Power' means only ChargingSchedules with ChargingRateUnit: 'W' allowed
+
 #### 9.4.3. ChargingScheduleMaxPeriods
 
 | Required/optional | required |
@@ -4522,6 +5018,23 @@ ChangeConfiguration.
 | **Accessibility** | R |
 | **Type** | integer |
 | **Description** | Maximum number of Charging profiles installed at a time |
+
+> **Errata v4.0, item 3.88: Missing definition for SupportedFileTransferProtocols**
+>
+> In [chapter 8](#8-firmware-and-diagnostics-file-transfer) there is a reference to a configuration key:
+> SupportedFileTransferProtocols. This configuration key is not defined in chapter 9.
+>
+> New definition:
+>
+> **9.5 Firmware Management**
+>
+> **9.5.1 SupportedFileTransferProtocols**
+>
+> | Required/optional | optional |
+> |---|---|
+> | **Accessibility** | R |
+> | **Type** | CSL |
+> | **Description** | This configuration key tells the Central System which file transfer protocols are supported by the Charge Point. Allowed values: 'FTP', 'FTPS', 'HTTP' and 'HTTPS'. |
 
 ## Appendix A: New in OCPP 1.6
 
