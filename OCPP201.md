@@ -20,6 +20,242 @@
         - [3.1. Time Format Requirements](#31-time-format-requirements)
         - [3.2. Message Timeouts](#32-message-timeouts)
         - [3.3. Language support](#33-language-support)
+    - [A. Security](#a-security)
+      - [1. OCPP Security](#1-ocpp-security)
+        - [1.1. Security Objectives](#11-security-objectives)
+        - [1.2. Design Considerations](#12-design-considerations)
+        - [1.3. Security Profiles](#13-security-profiles)
+        - [1.4. Keys used in OCPP](#14-keys-used-in-ocpp)
+        - [1.5. Certificate Revocation](#15-certificate-revocation)
+        - [1.6. Installation](#16-installation)
+      - [2. Use cases & Requirements](#2-use-cases--requirements)
+        - [A01 - Update Charging Station Password for HTTP Basic Authentication](#a01---update-charging-station-password-for-http-basic-authentication)
+        - [A02 - Update Charging Station Certificate by request of CSMS](#a02---update-charging-station-certificate-by-request-of-csms)
+        - [A03 - Update Charging Station Certificate initiated by the Charging Station](#a03---update-charging-station-certificate-initiated-by-the-charging-station)
+        - [A04 - Security Event Notification](#a04---security-event-notification)
+        - [A05 - Upgrade Charging Station Security Profile](#a05---upgrade-charging-station-security-profile)
+    - [B. Provisioning](#b-provisioning)
+      - [1. Introduction](#1-introduction)
+        - [1.1. Transactions before being accepted by a CSMS](#11-transactions-before-being-accepted-by-a-csms)
+      - [2. Use cases & Requirements](#2-use-cases--requirements-1)
+        - [2.1. Booting a Charging Station](#21-booting-a-charging-station)
+        - [B01 - Cold Boot Charging Station](#b01---cold-boot-charging-station)
+        - [B02 - Cold Boot Charging Station - Pending](#b02---cold-boot-charging-station---pending)
+        - [B03 - Cold Boot Charging Station - Rejected](#b03---cold-boot-charging-station---rejected)
+        - [B04 - Offline Behavior Idle Charging Station](#b04---offline-behavior-idle-charging-station)
+        - [2.2. Configuring a Charging Station](#22-configuring-a-charging-station)
+        - [B05 - Set Variables](#b05---set-variables)
+        - [B06 - Get Variables](#b06---get-variables)
+        - [B07 - Get Base Report](#b07---get-base-report)
+        - [B08 - Get Custom Report](#b08---get-custom-report)
+        - [B09 - Setting a new NetworkConnectionProfile](#b09---setting-a-new-networkconnectionprofile)
+        - [B10 - Migrate to new CSMS](#b10---migrate-to-new-csms)
+        - [2.3. Resetting a Charging Station](#23-resetting-a-charging-station)
+        - [B11 - Reset - Without Ongoing Transaction](#b11---reset---without-ongoing-transaction)
+        - [B12 - Reset - With Ongoing Transaction](#b12---reset---with-ongoing-transaction)
+    - [C. Authorization](#c-authorization)
+      - [1. Introduction](#1-introduction-1)
+        - [1.1. ID Tokens](#11-id-tokens)
+        - [1.2. Group ID Tokens](#12-group-id-tokens)
+        - [1.3. Authorization Cache](#13-authorization-cache)
+        - [1.4. Local Authorization List](#14-local-authorization-list)
+        - [1.5. Unknown Offline Authorization](#15-unknown-offline-authorization)
+        - [1.6. Relationship between authorization and transaction](#16-relationship-between-authorization-and-transaction)
+      - [2. Use cases & Requirements](#2-use-cases--requirements-2)
+        - [2.1. Authorization options](#21-authorization-options)
+        - [C01 - EV Driver Authorization using RFID](#c01---ev-driver-authorization-using-rfid)
+        - [C02 - Authorization using a start button](#c02---authorization-using-a-start-button)
+        - [C03 - Authorization using credit/debit card](#c03---authorization-using-creditdebit-card)
+        - [C04 - Authorization using PIN-code](#c04---authorization-using-pin-code)
+        - [C05 - Authorization for CSMS initiated transactions](#c05---authorization-for-csms-initiated-transactions)
+        - [C06 - Authorization using local id type](#c06---authorization-using-local-id-type)
+        - [2.2. ISO 15118 Authorization](#22-iso-15118-authorization)
+        - [C07 - Authorization using Contract Certificates](#c07---authorization-using-contract-certificates)
+        - [C08 - Authorization at EVSE using ISO 15118 External Identification Means (EIM)](#c08---authorization-at-evse-using-iso-15118-external-identification-means-eim)
+        - [2.3. GroupId](#23-groupid)
+        - [C09 - Authorization by GroupId](#c09---authorization-by-groupid)
+        - [2.4. Authorization Cache](#24-authorization-cache)
+        - [C10 - Store Authorization Data in the Authorization Cache](#c10---store-authorization-data-in-the-authorization-cache)
+        - [C11 - Clear Authorization Data in Authorization Cache](#c11---clear-authorization-data-in-authorization-cache)
+        - [C12 - Start Transaction - Cached Id](#c12---start-transaction---cached-id)
+        - [2.5. Local Authorization list](#25-local-authorization-list)
+        - [C13 - Offline Authorization through Local Authorization List](#c13---offline-authorization-through-local-authorization-list)
+        - [C14 - Online Authorization through Local Authorization List](#c14---online-authorization-through-local-authorization-list)
+        - [2.6. Offline Authorization](#26-offline-authorization)
+        - [C15 - Offline Authorization of unknown Id](#c15---offline-authorization-of-unknown-id)
+        - [2.7. Master Pass](#27-master-pass)
+        - [C16 - Stop Transaction with a Master Pass](#c16---stop-transaction-with-a-master-pass)
+    - [D. Local Authorization List Management](#d-local-authorization-list-management)
+      - [1. Introduction](#1-introduction-2)
+      - [2. Use cases & Requirements](#2-use-cases--requirements-3)
+        - [D01 - Send Local Authorization List](#d01---send-local-authorization-list)
+        - [D02 - Get Local List Version](#d02---get-local-list-version)
+    - [E. Transactions](#e-transactions)
+      - [1. Introduction](#1-introduction-3)
+        - [1.1. Flexible transaction start/stop](#11-flexible-transaction-startstop)
+        - [1.2. TransactionId generation](#12-transactionid-generation)
+        - [1.3. Delivering transaction-related messages](#13-delivering-transaction-related-messages)
+        - [1.4. Authorization](#14-authorization)
+        - [1.5. Clarification for optional fields in TransactionEventRequest](#15-clarification-for-optional-fields-in-transactioneventrequest)
+      - [2. Use cases & Requirements](#2-use-cases--requirements-4)
+        - [2.1. OCPP transaction mechanism](#21-ocpp-transaction-mechanism)
+        - [E01 - Start Transaction options](#e01---start-transaction-options)
+        - [E02 - Start Transaction - Cable Plugin First](#e02---start-transaction---cable-plugin-first)
+        - [E03 - Start Transaction - IdToken First](#e03---start-transaction---idtoken-first)
+        - [E04 - Transaction started while Charging Station is offline](#e04---transaction-started-while-charging-station-is-offline)
+        - [E05 - Start Transaction - Id not Accepted](#e05---start-transaction---id-not-accepted)
+        - [E06 - Stop Transaction options](#e06---stop-transaction-options)
+        - [E07 - Transaction locally stopped by IdToken](#e07---transaction-locally-stopped-by-idtoken)
+        - [E08 - Transaction stopped while Charging Station is offline](#e08---transaction-stopped-while-charging-station-is-offline)
+        - [E09 - When cable disconnected on EV-side: Stop Transaction](#e09---when-cable-disconnected-on-ev-side-stop-transaction)
+        - [E10 - When cable disconnected on EV-side: Suspend Transaction](#e10---when-cable-disconnected-on-ev-side-suspend-transaction)
+        - [E11 - Connection Loss During Transaction](#e11---connection-loss-during-transaction)
+        - [E12 - Inform CSMS of an Offline Occurred Transaction](#e12---inform-csms-of-an-offline-occurred-transaction)
+        - [E13 - Transaction-related message not accepted by CSMS](#e13---transaction-related-message-not-accepted-by-csms)
+        - [E14 - Check transaction status](#e14---check-transaction-status)
+        - [2.2. Interrupting and Stopping Charging](#22-interrupting-and-stopping-charging)
+        - [E15 - End of charging process](#e15---end-of-charging-process)
+    - [F. Remote Control](#f-remote-control)
+      - [Introduction](#introduction)
+      - [Use cases & Requirements](#use-cases--requirements)
+        - [Remote Transaction Control](#remote-transaction-control)
+        - [F01 - Remote Start Transaction - Cable Plugin First](#f01---remote-start-transaction---cable-plugin-first)
+        - [F02 - Remote Start Transaction - Remote Start First](#f02---remote-start-transaction---remote-start-first)
+        - [F03 - Remote Stop Transaction](#f03---remote-stop-transaction)
+        - [F04 - Remote Stop ISO 15118 Charging from CSMS](#f04---remote-stop-iso-15118-charging-from-csms)
+        - [.1. Unlock Connector](#1-unlock-connector)
+        - [F05 - Remotely Unlock Connector](#f05---remotely-unlock-connector)
+        - [.2. Remote Trigger](#2-remote-trigger)
+        - [F06 - Trigger Message](#f06---trigger-message)
+    - [G. Availability](#g-availability)
+      - [1. Introduction](#1-introduction-4)
+      - [2. Use cases & Requirements](#2-use-cases--requirements-5)
+        - [G01 - Status Notification](#g01---status-notification)
+        - [G02 - Heartbeat](#g02---heartbeat)
+        - [G03 - Change Availability EVSE/Connector](#g03---change-availability-evseconnector)
+        - [G04 - Change Availability Charging Station](#g04---change-availability-charging-station)
+        - [G05 - Lock Failure](#g05---lock-failure)
+    - [H. Reservation](#h-reservation)
+      - [1. Introduction](#1-introduction-5)
+      - [2. Use cases & Requirements](#2-use-cases--requirements-6)
+        - [H01 - Reservation](#h01---reservation)
+        - [H02 - Cancel Reservation](#h02---cancel-reservation)
+        - [H03 - Use a reserved EVSE](#h03---use-a-reserved-evse)
+        - [H04 - Reservation Ended, not used](#h04---reservation-ended-not-used)
+    - [I. Tariff And Cost](#i-tariff-and-cost)
+      - [1. Introduction](#1-introduction-6)
+        - [1.1. Why no structured tariff information?](#11-why-no-structured-tariff-information)
+      - [2. Use cases & Requirements](#2-use-cases--requirements-7)
+        - [I01 - Show EV Driver-specific Tariff Information](#i01---show-ev-driver-specific-tariff-information)
+        - [I02 - Show EV Driver Running Total Cost During Charging](#i02---show-ev-driver-running-total-cost-during-charging)
+        - [I03 - Show EV Driver Final Total Cost After Charging](#i03---show-ev-driver-final-total-cost-after-charging)
+        - [I04 - Show Fallback Tariff Information](#i04---show-fallback-tariff-information)
+        - [I05 - Show Fallback Total Cost Message](#i05---show-fallback-total-cost-message)
+        - [I06 - Update Tariff Information During Transaction](#i06---update-tariff-information-during-transaction)
+    - [J. Meter Values](#j-meter-values)
+      - [1. Introduction](#1-introduction-7)
+      - [2. Configuration](#2-configuration)
+        - [2.1. Transaction Meter Values](#21-transaction-meter-values)
+        - [2.2. Clock-Aligned Meter Values](#22-clock-aligned-meter-values)
+        - [2.3. Multiple Locations/Phases](#23-multiple-locationsphases)
+        - [2.4. Signed Meter Values](#24-signed-meter-values)
+        - [2.5. Configuration Examples](#25-configuration-examples)
+      - [3. Use cases & Requirements](#3-use-cases--requirements)
+        - [3.1. MeterValues](#31-metervalues)
+        - [J01 - Sending Meter Values not related to a transaction](#j01---sending-meter-values-not-related-to-a-transaction)
+        - [J02 - Sending transaction related Meter Values](#j02---sending-transaction-related-meter-values)
+        - [3.2. ISO 15118 MeterValue signing](#32-iso-15118-metervalue-signing)
+        - [J03 - Charging Loop with metering information exchange](#j03---charging-loop-with-metering-information-exchange)
+    - [K. Smart Charging](#k-smart-charging)
+      - [1. Introduction](#1-introduction-8)
+      - [2. Types of Smart Charging](#2-types-of-smart-charging)
+        - [2.1. Internal Load Balancing](#21-internal-load-balancing)
+        - [2.2. Central Smart Charging](#22-central-smart-charging)
+        - [2.3. Local Smart Charging](#23-local-smart-charging)
+        - [2.4. External Smart Charging Control Signals](#24-external-smart-charging-control-signals)
+      - [3. Charging profiles](#3-charging-profiles)
+        - [3.1. Introduction](#31-introduction)
+        - [3.2. Charging profile purposes](#32-charging-profile-purposes)
+        - [3.3. Charging profile kind](#33-charging-profile-kind)
+        - [3.4. Stacking charging profiles](#34-stacking-charging-profiles)
+        - [3.5. Combining Charging Profile Purposes](#35-combining-charging-profile-purposes)
+        - [3.6. Example Charging Profile](#36-example-charging-profile)
+        - [3.7. Avoiding Phase Conflicts](#37-avoiding-phase-conflicts)
+      - [4. Smart Charging Signals to a Charging Station from Multiple Actors](#4-smart-charging-signals-to-a-charging-station-from-multiple-actors)
+      - [5. Use cases & Requirements](#5-use-cases--requirements)
+        - [5.1. General Smart Charging](#51-general-smart-charging)
+        - [K01 - SetChargingProfile](#k01---setchargingprofile)
+        - [K02 - Central Smart Charging](#k02---central-smart-charging)
+        - [K03 - Local Smart Charging](#k03---local-smart-charging)
+        - [K04 - Internal Load Balancing](#k04---internal-load-balancing)
+        - [K05 - Remote Start Transaction with Charging Profile](#k05---remote-start-transaction-with-charging-profile)
+        - [K06 - Offline Behavior Smart Charging During Transaction](#k06---offline-behavior-smart-charging-during-transaction)
+        - [K07 - Offline Behavior Smart Charging at Start of Transaction](#k07---offline-behavior-smart-charging-at-start-of-transaction)
+        - [K08 - Get Composite Schedule](#k08---get-composite-schedule)
+        - [K09 - Get Charging Profiles](#k09---get-charging-profiles)
+        - [K10 - Clear Charging Profile](#k10---clear-charging-profile)
+        - [5.2. External Charging Limit based Smart Charging](#52-external-charging-limit-based-smart-charging)
+        - [K11 - Set / Update External Charging Limit With Ongoing Transaction](#k11---set--update-external-charging-limit-with-ongoing-transaction)
+        - [K12 - Set / Update External Charging Limit Without Ongoing Transaction](#k12---set--update-external-charging-limit-without-ongoing-transaction)
+        - [K13 - Reset / Release External Charging Limit](#k13---reset--release-external-charging-limit)
+        - [K14 - External Charging Limit with Local Controller](#k14---external-charging-limit-with-local-controller)
+        - [5.3. ISO 15118 based Smart Charging](#53-iso-15118-based-smart-charging)
+        - [K15 - Charging with load leveling based on High Level Communication](#k15---charging-with-load-leveling-based-on-high-level-communication)
+        - [K16 - Renegotiation initiated by CSMS](#k16---renegotiation-initiated-by-csms)
+        - [K17 - Renegotiation initiated by EV](#k17---renegotiation-initiated-by-ev)
+    - [L. Firmware Management](#l-firmware-management)
+      - [1. Introduction](#1-introduction-9)
+      - [2. Use cases & Requirements](#2-use-cases--requirements-8)
+        - [L01 - Secure Firmware Update](#l01---secure-firmware-update)
+        - [L02 - Non-Secure Firmware Update](#l02---non-secure-firmware-update)
+        - [L03 - Publish Firmware file on Local Controller](#l03---publish-firmware-file-on-local-controller)
+        - [L04 - Unpublish Firmware file on Local Controller](#l04---unpublish-firmware-file-on-local-controller)
+    - [M. Certificate Management](#m-certificate-management)
+      - [1. Introduction](#1-introduction-10)
+      - [2. ISO 15118 Certificates](#2-iso-15118-certificates)
+        - [2.1. ISO 15118 Certificate structure](#21-iso-15118-certificate-structure)
+        - [2.2. Using ISO 15118 Certificates in OCPP](#22-using-iso-15118-certificates-in-ocpp)
+        - [2.3. 15118 communication set-up](#23-15118-communication-set-up)
+        - [2.4. Certificate - Use Case mapping](#24-certificate---use-case-mapping)
+      - [3. Use cases from ISO 15118 relevant for OCPP](#3-use-cases-from-iso-15118-relevant-for-ocpp)
+      - [4. Use cases & Requirements](#4-use-cases--requirements)
+        - [M01 - Certificate installation EV](#m01---certificate-installation-ev)
+        - [M02 - Certificate Update EV](#m02---certificate-update-ev)
+        - [M03 - Retrieve list of available certificates from a Charging Station](#m03---retrieve-list-of-available-certificates-from-a-charging-station)
+        - [M04 - Delete a specific certificate from a Charging Station](#m04---delete-a-specific-certificate-from-a-charging-station)
+        - [M05 - Install CA certificate in a Charging Station](#m05---install-ca-certificate-in-a-charging-station)
+        - [M06 - Get V2G Charging Station Certificate status](#m06---get-v2g-charging-station-certificate-status)
+    - [N. Diagnostics](#n-diagnostics)
+      - [1. Introduction](#1-introduction-11)
+      - [2. Use cases & Requirements](#2-use-cases--requirements-9)
+        - [2.1. Logging](#21-logging)
+        - [N01 - Retrieve Log Information](#n01---retrieve-log-information)
+        - [2.2. Configure Monitoring](#22-configure-monitoring)
+        - [N02 - Get Monitoring report](#n02---get-monitoring-report)
+        - [N03 - Set Monitoring Base](#n03---set-monitoring-base)
+        - [N04 - Set Variable Monitoring](#n04---set-variable-monitoring)
+        - [N05 - Set Monitoring Level](#n05---set-monitoring-level)
+        - [N06 - Clear / Remove Monitoring](#n06---clear--remove-monitoring)
+        - [2.3. Monitoring Events](#23-monitoring-events)
+        - [N07 - Alert Event](#n07---alert-event)
+        - [N08 - Periodic Event](#n08---periodic-event)
+        - [2.4. Customer Information](#24-customer-information)
+        - [N09 - Get Customer Information](#n09---get-customer-information)
+        - [N10 - Clear Customer Information](#n10---clear-customer-information)
+    - [O. Display Message](#o-display-message)
+      - [1. Introduction](#1-introduction-12)
+      - [2. Use cases & Requirements](#2-use-cases--requirements-10)
+        - [O01 - Set DisplayMessage](#o01---set-displaymessage)
+        - [O02 - Set DisplayMessage for Transaction](#o02---set-displaymessage-for-transaction)
+        - [O03 - Get All DisplayMessages](#o03---get-all-displaymessages)
+        - [O04 - Get Specific DisplayMessages](#o04---get-specific-displaymessages)
+        - [O05 - Clear a DisplayMessage](#o05---clear-a-displaymessage)
+        - [O06 - Replace DisplayMessage](#o06---replace-displaymessage)
+    - [P. DataTransfer](#p-datatransfer)
+      - [1. Introduction](#1-introduction-13)
+      - [2. Use cases & Requirements](#2-use-cases--requirements-11)
+        - [P01 - Data Transfer to the Charging Station](#p01---data-transfer-to-the-charging-station)
+        - [P02 - Data Transfer to the CSMS](#p02---data-transfer-to-the-csms)
     - [Messages, Datatypes & Enumerations](#messages-datatypes--enumerations)
       - [1. Messages](#1-messages)
         - [1.1. Authorize](#11-authorize)
@@ -825,6 +1061,8963 @@ For any Charging Station that shows messages on a display it is RECOMMENDED to a
 When the preferred languages for an EV-driver (provided by the CSMS) are not "English" and don’t match any of the other
 languages
 implemented in the Charging Station, it is RECOMMENDED to use "English" as fall-back.
+
+### A. Security
+
+#### 1. OCPP Security
+
+This Functional Block describes the security requirements for the OCPP protocol. The security part was developed to
+strengthen and mature the future development and standardization of OCPP. It is based amongst others on the end-to-end
+security design by LaQuSo [21]. Security requirements are included on security measures at Charging Station and CSMS, to
+support users of the OCPP.
+
+##### 1.1. Security Objectives
+
+This section is informative.
+
+OCPP security has been designed to meet the following security objectives:
+
+1. To allow the creation of a secure communication channel between the CSMS and Charging Station. The integrity and
+   confidentiality of messages on this channel should be protected with strong cryptographic measures.
+
+2. To provide mutual authentication between the Charging Station and the CSMS. Both parties should be able to identify
+   who they are communicating with.
+
+3. To provide a secure firmware update process by allowing the Charging Station to check the source and the integrity of
+   firmware images, and by allowing non-repudiation of these images.
+
+4. To allow logging of security events to facilitate monitoring the security of the smart charging system. A list of
+   security related events and their 'criticality' is provided in the appendices.
+
+##### 1.2. Design Considerations
+
+This section is informative.
+
+The security Functional Block was designed to fit into the approach taken in OCPP. Standard web technologies are used
+whenever possible to allow cost-effective implementations using available web libraries and software. No application
+layer security measures are included. Based on these considerations, OCPP security is based on TLS and public key
+cryptography using X.509 certificates. Because the CSMS usually acts as the server, different users or role-based access
+control on the Charging Station are not implemented in this standard. To mitigate this, it is recommended to implement
+access control on the CSMS. To make sure the mechanisms implemented there cannot be bypassed, OCPP should not be used by
+qualified personnel performing maintenance to Charging Stations locally at the Charging Station, as other protocols may
+be used for local maintenance purposes.
+
+##### 1.3. Security Profiles
+
+This section defines the different OCPP security profiles and their requirement. OCPP 2.0.1 supports three security
+profiles:<br>The table below shows which security measures are used by which profile.
+
+Table 11. Overview of OCPP security profiles
+
+| Profile | Charging Station Authentication | CSMS<br>Authentication | Communication<br>Security |
+| --- | --- | --- | --- |
+| 1. Unsecured Transport with Basic Authentication | HTTP Basic Authentication | - | - |
+| 2. TLS with Basic Authentication | HTTP Basic Authentication | TLS authentication<br>using certificate | Transport Layer Security (TLS) |
+| 3. TLS with Client Side Certificates | TLS authentication<br>using certificate | TLS authentication<br>using certificate | Transport Layer Security (TLS) |
+
+- The Unsecured Transport with Basic Authentication Profile does not include authentication for the CSMS, or measures to
+  set up a secure communication channel. Therefore, it should only be used in trusted networks, for instance in networks
+  where there is a VPN between the CSMS and the Charging Station. For field operation it is highly recommended to use a
+  security profile with TLS.
+
+- In some cases (e.g. lab installations, test setups, etc.) one might prefer to use OCPP 2.0.1 without implementing
+  security. While this is possible, it is NOT considered a valid OCPP 2.0.1 implementation.
+
+- When the Charging Station does not have the correct date and time set, it cannot validate the server certificate. A
+  solution for this might be to either use NTP, mobile network to set time automatically, or have an installer tool that
+  sets the time before the first connection.
+
+###### 1.3.1. Generic Security Profile requirements
+
+Table 12. Generic Security Profile requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| A00.FR.001 |  | The Charging Station and CSMS SHALL only use one security profile at a time |
+| A00.FR.002 | If the Charging Station tries to connect with a different profile than the CSMS is using | The CSMS SHALL terminate the connection. |
+| A00.FR.004 |  | The security profile SHALL be configured before OCPP communication is possible. |
+| A00.FR.005 |  | Lowering the security profile that is used, to a less secure profile, is for security reasons, not recommended.<br><br>The Charging Station SHALL only allow to lower the security profile if the variable AllowSecurityProfileDowngrade is implemented and set to true. In that case, the Charging Station SHALL only allow to downgrade from profile 3 to profile 2. The Charging Station SHALL NOT allow to downgrade from profile 2 or profile 3 to profile 1 using the OCPP protocol. |
+| A00.FR.006 | When a CSMS communicates with Charging Stations with different security profiles or different versions of OCPP. | The CSMS MAY operate the Charging Stations via different addresses or ports of the CSMS.<br>For instance, the CSMS server may have one TCP port for TLS with Basic Authentication, and another port for TLS with Client Side Certificates.<br>In this case there is only one security profile in use per port of the CSMS, which is allowed. |
+
+###### 1.3.2. Unsecured Transport with Basic Authentication Profile - 1
+
+Table 13. Security Profile 1 - Unsecured Transport with Basic Authentication
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Unsecured Transport with Basic Authentication |
+| 2 | Profile No. | 1 |
+| 3 | Description | The Unsecured Transport with Basic Authentication profile provides a low level of security. Charging Station authentication is done through a username and password. No measures are included to secure the communication channel. |
+| 4 | Charging Station Authentication | For Charging Station authentication HTTP Basic authentication is used. |
+| 5 | CSMS Authentication | In this profile, the CSMS does not authenticate itself to the Charging Station. The Charging Station has to trust that the server it connects to is indeed the CSMS. |
+| 6 | Communication Security | No communication security measures are included in the profile. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P1->>P2: HTTP GET / ProtectedData (clear text communication)
+    P2-->>P1: HTTP/401 Authorization Required
+    P1->>P2: HTTP GET / ProtectedData<br/>Authorization Basic<br/>Username / Password
+    P2-->>P1: HTTP 200 / ProtectedData
+    P1->>P2: Application Data
+```
+
+> *Figure 2. Sequence Diagram: HTTP Basic Authentication sequence diagram*
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 7 | Remark(s) | Please note, that the encoding of the basic authentication password in OCPP 2.0.1 (A00.FR.205) differs from how this was done in OCPP 1.6. |
+
+###### 1.3.3. Unsecured Transport with Basic Authentication Profile - Requirements
+
+Table 14. Security Profile 1 - Unsecured Transport with Basic Authentication - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| A00.FR.201 |  | The Unsecured Transport with Basic Authentication Profile SHOULD only be used in trusted networks. |
+| A00.FR.202 |  | The Charging Station SHALL authenticate itself to the CSMS using HTTP Basic authentication [18] |
+| A00.FR.203 | A00.FR.202 | The client, i.e. the Charging Station, SHALL provide a username and password with every connection request. |
+| A00.FR.204 | A00.FR.203 | The username SHALL be equal to the Charging Station identity, which is the identifying string of the Charging Station as it uses it in the OCPP-J connection URL. When using Basic Authentication, the Charging Station identity may not contain the character ":". Otherwise the CSMS may be unable to separate the username from the password. |
+| A00.FR.205 |  | The password SHALL be stored in the BasicAuthPassword configuration variable. It SHALL be a randomly chosen passwordString with a sufficiently high entropy, consisting of minimum 16 and a maximum as defined by the maxLimit of configuration variable BasicAuthPassword, which must be at least 40 characters and at most 64. The password SHALL be sent as a UTF-8 encoded string (NOT encoded into octet string or base64). |
+| A00.FR.206 | A00.FR.203 | With HTTP Basic, the username and password are transmitted in clear text, encoded in base64 only. Hence, it is RECOMMENDED that this mechanism will only be used over connections that are already secured with other means, such as VPNs. |
+| A00.FR.207 | A00.FR.202 | The CSMS SHALL validate that Charging Station identity and the Basic Authentication password match with username and password in the authorization header of the connection request. |
+
+###### 1.3.4. TLS with Basic Authentication Profile - 2
+
+Table 15. Security Profile 2 - TLS with Basic Authentication
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | TLS with Basic Authentication |
+| 2 | Profile No. | 2 |
+| 3 | Description | In the TLS with Basic Authentication profile, the communication channel is secured using Transport Layer Security (TLS). The CSMS authenticates itself using a TLS server certificate. The Charging Stations authenticate themselves using HTTP Basic Authentication. |
+| 4 | Charging Station Authentication | For Charging Station authentication HTTP Basic authentication is used.<br>Because TLS is used in this profile, the password will be sent encrypted, reducing the risks of using this authentication method. |
+| 5 | CSMS Authentication | The Charging Station authenticates the CSMS via the TLS server certificate. |
+| 6 | Communication Security | The communication between Charging Station and CSMS is secured using TLS. |
+
+> **Errata 2026-09, item 2.2: Page 21 - (2026-02) - Inclusion of RFC 8441 for HTTP/2**
+>
+> | No. | Type | Description |
+> | --- | --- | --- |
+> | 1 | Name | TLS with Basic Authentication |
+> |  |  | … |
+> | 7 | Remark(s) | TLS allows a number of configurations, not all of which provide sufficient security. The requirements below describe the configurations allowed for OCPP.<br><br>The Charging Station should include the same header as used in Basic Auth RFC 2617, while requesting to upgrade the http connection to a websocket connection as described in RFC 6455 and RFC 8441 (HTTP/2). The server first needs to validate the Authorization header before upgrading the connection. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P1->>P2: Client Hello
+    P2-->>P1: Server Hello<br/>Server Certificate<br/>Server Hello Done
+    P1->>P2: ClientKeyExchange<br/>[ChangeCipherSpec]<br/>Finished
+    P2-->>P1: [ChangeCipherSpec]<br/>Finished
+    P1->>P2: HTTP GET / ProtectedData (Encrypted Communication)
+    P2-->>P1: HTTP/401 Authentication Required
+    P1->>P2: HTTP GET / ProtectedData<br/>Authorization Basic<br/>Username/Password
+    P2-->>P1: HTTP 200 / ProtectedData
+    P1->>P2: Application Data
+```
+
+> *Figure 3. Sequence Diagram: TLS with Basic Authentication sequence diagram*
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 7 | Remark(s) | TLS allows a number of configurations, not all of which provide sufficient security. The requirements below describe the configurations allowed for OCPP.<br><br>The Charging Station should include the same header as used in Basic Auth RFC 2617, while requesting to upgrade the http connection to a websocket connection as described in RFC 6455. The server first needs to validate the Authorization header before upgrading the connection.<br><br>Example:<br>GET /ws HTTP/1.1<br>Remote-Addr: 127.0.0.1<br>UPGRADE: websocket<br>CONNECTION: Upgrade<br>HOST: 127.0.0.1:9999<br>ORIGIN: <http://127.0.0.1:9999><br>SEC-WEBSOCKET-KEY: Pb4obWo2214EfaPQuazMjA==<br>SEC-WEBSOCKET-VERSION: 13<br>AUTHORIZATION: Basic &lt;Base64 encoded(&lt;ChargePointId&gt;:&lt;AuthorizationKey&gt;)&gt;<br><br>Please note, that the encoding of the basic authentication password in OCPP 2.0.1 (A00.FR.304) differs from how this was done in OCPP 1.6. |
+
+###### 1.3.5. TLS with Basic Authentication Profile - Requirements
+
+Table 16. Security Profile 2 - TLS with Basic Authentication - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| A00.FR.301 |  | The Charging Station SHALL authenticate itself to the CSMS using HTTP Basic authentication [18] (Same as A00.FR.202) |
+| A00.FR.302 | A00.FR.301 | The client, i.e. the Charging Station, SHALL provide a username and password with every connection request. (Same as A00.FR.203) |
+| A00.FR.303 | A00.FR.302 | The username SHALL be equal to the Charging Station identity, which is the identifying string of the Charging Station as it uses it in the OCPP-J connection URL. When using Basic Authentication, the Charging Station identity may not contain the character ":". Otherwise the CSMS may be unable to separate the username from the password. (Same as A00.FR.204) |
+| A00.FR.304 | A00.FR.302 | The password SHALL be stored in the BasicAuthPassword Configuration Variable. It SHALL be a randomly chosen passwordString with a sufficiently high entropy, consisting of minimum 16 and a maximum as defined by the maxLimit of configuration variable BasicAuthPassword, which must be at least 40 characters and at most 64. The password SHALL be sent as a UTF-8 encoded string (NOT encoded into octet string or base64). (Same as A00.FR.205) |
+| A00.FR.306 |  | The CSMS SHALL act as the TLS server. |
+| A00.FR.307 |  | The CSMS SHALL authenticate itself by using the CSMS certificate as server side certificate. |
+| A00.FR.308 |  | The Charging Station SHALL verify the certification path of the CSMS’s certificate according to the path validation rules established in Section 6 of [3]. |
+| A00.FR.309 |  | The Charging Station SHALL verify that the commonName matches the CSMS’s FQDN. |
+| A00.FR.310 | If the CSMS does not own a valid certificate, or if the certification path is invalid | The Charging Station SHALL trigger an InvalidCsmsCertificate security event (See part 2 appendices for the full list of security events). |
+| A00.FR.311 | A00.FR.310 | The Charging Station SHALL terminate the connection. |
+| A00.FR.312 |  | The communication channel SHALL be secured using Transport Layer Security (TLS) [4]. |
+| A00.FR.313 |  | The Charging Station and CSMS SHALL only use TLS v1.2 or above. |
+| A00.FR.314 |  | Both of these endpoints SHALL check the version of TLS used. |
+| A00.FR.315 | A00.FR.314<br>AND<br>The CSMS detects that the Charging Station only allows connections using an older version of TLS, or only allows SSL | The CSMS SHALL terminate the connection. |
+| A00.FR.316 | A00.FR.314<br>AND<br>The Charging Station detects that the CSMS only allows connections using an older version of TLS, or only allows SSL | The Charging Station SHALL trigger an InvalidTLSVersion security event AND terminate the connection (See part 2 appendices for the full list of security events).<br><br>NOTE: This is a critical security event that will need to be queued and sent to CSMS once a successful connection has been made, as described in use case A04.<br>A security event only needs to be sent once for repeated failed connection attempts, in order to avoid overflow to the offline queue. |
+| A00.FR.317 |  | TLS SHALL be implemented as in [4] or its successor standards without any modifications. |
+| A00.FR.318 |  | The CSMS SHALL support at least the following four cipher suites: TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 TLS_RSA_WITH_AES_128_GCM_SHA256 TLS_RSA_WITH_AES_256_GCM_SHA384<br>Note: The CSMS will have to provide 2 different certificates to support both cipher suites. Also when using security profile 3, the CSMS should be capable of generating client side certificates for both cipher suites. |
+| A00.FR.319 |  | The Charging Station SHALL support at least the cipher suites: (TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256<br>AND<br>TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384)<br>OR<br>(TLS_RSA_WITH_AES_128_GCM_SHA256<br>AND<br>TLS_RSA_WITH_AES_256_GCM_SHA384)<br><br>Note 1: TLS_RSA does not support forward secrecy, therefore TLS_ECDHE is RECOMMENDED. In certain jurisdictions forward secrecy is mandatory. Furthermore, if the Charging Station detects an algorithm used that is not secure, it SHOULD trigger an InvalidTLSCipherSuite security event (See part 2 appendices for the full list of security events).<br><br>Note 2: Please note that ISO15118-2 prescribes to implement the following cipher suites for the communication between EV and Charging Station:<br>TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256 |
+| A00.FR.320 |  | The Charging Station and CSMS SHALL NOT use cipher suites that use cryptographic primitives marked as unsuitable for legacy use in [1]. This will mean that when one (or more) of the cipher suites described in this specification becomes marked as unsuitable for legacy use, it SHALL NOT be used anymore. |
+| A00.FR.321 |  | The TLS Server and Client SHALL NOT use TLS compression methods to avoid compression side-channel attacks and to ensure interoperability as described in Section 6 of [10]. |
+| A00.FR.322 | A00.FR.320<br>AND<br>The CSMS detects that the Charging Station only allows connections using one of these suites | The CSMS SHALL terminate the connection. |
+| A00.FR.323 | A00.FR.320<br>AND<br>The Charging Station detects that the CSMS only allows connections using one of these suites | The Charging Station SHALL trigger an InvalidTLSCipherSuite security event AND terminate the connection (See part 2 appendices for the full list of security events). |
+| A00.FR.324 | A00.FR.302 | The CSMS SHALL validate that Charging Station identity and the Basic Authentication password match with username and password in the authorization header of the connection request. |
+
+> **Errata 2026-09, item 2.3: Page 21 - (2026-02) - A00.FR.308 - Additional requirement references**
+>
+> |  | ID | Precondition | Requirement definition | Note |
+> | --- | --- | --- | --- | --- |
+> | Old | A00.FR.308 |  | The Charging Station SHALL verify the certification path of the CSMS’s certificate according to the path validation rules established in Section 6 of [3]. |  |
+> | New | A00.FR.308 |  | The Charging Station SHALL verify the certification path of the CSMS’s certificate according to the path validation rules established in Section 6 of [3] and Section 4 of [26] |  |
+
+###### 1.3.6. TLS with Client Side Certificates Profile - 3
+
+Table 17. Security Profile 3 - TLS with Client Side Certificates
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | TLS with Client Side Certificates |
+| 2 | Profile No. | 3 |
+| 3 | Description | In the TLS with Client Side Certificates profile, the communication channel is secured using Transport Layer Security (TLS). Both the Charging Station and CSMS authenticate themselves using certificates. |
+| 4 | Charging Station Authentication | The CSMS authenticates the Charging Station via the TLS client certificate. |
+| 5 | CSMS Authentication | The Charging Station authenticates the CSMS via the TLS server certificate. |
+| 6 | Communication Security | The communication between Charging Station and CSMS is secured using TLS. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P1->>P2: Client Hello
+    Note right of P1: Server Hello
+    P2-->>P1: Server Certificate<br/>Certificate Server Request<br/>Server Hello Done
+    Note right of P1: Client Certificate<br/>Client Key Exchange
+    P1->>P2: Certificate Verify<br/>[ChangeCipherSpec]<br/>Finished
+    P2-->>P1: [ChangeCipherSpec]<br/>Finished
+    P1->>P2: Application Data (Authenticated and encrypted communication)
+```
+
+> *Figure 4. Sequence Diagram: TLS with Client Side Certificates*
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 7 | Remark(s) | N/a |
+
+###### 1.3.7. TLS with Client Side Certificates Profile - Requirements
+
+Table 18. Security Profile 3 - TLS with Client Side Certificates - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| A00.FR.401 |  | The Charging Station SHALL authenticate itself to the CSMS using the Charging Station certificate. |
+| A00.FR.402 |  | The Charging Station certificate SHALL be used as a TLS client side certificate |
+| A00.FR.403 |  | The CSMS SHALL verify the certification path of the Charging Station’s certificate according to the path validation rules established in Section 6 of [3] |
+| A00.FR.404 |  | The CSMS SHALL verify that the certificate is owned by the CSO (or an organization trusted by the CSO) by checking that the O (organizationName) RDN in the subject field of the certificate contains the CSO name. |
+| A00.FR.405 |  | The CSMS SHALL verify that the certificate belongs to this Charging Station by checking that the CN (commonName) RDN in the subject field of the certificate contains the unique serial number of the Charging Station (see Certificate Properties). |
+| A00.FR.406 | If the Charging Station certificate is not owned by the CSO, for instance immediately after installation | it is RECOMMENDED to update the certificate before continuing communication with the Charging Station (also see Installation) |
+| A00.FR.407 | NOT A00.FR.429 AND<br>If the Charging Station does not own a valid certificate, or if the certification path is invalid | The CSMS SHALL terminate the connection. |
+| A00.FR.408 | A00.FR.407 OR A00.FR.429 | It is RECOMMENDED to log a security event InvalidChargingStationCertificate in the CSMS. |
+| A00.FR.409 |  | The CSMS SHALL act as the TLS server. (Same as A00.FR.306) |
+| A00.FR.410 |  | The CSMS SHALL authenticate itself by using the CSMS certificate as server side certificate. (Same as A00.FR.307) |
+| A00.FR.411 |  | The Charging Station SHALL verify the certification path of the CSMS’s certificate according to the path validation rules established in Section 6 of [3]. (Same as A00.FR.308) |
+| A00.FR.412 |  | The Charging Station SHALL verify that the commonName matches the CSMS’s FQDN. (Same as A00.FR.309) |
+| A00.FR.413 | If the CSMS does not own a valid certificate, or if the certification path is invalid | The Charging Station SHALL trigger an InvalidCsmsCertificate security event (See part 2 appendices for the full list of security events). (Same as A00.FR.310) |
+| A00.FR.414 | A00.FR.413 | The Charging Station SHALL terminate the connection. (Same as A00.FR.311) |
+| A00.FR.415 |  | The communication channel SHALL be secured using Transport Layer Security (TLS) [4]. (Same as A00.FR.312) |
+| A00.FR.416 |  | The Charging Station and CSMS SHALL only use TLS v1.2 or above. (Same as A00.FR.313) |
+| A00.FR.417 |  | Both of these endpoints SHALL check the version of TLS used. (Same as A00.FR.314) |
+| A00.FR.418 | A00.FR.417<br>AND<br>The CSMS detects that the Charging Station only allows connections using an older version of TLS, or only allows SSL | The CSMS SHALL terminate the connection. (Same as A00.FR.315) |
+| A00.FR.419 | A00.FR.417<br>AND<br>The Charging Station detects that the CSMS only allows connections using an older version of TLS, or only allows SSL | The Charging Station SHALL trigger an InvalidTLSVersion security event AND terminate the connection (See part 2 appendices for the full list of security events).<br>(Same as A00.FR.316)<br><br>NOTE: This is a critical security event that will need to be queued and sent to CSMS once a connection has been made, as described in use case A04.<br>A security event only needs to be sent once for repeated failed connection attempts, in order to avoid overflow to the offline queue. |
+| A00.FR.420 |  | TLS SHALL be implemented as in [4] or its successor standards without any modifications. (Same as A00.FR.317) |
+| A00.FR.421 |  | The CSMS SHALL support at least the following four cipher suites: TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 TLS_RSA_WITH_AES_128_GCM_SHA256 TLS_RSA_WITH_AES_256_GCM_SHA384<br>(Same as A00.FR.318)<br><br>Note: The CSMS will have to provide 2 different certificates to support both cipher suites. Also when using security profile 3, the CSMS should be capable of generating client side certificates for both cipher suites. |
+| A00.FR.422 |  | The Charging Station SHALL support at least the cipher suites: (TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256<br>AND<br>TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384)<br>OR<br>(TLS_RSA_WITH_AES_128_GCM_SHA256<br>AND<br>TLS_RSA_WITH_AES_256_GCM_SHA384)<br>(Same as A00.FR.319)<br><br>Note 1: TLS_RSA does not support forward secrecy, therefore TLS_ECDHE is RECOMMENDED. In certain jurisdictions formward secrecy is mandatory. Furthermore, if the Charging Station detects an algorithm used that is not secure, it SHOULD trigger an InvalidTLSCipherSuite security event (See part 2 appendices for the full list of security events).<br><br>Note 2: Please note that ISO15118-2 prescribes to implement the following cipher suites for the communication between EV and Charging Station:<br>TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256 |
+| A00.FR.423 |  | The Charging Station and CSMS SHALL NOT use cipher suites that use cryptographic primitives marked as unsuitable for legacy use in [1]. This will mean that when one (or more) of the cipher suites described in this specification becomes marked as unsuitable for legacy use, it SHALL NOT be used anymore. (Same as A00.FR.320) |
+| A00.FR.424 |  | The TLS Server and Client SHALL NOT use TLS compression methods to avoid compression side-channel attacks and to ensure interoperability as described in Section 6 of [10]. (Same as A00.FR.321) |
+| A00.FR.425 | A00.FR.424<br>AND<br>If the CSMS detects that the Charging Station only allows connections using one of these suites | The CSMS SHALL terminate the connection. (Same as A00.FR.322) |
+| A00.FR.426 | A00.FR.424<br>AND<br>The Charging Station detects that the CSMS only allows connections using one of these suites | The Charging Station SHALL trigger an InvalidTLSCipherSuite security event AND terminate the connection (See part 2 appendices for the full list of security events). (Same as A00.FR.323) |
+| A00.FR.427 |  | A unique Charging Station certificate SHALL be used for each Charging Station. |
+| A00.FR.428 |  | The Charging Station Certificate MAY be the same certificate as the SECC Certificate in ISO15118-2, used to set up a TLS connection between the Charging Station and an Electric Vehicle. |
+| A00.FR.429 | If Charging Station certificate has been expired AND<br>CSMS has been explicitly configured to accept a connection by this specific Charging Station with an expired certificate. | CSMS MAY accept this Charging Station in a BootNotification - Pending state (use case B02) after which it SHALL immediately execute A02 - Update Charging Station Certificate by request of CSMS to renew the certificate. |
+| A00.FR.430 | If the Charging Station certificate has expired | The Charging Station SHOULD still attempt to establish a connection with the CSMS and leave the decision to accept the connection up to the CSMS. |
+
+> **Errata 2026-09, item 2.4: Page 23 - (2026-02) - A00.FR.403 - Additional requirement references**
+>
+> |  | ID | Precondition | Requirement definition | Note |
+> | --- | --- | --- | --- | --- |
+> | Old | A00.FR.403 |  | The CSMS SHALL verify the certification path of the Charging Station’s certificate according to the path validation rules established in Section 6 of [3] |  |
+> | New | A00.FR.403 |  | The CSMS SHALL verify the certification path of the Charging Station’s certificate according to the path validation rules established in Section 6 of [3] and Section 4 of [26] |  |
+
+<!-- -->
+
+> **Errata 2026-09, item 2.6: Page 24 - (2026-02) - A00.FR.411 - Additional requirement references**
+>
+> |  | ID | Precondition | Requirement definition | Note |
+> | --- | --- | --- | --- | --- |
+> | Old | A00.FR.411 |  | The Charging Station SHALL verify the certification path of the CSMS’s certificate according to the path validation rules established in Section 6 of [3]. (Same as A00.FR.308) |  |
+> | New | A00.FR.411 |  | The Charging Station SHALL verify the certification path of the CSMS’s certificate according to the path validation rules established in Section 6 of [3] and Section 4 of [26]. (Same as A00.FR.308) |  |
+
+##### 1.4. Keys used in OCPP
+
+This section is normative.
+
+OCPP uses a number of public private key pairs for its security, see below Table. To manage the keys on the Charging
+Station, messages have been added to OCPP. Updating keys on the CSMS or at the manufacturer is out of scope for OCPP. If
+TLS with Client Side certificates is used, the Charging Station requires a "Charging Station certificate" for
+authentication against the CSMS.
+
+Table 19. Certificates used in the OCPP security specification
+
+| Certificate | Private Key Stored At | Description |
+| --- | --- | --- |
+| CSMS Certificate | CSMS | Key used to authenticate the CSMS. |
+| Charging Station Certificate | Charging Station | Key used to authenticate the Charging Station. |
+| Firmware Signing Certificate | Manufacturer | Key used to verify the firmware signature. |
+| SECC Certificate | Charging Station | Certificate used by ISO15118-2 to set up a TLS connection between the Charging Station and an Electric Vehicle. |
+
+###### 1.4.1. Certificate Properties
+
+This section is normative.
+
+Table 20. Certificate Properties requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| A00.FR.501 |  | All certificates SHALL use a private key that provides security equivalent to a symmetric key of at least 112 bits according to Section 5.6.1 of [17]. This is the key size that NIST recommends for the period 2011-2030. |
+| A00.FR.502 | A00.FR.501<br>AND<br>RSA or DSA | This translates into a key that SHALL be at least 2048 bits long. |
+| A00.FR.503 | A00.FR.501<br>AND<br>elliptic curve cryptography | This translates into a key that SHALL be at least 224 bits long. |
+| A00.FR.504 |  | For all cryptographic operations, only the algorithms recommended by BSI in [12], which are suitable for use in future systems, SHALL be used. This restriction includes the signing of certificates in the certificate hierarchy |
+| A00.FR.505 |  | For signing by the certificate authority RSA-PSS, or ECDSA SHOULD be used. |
+| A00.FR.506 |  | For computing hash values the SHA256 algorithm SHOULD be used. |
+| A00.FR.507 |  | The certificates SHALL be stored and transmitted in the X.509 format encoded in Privacy-Enhanced Mail (PEM) format. |
+| A00.FR.508 |  | All certificates SHALL include a serial number. |
+| A00.FR.509 |  | The subject field of the certificate SHALL contain the organization name of the certificate owner in the O (organizationName) RDN. |
+| A00.FR.510 |  | For the CSMS certificate, the subject field SHALL match the FQDN of the endpoint of the server in the CN (commonName) RDN. |
+| A00.FR.511 |  | For the Charging Station certificate, the subject field SHALL contain a CN (commonName) RDN which consists of the unique serial number of the Charging Station. This serial number SHALL NOT be in the format of a URL or an IP address so that Charging Station certificates can be differentiated from CSMS certificates.<br><br>Note: According to RFC 2818, if a subjectAltName extension of type dnsName is present, that must be used as the identity. This would be incompliant with OCPP and ISO 15118. Therefore it SHOULD NOT be used in Charging Station and CSMS certificates.<br>It is allowed to use the subjectAltName extension of type dnsName for a CSMS, when the CSMS has multiple network paths to reach it (for example, via a private APN + VPN using its IP address in the VPN and via public Internet using a named URL). |
+| A00.FR.512 |  | For all certificates the X.509 Key Usage extension [19] SHOULD be used to restrict the usage of the certificate to the operations for which it will be used. |
+| A00.FR.513 |  | If the Charging Station Certificate is also used as SECC Certificate in the ISO 15118 protocol, the certificate needs to meet the requirements in ISO 15118-2 . |
+| A00.FR.514 |  | For all certificates it is strongly RECOMMENDED NOT to use the X.509 Extended Key Usage extension, to be compatible with the ISO 15118 standard. There are alternative mechanisms available. |
+
+###### 1.4.2. Certificate Hierarchy
+
+This section is normative.
+
+The OCPP protocol supports the use of two separate certificate hierarchies:
+
+1. The Charging Station Operator hierarchy which contains the CSMS, and Charging Station certificates.
+
+2. The Manufacturer hierarchy which contains the Firmware Signing certificate.
+
+The CSMS can update the CSO root certificates stored on the Charging Station using the InstallCertificateRequest
+message.
+
+Table 21. Certificate Hierarchy requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| A00.FR.601 |  | The Charging Station Operator MAY act as a certificate authority for the Charging Station Operator hierarchy |
+| A00.FR.602 | A00.FR.601 | The Charging Station Operator MAY for instance follow the certificate hierarchy described in Appendices E and F of ISO15118-2 and use the CSO Sub-CA 2 certificate to sign the CSMS and Charging Station certificates. This could give the advantage that the online verification of Charging Station client side certificates can be done within the Charging Station Operator’s networks, simplifying the network architecture. |
+| A00.FR.603 |  | The private keys belonging to the CSO root certificates MUST be well protected. |
+| A00.FR.604 |  | As the Manufacturer is usually a separate organization from the Charging Station Operator, a trusted third party SHOULD be used as a certificate authority. This is essential to have non-repudiation of firmware images. |
+
+> **NOTE**: It is not recommended to have preinstalled well-known root CA certificates on a Charging Station like in
+> operating systems or browsers, like for example a CA bundle. Only root and intermediate certificates part of the
+> Charging Station Operator hierarchy should be used for the OCPP connection, as described by section
+> Certificate<br>Hierarchy. Trusting many additional well-known root CA certificates creates security risks.
+
+##### 1.5. Certificate Revocation
+
+This section is normative.
+
+In some cases a certificate may become invalid prior to the expiration of the validity period. Such cases include
+changes of the organization name, or the compromise or suspected compromise of the certificate’s private key. In such
+cases, the certificate needs to be revoked or indicate it is no longer valid. The revocation of the certificate does not
+mean that the connection needs to be closed as the connection can stay open longer than 24 hours.
+
+Different methods are recommended for certificate revocation, see below Table.
+
+Table 22. Recommended revocation methods for the different certificates.
+
+| Certificate | Revocation |
+| --- | --- |
+| CSMS certificate | Fast expiration |
+| Charging Station certificate | Online verification |
+| Firmware Signing certificate | Online verification |
+
+Table 23. Certificate Revocation requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| A00.FR.701 |  | Fast expiration SHOULD be used to revoke the CSMS certificate. (See Note 1) |
+| A00.FR.702 |  | The CSMS SHOULD use online certificate verification to verify the validity of the Charging Station certificates. |
+| A00.FR.703 |  | It is RECOMMENDED that a separate certificate authority server is used to manage the certificates. |
+| A00.FR.704 | A00.FR.703 | This server SHOULD also keep track of which certificates have been revoked. |
+| A00.FR.705 |  | The CSMS SHALL verify the validity of the certificate with the certificate authority server. (See Note 2) |
+| A00.FR.707 |  | Prior to providing the certificate for firmware validation to the Charging Station, the CSMS SHOULD validate both, the certificate and the signed firmware update. |
+
+Note 1: With fast expiration, the certificate is only valid for a short period, less than 24 hours. After that the
+server needs to request a new certificate from the Certificate Authority, which may be the CSO itself (see section
+Certificate Hierarchy). This prevents the Charging Stations from needing to implement revocation lists or online
+certificate verification. This simplifies the implementation of certificate management at the Charging Station and
+reduces communication costs at the Charging Station side. By requiring fast expiration, if the certificate is
+compromised, the impact is reduced to only a short period.
+
+When the certificate chain should becomes compromised, attackers could used forged certificates to trick a Charging
+Station to connect to a "fake" CSMS. By using fast expiration, the time a Charging Station is vulnerable is greatly
+reduced.
+
+The Charging Station always communicates with the Certificate Authority through the CSMS, this way, if the Charging
+Station is compromised, the Charging Station cannot attack the CA directly.
+
+Note 2: This allows for immediate revocation of Charging Station certificates. Revocation of Charging Station
+certificates will happen for instance when a Charging Station is removed. This is more common than revoking the CSMS
+certificate, which is normally only done when it is compromised.
+
+##### 1.6. Installation
+
+This section is normative.
+
+Unique credentials should be used to authenticate each Charging Station to the CSMS, whether they are the password used
+for HTTP Basic Authentication (see Charging Station Authentication) or the Charging Station certificate. These unique
+credentials have to be put on the Charging Station at some point during manufacturing or installation.
+
+Table 24. Certificate Installation requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| A00.FR.801 |  | It is RECOMMENDED that the manufacturer initializes the Charging Station with unique credentials during manufacturing. |
+| A00.FR.802 | A00.FR.801 | The credentials SHOULD be generated using a cryptographic random number generator, and installed in a secure environment. |
+| A00.FR.803 | A00.FR.801 | They SHOULD be sent to the CSO over a secure channel, so that the CSO can import them in the CSMS |
+| A00.FR.804 | If Charging Station certificates are used. | The manufacturer MAY sign these using their own certificate. |
+| A00.FR.805 | A00.FR.804 | It is RECOMMENDED that the CSO immediately updates the credentials after installation using the methods described in Section A01 - Update Charging Station Password for HTTP Basic Authentication or A02 - Update Charging Station Certificate by request of CSMS. |
+| A00.FR.806 | Before the 'factory credentials' have been updated | The CSMS MAY restrict the functionality that the Charging Station can use. The CSMS can use the BootNotification state: Pending for this. During the Pending state, the CSMS can update the credentials. |
+| A00.FR.807 | A00.FR.804 AND<br>Charging Station manufacturer certificate has expired | The CSMS MAY accept a connection by Charging Station in a Pending state after the BootNotification and immediately execute use case A02 - Update Charging Station Certificate by request of CSMS to install a new valid CSO certificate. |
+
+#### 2. Use cases & Requirements
+
+##### A01 - Update Charging Station Password for HTTP Basic Authentication
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Update Charging Station Password for HTTP Basic Authentication |
+| 2 | ID | A01 |
+| 3 | Objective(s) | This use case defines how to use the BasicAuthPassword, the password used to authenticate Charging Stations in the Basic and TLS with Basic Authentication security profiles. |
+| 4 | Description | To enable the CSMS to configure a new password for HTTP Basic Authentication, the CSMS can send a new value for the BasicAuthPassword Configuration Variable. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSMS sends a SetVariablesRequest(ComponentName=SecurityCtrlr, VariableName=BasicAuthPassword) to the Charging Station.<br>2. The Charging Station responds with SetVariablesResponse and the status Accepted.<br>3. The Charging Station disconnects its current connection. (Storing any queued messages)<br>4. The Charging Station connects to the CSMS with the new password. |
+| 5 | Prerequisite(s) | Security Profile: Basic Security Profile or TLS with Basic Authentication in use. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station has reconnected to the CSMS with the new password.<br><br>Failure postcondition:<br>If the Charging Station responds to the SetVariablesRequest with a SetVariablesResponse with a status other than Accepted, the Charging Station will keep using the old credentials. The CSMS might treat the Charging Station differently, e.g. by not accepting the Charging Station’s boot notifications. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    P1->>P2: SetVariablesRequest(BasicAuthPassword)
+    P2-->>P1: SetVariablesResponse(status = Accepted)
+    P2->>P2: disconnect
+    P2->>P1: connect (using new password)
+```
+
+> *Figure 5. Update Charging Station Password for HTTP Basic Authentication (happy flow)*
+
+###### A01 - Update Charging Station Password for HTTP Basic Authentication - Requirements
+
+Table 25. A01 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| A01.FR.01 |  | The password SHALL be stored in the configuration variable BasicAuthPassword. |
+| A01.FR.02 |  | To set a Charging Station’s basic authorization password via OCPP, the CSMS SHALL send the Charging Station a SetVariablesRequest message with the BasicAuthPassword Configuration Variable. |
+| A01.FR.03 | A01.FR.02<br>AND<br>The Charging Station responds to this SetVariablesRequest with a SetVariablesResponse with status Accepted. | The CSMS SHALL assume that the authorization key change was successful, and no longer accept the credentials previously used by the Charging Station. |
+| A01.FR.04 | A01.FR.02<br>AND<br>The Charging Station responds to this SetVariablesRequest with a SetVariablesResponse with status other than Accepted | The CSMS SHALL assume that the Charging Station has NOT changed the password. Therefore the CSMS SHALL keep accepting the old credentials. |
+| A01.FR.05 | A01.FR.04 | While the CSMS SHALL still accepts a connection from the Charging Station, it MAY restrict the functionality that the Charging Station can use. The CSMS can use the BootNotification state: Pending for this. During the Pending state, the CSMS can for example retry to update the credentials. |
+| A01.FR.06 |  | Different passwords SHOULD be used for different Charging Stations. |
+| A01.FR.07 |  | Passwords SHOULD be generated randomly to ensure that the passwords have sufficient entropy. |
+| A01.FR.08 |  | the CSMS SHOULD only store salted password hashes, not the passwords themselves. |
+| A01.FR.09 |  | the CSMS SHOULD NOT put the passwords in clear-text in log files or debug information. In this way, if the CSMS is compromised not all Charging Station password will be immediately compromised. |
+| A01.FR.10 |  | On the Charging Station the password needs to be stored in clear-text. Extra care SHOULD be taken into storing it securely. Definitions of mechanisms how to securely store the credentials are however not in scope of the OCPP Security Profiles. |
+| A01.FR.11 | A01.FR.02 | The Charging Station SHALL log the change of an BasicAuthPassword in the Security log. |
+| A01.FR.12 | A01.FR.11 | The Charging Station SHALL NOT disclose the content of the BasicAuthPassword in its logging. This is to prevent exposure of key material to persons that may have access to a diagnostics file. |
+
+##### A02 - Update Charging Station Certificate by request of CSMS
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Update Charging Station Certificate by request of CSMS |
+| 2 | ID | A02 |
+| 3 | Objective(s) | To facilitate the management of the Charging Station client side certificate, a certificate update procedure is provided. |
+| 4 | Description | The CSMS requests the Charging Station to update its key using TriggerMessageRequest with the requestedMessage field set to SignChargingStationCertificate (or SignV2GCertificate for separate ISO 15118 certificate).<br><br>If the Charging Station has a separate ISO15118Ctrlr (SECC in ISO 15118) for each EVSE, then CSMS will have to send a request for each of them. The device model the Charging Station will tell if ISO15118Ctrlr is located at toplevel or EVSE-level.<br>If the Charging Station has multiple SECCs that each control multiple EVSEs, then these are represented in device model by an ISO15118Ctrlr for each EVSE. The EVSEs that are controlled by the same SECC report an ISO15118Ctrlr with the same "SeccId". |
+|  | Actors | Charging Station, CSMS, Certificate Authority Server |
+|  | Scenario description | SignChargingStationCertificate<br><br>1. The CSMS requests the Charging Station to update its certificate using the TriggerMessageRequest with the requestedMessage field set to SignChargingStationCertificate. 2. The Charging Station responds with TriggerMessageResponse<br>3. The Charging Station generates a new public / private key pair.<br>4. The Charging Station sends a SignCertificateRequest to the CSMS containing the certificateType = ChargingStationCertificate .<br>5. The CSMS responds with SignCertificateResponse, with status Accepted.<br>6. The CSMS forwards the CSR to the Certificate Authority Server.<br>7. Certificate Authority Server signs the certificate.<br>8. The Certificate Authority Server returns the Signed Certificate to the CSMS.<br>9. The CSMS sends CertificateSignedRequest to the Charging Station.<br>10. The Charging Station verifies the Signed Certificate.<br>11. The Charging Station responds with CertificateSignedResponse to the CSMS with the status Accepted or Rejected. |
+|  | Alternative scenario | SignV2GCertificate<br><br>1. CSMS requests information about component ISO15118Ctrlr by sending a GetReportRequest for componentVariable.component = "ISO15118Ctrlr" and componentVariable.variable = "SeccId". 2. For each unique SeccId that is returned:<br><br>2.1. The CSMS requests the Charging Station to update its certificate using the TriggerMessageRequest with the requestedMessage field set to SignV2GCertificate for a 15118 certificate, and evse set to the EVSE of the ISO15118Ctrlr. (If ISO15118Ctrlr only exists as one component at toplevel, then evse can be omitted.)<br>2.2. The Charging Station responds with TriggerMessageResponse<br>2.3. The Charging Station generates a new public / private key pair.<br>2.4. The Charging Station sends a SignCertificateRequest to the CSMS containing the certificateType = V2GCertificate and a csr in which the CommonName (CN) is set to the value of SeccId .<br>2.5. CSMS responds with SignCertificateResponse, with status Accepted.<br>2.6. The CSMS forwards the CSR to the Certificate Authority Server.<br>2.7. Certificate Authority Server signs the certificate.<br>2.8. The Certificate Authority Server returns the Signed Certificate to the CSMS.<br>2.9. The CSMS sends CertificateSignedRequest to the Charging Station.<br>2.10. The Charging Station verifies the Signed Certificate.<br>2.11. The Charging Station responds with CertificateSignedResponse to the CSMS with the status Accepted or Rejected. |
+| 5 | Prerequisite(s) | The standard configuration variable "OrganizationName" MUST be set. For SignV2GCertificate the variable ISO15118Ctrlr.SeccId must be set. |
+| 6 | Postcondition(s) | Successful postcondition:<br>New Client Side certificate installed in the Charging Station.<br>Failure postcondition:<br>New Client Side certificate is rejected and discarded. |
+| 7 | Error handling | The CSMS accepts the CSR request from the Charging Station, before forwarding it to the CA. But when the CA cannot be reached, or rejects the CSR, the Charging Station will never be known. The CSMS may do some checks on the CSR, but cannot do all the checks that a CA does, and it does not prevent connection timeout to the CA. When something like this goes wrong, either the CA is offline or the CSR send by the Charging Station is not correct, according to the CA. In both cases this is something an operator at the CSO needs to be notified of. The operator then needs to investigate the issue. When resolved, the operator can re-run A02. |
+| 8 | Remark(s) | The Charging Station Operator may act as a certificate authority for the Charging Station Operator hierarchy.<br><br>The applicable Certification Authority SHALL check the information in the CSR.<br>If it is correct, the Certificate Authority SHALL sign the CSR, send it to the CSO, the CSO sends it back to the Charging Station in the CertificateSignedRequest message.<br>The certificate authority SHOULD implement strong measures to keep the certificate signing private keys secure.<br><br>Even though the messages CertificateSignedRequest (see use cases A02 and A03) and InstallCertificateRequest (use case M05 - Install CA Certificate in a Charging Station) are both used to send certificates, their purposes are different. CertificateSignedRequest is used to return the the Charging Stations own public certificate and V2G certificate(s) signed by a Certificate Authority. InstallCertificateRequest is used to install Root certificates.<br><br>For V2G certificate handling see use cases M03 - Retrieve list of available certificates from a Charging Station, M04 - Delete a specific certificate from a Charging Station and M06 - Get Charging Station Certificate status. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    participant P3 as Certificate Authority Server
+    Note over P1,P2: CS certificate is almost due
+    P1->>P2: TriggerMessageRequest(SignCertificate)
+    P2-->>P1: TriggerMessageResponse(Accepted)
+    P2->>P2: generate new<br/>public / private key pair
+    P2->>P1: SignCertificateRequest(csr)
+    P1-->>P2: SignCertificateResponse(Accepted)
+    P1->>P3: forward CSR
+    P3->>P3: sign certificate
+    P3-->>P1: return Signed Certificate
+    P1->>P2: CertificateSignedRequest(certificate)
+    P2->>P2: Verify validity<br/>of signed certificate
+    P2-->>P1: CertificateSignedResponse (Accepted/Rejected)
+    opt key valid
+        P2->>P2: Switch to new certificate
+    end
+```
+
+> *Figure 6. Update Charging Station Certificate*
+
+###### A02 - Update Charging Station Certificate by request of CSMS - Requirements
+
+Table 26. A02 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| A02.FR.01 |  | A key update SHOULD be performed after installation of the Charging Station, to change the key from the one initially provisioned by the manufacturer (possibly a default key). |  |
+| A02.FR.02 | After sending a TriggerMessageResponse. | The Charging Station SHALL generate a new public / private key pair using one of the key generation functions described in Section 4.2.1.3 of [16]. |  |
+| A02.FR.03 | A02.FR.02 | The Charging Station SHALL send the public key in form of a Certificate Signing Request (CSR) as described in RFC 2986 [22] and then PEM encoded, using the SignCertificateRequest message. |  |
+| A02.FR.04 |  | The CSMS SHOULD NOT sign the certificate itself, but instead forwards the CSR to a dedicated certificate authority server managing the certificates for the Charging Station infrastructure. The dedicated authority server MAY be operated by the CSO. |  |
+| A02.FR.05 |  | The private key generated by the Charging Station during the key update process SHALL NOT leave the Charging Station at any time, and SHALL NOT be readable via OCPP or any other (remote) communication connection. |  |
+| A02.FR.06 |  | The Charging Station SHALL verify the validity of the signed certificate in the CertificateSignedRequest message, checking that the current date (at the time of the update) is within the certificate’s validity period, the properties in Certificate Properties, and that it is part of the Charging Station Operator certificate hierarchy as described in Certificate Hierarchy. | When providing a newly signed client certificate with a start period that equals the current time, the CSMS should take into account that there might be a slight discrepancy in the time between the Charging Station and CSMS. This could cause the Charging Station to reject the new certificate, because in case a small time difference exists, the validity period might (just) be in the future for the device. |
+| A02.FR.07 | If the certificate is not valid. | The Charging Station SHALL respond to the CertificateSignedRequest with status Rejected AND discard the certificate AND trigger an InvalidChargingStationCertificate security event (See part 2 appendices for the full list of security events). |  |
+| A02.FR.08 | If the certificate is valid. | The Charging Station SHALL respond to the CertificateSignedRequest with status Accepted AND<br>the Charging Station SHALL switch to the new certificate by reconnecting the websocket and TLS connection. |  |
+| A02.FR.10 | (A02.FR.08 OR A02.FR.28) AND<br>The Charging Station successfully connected to the CSMS using either one of the certificates. | The Charging Station SHALL discard the client certificate that is NOT in use. | This is to prevent having multiple client certificates installed at the Charging Station, which the CSMS is unable to manage. |
+| A02.FR.11 | Upon receipt of a SignCertificateRequest AND<br>It is able to process the request | The CSMS SHALL set status to Accepted in the SignCertificateResponse. |  |
+| A02.FR.12 | Upon receipt of a SignCertificateRequest AND<br>It is NOT able to process the request | The CSMS SHALL set status to Rejected in the SignCertificateResponse. |  |
+| A02.FR.13 | When using different certificates for 15118 connections and the Charging Station to CSMS connection | The Charging Station SHALL set the certificateType field in the SignCertificateRequest to the certificate for which the update was triggered. |  |
+| A02.FR.14 | When receiving a SignCertificateRequest with certificateType included | It is RECOMMENDED for the CSMS to set the certificateType field in the CertificateSignedRequest to the type of certificate in the SignCertificateRequest. |  |
+| A02.FR.15 | If the Charging Station contains more than one valid V2G certificate, derived from the same root certificate. | The Charging Station SHALL use the newest certificate, as measured by the start of the validity period. |  |
+| A02.FR.16 | If the configuration variable MaxCertificateChainSize is implemented AND The Charging Station receives a CertificateSignedRequest message with a certificate (chain) with a size that exceeds the set value configured at MaxCertificateChainSize | The Charging Station MAY respond with a CertificateSignedResponse message with status Rejected . |  |
+| A02.FR.17 | When the CSMS accepted the SignCertificateRequest for a CSR AND<br>the Charging Station did not yet receive a CertificateSignedRequest for this CSR AND<br>the number of seconds configured at CertSigningWaitMinimum has expired | The Charging Station SHALL send a new SignCertificateRequest for the CSR. Optionally, this CSR MAY be for a newly generated key pair. |  |
+| A02.FR.18 | A02.FR.17 | The Charging Station SHALL double the previous back-off time, starting with the number of seconds configured at CertSigningWaitMinimum, every time the back-off time expires without having received the CertificateSignedRequest for this CSR. |  |
+| A02.FR.19 | A02.FR.18 AND<br>The maximum number of increments is reached | The Charging Station SHALL stop resending the SignCertificateRequest, until it is requested by the CSMS via a TriggerMessageRequest for SignChargingStationCertificate, SignV2GCertificate or SignCombinedCertificate. |  |
+| A02.FR.20 | A02.FR.07 | The Charging Station SHALL NOT initiate the back-off mechanism and resend the SignCertificateRequest, until this is requested by the CSMS via a TriggerMessageRequest for SignChargingStationCertificate, SignV2GCertificate or SignCombinedCertificate. |  |
+| A02.FR.21 | When the Charging Station receives a SignCertificateResponse with status Rejected, in response to a SignCertificateRequest with certificateType V2GCertificate | It is RECOMMENDED to turn off ISO15118PnCEnabled until the Charging Station has been rebooted. |  |
+| A02.FR.28 | A02.FR.08 AND<br>the charging station was not able to successfully connect to any of the configured entries of NetworkConfigurationPriority using the new certificate AND The Charging Station supports either one or both reconnection mechanisms described at requirements; B10.FR.07 and B10.FR.08. | The Charging Station SHALL for the reconnection mechanism described at B10.FR.07 fallback to the old client certificate AND<br>for the reconnection mechanism described at B10.FR.08 alternate between using the old and new client certificate after all NetworkConfigurationPriority entries. | As described by requirement B10.FR.09, the Charging Station SHOULD NOT stop trying to reconnect to the CSMS. This is to prevent the Charging Station from becoming a stranded asset. |
+| A02.FR.29 | A02.FR.10 AND<br>The Charging Station discarded the new client certificate. | The Charging Station SHOULD send a SecurityEventNotification DiscardedRenewedClientCertificate to the CSMS. | Otherwise the CSMS is not aware that the Charging Station discarded the new client certificate and the CSMS should again trigger a client certificate renewal. |
+
+> **Errata 2026-09, item 2.7: Page 34 - (2026-02) - A02.FR.02 - Requirement reference correction**
+>
+> |  | ID | Precondition | Requirement definition | Note |
+> | --- | --- | --- | --- | --- |
+> | Old | A02.FR.02 |  | The Charging Station SHALL generate a new public / private key pair using one of the key generation functions described in Section 4.2.1.3 of [16]. |  |
+> | New | A02.FR.02 |  | The Charging Station SHALL generate a new public / private key pair using one of the key generation functions described in Section 8.1 of [27]. |  |
+
+<!-- -->
+
+> **Errata 2026-09, item 2.9: Page 35 - (2026-02) - A02.FR.19 conditions made more specific [1158]**
+>
+> The condition "maximum number of increments reached" in A02.FR.19 has been made more explicit by referring to
+> CertSigningRepeatTimes configuration variable.
+>
+> |  | ID | Precondition | Requirement definition | Note |
+> | --- | --- | --- | --- | --- |
+> | Old | A02.FR.19 | A02.FR.18 AND<br>The maximum number of increments is reached | The Charging Station SHALL stop resending the SignCertificateRequest, until it is requested by the CSMS via a TriggerMessageRequest for SignChargingStationCertificate, SignV2GCertificate or SignCombinedCertificate. |  |
+> | New | A02.FR.19 | A02.FR.18 AND<br>CertSigningRepeatTimes is reached | The Charging Station SHALL stop resending the SignCertificateRequest, until it is requested by the CSMS via a TriggerMessageRequest for SignChargingStationCertificate, SignV2GCertificate or SignCombinedCertificate. |  |
+
+##### A03 - Update Charging Station Certificate initiated by the Charging Station
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Update Charging Station Certificate initiated by the Charging Station |
+| 2 | ID | A03 |
+| 3 | Objective(s) | To facilitate the management of the Charging Station client side certificate, a certificate update procedure is provided. |
+| 4 | Description | The Charging Station detects that the certificate ChargingStationCertificate or V2GCertificate for ISO 15118-2 ) it is using, will expire in one month. The Charging Station initiates the process to update its key using SignCertificateRequest, indicating the requested certificate in the certificateType field. |
+|  | Actors | Charging Station, CSMS, Certificate Authority Server |
+|  | Scenario description | 1. The Charging Station detects that the Charging Station certificate is due to expire.<br>2. The Charging Station generates a new public / private key pair.<br>3. The Charging Station sends a SignCertificateRequest to the CSMS containing the applicable CertificateSigningUse.<br>4. The CSMS responds with a SignCertificateResponse, with status Accepted.<br>5. The CSMS forwards the CSR to the Certificate Authority Server.<br>6. Certificate Authority Server signs the certificate.<br>7. The Certificate Authority Server returns the Signed Certificate to the CSMS.<br>8. The CSMS sends a CertificateSignedRequest to the Charging Station.<br>9. The Charging Station verifies the signed certificate.<br>10. The Charging Station responds with a CertificateSignedResponse to the CSMS with the status Accepted or Rejected. |
+| 5 | Prerequisite(s) | The standard configuration variable OrganizationName MUST be set. |
+| 6 | Postcondition(s) | Successful postcondition:<br>New Client Side certificate installed in the Charging Station.<br>Failure postcondition:<br>New Client Side certificate is rejected and discarded. |
+| 7 | Error handling | The CSMS accepts the CSR request from the Charging Station, before forwarding it to the CA. But when the CA cannot be reached, or rejects the CSR, the Charging Station will never be known. The CSMS may do some checks on the CSR, but cannot do all the checks that a CA does, and it does not prevent connection timeout to the CA. When something like this goes wrong, either the CA is offline or the CSR send by the Charging Station is not correct, according to the CA. In both cases this is something an operator at the CSO needs to be notified of. The operator then needs to investigate the issue. When resolved, the operator can re-run A02. |
+| 8 | Remark(s) | Same remarks as in A02 - Update Charging Station Certificate by request of CSMS apply. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    participant P3 as Certificate Authority Server
+    Note over P1: CS certificate is almost due
+    P1->>P1: generate new public / private key pair
+    P1->>P2: SignCertificateRequest(csr)
+    P2-->>P1: SignCertificateResponse(Accepted)
+    P2->>P3: forward CSR
+    P3->>P3: sign certificate
+    P3-->>P2: return Signed Certificate
+    P2->>P1: CertificateSignedRequest(certificate)
+    P1->>P1: Verify validity of signed certificate
+    P1-->>P2: CertificateSignedResponse (Accepted/Rejected)
+    opt key valid
+        P1->>P1: Switch to new certificate
+    end
+```
+
+> *Figure 7. Update Charging Station Certificate initiated by Charging Station*
+
+###### A03 - Update Charging Station Certificate initiated by the Charging Station - Requirements
+
+Table 27. A03 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| A03.FR.01 |  | A key update MAY be performed after installation of the Charging Station, to change the key from the one initially provisioned by the manufacturer (possibly a default key). |  |
+| A03.FR.02 | When the Charging Station detects that the current Charging Station certificate will expire in one month. | The Charging Station SHALL generate a new public / private key pair using one of the key generation functions described in Section 4.2.1.3 of [16]. |  |
+| A03.FR.03 | A03.FR.02 | The Charging Station SHALL send the public key in form of a Certificate Signing Request (CSR) as described in RFC 2986 [22] and then PEM encoded, using the SignCertificateRequest message. (Same as A02.FR.03) |  |
+| A03.FR.04 |  | The CSMS SHOULD NOT sign the certificate itself, but instead forwards the CSR to a dedicated certificate authority server managing the certificates for the Charging Station infrastructure. The dedicated authority server MAY be operated by the CSO. (Same as A02.FR.04) |  |
+| A03.FR.05 |  | The private key generated by the Charging Station during the key update process SHALL NOT leave the Charging Station at any time, and SHALL NOT be readable via OCPP or any other (remote) communication connection. (Same as A02.FR.05) |  |
+| A03.FR.06 |  | The Charging Station SHALL verify the validity of the signed certificate in the CertificateSignedRequest message, checking that the current date (at the time of the update) is within the certificate’s validity period, the properties in Certificate Properties, and that it is part of the Charging Station Operator certificate hierarchy as described in Certificate Hierarchy. (Same as A02.FR.06) | When providing a newly signed client certificate with a start period that equals the current time, the CSMS should take into account that there might be a slight discrepancy in the time between the Charging Station and CSMS. This could cause the Charging Station to reject the new certificate, because in case a small time difference exists, the validity period might (just) be in the future for the device. |
+| A03.FR.07 | If the certificate is not valid. | The Charging Station SHALL respond to the CertificateSignedRequest with status Rejected AND discard the certificate AND trigger an InvalidChargingStationCertificate security event (See part 2 appendices for the full list of security events). (Same as A02.FR.07) |  |
+| A03.FR.08 | If the certificate is valid. | The Charging Station SHALL respond to the CertificateSignedRequest with status Accepted AND<br>the Charging Station SHALL switch to the new certificate by reconnecting the websocket and TLS connection. (Same as A02.FR.08) |  |
+| A03.FR.10 | (A03.FR.08 OR A03.FR.24) AND<br>The Charging Station successfully connected to the CSMS using either one of the certificates. | The Charging Station SHALL discard the client certificate that is NOT in use. (Same as A02.FR.10) | This is to prevent having multiple client certificates installed at the Charging Station, which the CSMS is unable to manage. |
+| A03.FR.11 | Upon receipt of a SignCertificateRequest AND<br>It is able to process the request | The CSMS SHALL set status to Accepted in the SignCertificateResponse. (Same as A02.FR.11) |  |
+| A03.FR.12 | Upon receipt of a SignCertificateRequest AND<br>It is NOT able to process the request | The CSMS SHALL set status to Rejected in the SignCertificateResponse. (Same as A02.FR.12) |  |
+| A03.FR.13 | When using different certificates for 15118 connections and the Charging Station to CSMS connection | The Charging Station SHALL include the certificateType field in the SignCertificateRequest to specify which certificate it wants to update. (Same as A02.FR.13) |  |
+| A03.FR.14 | When receiving a SignCertificateRequest with certificateType included | It is RECOMMENDED for the CSMS to set the certificateType field in the CertificateSignedRequest to the type of certificate in the SignCertificateRequest. (Same as A02.FR.14) |  |
+| A03.FR.15 | If the Charging Station contains more than one valid V2G certificate, derived from the same root certificate. | The Charging Station SHALL use the newest certificate, as measured by the start of the validity period. (Same as A02.FR.15) |  |
+| A03.FR.16 | If the configuration variable MaxCertificateChainSize is implemented AND The Charging Station receives a CertificateSignedRequest message with a certificate (chain) with a size that exceeds the set value configured at MaxCertificateChainSize | The Charging Station MAY respond with a CertificateSignedResponse message with status Rejected . (Same as A02.FR.16) |  |
+| A03.FR.17 | When the CSMS accepted the SignCertificateRequest for a CSR AND<br>the Charging Station did not yet receive a CertificateSignedRequest for this CSR AND<br>the number of seconds configured at CertSigningWaitMinimum has expired | The Charging Station SHALL send a new SignCertificateRequest for the CSR. Optionally, this CSR MAY be for a newly generated key pair. (Same as A02.FR.17) |  |
+| A03.FR.18 | A03.FR.17 | The Charging Station SHALL double the previous back-off time, starting with the number of seconds configured at CertSigningWaitMinimum, every time the back-off time expires without having received the CertificateSignedRequest for this CSR. (Same as A02.FR.18) |  |
+| A03.FR.19 | A03.FR.18 AND CertSigningRepeatTimes is reached | The Charging Station SHALL stop resending the SignCertificateRequest, until it is requested by the CSMS via a TriggerMessageRequest for SignChargingStationCertificate, SignV2GCertificate or SignCombinedCertificate. (Same as A02.FR.19) |  |
+| A03.FR.24 | A03.FR.08 AND<br>the charging station was not able to successfully connect to any of the configured entries of NetworkConfigurationPriority using the new certificate AND The Charging Station supports either one or both reconnection mechanisms described at requirements; B10.FR.07 and B10.FR.08. | The Charging Station SHALL for the reconnection mechanism described at B10.FR.07 fallback to the old client certificate AND<br>for the reconnection mechanism described at B10.FR.08 alternate between using the old and new client certificate after all NetworkConfigurationPriority entries. (Same as A02.FR.28) | As described by requirement B10.FR.09, the Charging Station SHOULD NOT stop trying to reconnect to the CSMS. This is to prevent the Charging Station from becoming a stranded asset. |
+| A03.FR.25 | A03.FR.10 AND<br>The Charging Station discarded the new client certificate. | The Charging Station SHOULD send a SecurityEventNotification DiscardedRenewedClientCertificate to the CSMS. (Same as A02.FR.29) | Otherwise the CSMS is not aware that the Charging Station discarded the new client certificate and the CSMS may need to trigger a new client certificate renewal. |
+
+> **Errata 2026-09, item 2.8: Page 37 - (2026-02) - A03.FR.02 - Requirement reference correction**
+>
+> |  | ID | Precondition | Requirement definition | Note |
+> | --- | --- | --- | --- | --- |
+> | Old | A03.FR.02 |  | The Charging Station SHALL generate a new public / private key pair using one of the key generation functions described in Section 4.2.1.3 of [16]. |  |
+> | New | A03.FR.02 |  | The Charging Station SHALL generate a new public / private key pair using one of the key generation functions described in Section 8.1 of [27]. |  |
+
+<!-- -->
+
+> **Errata 2026-09, item 2.10: Page 37 - (2026-02) - A03.FR.02 Only applies in security profile 3 [1167]**
+>
+> Creation of a new client certificate must only be done while operating with security profile 3, otherwise CSMS might
+> refuse to sign a client certificate.
+>
+> Changed requirement
+>
+> |  | ID | Precondition | Requirement definition | Note |
+> | --- | --- | --- | --- | --- |
+> | Old | A03.FR.02 | When the Charging Station detects that the current Charging Station certificate will expire in one month. | The Charging Station SHALL generate a new public / private key pair using one of the key generation functions described in Section 4.2.1.3 of [16]. |  |
+> | New | A03.FR.02 | When the Charging Station is connected with security profile 3 AND<br>detects that the current Charging Station certificate will expire in one month. | The Charging Station SHALL generate a new public / private key pair using one of the key generation functions described in Section 4.2.1.3 of [16]. |  |
+
+##### A04 - Security Event Notification
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Security Event Notification |
+| 2 | ID | A04 |
+| 3 | Objective(s) | To inform the CSMS of critical security events. |
+| 4 | Description | This use case allows the Charging Station to immediately inform the CSMS of changes in the system security. |
+|  | Actors | CSMS, Charging Station |
+|  | Scenario description | 1. A critical security event happens.<br>2. The Charging Station sends a SecurityEventNotificationRequest to the CSMS.<br>3. The CSMS responds with SecurityEventNotificationResponse to the Charging Station. |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | The Charging Station successfully informs the CSMS of critical security events by sending a SecurityEventNotificationRequest to the CSMS. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | A list of security related events and their 'criticality' is provided in the Appendices (Appendix 1. Security Events) |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P1->>P1: A security related event occurred
+    Note right of P2: see part 2 Appendices<br/>for security<br/>related events
+    opt critical security event
+        P1->>P2: SecurityEventNotificationRequest()
+        P2-->>P1: SecurityEventNotificationResponse()
+    end
+```
+
+> *Figure 8. Security Event Notification*
+
+###### A04 - Security Event Notification - Requirements
+
+Table 28. A04 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| A04.FR.01 | When a critical security event happens | The Charging Station SHALL inform the CSMS of the security events by sending a SecurityEventNotificationRequest to the CSMS. |  |
+| A04.FR.02 | A04.FR.01 AND<br>the Charging Station is disconnected. | Security event notifications MUST be queued with a guaranteed delivery at the CSMS. |  |
+| A04.FR.03 | A04.FR.01 | The CSMS SHALL confirm the receipt of the notification using the SecurityEventNotificationResponse message. |  |
+| A04.FR.04 | When a security event happens (also non-critical) | The Charging Station SHALL store the security event in a security log. | It is recommended to implement this log in a rolling format. |
+
+##### A05 - Upgrade Charging Station Security Profile
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Upgrade Charging Station Security Profile |
+| 2 | ID | A05 |
+| 3 | Objective(s) | The CSO wants to change the security of the OCPP connection between CSMS and a Charging Station. |
+| 4 | Description | Use case when migrating from OCPP 1.6 without security profiles to OCPP 2.0.1. Before migrating to a security profile, the prerequisites, like installed certificates or password, need to be configured. |
+|  | Actors | CSMS, Charging Station |
+|  | Scenario description | 1. The CSMS sets a new value for the NetworkConfigurationPriority Configuration Variable via SetVariablesRequest, such that the NetworkConnectionProfile for the new security profile becomes first in the list and the existing connection profile becomes second in the list.<br>2. The Charging Station responds with a SetVariablesResponse with status Accepted<br>3. The CSMS sends a ResetRequest(OnIdle)<br>4. The Charging Station reboots and connects via the new primary NetworkConnectionProfile |
+| 5 | Prerequisite(s) | The CSO ensures that a NetworkConnectionProfile has been set using an allowed security profile AND<br>that the prerequisite(s) for going to the new security profile are met before sending the command to change to the new security profile. |
+| 6 | Postcondition(s) | The Charging Station was successfully upgraded to a new security profile. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | For security reasons it is by default not allowed to revert to a lower Security Profile using OCPP.<br><br>Only when the variable AllowSecurityProfileDowngrade is implemented and is set to true, it is allowed to downgrade from profile 3 to profile 2. Even in that case, it is not allowed to revert from profile 2 or profile 3 to security profile 1 using OCPP. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Operator
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    P1->>P2: Change Network Config
+    P2->>P3: SetVariablesRequest(NetworkConfigurationPriority)
+    P3-->>P2: SetVariablesResponse(status: RebootRequired)
+    P2->>P3: ResetRequest(OnIdle)
+    P3-->>P2: ResetResponse(Accepted)
+    P3->>P3: Reboot
+    P3->>P3: Connect using (new)<br/>NetworkConnectionProfile<br/>with higher security profile
+    P3->>P2: BootNotificationRequest(...)
+    P2-->>P3: BootNotificationResponse(...)
+```
+
+> *Figure 9. Upgrade Charging Station Security Profile*
+
+###### A05 - Upgrade Charging Station Security Profile - Requirements
+
+Table 29. A05 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| A05.FR.02 | The Charging Station receives SetVariablesRequest for NetworkConfigurationPriority containing a profile slot for a NetworkConnectionProfile with a 'securityProfile' value higher than the current value<br>AND<br>new value is 2 or 3<br>AND<br>No valid CSMSRootCertificate installed | The Charging Station SHALL respond with SetVariablesResponse(Rejected), and not update the value for SecurityProfile and/or reconnect to the CSMS. |
+| A05.FR.03 | The Charging Station receives SetVariablesRequest for NetworkConfigurationPriority containing a profile slot for a NetworkConnectionProfile with a 'securityProfile' value higher than the current value<br>AND<br>new value is 3<br>AND<br>No valid ChargingStationCertificate installed | The Charging Station SHALL respond with SetVariablesResponse(Rejected), and not update the value for SecurityProfile and/or reconnect to the CSMS. |
+| A05.FR.04 | The Charging Station receives SetVariablesRequest for NetworkConfigurationPriority containing profile slots for NetworkConnectionProfiles with a 'securityProfile' value equal to or higher than the current value<br>AND<br>all prerequisites are met | The Charging Station SHALL respond with SetVariablesResponse(Accepted) |
+| A05.FR.05 | A05.FR.04 AND<br>After a reboot | The Charging Station SHALL begin connecting to the first entry of NetworkConfigurationPriority |
+| A05.FR.06 | A05.FR.05 AND<br>The Charging Station successfully connected to the CSMS using the (new) NetworkConnectionProfile | The Charging Station SHALL update the value of the configuration variable SecurityProfile AND it SHALL remove all NetworkConnectionProfiles with a lower securityProfile than stored at SecurityProfile AND update NetworkConfigurationPriority accordingly. |
+| A05.FR.07 | A05.FR.06 | The CSMS SHALL NOT allow the Charging Station to connect with a lower security profile anymore. |
+| A05.FR.08 | The variable AllowSecurityProfileDowngrade is implemented and set to true AND<br>The currently active 'SecurityProfile' is 3 AND<br>The Charging Station receives SetVariablesRequest for NetworkConfigurationPriority containing profile slots for NetworkConnectionProfiles with a 'securityProfile' value equal to 2. | The Charging Station SHALL respond with SetVariablesResponse(Accepted) |
+| A05.FR.09 | The variable AllowSecurityProfileDowngrade is implemented and set to true AND<br>The currently active 'SecurityProfile' is higher than 1 AND The Charging Station receives SetVariablesRequest for NetworkConfigurationPriority containing profile slots for NetworkConnectionProfiles with a 'securityProfile' value equal to 1. | The Charging Station SHALL respond with SetVariablesResponse(Rejected) |
+| A05.FR.10 | The variable AllowSecurityProfileDowngrade is not implemented or implemented and set to false AND<br>The Charging Station receives SetVariablesRequest for NetworkConfigurationPriority containing profile slots for NetworkConnectionProfiles with a 'securityProfile' value lower than the currently active security profile | The Charging Station SHALL respond with SetVariablesResponse(Rejected) |
+
+### B. Provisioning
+
+#### 1. Introduction
+
+This Functional Block describes the functionality that helps a CSO provision their Charging Stations: permitting them on
+their network, retrieving configuration information from these Charging Stations, making changes to their configuration
+etc. This chapter also covers resetting a Charging Station and migrating to a new NetworkConnectionProfile.
+
+##### 1.1. Transactions before being accepted by a CSMS
+
+A Charging Station Operator MAY choose to configure a Charging Station to accept transactions before the Charging
+Station is accepted by a CSMS. Parties who want to implement this such behavior should realize that it is uncertain if
+those transactions can ever be delivered to the CSMS.
+
+After a restart (for instance due to a remote reset command, power outage, firmware update, software error etc.) the
+Charging Station MUST again contact the CSMS and SHALL send a BootNotification request. If the Charging Station fails to
+receive a BootNotificationResponse from the CSMS, and has no in-built non-volatile real-time clock hardware that has
+been correctly preset, the Charging Station may not have a valid date and time setting, making it difficult or even
+impossible to later determine the date and time of transactions.
+
+It might also be the case (e.g. due to configuration error) that the CSMS indicates a status other than Accepted for an
+extended period of time, or indefinitely.
+
+It is usually advisable to deny all charging services at a Charging Station if the Charging Station has never before
+been Accepted by the CSMS (using the current connection settings, URL, etc.) since users cannot be authenticated and
+running transactions could conflict with provisioning processes.
+
+If this is supported, this behaviour can be configured via the Configuration Variable: TxBeforeAcceptedEnabled.
+
+#### 2. Use cases & Requirements
+
+##### 2.1. Booting a Charging Station
+
+##### B01 - Cold Boot Charging Station
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Cold Boot Charging Station |
+| 2 | ID | B01 |
+| 3 | Objective(s) | The objective of this use case is to enable a Charging Station that is powering up to register itself at a CSMS and provide the right state information. |
+| 4 | Description | This use case describes how the CSMS can control which Charging Stations access it. To be able to control Charging Stations connecting to a CSMS, Charging Stations are required to send BootNotificationRequest. This request contains some general information about the Charging Station. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The Charging Station is powered up.<br>2. The Charging Station sends BootNotificationRequest to the CSMS.<br>3. The CSMS returns with BootNotificationResponse with the status Accepted.<br>4. Optional: The Charging Station sends StatusNotificationRequest with status Unavailable to the CSMS for each Connector.<br>5. The Charging Station sends StatusNotificationRequest to the CSMS for each Connector. If the status was set to Unavailable or Reserved from the CSMS prior to the (re)boot, the Connector should return to this status, otherwise the status should be Available or, when it resumes a transaction that was ongoing, the status should be Occupied.<br>6. Normal operation is resumed.<br>7. The Charging Station sends HeartbeatRequest to the CSMS. |
+|  | Alternative scenario(s) | B02 - Cold Boot Charging Station - Pending<br>B03 - Cold Boot Charging Station - Rejected |
+| 5 | Prerequisite(s) | The Charging Station is powered down. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station is in Idle status, and Accepted.<br><br>Failure postcondition:<br>The Charging Station received the status Rejected, B03 - Cold Boot Charging Station -Rejected applies.<br><br>The Charging Station received the status Pending, B02 - Cold Boot Charging Station - Pending applies. |
+| 7 | Error handling | 1. No initial establishment of connection of communication between the CSMS and Charging Station: Retry Connection with the CSMS.<br>2. No response / time-out from the CSMS: The Charging Station resends BootNotificationRequest after a waiting interval. The Charging Station chooses this interval on its own (since it dit not get a BootNotificationResponse containing this interval), in a way that avoids flooding the CSMS with requests. |
+| 8 | Remark(s) | Multiple options for a self check are possible: some Charging Stations boot and send status notifications with Unavailable, then perform a check of all the hardware and send new NotifyEvents with AvailabilityState Available when the Charging Station is up and running. However, there is no required order for a self check and sending a BootNotificationRequest. A Charging Stations can also do the self check before sending a BootNotificationRequest and determine the status before a (mobile) network connection is established and a BootNotificationRequest is sent.<br>When something is wrong with the Charging Station or EVSE, the status SHALL be set to Faulted. Reserved and Unavailable states persist after a reboot. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    P2->>P2: Power up
+    opt
+        P2->>P2: Self check
+    end
+    P2->>P1: BootNotificationRequest(reason, chargingStation)
+    P1-->>P2: BootNotificationResponse(status = Accepted, currentTime, interval)
+    opt
+        loop for all Connectors
+            P2->>P1: StatusNotificationRequest(connectorStatus = Unavailable)
+            P1-->>P2: StatusNotificationResponse()
+        end
+        P2->>P2: Self check
+    end
+    loop for all Connectors
+        alt Connector was set to Unavailable/Reserved/Faulted prior to (re)boot
+            P2->>P1: StatusNotificationRequest(connectorStatus = Unavailable/Reserved/Faulted)
+            P1-->>P2: StatusNotificationResponse()
+        else
+            P2->>P1: StatusNotificationRequest(Connectortatus = Available)
+            P1-->>P2: StatusNotificationResponse()
+        end
+    end
+    loop while powered up and no other messages, with frequency based on Interval from BootNotificationResponse
+        P2->>P1: HeartbeatRequest()
+        P1-->>P2: HeartbeatResponse(currentTime)
+    end
+```
+
+> *Figure 10. Sequence Diagram: Cold Boot Charging Station*
+
+###### B01 - Cold Boot Charging Station - Requirements
+
+Table 30. B01 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| B01.FR.01 | After start-up. | The Charging Station SHALL send BootNotificationRequest to the CSMS with information about its configuration. | Information: e.g. version, vendor, etc. |
+| B01.FR.02 | B01.FR.01<br>The CSMS has received BootNotificationRequest from the Charging Station. | The CSMS SHALL respond to indicate whether it will accept the Charging Station. |  |
+| B01.FR.03 | After a reboot (for instance due to a remote reset command, power outage, firmware update, software error etc.) | The Charging Station SHALL again connect to the CSMS and SHALL send a BootNotificationRequest each time it boots or reboots. |  |
+| B01.FR.04 | When the CSMS responds with BootNotificationResponse with the status Accepted AND<br>interval &gt; 0 | The Charging Station SHALL adjust the heartbeat interval in accordance with the interval from the response message. |  |
+| B01.FR.05 | When the CSMS responds with BootNotificationResponse with the status Accepted. | The Charging Station SHALL send a StatusNotificationRequest for each Connector with its current state. |  |
+| B01.FR.06 | The Charging Station has received BootNotificationResponse.<br>AND<br>Charging Station is configured to use Heartbeats for time synchronization TimeSource | The Charging Station SHALL synchronize the Charging Station’s internal clock with the supplied CSMS’s current time. |  |
+| B01.FR.07 | When a Charging Station or an EVSE is set to status Unavailable by a Change Availability command. | The Unavailable status MUST be persistent across reboots. |  |
+| B01.FR.08 | Between the physical power-on/reboot and the successful completion of a BootNotification, where the CSMS returns Accepted or Pending. | The Charging Station SHALL NOT send any other OCPP requests to the CSMS (except BootNotificationRequest). This includes cached OCPP messages that are still present in the Charging Station from prior sessions. | Refer to B02 - Cold Boot Charging Station - Pending (for example B02.FR.02) for more details on sending messages on the Pending status. |
+| B01.FR.09 | B01.FR.01 | The Charging Station SHALL indicate the reason for sending the BootNotificationRequest message in the reason field. | For which reason to use, see BootReasonEnumType. |
+| B01.FR.10 | The Charging Station has received a BootNotificationResponse in which status is not Accepted AND<br>the Charging Station sends a RPC Framework: CALL message that is NOT a BootNotificationRequest or a message triggered by one of the following messages: TriggerMessageRequest, GetBaseReportRequest, GetReportRequest. | The CSMS SHALL respond with RPC Framework: CALLERROR: SecurityError. | The Charging Station is not allowed to initiate sending other messages before being accepted. |
+| B01.FR.11 | B01.FR.01 AND<br>Security profile 3 is used | The CSMS SHALL check the SerialNumber in the BootNotificationRequest against the Serial Number in the Certificate Common Name. |  |
+| B01.FR.12 | B01.FR.11 AND<br>the SerialNumber in the BootNotificationRequest does NOT equal the Serial Number in the Certificate Common Name | The CSMS SHALL close WebSocket connection. |  |
+| B01.FR.13 | When an EVSE has been reserved | The Reserved state MUST be persistent across reboots. |  |
+
+##### B02 - Cold Boot Charging Station - Pending
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Cold Boot Charging Station - Pending |
+| 2 | ID | B02 |
+|  | Parent use case | B01 - Cold Boot Charging Station |
+| 3 | Objective(s) | 1. To inform the Charging Station that it is not yet accepted by the CSMS: Pending status.<br>2. To give the CSMS a way to retrieve or set certain configuration information.<br>3. To give the CSMS a way of limiting the load on the CSMS after e.g. a reboot of the CSMS. |
+| 4 | Description | This use case describes the behavior of the CSMS and a Charging Station when the Charging Station is informed by the CSMS that it is not yet accepted using the Pending status. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The Charging Station is powered up.<br>2. The Charging Station sends BootNotificationRequest to the CSMS.<br>3. The CSMS responds with BootNotificationResponse with the status Pending.<br>4. The CSMS then, is able to send messages to the Charging Station in order to change the configuration of the Charging Station.<br>5. The Charging Station resends BootNotificationRequest after the number of seconds indicated by the interval field. (Interval from BootNotificationResponse) |
+| 5 | Prerequisite(s) | 1. The CSMS requires to set the Charging Station in Pending status.<br>2. The Charging Station is starting up (i.e. powering up after being powered down). |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station is in Pending status.<br><br>Failure postcondition:<br>The Charging Station received the status Rejected, B03 - Cold Boot Charging Station -Rejected applies. |
+| 7 | Error handling | 1. When no initial connection established between CSMS and Charging Station: Retry Connection to the CSMS and resend BootNotificationRequest.<br>2. No response / time-out from the CSMS: The Charging Station resends BootNotificationRequest after a waiting interval. This waiting interval can be based on the interval from a previous BootNotificationResponse or chosen by the Charging Station itself. In the latter case, the Charging Station chooses this interval in a way that avoids flooding the CSMS with requests. |
+| 8 | Remark(s) | When the CSMS returns with BootNotificationResponse with the status Accepted, B01 - Cold Boot Charging Station applies. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    P2->>P1: BootNotificationRequest(...)
+    P1-->>P2: BootNotificationResponse(status = Pending, interval = X,...)
+    opt
+        P1->>P2: GetVariablesRequest(...)
+        P2-->>P1: GetVariablesResponse(...)
+    end
+    opt
+        P1->>P2: SetVariablesRequest(...)
+        P2-->>P1: SetVariablesResponse(...)
+    end
+    loop with interval X while "Pending"
+        P2->>P1: BootNotificationRequest(...)
+        P1-->>P2: BootNotificationResponse(status = Pending, interval = X,...)
+    end
+    Note right of P2: Continue B01 - Cold Boot Charging Station
+```
+
+> *Figure 11. Sequence Diagram: Cold Boot Charging Station - Pending*
+
+###### B02 - Cold Boot Charging Station - Pending - Requirements
+
+Table 31. B02 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| B02.FR.01 | After the Charging Station received the Pending status. | The CSMS MAY send messages to retrieve information from the Charging Station (as described in use cases B06, B07, B08) or change its configuration by SetVariablesRequest (as described in use case B05). The Charging Station SHALL respond to these messages. | The Pending status can thus indicate that the CSMS wants to retrieve or set certain information on the Charging Station before it will accept the Charging Station. |
+| B02.FR.02 | While the CSMS has not yet responded to a BootNotificationRequest with an Accepted status in the BootNotificationResponse. | The Charging Station SHALL NOT send RPC Framework: CALL messages (Except BootNotificationRequest) to the CSMS, unless it has been instructed by the CSMS to do so, using one of the following messages: TriggerMessageRequest, GetBaseReportRequest, GetReportRequest. |  |
+| B02.FR.03 | While the CSMS has not yet responded to a BootNotificationRequest with an Accepted status in the BootNotificationResponse. | A Charging Station Operator MAY choose to configure a Charging Station to accept transactions and queue TransactionEventRequest messages to be sent to the CSMS | Parties who want to implement this behavior must realize that it is uncertain if those transactions can ever be delivered to the CSMS. |
+| B02.FR.04 | While the CSMS has not yet responded to a BootNotificationRequest with an Accepted status in the BootNotificationResponse. | A Charging Station SHALL NOT send BootNotificationRequest earlier than the value of the Interval field in BootNotificationResponse, unless requested to do so with TriggerMessageRequest. |  |
+| B02.FR.05 | While in Pending status AND receiving a RequestStartTransactionRequest or RequestStopTransactionRequest | The Charging Station SHALL respond with a RequestStartTransactionResponse or RequestStopTransactionResponse with status Rejected. (Even if the Charging Station is allowed to start transaction, see B02.FR.03. If the CSMS wants to use RequestStartTransaction etc. it SHALL first accept the Charging Station) |  |
+| B02.FR.06 | When the CSMS returns the Pending status | The communication channel SHALL NOT be closed by either the Charging Station or the CSMS. |  |
+| B02.FR.07 | If the interval in the BootNotificationResponse equals 0, and the status is other than Accepted, | The Charging Station SHALL choose a waiting interval on its own, in a way that avoids flooding the CSMS with requests. |  |
+| B02.FR.08 | If the interval in the BootNotificationResponse &gt; 0, and the status is other than Accepted, | The Charging Station SHALL send a BootNotificationRequest after the set interval has past. |  |
+| B02.FR.09 | The Charging Station has received a BootNotificationResponse with status Pending<br>AND<br>the Charging Station sends a RPC Framework: CALL message that is NOT a BootNotificationRequest or a message triggered by one of the following messages: TriggerMessageRequest, GetBaseReportRequest, GetReportRequest. | The CSMS SHALL respond with RPC Framework: CALLERROR: SecurityError. | The Charging Station is not allowed to initiate sending other messages before being accepted. |
+
+##### B03 - Cold Boot Charging Station - Rejected
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Cold Boot Charging Station - Rejected |
+| 2 | ID | B03 |
+|  | Parent use case | B01 - Cold Boot Charging Station |
+| 3 | Objective(s) | To inform the Charging Station that its not (yet) accepted by the CSMS: Rejected status. |
+| 4 | Description | This use case describes the behavior of the CSMS and a Charging Station, when the Charging Station is informed by the CSMS that it is not (yet) accepted using the Rejected status. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The Charging Station is powered up.<br>2. The Charging Station sends BootNotificationRequest to the CSMS.<br>3 The CSMS responds with BootNotificationResponse with the status Rejected to the Charging Station.<br>4. The Charging Station will resend BootNotificationRequest after the number of seconds indicated by the interval field. (Interval from BootNotificationResponse). |
+| 5 | Prerequisite(s) | 1. The CSMS requires to set the Charging Station in the Rejected status.<br>2. The Charging Station is powered down. |
+| 6 | Postcondition(s) | The Charging Station remains in the Rejected status. |
+| 7 | Error handling | When there is no response or a time-out from the CSMS: The Charging Station resends BootNotificationRequest after a waiting interval. This waiting interval can be based on the interval from a previous BootNotificationResponse or chosen by the Charging Station itself. In the latter case, the Charging Station chooses this interval in a way that avoids flooding the CSMS with requests. |
+| 8 | Remark(s) | During the status Rejected, the Charging Station may no longer be reachable from the CSMS. The Charging Station MAY e.g. close its communication channel or shut down its communication hardware.<br>Additionally, the CSMS MAY close the communication channel, for instance to free up system resources.<br><br>It is advised not to accept any transactions until the BootNotification of the Charging Station has been accepted by the CSMS. See: Transactions before being accepted by a CSMS<br><br>When the CSMS returns with BootNotificationResponse with the status Accepted, B01 - Cold Boot Charging Station applies. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    P2->>P1: BootNotificationRequest(...)
+    P1-->>P2: BootNotificationResponse(status = Rejected, interval = X,...)
+    loop with interval X while "Rejected"
+        P2->>P1: BootNotificationRequest(...)
+        P1-->>P2: BootNotificationResponse(status = Rejected, interval = X,...)
+    end
+    Note right of P2: Continue B01 - Cold Boot Charging Station
+```
+
+> *Figure 12. Sequence Diagram: Cold Boot Charging Station - Rejected*
+
+###### B03 - Cold Boot Charging Station - Rejected - Requirements
+
+Table 32. B03 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| B03.FR.01 | If the Charging Station is configured to accept Transactions before being accepted by a CSMS | The Charging Station MAY allow locally authorized transactions. |
+| B03.FR.02 | If the CSMS returns the status Rejected. For example when a Charging Station is blacklisted. | The Charging Station SHALL NOT send any OCPP message to the CSMS until the retry interval has expired. |
+| B03.FR.03 | When the CSMS has Rejected the BootNotificationRequest from the Charging Station. | The CSMS SHALL NOT initiate any messages. |
+| B03.FR.04 | B03.FR.03 | The Charging Station MAY close the connection until it needs to send the next BootNotificationRequest. |
+| B03.FR.05 | If the interval in the BootNotificationResponse equals 0, and the status is other than Accepted | The Charging Station SHALL choose a waiting interval on its own, in a way that avoids flooding the CSMS with requests. |
+| B03.FR.06 | If the interval in the BootNotificationResponse is greater than 0, and the status is other than Accepted | The Charging Station SHALL send a BootNotificationRequest after the set interval has passed. |
+| B03.FR.07 | B03.FR.03<br>AND<br>Charging Station sends a message that is not a BootNotificationRequest | CSMS SHALL respond with RPC Framework: CALLERROR: SecurityError. |
+| B03.FR.08 | B03.FR.03<br>AND<br>CSMS sends a message that is not a response to a BootNotificationRequest from Charging Station | Charging Station SHALL respond with RPC Framework: CALLERROR: SecurityError. |
+
+##### B04 - Offline Behavior Idle Charging Station
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Offline Behavior Idle Charging Station |
+| 2 | ID | B04 |
+| 3 | Objective(s) | To attain stand-alone operation of the Charging Station. |
+| 4 | Description | This use case describes that, in the event of unavailability of the communication, the Charging Station is designed to operate stand-alone. In that situation, the Charging Station is said to be Offline. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSMS or communication is unavailable.<br>2. The Charging Station operates stand-alone.<br>3. The connection is restored.<br>4. If the Offline period exceeds the value of the OfflineThreshold Configuration Variable: the Charging Station sends a StatusNotificationRequest to the CSMS for each connector. Otherwise it only sends a StatusNotificationRequest for Connectors with a status change during the offline period.<br>5. The Charging Station sends HeartbeatRequest to the CSMS.<br>6. The CSMS responds with HeartbeatResponse. |
+| 5 | Prerequisite(s) | The BootNotification was previously accepted and the Charging Station is able to operate stand-alone. |
+| 6 | Postcondition(s) | When connection is restored after a period of Offline behavior, the CSMS knows the Charging Stations' and EVSEs' state. |
+| 7 | Error handling | The offline situation is a non-preferred mode of operation that needs to be handled by the Charging Station by trying to re-establish the connection. |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    loop while powered up and no other messages
+        P2->>P1: HeartbeatRequest()
+        P1-->>P2: HeartbeatResponse(currentTime)
+    end
+    P2->>P2: Connection loss
+    Note over P1,P2: Connection loss can be minutes, but can also be days.
+    P2->>P2: Connection restored
+    alt Offline period exceeds offline threshold
+        loop for all Connectors
+            P2->>P1: StatusNotificationRequest(...)
+            P1-->>P2: StatusNotificationResponse()
+        end
+    else When status changed while offline
+        loop for each Connector with status changed during offline period
+            P2->>P1: StatusNotificationRequest(...)
+            P1-->>P2: StatusNotificationResponse()
+        end
+    end
+    loop while powered up and no other messages
+        P2->>P1: HeartbeatRequest()
+        P1-->>P2: HeartbeatResponse(currentTime)
+    end
+```
+
+> *Figure 13. Sequence Diagram: Offline Behavior Idle Charging Station*
+
+###### B04 - Offline Behavior Idle Charging Station - Requirements
+
+Table 33. B04 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| B04.FR.01 | After having been Offline AND<br>the Offline period exceeds the value of the OfflineThreshold Configuration Variable. | The Charging Station SHALL send StatusNotificationRequest to report the current status of all its Connectors. |
+| B04.FR.02 | After having been Offline AND<br>the Offline period does NOT exceed the value of the OfflineThreshold Configuration Variable. | The Charging Station SHALL send StatusNotificationRequest to report the current status of only the Connectors for which a state change occurred. |
+
+##### 2.2. Configuring a Charging Station
+
+> **NOTE**: For managing the configuration of a Charging Station a basic understanding of Device Model concepts
+> is<br>essential. These concepts are explained in "OCPP 2.0.1: Part 1 - Architecture & Topology", chapter 4.
+
+##### B05 - Set Variables
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Set Variables |
+| 2 | ID | B05 |
+| 3 | Objective(s) | To give the CSMS the ability to make changes to variables in the Charging Station. |
+| 4 | Description | A Charging Station can have a lot of variables that can be configured/changed by the CSMS. A CSMS can use these variables to for example influence the behavior of a Charging Station. This use case describes how the CSMS requests a Charging Station to set the value of variables of a component. The CSMS can request to set more than one value per request. |
+|  | Actors | CSMS, Charging Station |
+|  | Scenario description | 1. The CSO triggers the CSMS to request setting one or more variables in a Charging Station.<br>2. The CSMS sends a SetVariablesRequest to the Charging Station.<br>3. The Charging Station responds with a SetVariablesResponse indicating whether it was able to execute the change(s). |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | Successful postconditions:<br>1. The change was executed Successfully.<br>Failure postconditions:<br>1. The variable is supported, but setting could not be changed, the Charging Station responds with the status Rejected.<br>2. The variable is not supported, the Charging Station responds with the status UnknownVariable. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | The attributeType Actual corresponds with the actual value of the Variable, whereas the attributeTypes Target, MinSet and MaxSet correspond to the target, minimum and maximum values that have been set for this variable.<br><br>This is best explained by an example: the cooling system is configured to operate with a fan speed between 1000 and 5000 rpm. These boundaries are represented by the MinSet and MaxSet attributes. The current fan speed is represented by the Actual attribute. The desired fan speed is represented by the Target attribute. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSO
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    P1->>P2: request to set one or more variables
+    P2->>P3: SetVariablesRequest(setVariableData)
+    P3-->>P2: SetVariablesResponse(setVariableResult)
+```
+
+> *Figure 14. Sequence Diagram: Set Variables*
+
+###### B05 - Set Variables - Requirements
+
+Table 34. B05 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| B05.FR.01 | When the Charging Station receives a SetVariablesRequest with an X number of SetVariableData elements | The Charging Station SHALL respond with an SetVariablesResponse with an equal (X) number of SetVariableResult elements, one for every SetVariableData element in the SetVariablesRequest. |
+| B05.FR.02 | B05.FR.01 | Every SetVariableResult element in the SetVariablesResponse SHALL contain the same component and variable combination as one of the SetVariableData elements in the SetVariablesRequest. |
+| B05.FR.03 | B05.FR.02<br>AND<br>If the SetVariablesRequest contains an attributeType | The corresponding SetVariableResult element in the SetVariablesResponse SHALL also contain the same attributeType |
+| B05.FR.04 | When the Charging Station receives a SetVariablesRequest with an unknown Component in the SetVariableData | The Charging Station SHALL set the attributeStatus field in the corresponding SetVariableResult to: UnknownComponent. |
+| B05.FR.05 | When the Charging Station receives a SetVariablesRequest with a Variable that is unknown for the given Component in the SetVariableData | The Charging Station SHALL set the attributeStatus field in the corresponding SetVariableResult to: UnknownVariable. |
+| B05.FR.06 | When the Charging Station receives a SetVariablesRequest with an attributeType that is unknown for the given Variable in the SetVariableData | The Charging Station SHALL set the attributeStatus field in the corresponding SetVariableResult to: NotSupportedAttributeType. |
+| B05.FR.07 | When the Charging Station receives a SetVariablesRequest with a value that is incorrectly formatted for the given Variable in the SetVariableData | The Charging Station SHALL set the attributeStatus field in the corresponding SetVariableResult to: Rejected. (More information can be provided in the optional statusInfo element.) |
+| B05.FR.08 | When the Charging Station receives a SetVariablesRequest with a value that is lower or higher than the range of the given Variable in the SetVariableData | The Charging Station SHALL set the attributeStatus field in the corresponding SetVariableResult to: Rejected. (More information can be provided in the optional statusInfo element.) |
+| B05.FR.09 | NOT (B05.FR.04 to B05.FR.08) AND<br>When the Charging Station receives a SetVariablesRequest for a Variable in the SetVariableData, but is not able to set it | The Charging Station SHALL set the attributeStatus field in the corresponding SetVariableResult to: Rejected.<br>(This happens if the variable is ReadOnly, but may also occur when setting the variable fails because of technical problems.) |
+| B05.FR.10 | When the Charging Station was able to set the given value from the SetVariableData | The Charging Station SHALL set the attributeStatus field in the corresponding SetVariableResult to: Accepted. |
+| B05.FR.11 |  | The CSMS SHALL NOT send more SetVariableData elements in a SetVariablesRequest than reported by the Charging Station via ItemsPerMessageSetVariables. |
+| B05.FR.12 | When the Charging Station receives a SetVariablesRequest without an attributeType. | The corresponding SetVariableResult element in the SetVariablesResponse SHALL contain the attributeType Actual. |
+| B05.FR.13 |  | The CSMS SHALL NOT include multiple SetVariableData elements, in a single SetVariablesRequest, with the same Component, Variable and AttributeType combination. Note that an omitted AttributeType counts as the value Actual. |
+
+##### B06 - Get Variables
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Get Variables |
+| 2 | ID | B06 |
+| 3 | Objective(s) | To give the CSMS the ability to retrieve the value of an attribute for one or more Variables of one or more Components. |
+| 4 | Description | This use case describes how the CSMS requests a Charging Station to send the value of an attribute for one or more variables of one or more components. It is not possible to get all attributes of all variables in one call. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSO triggers the CSMS to request for a number of variables in a Charging Station.<br>2. The CSMS request the Charging Station for a number of variables with GetVariablesRequest with a list of requested variables.<br>3. The Charging Station responds with a GetVariablesResponse with the requested variables.<br>4. The CSMS sends an optional notification to the CSO. |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station was able to send all the requested variables.<br>Failure postcondition:<br>The Charging Station was not able to send all requested variables. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSO
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    P1->>P2: request for a number of variables
+    P2->>P3: getVariablesRequest(getVariableData)
+    P3-->>P2: getVariablesResponse(getVariableResult)
+    opt
+        P2->>P1: notification
+    end
+```
+
+> *Figure 15. Sequence Diagram: Get Variables*
+
+###### B06 - Get Variables - Requirements
+
+Table 35. B06 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| B06.FR.01 | When the Charging Station receives a GetVariablesRequest with an X number of GetVariableData elements | The Charging Station SHALL respond with an GetVariablesResponse with an equal (X) number of GetVariableResult elements, one for every GetVariableData element in the GetVariablesRequest. |
+| B06.FR.02 | B06.FR.01 | Every GetVariableResult element in the GetVariablesResponse SHALL contain the same component and variable combination as one of the GetVariableData elements in the GetVariablesRequest. |
+| B06.FR.03 | B06.FR.02<br>AND<br>If the GetVariablesRequest contains an attributeType | The corresponding GetVariableResult element in the GetVariablesResponse SHALL also contain the same attributeType |
+| B06.FR.04 | B06.FR.01 | Every GetVariableResult element in the GetVariablesResponse SHALL contain an attributeValue with the value of an attribute from the requested attributeType in the GetVariablesRequest. |
+| B06.FR.05 |  | The CSMS SHALL NOT send more GetVariableData elements in a GetVariablesRequest than reported by the Charging Station via ItemsPerMessageGetVariables. |
+| B06.FR.06 | When the Charging Station receives a GetVariablesRequest with an unknown Component in the GetVariableData | The Charging Station SHALL set the attributeStatus field in the corresponding GetVariableResult to: UnknownComponent AND SHALL omit the attributeValue. |
+| B06.FR.07 | When the Charging Station receives a GetVariablesRequest with a Variable that is unknown for the given Component in the GetVariableData | The Charging Station SHALL set the attributeStatus field in the corresponding GetVariableResult to: UnknownVariable AND SHALL omit the attributeValue. |
+| B06.FR.08 | When the Charging Station receives a GetVariablesRequest with an attributeType that is unknown for the given Variable in the GetVariableData | The Charging Station SHALL set the attributeStatus field in the corresponding GetVariableResult to: NotSupportedAttributeType AND SHALL omit the attributeValue. |
+| B06.FR.09 | When the Charging Station receives a GetVariablesRequest for a Variable in the GetVariableData that is WriteOnly | The Charging Station SHALL set the attributeStatus field in the corresponding GetVariableResult to: Rejected. |
+| B06.FR.10 | When the Charging Station was able to get the value requested from a GetVariablesRequest | The Charging Station SHALL set the attributeStatus field in the corresponding GetVariableResult to: Accepted and set the attributeValue to the found value. |
+| B06.FR.11 | When the Charging Station receives a GetVariablesRequest without an attributeType. | The corresponding GetVariableResult element in the GetVariablesResponse SHALL contain the attributeType Actual. |
+| B06.FR.13 | NOT B06.FR.08<br>AND<br>the Charging Station has no attributeValue for the requested attributeType of the componentvariable | Charging Station SHALL return an empty string as attributeValue. Note: this can happen, for example, when the attributeType Target has not yet been set, even though it is supported. |
+| B06.FR.14 | B06.FR.01 AND<br>a value for instance is provided in the component and/or variable in GetVariableData | Charging Station SHALL return the specified instance of that component and/or variable in GetVariableResult. |
+| B06.FR.15 | B06.FR.01 AND<br>no value or an empty string is provided for instance in the component and/or variable in GetVariableData AND<br>a component and/or variable without an instance does not exist | Charging Station SHALL return the attributeStatus UnknownComponent or UnknownVariable in the GetVariableResult entry for GetVariableData. |
+| B06.FR.16 | Charging Station receives a GetVariablesRequest with more GetVariableData elements than allowed by ItemsPerMessageGetVariables | The Charging Station MAY respond with a CALLERROR(OccurenceConstraintViolation) |
+| B06.FR.17 | Charging Station receives a GetVariablesRequest with a length of more bytes than allowed by BytesPerMessageGetVariables | The Charging Station MAY respond with a CALLERROR(FormatViolation) |
+
+##### B07 - Get Base Report
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Get Base Report |
+| 2 | ID | B07 |
+| 3 | Objective(s) | To give the CSMS the ability to request a predefined report as defined in ReportBase. |
+| 4 | Description | This use case describes how the CSMS requests a Charging Station to send a predefined report as defined in ReportBase. The result will be returned asynchronously in one or more NotifyReportRequest messages. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSO triggers the CSMS to request a report from a Charging Station.<br>2. The CSMS requests the Charging Station for a report with GetBaseReportRequest.<br>3. The Charging Station responds with GetBaseReportResponse.<br>4. The Charging Station asynchronously sends the results in one or more NotifyReportRequest messages.<br>5. The CSMS responds with NotifyReportResponse for each NotifyReportRequest. |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station was able to send the requested report.<br><br>Failure postcondition:<br>The Charging Station was not able to send the requested report. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    Note over P1,P2: Something triggers the CSMS to request a report from a Charging Station.
+    P1->>P2: GetBaseReportRequest(requestId, reportBase)
+    P2-->>P1: GetBaseReportResponse(status)
+    loop for each report part
+        P2->>P1: NotifyReportRequest(generatedAt, requestId, tbc, reports,...)
+        P1-->>P2: NotifyReportResponse()
+    end
+```
+
+> *Figure 16. Sequence Diagram: Get Base Report*
+
+###### B07 - Get Base Report - Requirements
+
+Table 36. B07 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| B07.FR.01 | When the Charging Station receives a getBaseReportRequest for a supported reportBase<br>AND NOT B07.FR.13 | The Charging Station SHALL send a getBaseReportResponse with Accepted. |  |
+| B07.FR.02 | When the Charging Station receives a getBaseReportRequest for a reportBase that is not supported | The Charging Station SHALL send a getBaseReportResponse with NotSupported. |  |
+| B07.FR.03 | B07.FR.01 | The Charging Station SHALL send the requested information, excluding the value of WriteOnly variables, via one or more NotifyReportRequest messages to the CSMS. | It is good practice to send the report data in as few messages as possible in order to limit data overhead. |
+| B07.FR.04 | B07.FR.01<br>AND<br>The getBaseReportRequest contained a requestId | Every NotifyReportRequest send for this getBaseReportRequest SHALL contain the same requestId. |  |
+| B07.FR.05 | B07.FR.02 | The Charging Station SHALL NOT send a NotifyReportRequest to the CSMS. |  |
+| B07.FR.07 | B07.FR.01 AND<br>When reportBase is ConfigurationInventory | Then the Charging Station SHALL respond with a NotifyReportRequest to report on all component-variables that can be set by the operator including their VariableCharacteristics. |  |
+| B07.FR.08 | B07.FR.01 AND<br>When reportBase is FullInventory | Then the Charging Station SHALL respond with a NotifyReportRequest to report on all component-variables including their VariableCharacteristics. | As a minimum the required variables mentioned in Charging Infrastructure related shall be reported as well as the required variables in Section 1 Controller Components that are relevant to each functional block that has been implemented. |
+| B07.FR.09 | B07.FR.01 AND<br>When reportBase is SummaryInventory | Then the Charging Station SHALL respond with a NotifyReportRequest to report on components and variables related to the availability and condition of the Charging Station, notably operationalStatus of the Charging Station, EVSE and Connectors and any error condition. | A (summary) report that lists Components/Variables relating to the Charging Station’s current charging availability, and to any existing problem conditions.<br><br>For the Charging Station Component:<br>- AvailabilityState.<br>For each EVSE Component:<br>- AvailabilityState.<br>For each Connector Component:<br>- AvailabilityState (if known and different from EVSE).<br>For all Components in an abnormal State:<br>- Active (Problem, Tripped, Overload, Fallback) variables.<br>- Any other diagnostically relevant Variables of the Components. |
+| B07.FR.10 |  | The sequence number contained in the seqNo field of the NotifyReportRequest is incremental per report. So the NotifyReportRequest message which contains the first report part, SHALL have a seqNo with value 0. |  |
+| B07.FR.11 | B07.FR.08 | All attribute types of a variable, that are supported by the Charging Station, SHALL be reported, even if they have no value (are unset). | This allows a CSMS to know which attribute types are supported by the Charging Station. |
+| B07.FR.12 |  | The Charging Station SHALL support at least the base reports: ConfigurationInventory and FullInventory. |  |
+| B07.FR.13 | When the Charging Station is temporarily unable to execute a report request | The Charging Station SHALL send a getBaseReportResponse with Rejected. |  |
+| B07.FR.14 | When a Charging Station connects to CSMS for the first time OR whenever CSMS suspects that the device model of the Charging Station has changed (e.g. after a firmware update or hardware change) | CSMS SHOULD request a GetBaseReportRequest with reportBase = FullInventory to retrieve a complete list of all its device model components and variables. | It is not mandated, because implementations may exist that are based on a known set of charging stations with fixed device models that will not change. |
+
+##### B08 - Get Custom Report
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Get Custom Report |
+| 2 | ID | B08 |
+| 3 | Objective(s) | To give the CSMS the ability to request a report of all Components and Variables limited to those that match ComponentCriteria and/or the list of ComponentVariables. |
+| 4 | Description | This use case describes how the CSMS requests a Charging Station to send a report of all Components and Variables limited to those that match ComponentCriteria and/or the list of ComponentVariables. The result will be returned asynchronously in one or more NotifyReportRequest messages. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSO triggers the CSMS to request a report from a Charging Station.<br>2. The CSMS requests the Charging Station for a report with a GetReportRequest.<br>3. The Charging Station responds with a GetReportResponse.<br>4. The Charging Station asynchronously sends the results in one or more NotifyReportRequest messages.<br>5. The CSMS responds with a NotifyReportResponse. |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station was able to send the requested report.<br><br>Failure postcondition:<br>The Charging Station was not able to send the requested report. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSO
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    P1->>P2: request for a custom report
+    P2->>P3: GetReportRequest(requestId, componentCriteria, componentVariables)
+    P3-->>P2: GetReportResponse(status)
+    loop for each report part
+        P3->>P2: NotifyReportRequest(generatedAt, requestId, tbc, reportData,...)
+        P2-->>P3: NotifyReportResponse()
+    end
+```
+
+> *Figure 17. Sequence Diagram: Get Custom Report*
+
+###### B08 - Get Custom Report - Requirements
+
+Table 37. B08 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| B08.FR.01 | NOT B08.FR.15 AND<br>NOT B08.FR.16 AND<br>When the Charging Station receives a GetReportRequest for supported criteria | The Charging Station SHALL send a GetReportResponse with Accepted |
+| B08.FR.02 | When the Charging Station receives a GetReportRequest for not supported criteria | The Charging Station SHALL send a GetReportResponse with NotSupported |
+| B08.FR.03 | B08.FR.01 | The Charging Station SHALL send the requested information, excluding the value of WriteOnly variables, via one or more NotifyReportRequest messages to the CSMS. |
+| B08.FR.04 | B08.FR.01 AND<br>The GetReportRequest contained a requestId | Every NotifyReportRequest sent for this GetReportRequest SHALL contain the same requestId. |
+| B08.FR.05 | B08.FR.01 AND<br>componentCriteria and componentVariables are NOT both empty. | Every NotifyReportRequest sent for this GetReportRequest SHALL be limited to the set componentCriteria and componentVariables. |
+| B08.FR.06 |  | CSMS SHALL NOT send more componentVariables in one GetReportRequest message than is configured in the ItemsPerMessageGetReport Configuration Variable |
+| B08.FR.07 | B08.FR.01 AND<br>ComponentCriteria contains: Active | The Charging Station SHALL report every component that has the variable Active set to true, or does not have the Active variable in a NotifyReportRequest. |
+| B08.FR.08 | B08.FR.01<br>AND<br>ComponentCriteria contains: Available | The Charging Station SHALL report every component that has the variable Available set to true, or does not have the Available variable, in a NotifyReportRequest. |
+| B08.FR.09 | B08.FR.01 AND<br>ComponentCriteria contains: Enabled | The Charging Station SHALL report every component that has the variable Enabled set to true, or does not have the Enabled variable, in a NotifyReportRequest. |
+| B08.FR.10 | B08.FR.01 AND<br>ComponentCriteria contains: Problem | The Charging Station SHALL report every component that has the variable Problem set to true in a NotifyReportRequest. |
+| B08.FR.11 | B08.FR.01 AND<br>componentCriteria is absent AND componentVariables is NOT empty. | Every NotifyReportRequest sent for this GetReportRequest is limited to the set in componentVariables. |
+| B08.FR.12 | B08.FR.01 | The reported variables in NotifyReportRequest SHALL contain variableCharacteristics. |
+| B08.FR.13 | B08.FR.01 AND<br>More than one componentCriteria is given. | The Charging Station SHALL report all components that have at least one of the given criteria (logical OR). |
+| B08.FR.14 |  | The sequence number contained in the seqNo field of the NotifyReportRequest is incremental per report. So the NotifyReportRequest message which contains the first report part, SHALL have a seqNo with value 0. |
+| B08.FR.15 | When the Charging Station receives a GetReportRequest with a combination of criteria which results in an empty result set. | The Charging Station SHALL respond with a GetReportResponse(status=EmptyResultSet). |
+| B08.FR.16 | When the Charging Station is temporarily unable to execute a report request | The Charging Station SHALL send a getBaseReportResponse with Rejected. |
+| B08.FR.17 | Charging Station receives a GetReportRequest with more ComponentVariableType elements than allowed by ItemsPerMessageGetReport | The Charging Station MAY respond with a CALLERROR(OccurenceConstraintViolation) |
+| B08.FR.18 | Charging Station receives a GetReportRequest with a length of more bytes than allowed by BytesPerMessageGetReport | The Charging Station MAY respond with a CALLERROR(FormatViolation) |
+| B08.FR.20 | When Charging Station receives a GetReportRequest with componentVariable elements in which variable is missing | The Charging Station SHALL report for every variable of the component in componentVariable. |
+| B08.FR.21 | When Charging Station receives a GetReportRequest with componentVariable elements in which variable is present, but instance is missing | The Charging Station SHALL report for every instance of the variable of the component in componentVariable. |
+| B08.FR.22 | B08.FR.11 AND<br>When Charging Station receives a GetReportRequest with a component in a componentVariable element that has a component.evse.id, but component.evse.connector is missing | The Charging Station SHALL report the component(s) with this component.name, component.instance and component.evse.id for every component.evse.connector, whilst taking into account B08.FR.24. |
+| B08.FR.23 | B08.FR.11 AND<br>When Charging Station receives a GetReportRequest with a component in a componentVariable element that has no component.evse.id | The Charging Station SHALL report the component(s) with this component.name, component.instance for every component.evse field (including top level component without component.evse), whilst taking into account B08.FR.24. |
+| B08.FR.24 | B08.FR.11 AND<br>When Charging Station receives a GetReportRequest with a component in a componentVariable element that has a value for component.instance | The Charging Station SHALL report the component(s) with this component.name for every component.instance field, whilst taking into account B08.FR.22, B08.FR.23. |
+| B08.FR.25 | B08.FR.11 AND<br>When Charging Station receives a GetReportRequest with a component in a componentVariable element that has no component.instance field | The Charging Station SHALL report the component(s) with this component.name for every component.instance field or the component(s) without component.instance field, whichever is the case, whilst taking into account B08.FR.22, B08.FR.23. |
+
+##### B09 - Setting a new NetworkConnectionProfile
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Setting a new NetworkConnectionProfile. |
+| 2 | ID | B09 |
+| 3 | Objective(s) | To enable the CSMS to update the connection details on the Charging Station. |
+| 4 | Description | The CSMS updates the connection details on the Charging Station. For instance in preparation of a migration to a new CSMS. After completion of this use case, the Charging Station to CSMS connection data has been updated. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | A Charging Station supports at least two network configuration slots, that are identified by a number. The available slot numbers are reported by the Charging Station in the valuesList of variable NetworkConfigurationPriority.<br>For example: valuesList = "0,1,2" in the base report tells CSMS that three configuration slots, numbered 0, 1 and 2, are available (but not necessarily set).<br>The configuration slot number that is used for the active connection is reported by variable OCPPCommCtrlr.ActiveNetworkProfile.<br><br>1. The CSMS sends a SetNetworkProfileRequest PDU containing an updated connection profile and a configurationSlot out of the valuesList of NetworkConfigurationPriority.<br>2. The Charging Station receives the PDU, validates the content and stores the new data<br>3. The Charging Station responds by sending a SetNetworkProfileResponse PDU, with status Accepted |
+| 5 | Prerequisites | The data supplied by the CSMS matches the Charging Station’s capabilities |
+| 6 | Postcondition(s) | The Charging Station was able to store the new connection data |
+| 7 | Error Handling | Activation of a new NetworkConnectionProfile is described in B10 - Migrate to new CSMS. Errors during this use-case are not destructive to the current data connection. Error handling is further described in B10 - Migrate to new CSMS |
+| 8 | Remarks | Even when changes are made to the currenctly active NetworkConnectionProfile, these will not activated until a reboot has occured, as described in B10 - Migrate to new CSMS. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    P1->>P2: SetNetworkProfileRequest(configurationSlot, connectionData)
+    P2->>P2: Set new credentials()
+    P2-->>P1: SetNetworkProfileResponse(status: Accepted)
+```
+
+> *Figure 18. Sequence Diagram: Set Network Connection Profile*
+
+###### B09 - Requirements
+
+Table 38. B09 - Requirements when using SetNetworkProfileRequest
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| B09.FR.01 | On receipt of the SetNetworkProfileRequest | The Charging Station SHALL validate the content, store the new data and if successful, respond by sending a SetNetworkProfileResponse message, with status Accepted | Matches B09.FR.33 for NetworkConfiguration. |
+| B09.FR.02 | On receipt of the SetNetworkProfileRequest | The Charging Station SHALL validate the content. If the content is invalid, the Charging Station SHALL respond by sending a SetNetworkProfileResponse message, with status Rejected and an optional statusInfo.reasonCode. | Recommended reasonCode to use is "InvalidNetworkConf". The field additionalInfo is recommended to be used to convey which configuration parameter is invalid and why.<br>Matches B09.FR.34 for NetworkConfiguration. |
+| B09.FR.03 | If setting a valid NetworkConnectionProfile in a SetNetworkProfileRequest fails. | The Charging Station SHALL respond by sending a SetNetworkProfileResponse message, with status Failed |  |
+| B09.FR.04 | The variable AllowSecurityProfileDowngrade is not implemented or implemented and set to false AND<br>the Charging Station receives a SetNetworkProfileRequest AND the NetworkConnectionProfile contains a lower securityProfile than the currently active security profile | The Charging Station SHALL respond by sending a SetNetworkProfileResponse message, with status Rejected and optional statusInfo.reasonCode. | Recommended reasonCode to use is "NoSecurityDowngrade". The field additionalInfo can be used to provide more details.<br>Matches B09.FR.35 for NetworkConfiguration. |
+| B09.FR.05 | When the value of configurationSlot in SetNetworkProfileRequest does not match an entry in valuesList of NetworkConfigurationPriority | The Charging Station SHALL respond by sending a SetNetworkProfileResponse message with status Rejected with optional statusInfo.reasonCode. | Recommended reasonCode to use is "InvalidConfSlot". The field additionalInfo can be used to provide more details. |
+| B09.FR.06 |  | A Charging Station SHALL support at least two configuration slots for network connection profiles. |  |
+| B09.FR.31 | The variable AllowSecurityProfileDowngrade is implemented and set to true AND the currently active 'SecurityProfile' is higher than 1 AND<br>the Charging Station receives a SetNetworkProfileRequest with a NetworkConnectionProfile with securityProfile = 1 | The Charging Station SHALL respond with SetNetworkProfileResponse with status Rejected and optional statusInfo.reasonCode = "NoSecurityDowngrade" |  |
+
+##### B10 - Migrate to new CSMS
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Migrate to new CSMS, using a different NetworkConnectionProfile. |
+| 2 | ID | B10 |
+| 3 | Objective(s) | After completion of this use case, the Charging Station connects to a new CSMS. |
+| 4 | Description | This use case describes how a Charging Station can be instructed to connect to a new CSMS, by changing the order of NetworkConnectionProfiles in NetworkConfigurationPriority. |
+|  | Actors | Charging Station, CSMS 1, CSMS 2 |
+|  | Scenario description | A Charging Station supports at least two network configuration slots, that are identified by a number. The available slot numbers are reported by the Charging Station in the valuesList of variable NetworkConfigurationPriority.<br>For example: valuesList = "0,1,2" in the base report tells CSMS that three configuration slots, numbered 0, 1 and 2, are available (but not necessarily set).<br>The value of NetworkConfigurationPriority reports the order in which network configurations are tried to make a connection.<br>For example: value = "1,0" means that Charging Station will first try configuration slot 1 and if that fails after the number of attempts configured in NetworkProfileConnectionAttempts, it will try to connect with configuration slot 0.<br><br>1. CSMS 1 sets a new value for the NetworkConfigurationPriority Configuration Variable via SetVariablesRequest, such that the NetworkConnectionProfile for CSMS 2 becomes first in the list and the existing connection to CSMS 1 becomes second in the list.<br>2. The Charging Station responds with a SetVariablesResponse with status Accepted<br>3. CSMS 1 instructs the Charging Station to perform a Reset OnIdle.<br>4. The Charging Station reboots and connects via the new primary NetworkConnectionProfile to CSMS 2. |
+| 5 | Prerequisites | Use case B09 - Setting a new NetworkConnectionProfile was executed successfully prior to this use case<br>The data supplied by the CSMS matches the Charging Station’s capabilities |
+| 6 | Postcondition(s) | The Charging Station is connected via a different NetworkConnectionProfile. |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | As in line with B12 - Reset - With Ongoing Transaction, when there are ongoing transactions, the Charging Station waits for these to be finished before performing the Reset and then connecting to a different CSMS.<br>When an operator wants to perform an immediate switch, he should stop the transactions first. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Operator
+    participant P2 as CSMS 1
+    participant P3 as CSMS 2
+    participant P4 as Charging Station
+    P1->>P2: Change Network Config
+    P2->>P4: SetVariablesRequest(NetworkConfigurationPriority)
+    P4-->>P2: SetVariablesResponse(status: RebootRequired)
+    P2->>P4: ResetRequest(OnIdle)
+    P4-->>P2: ResetResponse(Accepted)
+    P4->>P4: Reboot
+    P4->>P3: BootNotificationRequest(...)
+    P3-->>P4: BootNotificationResponse(...)
+```
+
+> *Figure 19. Sequence Diagram: Migrate to new ConnectionProfile*
+
+###### B10 - Migrate to new NetworkConnectionProfile - Requirements
+
+Table 39. B10 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| B10.FR.01 | On receipt of a SetVariablesRequest, containing Configuration Variable NetworkConfigurationPriority<br>AND the NetworkProfile slots in the message all contain valid configurations | The Charging Station SHALL send SetVariablesResponse with status Accepted, or RebootRequired. |  |
+| B10.FR.02 | On receipt of a SetVariablesRequest, containing Configuration Variable NetworkConfigurationPriority<br>AND any of the NetworkProfile slots in the message does not contain a valid configuration | The Charging Station SHALL send SetVariablesResponse with status Rejected and an optional statusInfo.reasonCode. | Recommended reasonCode to use is "InvalidNetworkConf". The field additionalInfo is recommended to be used to convey which configuration slot and which configuration parameter is invalid and why. |
+| B10.FR.03 | After a reboot OR<br>When connection to CSMS is lost | The Charging Station SHALL make the number of attempts as configured in NetworkProfileConnectionAttempts per entry of NetworkConfigurationPriority. |  |
+| B10.FR.04 | ( B10.FR.01 OR B09.FR.01 ) AND<br>After a reboot | The Charging Station SHALL begin connecting to the first entry of NetworkConfigurationPriority | Same as A05.FR.05 |
+| B10.FR.05 |  | It is RECOMMENDED to set the Charging Station to Inoperative (via ChangeAvailabilityRequest) to ensure that no new transactions can be started and wait until the transaction message queue in the Charging Station is empty before sending the ResetRequest. Otherwise the Charging Station might send transaction related messages to the new CSMS that has not received the start of the Transaction, and the old system will miss the ended messages. To determine if there are still transaction for an ongoing transaction in the queue, the getTransactionStatusRequest message can be used. |  |
+| B10.FR.06 |  | The Charging Station SHALL disconnect from the old CSMS, before trying to connect to the new CSMS. |  |
+| B10.FR.07 | B10.FR.09 | The Charging Station SHOULD fallback and start 'reconnecting' to the NetworkConnectionProfile for which the last successful connection was made. | 'reconnecting' in this requirement, refers to the reconnection mechanism described at section 5.3. Reconnecting from "Part 4 - JSON over WebSockets implementation guide". |
+| B10.FR.08 | B10.FR.09 | The Charging Station SHOULD restart connecting with all configured entries of the NetworkConfigurationPriority |  |
+| B10.FR.09 | B10.FR.03 AND<br>All NetworkProfileConnectionAttempts for every entry of NetworkConfigurationPriority failed. | The Charging Station SHOULD NOT stop trying to reconnect to the CSMS. The Charging Station SHOULD implement the reconnecting mechanism described at requirement B10.FR.07 or B10.FR.08. | This is to prevent the Charging Station from becoming a stranded asset. |
+| B10.FR.10 | B10.FR.03 AND<br>Charging Station successfully connected after having switched to a different NetworkConnectionProfile | Charging Station SHALL send a BootNotificationRequest to CSMS to reestablish its registration status, even if it has not rebooted since last being accepted by any CSMS. | Charging Station does not need to check whether the CSMS it connected to, is actually one that it has not connected to before. |
+
+##### 2.3. Resetting a Charging Station
+
+##### B11 - Reset - Without Ongoing Transaction
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Reset - Without Ongoing Transaction |
+| 2 | ID | B11 |
+| 3 | Objective(s) | To enable the CSMS to request a Charging Station to reset itself or an EVSE, while there is no ongoing transaction. |
+| 4 | Description | This use case covers how the CSMS can request the Charging Station to reset itself or an EVSE by sending ResetRequest. (If ResetRequest contains an optional paramater evseId, then only a reset of the specific EVSE is requested.) This could for example be necessary if the Charging Station is not functioning correctly. |
+|  | Actors | Charging Station, CSMS, CSO |
+|  | Scenario description | 1. The CSO requests the CSMS to reset the Charging Station or EVSE.<br>2. The CSMS sends ResetRequest requesting the Charging Station to reset itself or EVSE.<br>3. The CSMS requests for an OnIdle or Immediate reset.<br>4. The Charging Station responds with ResetResponse, indicating whether the Charging Station is able to reset itself or EVSE.<br>5. The CSMS sends an optional notification to the CSO.<br>6. Only if no evseId was supplied, then after the reset, the Charging Station will proceed as in use case B01. |
+|  | Alternative scenario(s) | B12 - Reset With Ongoing Transaction |
+| 5 | Prerequisite(s) | No transaction is ongoing. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station was able to reset itself or EVSE.<br><br>Failure postcondition:<br>The Charging Station not was able to reset itself or EVSE. |
+| 7 | Error handling | n.a |
+| 8 | Remark(s) | OnIdle refers to the "idle state" of a charging station. This is when the Charging Station is not performing any use case related tasks that might interfere with a reset process. The most obvious case is being involved in an active transaction, but there are other conditions when the Charging Station is not idle, for example, when a firmware update process is ongoing, a log file is uploaded to CSMS, a reservation is pending or a cable is still locked in the Charging Station. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSO
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    Note right of P2: No transaction is active
+    alt Reset Charging Station
+        P1->>P2: reset CS
+        P2->>P3: ResetRequest(OnIdle | Immediate)
+        P3-->>P2: ResetResponse(status)
+        opt Report all connectors as Unavailable during reset
+            loop for all connectors of all EVSEs
+                P3->>P2: StatusNotificationRequest(Unavailable, ...)
+                P2-->>P3: StatusNotificationResponse()
+            end
+        end
+        P3->>P3: reboot Charging Station
+        Note right of P3: Continue B01 - Cold Boot Charging Station
+    else Reset EVSE
+        P1->>P2: reset EVSE
+        P2->>P3: ResetRequest(OnIdle | Immediate, evseId)
+        P3-->>P2: ResetResponse(status)
+        opt Report connectors of EVSE as Unavailable during reset
+            loop for all connectors of EVSE
+                P3->>P2: StatusNotificationRequest(Unavailable, evseId, connectorId)
+                P2-->>P3: StatusNotificationResponse()
+            end
+        end
+        Note over P3: reset EVSE without reboot<br/>of Charging Station
+        P3->>P3: reset EVSE
+        opt Report connectors of EVSE as Available
+            loop for all connectors of EVSE
+                P3->>P2: StatusNotificationRequest(Unavailable, evseId, connectorId)
+                P2-->>P3: StatusNotificationResponse()
+            end
+        end
+    end
+```
+
+> *Figure 20. Sequence Diagram: Reset Without Transaction*
+
+###### B11 - Reset - Without Ongoing Transaction - Requirements
+
+Table 40. B11 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| B11.FR.01 | When the Charging Station receives a ResetRequest. | The Charging Station SHALL respond with a ResetResponse. |
+| B11.FR.02 | If the status was set to Inoperative by the CSMS. | After a reboot of the Charging Station, the EVSEs SHALL return to the state Unavailable as prior to the reboot. |
+| B11.FR.03 | B11.FR.01<br>AND no evseId parameter is supplied<br>AND<br>ResetResponse has status = Accepted. | The Charging Station MAY send a NotifyEventRequest for component = "Connector", variable = "AvailabilityState", actualValue = "Unavailable" and trigger = "Delta" for each EVSE, and SHALL start a reboot. |
+| B11.FR.04 | B11.FR.03 | The Charging Station SHALL proceed as described in use case B01 - Cold Boot Charging Station. |
+| B11.FR.05 | If the status of an EVSE was Reserved. | After a reboot of the Charging Station or resetting of EVSE, the EVSE(s) SHALL return to the state Reserved. |
+| B11.FR.06 | B11.FR.01<br>AND<br>Charging Station is at this moment not able to perform a reset. | The Charging Station SHALL respond with a status = Rejected. |
+| B11.FR.07 | B11.FR.01<br>AND<br>Charging Station cannot perform the reset now, but has scheduled the reset for later | The Charging Station SHALL respond with a status = Scheduled. |
+| B11.FR.08 | B11.FR.01<br>AND an evseId parameter is supplied<br>AND<br>ResetResponse has status = Accepted. | The Charging Station MAY send a NotifyEventRequest for component = "Connector", variable = "AvailabilityState", actualValue = "Unavailable" and trigger = "Delta" for the EVSE, and SHALL start a reset of the EVSE that is referred to by evseId parameter. |
+| B11.FR.09 | B11.FR.01<br>AND an evseId parameter is supplied<br>AND<br>Charging Station does not support resetting an individual EVSE | The Charging Station SHALL return a ResetResponse with status = Rejected |
+| B11.FR.10 | When the Charging Station supports resetting of an individual EVSE | The Charging Station SHOULD set the device model variable AllowReset to true for the EVSE. |
+
+##### B12 - Reset - With Ongoing Transaction
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Reset - With Ongoing Transaction |
+| 2 | ID | B12 |
+| 3 | Objective(s) | To enable the CSMS to request a Charging Station to reset itself or EVSE, while there is an ongoing transaction. |
+| 4 | Description | This use case covers how the CSMS can request the Charging Station to reset itself or an EVSE by sending ResetRequest. (If ResetRequest contains an optional paramater evseId, then only a reset of the specific EVSE is requested.) This could for example be necessary if the Charging Station is not functioning correctly. The CSMS has the possibility to let the Charging Station end all transactions itself and reboot or wait until all ongoing transactions are ended normally (by an EV user) and then reboot. |
+|  | Actors | Charging Station, CSMS, CSO |
+|  | Scenario description | 1. The CSO requests the CSMS to reset the Charging Station or EVSE.<br>2. The CSMS sends ResetRequest requesting the Charging Station to reset itself or EVSE.<br>3a. On receipt of an OnIdle reset, the Charging Station responds with ResetResponse(Scheduled), indicating the Charging Station will try to reset itself or EVSE after all ongoing transactions have ended. The Charging Station continues charging and sets all EVSEs (or only the one provided in the request, if evseId was supplied) that are Available to status Unavailable, waits until all transactions are finished and all TransactionEventRequest (eventType = Ended) messages are sent.<br>3b. On receipt of an Immediate reset, the Charging Station responds with ResetResponse(Accepted), indicating the Charging Station will try to reset itself or EVSE. The Charging Station attempts to terminate any transaction (or only those running on the EVSE provided in the request, if evseId was supplied) in progress, and sending a TransactionEventRequest (eventType = Ended) message.<br>4. Only if no evseId was supplied the Charging Station reboots and returns to a state as just having been booted, B01 - Cold Boot Charging Station applies. |
+|  | Alternative scenario(s) | B11 - Reset Without Ongoing Transaction |
+| 5 | Prerequisite(s) | A transaction is ongoing. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station was able to reset itself or EVSE.<br><br>Failure postcondition:<br>The Charging Station not was able to reset itself or EVSE. |
+| 7 | Error handling | After having accepted the ResetRequest, TransactionEventRequest messages that cannot be delivered to the CSMS MUST be queued. |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSO
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    alt Reset Charging Station
+        Note right of P2: Transactions active on one or more EVSEs
+        P1->>P2: reset CS
+        P2->>P3: ResetRequest(OnIdle)
+        P3-->>P2: ResetResponse(Scheduled)
+        opt Avoid starting of new transactions on free EVSEs
+            loop for all connectors of Available EVSEs
+                P3->>P2: StatusNotificationRequest(Unavailable,...)
+                P2-->>P3: StatusNotificationResponse(...)
+            end
+        end
+        Note over P3: Wait for transactions to end,<br/>and optionally set connector(s)<br/>to Unavailable when a transaction ends.
+        P3->>P3: reboot Charging Station
+        Note right of P3: Continue B01 - Cold Boot Charging Station
+    else Reset EVSE
+        Note right of P2: Transaction active on EVSE
+        P1->>P2: reset CS
+        P2->>P3: ResetRequest(OnIdle, evseId)
+        P3-->>P2: ResetResponse(Scheduled)
+        Note over P3: Wait for transaction to end,<br/>and optionally set connector(s)<br/>to Unavailable when the transaction ends.
+        P3->>P3: reset EVSE
+        loop for all connectors of EVSE
+            P3->>P2: StatusNotificationRequest(Available, evseId, connectorId)
+            P2-->>P3: StatusNotificationResponse()
+        end
+    end
+```
+
+> *Figure 21a: Sequence Diagram: Reset OnIdle With Ongoing Transaction*
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSO
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    alt Reset Charging Station
+        Note right of P2: Transactions active on one or more EVSEs
+        P1->>P2: reset CS
+        P2->>P3: ResetRequest(Immediate)
+        P3-->>P2: ResetResponse(Accepted)
+        Note over P3: Terminate all transactions,<br/>regardless of TxStopPoint.
+        loop for all stopped transactions
+            P3->>P2: TransactionEventRequest(eventType = Ended, stopReason = ImmediateReset,...)
+            P2-->>P3: TransactionEventResponse(...)
+        end
+        P3->>P3: reboot Charging Station
+        Note right of P3: Continue B01 - Cold Boot Charging Station
+    else Reset EVSE
+        Note right of P2: Transaction active on EVSE
+        P1->>P2: reset CS
+        P2->>P3: ResetRequest(Immediate, evseId)
+        P3-->>P2: ResetResponse(Scheduled)
+        Note over P3: Terminate transaction,<br/>regardless of TxStopPoint.
+        P3->>P2: TransactionEventRequest(eventType = Ended, stopReason = ImmediateReset,...)
+        P2-->>P3: TransactionEventResponse(...)
+        P3->>P3: reset EVSE
+        loop for all connectors of EVSE
+            P3->>P2: StatusNotificationRequest(Available, evseId, connectorId)
+            P2-->>P3: StatusNotificationResponse()
+        end
+    end
+```
+
+> *Figure 21b: Sequence Diagram: Reset Immediate With Ongoing Transaction*
+
+###### B12 - Reset - With Ongoing Transaction - Requirements
+
+Table 41. B12 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| B12.FR.01 | When the Charging Station receives a ResetRequest(OnIdle)<br>AND a transaction is ongoing | The Charging Station SHALL respond with a ResetResponse(Scheduled), to indicate whether the Charging Station will attempt to reset itself or EVSE after all transactions on Charging Station or EVSE have ended. |
+| B12.FR.02 | When the Charging Station receives a ResetRequest(Immediate)<br>AND a transaction is ongoing | The Charging Station SHALL respond with a ResetResponse(Accepted), to indicate whether the Charging Station will attempt to reset itself or EVSE. |
+| B12.FR.03 | If no evseId is supplied<br>AND<br>If any transaction is in progress and an OnIdle reset is received. | The transaction of the Charging Station SHALL be terminated normally, before the reboot, e.g. as in E06 - Stop Transaction. |
+| B12.FR.04 | If no evseId is supplied<br>AND<br>If any transaction is in progress and an Immediate Reset is received. | The Charging Station SHALL attempt to terminate any transaction in progress and send a TransactionEventRequest (eventType = Ended) message with triggerReason = ResetCommand and transactionInfo.stoppedReason = ImmediateReset for each terminated transaction before performing a reboot. |
+| B12.FR.05 | If an Immediate Reset without evseId is received and the TransactionEventResponse is not received within timeout. | The Charging Station SHALL queue the TransactionEventRequest, reboot and resend the TransactionEventRequest after the reboot. |
+| B12.FR.06 | If the status was set to Inoperative by the CSMS. | After a reboot of the Charging Station or resetting of EVSE, the EVSE(s) SHALL return to the state Unavailable as prior to the reboot of Charging Station or reset of EVSE. (Same as B11.FR.02) |
+| B12.FR.07 | If an evseId is supplied<br>AND<br>If a transaction is in progress on the EVSE and an OnIdle reset is received. | The transaction on the EVSE SHALL be terminated normally, before the reset, e.g. as in E06 - Stop Transaction. |
+| B12.FR.08 | If an evseId is supplied<br>AND<br>If a transaction is in progress on the EVSE and an Immediate Reset is received. | The Charging Station SHALL attempt to terminate the transaction in progress on the EVSE and send a TransactionEventRequest (eventType = Ended) message with triggerReason = ResetCommand and transactionInfo.stoppedReason = ImmediateReset before resetting the EVSE. |
+| B12.FR.09 | B12.FR.01<br>AND an evseId parameter is supplied<br>AND<br>Charging Station does not support resetting an individual EVSE | The Charging Station SHALL return a ResetResponse with status = Rejected (Same as B11.FR.09) |
+| B12.FR.10 | B12.FR.02 AND<br>Charging Station is at this moment not able to perform an Immediate reset for a reason other than the fact that a transaction is in progress | The Charging Station SHALL return a ResetResponse with status = Rejected |
+
+> **Errata 2026-09, item 2.5: Page 74 - (2026-04) - B12 - Reset with ongoing transaction allows wait for cable
+> disconnection**
+>
+> New requirements have been added to clarify the expected behavior when a reset is requested during an ongoing
+> transaction, including the requirement to allow waiting for cable disconnection before performing the reset.
+> Requirements were further updated for clarity.
+>
+> New requirement
+>
+> | ID | Precondition | Requirement definition | Note |
+> | --- | --- | --- | --- |
+> | B12.FR.11 | B12.FR.03 AND<br>The transaction(s) on the EVSE(s) are terminated | The Charging Station MAY wait for cable disconnection before initiating a reboot |  |
+> | B12.FR.12 | B12.FR.07 AND<br>The transaction on the EVSE is terminated | The Charging Station MAY wait for cable disconnection before initiating a reset of the EVSE |  |
+> | B12.FR.13 | B12.FR.11 | The Charging Station SHALL reboot |  |
+> | B12.FR.14 | B12.FR.12 | The Charging Station SHALL reset the EVSE |  |
+>
+> Changed requirement
+>
+> |  | ID | Precondition | Requirement definition | Note |
+> | --- | --- | --- | --- | --- |
+> | Old | B12.FR.01 | When the Charging Station receives a ResetRequest(OnIdle) AND a transaction is ongoing | The Charging Station SHALL respond with a ResetResponse(Scheduled), to indicate whether the Charging Station will attempt to reset itself or EVSE after all transactions on Charging Station or EVSE have ended. |  |
+> | New | B12.FR.01 | When the Charging Station receives a ResetRequest(OnIdle) AND a transaction is ongoing | The Charging Station SHALL respond with a ResetResponse(Scheduled) |  |
+> | Old | B12.FR.02 | When the Charging Station receives a ResetRequest(Immediate)<br>AND a transaction is ongoing | The Charging Station SHALL respond with a ResetResponse(Accepted), to indicate whether the Charging Station will attempt to reset itself or EVSE. |  |
+> | New | B12.FR.02 | When the Charging Station receives a ResetRequest(Immediate)<br>AND a transaction is ongoing | The Charging Station SHALL respond with a ResetResponse(Accepted) |  |
+> | Old | B12.FR.03 | If no evseId is supplied AND<br>If any transaction is in progress and an OnIdle reset is received. | The transaction of the Charging Station SHALL be terminated normally, before the reboot, e.g. as in E06 - Stop Transaction. |  |
+> | New | B12.FR.03 | B12.FR.01 AND<br>If no evseId is supplied | The transaction of the Charging Station SHALL be terminated normally, before the reboot, e.g. as in E06 - Stop Transaction. |  |
+> | Old | B12.FR.04 | If no evseId is supplied AND<br>If any transaction is in progress and an Immediate Reset is received. | The Charging Station SHALL attempt to terminate any transaction in progress and send a TransactionEventRequest (eventType = Ended) message with triggerReason = ResetCommand and transactionInfo.stoppedReason = ImmediateReset for each terminated transaction before performing a reboot. |  |
+> | New | B12.FR.04 | B12.FR.02 AND<br>If no evseId is supplied | The Charging Station SHALL attempt to terminate any transaction in progress and send a TransactionEventRequest (eventType = Ended) message with triggerReason = ResetCommand and transactionInfo.stoppedReason = ImmediateReset for each terminated transaction before performing a reboot. |  |
+> | Old | B12.FR.05 | If an Immediate Reset without evseId is received and the TransactionEventResponse is not received within timeout. | The Charging Station SHALL queue the TransactionEventRequest, reboot and resend the TransactionEventRequest after the reboot. |  |
+> | New | B12.FR.05 | B12.FR.04 AND<br>the TransactionEventResponse is not received within timeout. | The Charging Station SHALL queue the TransactionEventRequest, reboot and resend the TransactionEventRequest after the reboot. |  |
+> | Old | B12.FR.07 | If an evseId is supplied AND<br>If a transaction is in progress on the EVSE and an OnIdle reset is received. | The transaction on the EVSE SHALL be terminated normally, before the reset, e.g. as in E06 - Stop Transaction. |  |
+> | New | B12.FR.07 | B12.FR.01 AND<br>If an evseId is supplied | The transaction on the EVSE SHALL be terminated normally, before the reset, e.g. as in E06 - Stop Transaction. |  |
+> | Old | B12.FR.08 | If an evseId is supplied AND<br>If a transaction is in progress on the EVSE and an Immediate Reset is received. | The Charging Station SHALL attempt to terminate the transaction in progress on the EVSE and send a TransactionEventRequest (eventType = Ended) message with triggerReason = ResetCommand and transactionInfo.stoppedReason = ImmediateReset before resetting the EVSE. |  |
+> | New | B12.FR.08 | B12.FR.02 AND<br>If an evseId is supplied | The Charging Station SHALL attempt to terminate the transaction in progress on the EVSE and send a TransactionEventRequest (eventType = Ended) message with triggerReason = ResetCommand and transactionInfo.stoppedReason = ImmediateReset before resetting the EVSE. |  |
+
+### C. Authorization
+
+#### 1. Introduction
+
+This Functional Block describes all the authorization-related functionalities, it contains different ways of authorizing
+a user, online and/or offline and the AuthorizeRequest message handling/behavior, Authorization Cache functionality,
+etc.
+
+When a user wishes to unplug the electric vehicle from the Charging Station, the Charging Station needs to verify that
+the user is either the one that initiated the charging or that the user is in the same group and thus allowed to
+terminate the charging. Once authorized, the Charging Station informs the CSMS that the charging has been stopped.
+
+- To improve the experience for users, a Charging Station MAY support local authorization of identifiers, using an
+  Authorization Cache.
+
+- The LocalAuthorizeOffline Configuration Variable controls whether a Charging Station will authorize a user when
+  offline using the Authorization Cache.
+
+- The LocalPreAuthorize Configuration Variable controls whether a Charging Station will use the Authorization Cache to
+  start a transaction without performing an authorization with the CSMS.
+
+##### 1.1. ID Tokens
+
+This section is normative
+
+OCPP now makes it possible to use many different types of authorization. Where OCPP 1.x only supported RFID, OCPP now
+also supports things like: credit card, PIN-code, a simple start button etc.
+
+An IDTokenType contains the identifier to use for authorization. It is defined as a combination of a case insensitive
+string and a type. Message data elements of the IDTokenType class (including GroupId) MAY contain any data, that is
+meaningful to a CSMS (e.g. for the purpose of identifying the initiator of charging activity), and Charging Stations
+MUST NOT make any presumptions as to the format or content of such data, other than is provided in the description of
+the IdTokenType (e.g. by assuming that it is a UID- like value that must be hex characters only and/or an even number of
+digits). IdToken data acquired via local token reader hardware is usually a (4, 7 or 10 bytes) UID value of a physical
+IdToken, typically represented as 8, 14 or 20 hexadecimal digit characters.
+
+> **NOTE**: To promote interoperability, based on common practice to date in the case of IdTokenType data has type:
+> ISO14443, it is RECOMMENDED that such UIDs be represented as hex representations of the UID bytes.<br>According to ISO
+> 14443-3, byte 0 should come first in the hex string. (Most significant nibble of byte 0 first)
+
+###### 1.1.1. Additional Info
+
+AdditionalInfo can be used to send extra information which can be validated by the CSMS in addition to the regular
+authorization with IdToken.
+
+AdditionalInfo contains one or more custom types, which need to be agreed upon by all parties involved. When
+AdditionalInfo is implemented the Charging Station SHALL also cache and include AdditionalInfo during regular operations
+and set the Configuration Variable AdditionalInfoItemsPerMessage. When AdditionalInfo is NOT implemented or a not
+supported AdditionalInfo.type is used, the CSMS/Charging Station MAY ignore the AdditionalInfo.
+
+##### 1.2. Group ID Tokens
+
+This section is normative
+
+A CSMS has the ability to treat a set of identity tokens as a "group", thereby allowing any one token in the group to
+start a transaction and for the same token, or another token in the same group, to stop the transaction. This supports
+the common use- cases of families or businesses with multiple drivers using one or more shared electric vehicles on a
+single recharging contract account. IDTokenTypes used as "GroupId" may often use a shared central account identifier for
+the GroupId, instead of a UID of the first/master RFID card of an account.
+
+Tokens (idTags) are grouped for authorization purposes by specifying a common group identifier in the optional
+groupIdToken element in IdTokenInfo: two IdTokens are considered to be in the same group if their GroupIdTokens match
+(and they are not empty).
+
+> **NOTE**: Even though the GroupId has the same nominal data type (IdTokenType) as an idToken, the value of this
+> element may not be in the common format of IdTokenTypes and/or may not represent an actual valid IdTokenType (e.g. it
+> may be a common shared "account number"): therefore, the GroupId value SHOULD NOT be used for comparison against a
+> presented Token value (unless it also occurs as an idToken value).
+
+##### 1.3. Authorization Cache
+
+A Charging Station MAY implement an Authorization Cache that autonomously maintains a record of previously presented
+identifiers that have been successfully authorized by the CSMS. The Authorization Cache can be used to speed up the
+authorization process at the Charging Station, since using a locally stored cache means that the user does not have to
+wait for the Charging Station to check the authorization at the CSMS. Operation of the Authorization Cache, when
+present, is reported (and controlled, where possible) by the AuthCacheEnabled Configuration Variable. The optional
+expiration time of general Authorization Cache entries can be set in the Configuration Variable AuthCacheLifeTime. If a
+different expiration time is desired for a specific entry, this can be set in the cacheExpiryDateTime that is returned
+in iDTokenInfo of, for example, the AuthorizeResponse.
+
+Please refer to the use cases C10 - Store Authorization Data in the Authorization Cache and C12 - Start Transaction -
+Cached Id for more information on how to implement / use the Authorization Cache functionality.
+
+When a Charging Station supports both the Authorization Cache and Tariff information (see: Tariff & Cost), it should not
+store the tariff information in the Authorization Cache, since this information could become outdated.
+
+A Charging Station MAY support the authorization of any presented identifier when offline, to avoid refusal of charging
+to bona fide users that cannot be explicitly authorized by Authorization Cache entries. This functionality is explained
+in more detail in Unknown Offline Authorization.
+
+It is RECOMMENDED to store personal information in the Authorization Cache securely, e.g. by only storing hashed
+idTokens in the cache.
+
+##### 1.4. Local Authorization List
+
+The Local Authorization List is a list of identifiers that can be synchronized with the CSMS. It allows authorization of
+a user when offline and faster (apparent) authorization response time when communication between Charging Station and
+CSMS is slow. The CSMS can synchronize the list by either sending a complete list of identifiers to replace the Local
+Authorization List or by sending a list of changes (add, update, delete) to apply to the Local Authorization List. The
+operations to support this are GetLocalListVersion and SendLocalList.
+
+This list contains the authorization status of all (or a selection of) identifiers and the corresponding expiration date
+in cacheExpiryDateTime. These values may be used to provide more fine grained information to users (e.g. by display
+message) during local authorization.
+
+Please refer to the use cases D01 - Send Local Authorization List, C13 - Offline Authorization through Local
+Authorization List and C14 - Online Authorization through Local Authorization List for more information on how to
+implement / use the Local Authorization List functionality.
+
+> **NOTE**: Please note the difference between the Authorization Cache and Local Authorization List mechanisms: the
+> Authorization Cache is an autonomous mechanism at the Charging Station, whereas the Local Authorization List<br>is a
+> list that is synchronized between CSMS and Charging Station (originating from the CSMS).
+
+<!-- -->
+
+> **NOTE**: The Authorization Cache and Local Authorization List are distinct logical data structures. When
+> both<br>Authorization Cache as well as Local Authorization List are supported, a Charging Station SHALL treat Local
+> Authorization List entries as having priority over Authorization Cache entries for the same identifiers.
+
+The following Configuration Variables are used by the Charging Station to give information about the Local Authorization
+List
+
+- LocalAuthListEntries (Also reports the maximum amount of IdTokens in the Local Authorization List)
+- LocalAuthListEnabled
+- LocalAuthListAvailable
+- ItemsPerMessageSendLocalList
+- BytesPerMessageSendLocalList
+
+##### 1.5. Unknown Offline Authorization
+
+When offline, a Charging Station MAY allow automatic authorization of any "unknown" identifiers that are not found in
+the Local Authorization List and/or Authorization Cache. Operation of the Unknown Offline Authorization capability, when
+supported, is reported (and controlled, where possible) by the OfflineTxForUnknownIdEnabled Configuration Variable. When
+connection to the CSMS is restored, the Charging Station has to send the queued TransactionEventRequest messages. These
+may contain transactions that were authorized offline, as explained in transaction-related message handling. Please
+refer to C15 - Unknown Offline Authorization for the options that the Charging Station has to continue / stop the
+transaction in this situation.
+
+##### 1.6. Relationship between authorization and transaction
+
+This section is informative.
+
+The purpose of authorization is twofold. It ensures in the first place, that energy is only offered to a known user
+(represented by the idToken), which is essential for billing. In the second place, it ensures that only the user who was
+authorized in the first place (or a member of the same group of users) is allowed to unplug the cable. This is an
+important safeguard against cable theft in situations where the charging station does not have a fixed cable and the
+user brings its own charging cable.
+
+Authorization and the duration of the authorization period are not strictly tied to a transaction: it is possible to
+have transactions without explicit authorization, e.g. in the case of a charging station that can be started with a push
+button. In that case one could say that there is a permanent authorization for anyone to charge.
+
+The start of the authorization period:
+
+- can take place before a transaction is started (e.g. when a cable is not yet connected), or
+- can cause a transaction to be started (e.g. when authorization is defined as the start of a transaction by setting
+  TxStartPoint = Authorized), or
+
+- can happen after a transaction has already started (e.g. when connection of the cable is defined as the start of a
+  transaction by setting TxStartPoint = EVConnected).
+
+(See chapter E.1.1 "Flexible transaction start/stop" for a description of transaction start and stop points.)
+
+In any case, authorization (or authorization period) ends when the same idToken is presented again for authorization, or
+when the transaction ends. This means that ending of the authorization period:
+
+- can happen during a transaction without ending the transaction (e.g. when idToken is presented again, but TxStopPoint
+  = EVConnected), or
+
+- can cause the transaction to end (e.g. when idToken is presented again and TxStopPoint = Authorized), or
+- can be caused by the end of the transaction (e.g. when idToken is not presented for authorization, but the cable is
+  disconnected and TxStopPoint = EVConnected), or
+
+- can be caused by cable plug-out if no transaction was started.
+
+A Charging Station defines when authorization starts (i.e. upon receiving the AuthorizeResponse, or when authorizing
+locally via authorization cache or local authorization list) and when authorization ends (i.e. when idToken is presented
+a second time, or when the transaction ends). Charging Station notifies CSMS about this, as follows:
+
+- If authorization occurs before start of the transaction, Charging Station tells CSMS that authorization has taken
+  place, by including the idToken in the first TransactionEventRequest of the transaction.
+
+- If authorization occurs within a transaction or at the start of a transaction, Charging Station reports this by
+  including the idToken in TransactionEventRequest together with a triggerReason = Authorized.
+
+- The end of authorization is reported in a TransactionEventRequest with a triggerReason = StopAuthorized or
+  Deauthorized, or by reporting the end of the transaction.
+
+#### 2. Use cases & Requirements
+
+##### 2.1. Authorization options
+
+##### C01 - EV Driver Authorization using RFID
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | EV Driver Authorization using RFID |
+| 2 | ID | C01 |
+| 3 | Objective(s) | To enable the Charging Station to request the CSMS to authorize an EV Driver to start or stop charging. |
+| 4 | Description | When a Charging Station needs to charge an EV, it needs to authorize the EV Driver first before the charging can be started or stopped. |
+|  | Actors | Charging Station, CSMS, EV Driver |
+|  | Scenario description | 1. The EV Driver wants to start or stop charging the EV and presents an RFID card.<br>2. The Charging Station sends AuthorizeRequest to the CSMS to request authorization.<br>3. Upon receipt of AuthorizeRequest, the CSMS responds with AuthorizeResponse. This response message indicates whether or not the IdToken is accepted by the CSMS. |
+|  | Alternative scenario(s) | C02 - Authorization using a start button<br>C03 - Authorization using credit/debit card<br>C04 - Authorization using PIN-code<br>C05 - Authorization for CSMS initiated transactions<br>C06 - Authorization using local id type<br>C07 - Authorization using Contract Certificates<br>C08 - Authorization at EVSE using ISO 15118 External Identification Means (EIM)<br>C15 - Unknown Offline Authorization |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | Successful postcondition:<br>The EV Driver is authorized and can start or stop charging.<br><br>Failure postcondition:<br>If the authorize message is Invalid, Blocked, Expired or Unknown, the EV Driver can not start or stop charging, except in the case where the EV Driver presents the same token used to start the transaction. |
+| 7 | Error handling | When the Authorization is not 'Accepted', the AuthorizeResponse contains an authorization status value indicating the reason for rejection. |
+| 8 | Remark(s) | Assuming idToken is valid for charging and the Charging Station has 3 EVSEs, what is the content of idTokenInfo, when idToken is allowed to charge:<br>. at all EVES: idTokenInfo.status = Accepted.<br>. at EVSE 1: idTokenInfo.status = Accepted, idTokenInfo.evseId = [ 1 ].<br>. at EVSE 1 + 2: idTokenInfo.status = Accepted, idTokenInfo.evseId = [ 1, 2 ].<br>. at none of the EVSEs: _idTokenInfo.status=NotAtThisLocation. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    P1->>P2: present RFID(AA12345)
+    P2->>P3: AuthorizeRequest(idToken(id = AA12345, type = ISO14443))
+    P3-->>P2: AuthorizeResponse(...)
+    opt
+        P2->>P1: notification
+    end
+```
+
+> *Figure 21. Sequence Diagram: EV Driver Authorization*
+
+###### C01 - EV Driver Authorization using RFID - Requirements
+
+Table 42. C01 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| C01.FR.01 | Configuration setting AuthEnabled is true. | The Charging Station SHALL only offer energy after authorization. |  |
+| C01.FR.02 | If an idToken presented by the EV Driver is not present in the Local Authorization List or Authorization Cache | The Charging Station SHALL send AuthorizeRequest to the CSMS to request authorization. |  |
+| C01.FR.03 | When an idToken is presented during a transaction that has been authorized AND<br>(a) the presented idToken is the same as the idToken that started the authorization<br>OR<br>(b) when the presented idToken is in the Local Authorization List or Authorization Cache AND is valid AND has the same GroupIdToken as the IdToken that started the authorization. | The Charging Station SHALL end the authorization of the transaction, without first sending an AuthorizeRequest | The idToken that started the authorization can always be used to end the authorization. Ending authorization will end delivery of energy. Depending on the TxStopPoint ending of the authorization may also end the transaction. |
+| C01.FR.04 |  | AuthorizeRequest SHALL only be used for the authorization of an identifier. |  |
+| C01.FR.05 | If an IdToken is present in the Local Authorization List or Authorization Cache. | The Charging Station MAY send AuthorizeRequest to the CSMS. |  |
+| C01.FR.06 | When CSMS receives an AuthorizeRequest for an idToken AND the idToken has an associated groupIdToken. | AuthorizeResponse sent by the CSMS to a Charging Station SHALL include the associated groupIdToken. |  |
+| C01.FR.07 |  | AuthorizeResponse SHALL include an authorization status value indicating acceptance or a reason for rejection. | See AuthorizationStatusEnumType for the possible reasons of rejection. |
+| C01.FR.08 | If the field: language1 is set AND the Charging Station contains messages in that language. | The Charging Station SHALL show messages to the user in language1. |  |
+| C01.FR.09 | If the field: language1 is set AND the Charging Station does not contain messages in that language AND if the field: language2 is set AND the Charging Station contains messages in that language | The Charging Station SHALL show messages to the user in language2. |  |
+| C01.FR.10 | If the field: language1 is not set | The field: language2 SHALL NOT be set. |  |
+| C01.FR.11 |  | Field: language1 SHALL be different from field language2. |  |
+| C01.FR.12 |  | It is RECOMMENDED to implement messages in English as fall-back. |  |
+| C01.FR.13 | If both language1 AND language2 don’t match installed languages in the Charging Station | It is RECOMMENDED to show messages to the EV Driver in English. |  |
+| C01.FR.17 |  | Language SHALL be specified as RFC-4646 tags, see: [RFC5646], example: US English is: "en-US". |  |
+| C01.FR.18 | If the IdToken is valid AND<br>the EV driver is NOT allowed to charge at the type of EVSE(s) this Charging Station provides. | The CSMS SHALL send an AuthorizeResponse with idTokenInfo.status NotAllowedTypeEVSE. |  |
+| C01.FR.19 | idToken is allowed for any EVSE of the Charging Station | The CSMS SHALL send an AuthorizeResponse in which idTokenInfo has an empty (or absent) evseId list. | This will be the most common case. Even though the idToken might be allowed on any EVSE, the idTokenInfo.status still needs to be Accepted before charging is allowed. |
+| C01.FR.20 | idToken is allowed for a subset of EVSEs of the Charging Station | The CSMS SHALL send an AuthorizeResponse in which IdTokenInfo has an evseId list with the allowed EVSEs. | Note the difference between validity of an idToken and the fact whether this (type of) token is allowed on an EVSE. The idTokenInfo.status still needs to be Accepted before charging is allowed. |
+| C01.FR.21 | C01.FR.20 | The Charging Station SHALL only allow charging on the EVSEs mentioned in the AuthorizeResponse. |  |
+| C01.FR.22 | idToken is not allowed for any EVSE of the Charging Station | The CSMS SHALL send an AuthorizeResponse in which idTokenInfo.status is NotAtThisLocation and evseId list is empty (or absent). | Status NotAtThisLocation needed in order to differentiate with the situation in which idToken is allowed on all EVSEs. |
+| C01.FR.23 | When a transaction is still active, that had been authorized earlier by an idToken, but which is now no longer authorized for charging AND<br>a new idToken is presented to the Charging Station for authorization, that differs from the inital idToken | The Charging Station SHOULD NOT allow the authorization of a different idToken. | Multiple idTokens for a transaction are most likely not supported by a CSMS. |
+| C01.FR.24 | When a transaction is still active, that had been authorized earlier by an idToken, but which is now no longer authorized for charging AND Charging Stations sends an AuthorizeRequest for a new idToken, that differs from the inital idToken of the transaction | The CSMS is RECOMMENDED to respond with an AuthorizeResponse with idTokenInfo.status = NotAtThisTime for this idToken. | If a second authorization is done by Charging Station then CSMS can reject the idToken. |
+| C01.FR.25 |  | Two IdTokenType elements are considered to be equal when they have the same value for the fields idToken.idToken and idToken.type | additionalInfo is not taken into account when comparing.<br>See C01.FR.02, C01.FR.03, C01.FR.05 for idToken requirements where idTokens are compared. |
+| C01.FR.26 | When an idToken has been authorized and the EV Driver does not plug in the charging cable before the timeout set by the Configuration Variable: EVConnectionTimeOut | Charging Station SHALL end the authorization of idToken | See also E03.FR.05 and F02.FR.07/08 for additional behavior in case a transaction had already been started. |
+
+##### C02 - Authorization using a start button
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Authorization using a start button |
+| 2 | ID | C02 |
+| 3 | Objective(s) | Make it possible for a Charging Station that has a start button to start charging. |
+| 4 | Description | For some chargers authorization of a user might not be a requirement. A simple charger might have a button instead of a more expensive RFID reader to start charging. When such a Charging Station starts charging, it is not needed to send an AuthorizeRequest. In the TransactionEventRequest (eventType = Started), IdTokenType information needs to be given, which the CSMS then cannot reject. |
+|  | Actors | EV Driver, Charging Station, CSMS |
+|  | Scenario description | 1. The EV Driver plugs in the charging cable between EV and Charging Station.<br>2. The Charging Station sends a StatusNotificationRequest and TransactionEventRequest (eventType = Started) to notify the CSMS about the cable being plugged in.<br>3. The EV Driver presses the start button to start Charging.<br>4. The Charging Station starts Charging of the EV.<br>5. The Charging Station sends a TransactionEventRequest (eventType = Updated) message with idToken.type = NoAuthorization to the CSMS to notify the CSMS of the charging that has started.<br>6. Upon receipt of TransactionEventRequest (eventType = Updated), the CSMS responds with TransactionEventResponse with: IdTokenInfo.status set to Accepted |
+|  | Alternative scenario(s) | C01 - EV Driver Authorization using RFID<br>C03 - Authorization using credit/debit card<br>C04 - Authorization using PIN-code<br>C05 - Authorization for CSMS initiated transactions<br>C06 - Authorization using local id type<br>C07 - Authorization using Contract Certificates<br>C08 - Authorization at EVSE using ISO 15118 External Identification Means (EIM)<br>C15 - Unknown Offline Authorization |
+| 5 | Prerequisites | Charging Station has a start button, instead of an RFID reader to start charging of an EV. |
+| 6 | Postcondition(s) | Transaction ongoing on Charging Station, CSMS is aware of transaction. |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | The start button might also be a mechanical key or something similar.<br><br>Note that the start button can even be omitted if the Charging Station is configured to start charging upon cable connection.<br><br>The scenario description and sequence diagram above are based on the Configuration Variable for start transaction being configured as follows:<br>TxStartPoint: EVConnected<br>This use-case is also valid for other configurations, but then the transaction might start/stop at another moment, which might change the sequence in which message are send. For more details see the use case: E01 - Start Transaction options. |
+
+###### C02 - Authorization using a start button - Requirements
+
+Table 43. C02 - Requirements
+
+| ID. | Precondition | Requirement definition |
+| --- | --- | --- |
+| C02.FR.01 | When a transaction is started with a button. | The Charging Station SHALL send TransactionEventRequest with an IdTokenType of type: NoAuthorization and the field idToken left empty (empty string). |
+| C02.FR.02 | CSMS receives a TransactionEventRequest with an IdTokenType of type: NoAuthorization | The CSMS SHALL respond with a TransactionEventResponse with IdTokenInfo.status set Accepted. |
+| C02.FR.03 | If the Charging Station has implemented an Authorization Cache AND the Charging Station receives IdTokenInfo for an IdTokenType of type NoAuthorization in any message | The Charging Station SHALL NOT store the information in its Authorization Cache. |
+
+##### C03 - Authorization using credit/debit card
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Authorization using credit card |
+| 2 | ID | C03 |
+| 3 | Objective(s) | Make it possible to start a transaction using a credit card. |
+| 4 | Description | A Charging Station with a credit/debit card terminal built inside the housing, or belonging to a group of Charging Stations that has a central payment terminal/kiosk. An EV Driver uses his card to pay for charging. The transaction is authorized by the payment company, the CSMS receives a message from the Payment System, and send a RequestStartTransactionRequest to the Charging Station to start the transaction. |
+|  | Actors | EV Driver, Payment System, CSMS, Charging Station |
+|  | Scenario description | 1. The EV Driver plugs in the Charging Cable<br>2. The Charging Station sends a StatusNotificationRequest and TransactionEventRequest (eventType = Started) to notify the CSMS about the cable being plugged in.<br>3. The Driver uses the credit/debit card terminal to authorize/pay for charging.<br>4. The terminal communicates with its own server/back-office.<br>5. The Payment System sends a message to the CSMS authorizing the user.<br>6. The CSMS generates a unique id to be used as IdToken for this transaction.<br>7. The CSMS sends a RequestStartTransactionRequest with the generated IdToken to the Charging Station.<br>8. The Charging Station accepts the RequestStartTransactionRequest by sending a RequestStartTransactionResponse with Accepted.<br>9. The Charging Station start Charging of the EV.<br>10. The Charging Station send an TransactionEventRequest (eventType = Updated) to notify the CSMS about the charging having started. |
+|  | Alternative scenario(s) | C01 - EV Driver Authorization using RFID<br>C02 - Authorization using a start button<br>C04 - Authorization using PIN-code<br>C05 - Authorization for CSMS initiated transactions<br>C06 - Authorization using local id type<br>C07 - Authorization using Contract Certificates<br>C08 - Authorization at EVSE using ISO 15118 External Identification Means (EIM)<br>C15 - Unknown Offline Authorization |
+| 5 | Prerequisites | Charging Station has a credit/debit card terminal, or belongs to a group of Charging Stations that has a central payment terminal, to start charging of an EV. |
+| 6 | Postcondition(s) | Transaction ongoing on Charging Station |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | This use case is an example of how the existing OCPP messages can be used to handle a transaction that is started with a credit/debit card, it is not required to implement a credit/debit card payment solution in this way.<br><br>A Payment System may consist of multiple components handling the authorization of the user. The interface of these components and the communication between the Payment System and CSMS are not in scope of this document.<br><br>Stopping a transaction started with a credit/debit card is not defined, this is left to the implementer, this could for example be: Unplugging the cable on the EV side and/or a stop button etc.<br><br>The scenario description and sequence diagram above are based on the Configuration Variable for start transaction being configured as follows:<br>TxStartPoint: EVConnected<br>This use-case is also valid for other configurations, but then the transaction might start/stop at another moment, which might change the sequence in which message are send. For more details see the use case: E01 - Start Transaction options. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station CS-001
+    participant P3 as CSMS
+    participant P4 as Payment System
+    P1->>P2: Plugin cable
+    P2->>P3: StatusNotificationRequest(Occupied)
+    P3-->>P2: StatusNotificationResponse()
+    P2->>P3: TransactionEventRequest(eventType = Started, triggerReason = CablePluggedIn,<br/>seqNo = 0, transactionId = AB1234, evse.id = 1, evse.connectorId = 1,<br/>meterValues, ...)
+    P3-->>P2: TransactionEventResponse(...)
+    P1->>P4: use card
+    P4->>P4: financial<br/>transaction
+    P4->>P3: authorized(TransactionReference = 1234,<br/>CS = CS-001, EVSE = 1)
+    P3->>P3: generate unique id()<br/>result = 4444
+    P3->>P2: RequestStartTransactionRequest(evseId = 1<br/>idToken(id = 4444, type = Central), remoteStartId = 123)
+    P2-->>P3: RequestStartTransactionResponse(Accepted)
+    opt if cable not permanently attached
+        P2->>P2: lock connector
+    end
+    P2->>P2: Start energy offer
+    P2->>P3: TransactionEventRequest(eventType = Updated, transactionId = AB1234,<br/>seqNo = 1, chargingState = Charging,<br/>triggerReason = RemoteStart, remoteStartId = 123, idToken(id = 4444, type = Central))
+    P3-->>P2: TransactionEventResponse(idTokenInfo.status = Accepted)
+```
+
+> *Figure 22. Sequence Diagram: Authorization using credit/debit card*
+
+###### C03 - Authorization using credit/debit card - Requirements
+
+Table 44. C03 - Requirements
+
+| ID. | Precondition | Requirement definition |
+| --- | --- | --- |
+| C03.FR.01 | If the Charging Station receives a RequestStartTransactionRequest with an IdTokenType of type = Central | The Charging Station SHALL NOT send an AuthorizeRequest for the received IdTokenType. |
+| C03.FR.02 | If the Charging Station has implemented an Authorization Cache AND the Charging Station receives IdTokenInfo for an IdTokenType of type Central in any message | The Charging Station SHALL NOT store the information in its Authorization Cache. |
+
+##### C04 - Authorization using PIN-code
+
+This is an informative use case. Its purpose is to demonstrate the use of the idToken.type KeyCode. Another use of
+KeyCode might be, for example, a licence plate number.
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Authorization using PIN-code |
+| 2 | ID | C04 |
+| 3 | Objective(s) | To make it possible for a Charging Station that has a key entry terminal to authorize the PIN-code. |
+| 4 | Description | When a Charging Station has a PIN-code entry terminal, an EV driver enters his/her PIN-code. This PIN-code is sent to the CSMS for validation using an AuthorizeRequest. |
+|  | Actors | EV Driver, Charging Station, CSMS |
+|  | Scenario description | 1. The EV Driver wants to start or stop charging the EV and enters his/her PIN-code into the terminal.<br>2. The Charging Station sends an AuthorizeRequest message, with the field idToken.type set to KeyCode, to the CSMS to request authorization.<br>3. Upon receipt of the AuthorizeRequest, the CSMS responds with an AuthorizeResponse. This response indicates whether or not the KeyCode is accepted by the CSMS. |
+|  | Alternative scenario(s) | C01 - EV Driver Authorization using RFID<br>C02 - Authorization using a start button<br>C03 - Authorization using credit/debit card<br>C05 - Authorization for CSMS initiated transactions<br>C06 - Authorization using local id type<br>C07 - Authorization using Contract Certificates<br>C08 - Authorization at EVSE using ISO 15118 External Identification Means (EIM)<br>C15 - Unknown Offline Authorization |
+| 5 | Prerequisites | Charging Station has a PIN-code entry terminal to start charging of an EV. |
+| 6 | Postcondition(s) | Transaction ongoing on Charging Station, CSMS is aware of transaction. |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | When the PIN-code is validated in the Charging Station, instead of the CSMS, use case C02 - Authorization Using a Start button applies. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    P1->>P2: enter pin-code(1234)
+    P2->>P3: AuthorizeRequest(idToken(id = 1234,<br/>type = KeyCode), ...)
+    P3-->>P2: AuthorizeResponse(idTokenInfo.status = Accepted, ...)
+    opt
+        P2-->>P1: notification
+    end
+```
+
+> *Figure 23. Sequence Diagram: Authorization using PIN-code*
+
+###### C04 - Authorization using PIN-code - Requirements
+
+Table 45. C04 - Requirements
+
+| ID. | Precondition | Requirement definition |
+| --- | --- | --- |
+| C04.FR.01 | When the CSMS receives an AuthorizeRequest with a keyCode that is not valid at this Charging Station | The CSMS SHALL respond with an AuthorizeResponse message with status = Invalid. |
+| C04.FR.02 | When the CSMS receives an AuthorizeRequest with a keyCode that is valid and the EV Driver is allowed to charge at this Charging Station | The CSMS SHALL respond with an AuthorizeResponse message with status = Accepted. |
+| C04.FR.03 |  | A Charging Station MAY store keyCodes in the Authorization Cache. |
+| C04.FR.04 | If an idToken of type keyCode is used | The Charging Station or CSMS SHALL NOT show the IdToken in any logging. key codes should never appear in logs. |
+| C04.FR.05 |  | Language SHALL be specified as RFC-5646 tags, see: [RFC5646], for example: US English is: "en-US". |
+| C04.FR.06 | If an idToken of type keyCode is used | It is RECOMMENDED to take measures to prevent brute force attacks, for example by increasing backoff times after attempts to enter an incorrect keyCode. |
+
+##### C05 - Authorization for CSMS initiated transactions
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Authorization for CSMS initiated transactions |
+| 2 | ID | C05 |
+| 3 | Objective(s) | Enable the CSMS to start a transaction on a Charging Station with a server generated IdToken. |
+| 4 | Description | When a CSMS needs to start a Transaction on a Charging Station for a Driver that has no RFID, or the RFID is not known. For Example, the EV Driver uses an App to start a transaction. The CSMS needs to determine an IdToken and tell the Charging Station this is not an RFID, so it should not be cached and an authorization is also not needed. |
+|  | Actors | EV Driver, CSMS, Charging Station |
+|  | Scenario description | 1. The EV Driver uses his app to start a charging.<br>2. The app sends a start request to the CSMS.<br>3. The CSMS determines an IdToken. It can generate a unique id to be used as IdToken for this transaction or can use a token that is provided by the app (for example the ID of the contract of the user).<br>4. The CSMS sends a RequestStartTransactionRequest with the IdToken from the previous step to the Charging Station.<br>5. The Charging Station accepts the RequestStartTransactionRequest by sending a RequestStartTransactionResponse with Accepted.<br>6. The Charging Station starts charging and sends a TransactionEventRequest (eventType = Updated) to notify the CSMS that chargingState has changed. |
+|  | Alternative scenario(s) | C01 - EV Driver Authorization using RFID<br>C02 - Authorization using a start button<br>C03 - Authorization using credit/debit card<br>C04 - Authorization using PIN-code<br>C06 - Authorization using local id type<br>C07 - Authorization using Contract Certificates<br>C08 - Authorization at EVSE using ISO 15118 External Identification Means (EIM)<br>C15 - Unknown Offline Authorization |
+| 5 | Prerequisites | Cable is plugged in. |
+| 6 | Postcondition(s) | Transaction ongoing on Charging Station |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | IdTokens MAY be (single use) virtual transaction authorization codes or virtual RFID tokens that deliberately use a non-standard UID format to avoid possible conflict with real UID values. These virtual single use IdTokens are sent with type Central and it is pointless to either cache or authorize these tokens.<br><br>This use case uses an App as example, but this is not a requirement. This use case is valid for any RequestStartTransactionRequest with a server generated IdToken.<br><br>The scenario description and sequence diagram above are based on the Configuration Variable for start transaction being configured as follows:<br>TxStartPoint: EVConnected<br>This use-case is also valid for other configurations, but then the transaction might start/stop at another moment, which might change the sequence in which message are send. For more details see the use case: E01 - Start Transaction options.<br><br>This use case assumes that the configuration variable AuthorizeRemoteStart is false. See use cases F01 and F02 for requirements with AuthorizeRemoteStart.<br><br>Other idToken types can also be used to remote start charging, such an eMAID of the user that is provided by the app. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as APP
+    participant P3 as Charging Station CS-001
+    participant P4 as CSMS
+    Note right of P3: Transaction already started<br/>at cable plug-in at EVSE #1
+    P1->>P2: Start Charging
+    P2->>P4: Start Charging (CS-001, EVSE #1)
+    P4->>P4: determine unique id()<br/>result = 4444
+    P4->>P3: RequestStartTransactionRequest(evseId = 1<br/>idToken(id = 4444, type = Central), remoteStartId = 123)
+    P3-->>P4: RequestStartTransactionResponse(Accepted)
+    P3->>P4: TransactionEventRequest(eventType = Updated, transactionId = AB1234,<br/>triggerReason = RemoteStart, remoteStartId = 123, meterValues, ...)
+    P4-->>P3: TransactionEventResponse(...)
+```
+
+> *Figure 24. Sequence Diagram: Authorization for CSMS initiated transactions*
+
+###### C05 - Authorization for CSMS initiated transactions Requirements
+
+Table 46. C05 - Requirements
+
+| ID. | Precondition | Requirement definition |
+| --- | --- | --- |
+| C05.FR.01 | If the Charging Station receives a RequestStartTransactionRequest with an IdTokenType of type Central. | The Charging Station SHALL NOT send an AuthorizeRequest for the received IdTokenType. |
+| C05.FR.02 | If the Charging Station has implemented an Authorization Cache AND the Charging Station receives IdTokenInfo for an IdTokenType of type Central in any message | The Charging Station SHALL NOT store the information in its Authorization Cache. (Same as C03.FR.02) |
+| C05.FR.03 |  | The RemoteStartId SHALL be provided at least once in a TransactionEventRequest. |
+| C05.FR.04 |  | Language SHALL be specified as RFC-4646 tags, see: [RFC5646], example: US English is: "en-US". |
+| C05.FR.05 |  | idToken SHALL also be provided once in the first TransactionEventRequest after a RequestStartTransactionRequest. |
+
+##### C06 - Authorization using local id type
+
+This is an informative use case. Its purpose is to demonstrate the use of the idToken type Local.
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Authorization using local id type |
+| 2 | ID | C06 |
+| 3 | Objective(s) | Enable the Charging Station to start charging with a locally generated IdToken. |
+| 4 | Description | When a Charging Station needs to start a Transaction for a Driver that has no RFID, or the RFID is not known. For Example, the EV Driver uses a parking ticket to start charging. |
+|  | Actors | EV Driver, Payment Terminal, CSMS, Charging Station |
+|  | Scenario description | 1. An EV driver drives into a garage, takes a parking ticket at the barrier at the entrance.<br>2. Parks his EV at a Charging Station.<br>3. Plugs in the charging cable.<br>4. Scans/inserts his parking ticket on the Charging Station to start Charging<br>5. EV is charging, driver leaves.<br>6. EV driver returns, inserts parking ticket into a payment kiosk<br>7. Pays for parking and charging<br>8. The Payment terminal/kiosk sends a stop command via the CSMS to the Charging Station.<br>9. EV driver unplugs the charging cable and drives away. |
+|  | Alternative scenario(s) | C01 - EV Driver Authorization using RFID<br>C02 - Authorization using a start button<br>C03 - Authorization using credit/debit card<br>C04 - Authorization using PIN-code<br>C05 - Authorization for CSMS initiated transactions<br>C07 - Authorization using Contract Certificates<br>C08 - Authorization at EVSE using ISO 15118 External Identification Means (EIM)<br>C15 - Unknown Offline Authorization |
+| 5 | Prerequisites | Integrated parking & charging payment system |
+| 6 | Postcondition(s) | The transaction has completed at the Charging Station and Transaction information is available at the CSMS. |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | This use case uses an Parking Ticket as example, but this is not a requirement.<br><br>The communication between the Payment Terminal and the CSMS is outside of scope of OCPP.<br><br>The scenario description and sequence diagram above are based on the Configuration Variable for start & stop transaction being configured as follows:<br>TxStartPoint: EVConnected<br>TxStopPoint: ParkingBayOccupancy, EVConnected<br>This use-case is also valid for other configurations, but then the transaction might start/stop at another moment, which might change the sequence in which message are send. For more details see the use cases: E01 - Start Transaction options and E06 - Stop Transaction options. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Payment Terminal
+    participant P3 as Charging Station
+    participant P4 as CSMS
+    P1->>P3: Plugin cable
+    P3->>P4: StatusNotificationRequest(Occupied)
+    P4-->>P3: StatusNotificationResponse()
+    P3->>P4: TransactionEventRequest(eventType = Started, triggerReason = CablePluggedIn, ...)
+    P4-->>P3: TransactionEventResponse(...)
+    P1-->>P3: present parking ticket(1234)
+    P3->>P4: AuthorizeRequest(idToken(id = 1234, type = Local))
+    P4-->>P3: AuthorizeResponse(...)
+    opt
+        P3-->>P1: notification
+    end
+    Note over P3: Start Charging
+    P3->>P4: TransactionEventRequest(eventType = Updated, transactionId = AB1234,<br/>chargingState = Charging, trigger = Authorized, idToken.id = 1234, meterValues, ...)
+    P4-->>P3: TransactionEventResponse(idTokenInfo.status = Accepted, ...)
+    Note over P1: User returns to pick up EV
+    P1-->>P2: present parking<br/>ticket(1234)
+    P4->>P2: stop charging(id = 1234)
+    P4->>P4: Match ticketId<br/>with TransactionId()
+    P4->>P3: RequestStopTransactionRequest(transactionId = AB1234)
+    P3-->>P4: RequestStopTransactionResponse(Accepted)
+    P3->>P4: TransactionEventRequest(eventType = Updated, transactionId = AB1234,<br/>chargingState = EVConnected, trigger = RemoteStop, idToken.id = 1234, meterValues, ...)
+    P4-->>P3: TransactionEventResponse(...)
+    P4-->>P2: get cost(id = 1234)
+    P1->>P2: pay for parking<br/>and charging
+    opt
+        P2-->>P1: notification
+    end
+    P1->>P3: Unplug cable
+    P3->>P4: StatusNotificationRequest(Available)
+    P4-->>P3: StatusNotificationResponse()
+    P3->>P4: TransactionEventRequest(eventType = Ended, transactionId = AB1234,<br/>triggerReason = EVCommunicationLost, meterValues, ...)
+    P4-->>P3: TransactionEventResponse(...)
+```
+
+> *Figure 25. Sequence Diagram: Authorization using local id type*
+
+###### C06 - Authorization using local id type - Requirements
+
+Table 47. C06 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| C06.FR.01 |  | The Charging Station SHALL only offer energy after authorization. (Same as C01.FR.01) |
+| C06.FR.02 | If an IdTokenType with type Local is presented by the EV Driver. | The Charging Station SHALL send AuthorizeRequest to the CSMS to request authorization. |
+| C06.FR.03 |  | AuthorizeRequest SHOULD only be used for the authorization of an identifier for charging. (Same as C01.FR.04) |
+| C06.FR.04 | If the CSMS receives an AuthorizeRequest. | it SHALL respond with an AuthorizeResponse and SHALL include an authorization status value indicating acceptance or a reason for rejection. |
+
+##### 2.2. ISO 15118 Authorization
+
+This authorization section originates from ISO15118-1 for the use of Plug & Charge functionalities.
+
+##### C07 - Authorization using Contract Certificates
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Authorization using Contract Certificates |
+| 2 | ID | C07 |
+|  | Reference | ISO15118-1 D2 |
+| 3 | Objective(s) | See ISO15118-1, use case Objective D2, page 26. |
+| 4 | Description | See ISO15118-1, use case Description D2 (first bullet), page 26. |
+|  | Actors | EV, Charging Station, CSMS |
+|  | Scenario description | 15118:<br>See ISO15118-1, use case Description D2, Scenario Description, first 2 bullets, page 26.<br><br>OCPP:<br>3. The Charging Station sends an AuthorizeRequest message to the CSMS containing the eMAID and data needed for an OCSP request with regards to the contract certificate and certificate chain.<br>4. The CSMS replies with an agreement or non-agreement, and the certificate status.<br>5. Service starts after successful authorization of the IDs. |
+|  | Alternative scenario(s) | C01 - EV Driver Authorization using RFID<br>C02 - Authorization using a start button<br>C03 - Authorization using credit/debit card<br>C04 - Authorization using PIN-code<br>C05 - Authorization for CSMS initiated transactions<br>C06 - Authorization using local id type<br>C08 - Authorization at EVSE using ISO 15118 External Identification Means (EIM)<br>C15 - Unknown Offline Authorization |
+| 5 | Prerequisites | A contract Certificate is installed in the EV. |
+| 6 | Postcondition(s) | The validity of the Contract Certificate is determined. |
+| 7 | Error handling |  |
+| 8 | Remark(s) | In edition 1 of 15118, the message timeout of the PaymentDetailsReq/Res message is 5 seconds. In case certificate verification cannot be completed in that time it is possible to complete this during the AuthorizationReq/Res, which can be extended up to 60 seconds.<br><br>When the Charging Station is offline, it is recommended to omit the payment option for ISO 15118 contract certificates from the ServiceDiscoveryRes and revert to External Identification Means (use case C08), because certificate status cannot be checked. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    participant P4 as (Sub)CA
+    P1->>P2: ServiceDiscoveryReq()
+    P2-->>P1: ServiceDiscoveryRes(PaymentServiceList: Contract, ExternalPayment)
+    P1->>P2: PaymentServiceSelectionReq(paymentOption: Contract)
+    P2-->>P1: PaymentServiceSelectionRes()
+    alt Cached certificate checking
+        P1->>P2: PaymentDetailsReq(ContractCertificateChain, EMAID)
+        P2->>P3: AuthorizeRequest(idToken.EMAID, iso15118CertificateHashData[0..4])
+        P3->>P3: check certificate cache()
+        P3-->>P2: AuthorizeResponse(idTokenInfo, certificateStatus)
+        P2-->>P1: PaymentDetailsRes(GenChallenge)
+        P1->>P2: AuthorizationReq(GenChallenge)
+        P2-->>P1: AuthorizationRes(EVSEProcessing, ResponseCode)
+    else Real-time certificate checking
+        P1->>P2: PaymentDetailsReq(ContractCertificateChain, EMAID)
+        P2->>P3: AuthorizeRequest(idToken.EMAID, iso15118CertificateHashData[0..4])
+        P3->>P4: OCSP request()
+        P2-->>P1: PaymentDetailsRes(GenChallenge)
+        P1->>P2: AuthorizationReq(GenChallenge)
+        P4->>P3: OCSP response()
+        P3-->>P2: AuthorizeResponse(idTokenInfo, certificateStatus)
+        P2-->>P1: AuthorizationRes(EVSEProcessing, ResponseCode)
+    end
+```
+
+> *Figure 26. Authorization using Contract Certificates*
+
+<!-- -->
+
+> **Errata 2026-09, item 2.11: Page 93 - (2026-09) - C07 Figure 26 is not binding [1343]**
+>
+> Use case C07 shows a sequence diagram for plug-and-charge with ISO 15118-2. This diagram is informational and not
+> binding.
+>
+> The remark of the use case has been updated to mention this. The sequence diagram has been updated with a recommended
+> flow.
+>
+> | No. | Type | Description |
+> | --- | --- | --- |
+> | 1 | Name | Authorization using Contract Certificates |
+> | 2 | ID | C07 |
+> |  | … | … |
+> | 8 | Remark(s) | In edition 1 of 15118, the message timeout of the PaymentDetailsReq/Res message is 5 seconds. In case certificate verification cannot be completed in that time it is possible to complete this during the AuthorizationReq/Res, which can be extended up to 60 seconds.<br><br>When the Charging Station is offline, it is recommended to omit the payment option for ISO 15118 contract certificates from the ServiceDiscoveryRes and revert to External Identification Means (use case C08), because certificate status cannot be checked.<br><br>Figure 26 shows a sequence diagram of a PnC authorization. These figures are informational and not binding. |
+>
+> **2.11.1. Updated sequence diagrams for Authorization using Contract Certificates**
+>
+> ```mermaid
+> sequenceDiagram
+>     participant P1 as EV
+>     participant P2 as Charging Station
+>     participant P3 as CSMS
+>     participant P4 as (Sub)CA
+>     P1->>P2: ServiceDiscoveryReq()
+>     P2-->>P1: ServiceDiscoveryRes(PaymentServiceList: Contract, ExternalPayment)
+>     P1->>P2: PaymentServiceSelectionReq(paymentOption: Contract)
+>     P2-->>P1: PaymentServiceSelectionRes()
+>     alt Cached certificate checking
+>         P1->>P2: PaymentDetailsReq(ContractCertificateChain, EMAID)
+>         P2->>P2: validate certificate chain
+>         P2-->>P1: PaymentDetailsRes(GenChallenge)
+>         P1->>P2: AuthorizationReq(GenChallenge)
+>         P2->>P2: check signature of GenChallenge
+>         P2->>P3: AuthorizeRequest(idToken.EMAID, iso15118CertificateHashData[0..4])
+>         P3->>P3: check certificate against<br/>cached OCSP response
+>         P3->>P3: check idToken validity
+>         P3-->>P2: AuthorizeResponse(idTokenInfo, certificateStatus)
+>         P2-->>P1: AuthorizationRes(EVSEProcessing, ResponseCode)
+>     else Real-time certificate checking
+>         P1->>P2: PaymentDetailsReq(ContractCertificateChain, EMAID)
+>         P2->>P2: validate certificate chain
+>         P2-->>P1: PaymentDetailsRes(GenChallenge)
+>         P1->>P2: AuthorizationReq(GenChallenge)
+>         P2->>P2: check signature of GenChallenge
+>         P2->>P3: AuthorizeRequest(idToken.EMAID, iso15118CertificateHashData[0..4])
+>         P2-->>P1: AuthorizationRes(EVSEProcessing = OnGoing)
+>         P3->>P4: OCSP request()
+>         Note right of P3: Some delay...
+>         P1->>P2: AuthorizationReq( ... )
+>         P4->>P3: OCSP response()
+>         P3->>P3: check certificate against<br/>OCSP response
+>         P3->>P3: check idToken validity
+>         P3-->>P2: AuthorizeResponse(idTokenInfo, certificateStatus)
+>         P2-->>P1: AuthorizationRes(EVSEProcessing = Finished, ResponseCode)
+>     end
+> ```
+>
+> *Figure 26. Authorization using Contract Certificates with ISO 15118-2*
+
+###### C07 - Authorization using Contract Certificates - Requirements
+
+Table 48. C07 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| C07.FR.01 | When Charging Station is online | The Charging Station SHALL send an AuthorizeRequest to the CSMS for validation. |  |
+| C07.FR.02 | C07.FR.01 | The AuthorizeRequest SHALL contain the eMAID and data needed for an OCSP request with regards to the contract certificate and certificate chain. |  |
+| C07.FR.04 | If the CSMS receives an AuthorizeRequest. | It SHALL respond with an AuthorizeResponse and SHALL include an authorization status value indicating acceptance or a reason for rejection. |  |
+| C07.FR.05 | C07.FR.02 | The CSMS SHALL verify validity of the certificate and certificate chain via real-time or cached OCSP data. |  |
+| C07.FR.06 | C07.FR.01 AND<br>If Charging Station is not able to validate a contract certificate, because it does not have the associated root certificate AND CentralContractValidationAllowed is true | The Charging Station SHALL pass the contract certificate chain to the CSMS in certificate attribute (in PEM format) of AuthorizeRequest for validation by CSMS. |  |
+| C07.FR.07 | When Charging Station is offline AND ContractValidationOffline is false | The Charging Station SHALL NOT allow charging. |  |
+| C07.FR.08 | When Charging Station is offline AND ContractValidationOffline is true | The Charging Station SHALL try to validate the contract certificate locally. |  |
+| C07.FR.09 | C07.FR.08 AND<br>Contract certificate is valid AND LocalAuthorizeOffline is true | The Charging Station SHALL lookup the eMAID in Local Authorization List or Authorization Cache. |  |
+| C07.FR.10 | C07.FR.09 AND<br>eMAID found in Local Authorization List | The Charging Station SHALL behave according to use case C13 - Offline Authorization through Local Authorization List. |  |
+| C07.FR.11 | C07.FR.09 AND<br>eMAID found in Authorization Cache | The Charging Station SHALL behave according to use case C12 - Start Transaction - Cached Id. |  |
+| C07.FR.12 | C07.FR.09 AND<br>eMAID is not found AND OfflineTxForUnknownIdEnabled = true | The Charging Station SHALL allow charging according to use case C15 - Offline Authorization of unknown Id. |  |
+| C07.FR.13 | C07.FR.04 AND<br>the certificate chain (provided in certificate or iso15118CertificateHashData) is valid AND<br>authorization status of idToken is one of Blocked, Expired, Invalid, Unknown | CSMS SHALL return an AuthorizationResponse containing a certificateStatus = ContractCancelled and the authorization status in idTokenInfo.status. | Certificate is valid, but EMAID is not accepted. |
+| C07.FR.14 | C07.FR.04 AND<br>the certificate chain (provided in certificate or iso15118CertificateHashData) is valid AND<br>authorization status of idToken is NOT one of Blocked, Expired, Invalid, Unknown | CSMS SHALL return an AuthorizationResponse containing a certificateStatus = Accepted and the authorization status in idTokenInfo.status. | Charging can still not be allowed if idTokenInfo.status is other than Accepted (e.g. ConcurrentTx or NotAtThisLocation). |
+| C07.FR.15 | C07.FR.04 AND<br>the certificate chain (provided in certificate or iso15118CertificateHashData) has expired | CSMS SHALL return an AuthorizationResponse containing a certificateStatus = CertificateExpired and an idTokenInfo.status = Expired | If certificate is expired, then status of idToken is also reported expired. |
+| C07.FR.16 | C07.FR.04 AND<br>the certificate chain (provided in certificate or iso15118CertificateHashData) has been revoked | CSMS SHALL return an AuthorizationResponse containing a certificateStatus = CertificateRevoked and an idTokenInfo.status = Invalid | If certificate is revoked, then status of idToken is reported as invalid. |
+| C07.FR.17 | C07.FR.04 AND<br>the certificate chain (provided in certificate or iso15118CertificateHashData) cannot be verified or is invalid | CSMS SHALL return an AuthorizationResponse containing a certificateStatus = CertChainError and an idTokenInfo.status = Invalid | If certificate cannot be verified, then status of idToken is reported as invalid. |
+
+##### C08 - Authorization at EVSE using ISO 15118 External Identification Means (EIM)
+
+(EIM)
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Authorization at EVSE using ISO 15118 External Identification Means (EIM) |
+| 2 | ID | C08 / 15118-1 D4 |
+|  | Reference | ISO15118-1 D4 |
+| 3 | Objective(s) | To authorize the EV via the Charging Station, with help of the CSMS. Also see ISO15118-1, use case Objective D4, page 28. |
+| 4 | Description | The Charging Station sends an AuthorizeRequest message based on information provided by the EV. Also see ISO15118-1, use case Description D4 up to and including "NOTE", page 28. |
+|  | Actors | EV, Charging Station, CSMS |
+|  | Scenario description | 15118<br>See ISO15118-1, use case Description (Scenarion Description) D4, page 28.<br><br>OCPP<br>1. The Charging Station sends an AuthorizeRequest with an idToken containing the External Identification Means (EIM).<br>2. The CSMS responds with an AuthorizeResponse. |
+|  | Alternative scenario(s) | C01 - EV Driver Authorization using RFID<br>C02 - Authorization using a start button<br>C03 - Authorization using credit/debit card<br>C04 - Authorization using PIN-code<br>C05 - Authorization for CSMS initiated transactions<br>C06 - Authorization using local id type<br>C07 - Authorization using Contract Certificates<br>C15 - Unknown Offline Authorization |
+| 5 | Prerequisites | Communication between EV and EVSE SHALL be established successfully. |
+| 6 | Postcondition(s) | Authorization is successful. Also see ISO15118-1, use case End conditions D4, page 28. |
+| 7 | Remark(s) | Please note that all identification means mentioned in the previous section can be applied to this use case. The only difference is the availability of 15118 communication. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P1,P3: User might identify after plugging in, sequence time-out is 60 seconds
+    Note over P2: User might identify prior to connecting the EV to the EVSE
+    P2->>P3: AuthorizeRequest(idToken)
+    P3-->>P2: AuthorizeResponse(idTokenInfo)
+    P1->>P2: ServiceDiscoveryReq()
+    P2-->>P1: ServiceDiscoveryRes(PaymentServiceList: ExternalPayment)
+    P1->>P2: PaymentServiceSelectionReq(paymentOption: ExternalPayment)
+    P2-->>P1: PaymentServiceSelectionRes()
+    P1->>P2: AuthorizationReq()
+    Note over P1,P3: AuthorizationReq()
+    Note over P2: User might identify after plugging in, sequence time-out is 60 seconds
+    P2->>P3: AuthorizeRequest(idToken)
+    P3-->>P2: AuthorizeResponse(idTokenInfo)
+    P2-->>P1: AuthorizationRes()
+```
+
+> *Figure 27. Sequence Diagram: Authorization at EVSE using external credentials performed with help of SA.*
+
+Source: ISO15118-1
+
+###### C08 - Authorization at EVSE using ISO 15118 External Identification Means (EIM) - Requirements
+
+Table 49. C08 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| C08.FR.01 |  | The Charging Station SHALL send the identification to the CSMS for validation. |
+| C08.FR.02 |  | EV Driver SHALL activate the authorization within a specific time after connecting the EV to the EVSE or the EVSE SHALL have an HMI to authorize the restart of the identification process. |
+
+##### 2.3. GroupId
+
+##### C09 - Authorization by GroupId
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Authorization by GroupId |
+| 2 | ID | C09 |
+| 3 | Objective(s) | To enable 2 EV drivers with different IdTokens to be authorized using the same GroupId. |
+| 4 | Description | This use cases covers how a Charging Station can authorize an action for an EV Driver based on GroupId information. This could for example be used if 2 people regularly use the same EV: they can use their own IdToken (e.g. RFID card), and can deauthorize transactions that were started with the other idToken (with the same GroupId). |
+|  | Actors | Charging Station, CSMS, EV Driver1, EV Driver2 |
+|  | Scenario description | 1. EV Driver 1 presents an IdToken.<br>2. The Charging Station sends AuthorizeRequest to the CSMS to request authorization.<br>3. Upon receipt of AuthorizeRequest, the CSMS responds with AuthorizeResponse. This response message includes the GroupId.<br>4. The Charging Station stores the GroupIdToken with the authorization information of EV Driver 1.<br>5. EV Driver 2 presents an IdToken.<br>6. The Charging Station sends AuthorizeRequest to the CSMS to request authorization.<br>7. Upon receipt of AuthorizeRequest, the CSMS responds with AuthorizeResponse. This response message includes the GroupId.<br>8. Based on the matching GroupId information in both responses, the Charging Station authorizes the action. |
+| 5 | Prerequisite(s) | EV Driver 1 and EV Driver 2 have the same GroupId. |
+| 6 | Postcondition(s) | GroupId is known by the Charging Station. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | IdTokenType data used as groupId may often use a shared central account identifier for the GroupId, instead of using one of the idTokens belonging to an account.<br>The groupId mechanism as described in this use case also works when using the Authorization Cache, as the groupId is stored in the cache. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EVDriver1 EVDriver2
+    participant P2 as EVDriver1 EVDriver2
+    participant P3 as Charging Station
+    participant P4 as CSMS
+    P1->>P3: present IdToken(001)
+    opt if IdToken is not present in the Local Authorization List or Authorization Cache.
+        P3->>P4: AuthorizeRequest(IdToken = 001)
+        P4-->>P3: AuthorizeResponse(groupIdToken = 123, status)
+    end
+    opt
+        P3-->>P1: notification
+    end
+    P3->>P4: TransactionEventRequest(eventType = Started, triggerReason = Authorized, ...)
+    P4-->>P3: TransactionEventResponse(...)
+    P3->>P2: present IdToken(002)
+    opt if the IdToken used for stopping the transaction is different from the IdToken that started the transaction AND NOT (The GroupIdTokens used to start and stop the transaction are present in either the Local Authorization List or Authorization Cache AND they are the same).
+        P3->>P4: AuthorizeRequest(IdToken = 002)
+        P4-->>P3: AuthorizeResponse(groupIdToken = 123, status)
+    end
+    P3->>P4: TransactionEventRequest(eventType = Ended, triggerReason = StopAuthorized, stoppedReason = Local, ...)
+    P4-->>P3: TransactionEventResponse(...)
+    opt
+        P3-->>P2: notification
+    end
+```
+
+> *Figure 28. Sequence Diagram: Authorization by GroupId*
+
+###### C09 - Authorization by GroupId - Requirements
+
+Table 50. C09 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| C09.FR.02 |  | IdTokens that are part of the same group for authorization purposes SHALL have a common group identifier in the optional groupIdToken element in IdTokenInfo |
+| C09.FR.03 | When a transaction has been authorized/started with a certain IdToken. | An EV Driver with a different, valid IdToken, but with the same groupIdToken SHALL be authorized to stop the transaction. |
+| C09.FR.04 | C09.FR.03 AND<br>If both IdTokens with their corresponding GroupIdTokens are present in either the Local Authorization List or Authorization Cache. | The Charging Station MAY send an AuthorizeRequest to the CSMS. |
+| C09.FR.05 | C09.FR.03 AND<br>(NOT C09.FR.07) AND<br>If the newly presented IdToken with its corresponding GroupIdToken is not present in either the Local Authorization List or Authorization Cache. | The Charging Station SHALL send an AuthorizeRequest to the CSMS. |
+| C09.FR.07 | When an idToken is presented during a transaction that has been authorized AND<br>(a) the presented idToken is the same as the idToken that started the authorization<br>OR<br>(b) when the presented idToken is in the Local Authorization List or Authorization Cache AND is valid AND has the same GroupIdToken as the IdToken that started the authorization. | The Charging Station SHALL end the authorization of the transaction, without first sending an AuthorizeRequest |
+| C09.FR.09 | If the IdToken in AuthorizeRequest has an associated groupIdToken | AuthorizeResponse from CSMS SHALL include groupIdToken. |
+| C09.FR.10 |  | AuthorizeResponse SHALL include an authorization status value indicating acceptance or a reason for rejection. |
+| C09.FR.11 | C09.FR.03 AND<br>A different IdToken is presented for stopping, which has the same GroupIdToken, but does not have status = Accepted | The Charging Station SHALL NOT stop the transaction. |
+| C09.FR.12 | If a TransactionEventRequest contains an IdToken and idToken has an associated groupIdToken | TransactionEventResponse from CSMS SHALL include groupIdToken. |
+| C09.FR.13 |  | The field idToken.type of a GroupIdToken SHOULD be Central |
+
+##### 2.4. Authorization Cache
+
+##### C10 - Store Authorization Data in the Authorization Cache
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Store Authorization Data in the Authorization Cache |
+| 2 | ID | C10 |
+| 3 | Objective(s) | To store all the latest received IdTokens in the Authorization Cache. |
+| 4 | Description | This use case covers how the Charging Station autonomously stores a record of previously presented identifiers that have been successfully authorized by the CSMS in the Authorization Cache. (Successfully meaning: a response received on a message containing an IdToken) |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The Charging Station receives a AuthorizeResponse, ReserveNowRequest or TransactionEventResponse response message from the CSMS.<br>2. The Cache is updated by the Charging Station using all received IdTokenInfo from the response message from the CSMS. |
+|  | Alternative scenario(s) | n/a |
+| 5 | Prerequisite(s) | An Authorization Cache is implemented and and the value of the AuthCacheEnabled Configuration Variable is set to 'true'. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station stored the newly received IdTokenInfo data in the Authorization Cache.<br><br>Failure postcondition:<br>The Charging Station was not able to store the Authorization Cache. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    alt for AuthorizeResponse
+        P1->>P2: AuthorizeRequest(...)
+        P2-->>P1: AuthorizeResponse(idTokenInfo,...)
+        P1->>P1: Store Authorization Data in<br/>Authorization Cache()
+    else for TransactionEventResponse
+        P1->>P2: TransactionEventRequest(...)
+        P2-->>P1: TransactionEventResponse(idTokenInfo,...)
+        P1->>P1: Store Authorization Data in<br/>Authorization Cache()
+    end
+```
+
+> *Figure 29. Sequence Diagram: Store Authorization Data in the Authorization Cache*
+
+###### C10 - Store Authorization Data in the Authorization Cache - Requirements
+
+Table 51. C10 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| C10.FR.01 |  | The Authorization Cache SHALL contain all the latest received identifiers (regardless of their status). |  |
+| C10.FR.02 |  | Cache values SHOULD be persistent across reboots and power outages. | Hence cache values SHOULD be stored in non-volatile memory. |
+| C10.FR.03 | When an IdToken is presented that is stored in the Authorization Cache with status other than Accepted, and the Charging Station is online. | AuthorizeRequest SHALL be sent to the CSMS to check the current state of the IdToken. | To check the current state of the identifier. |
+| C10.FR.04 | Upon receipt of AuthorizeResponse. | The Charging Station SHALL update the Authorisation Cache entry. | The update is to be done with the IdTokenInfo value from the response as described under Authorization Cache. |
+| C10.FR.05 | Upon receipt of TransactionEventResponse. | The Charging Station SHALL update the Authorisation Cache entry. | The update is to be done with the IdTokenInfo value from the response as described under Authorization Cache. |
+| C10.FR.07 |  | The Charging Station SHALL have a mechanism to accept new cache entries even when it is full, by deleting older entries. | It is suggested to remove any entries with status other than Accepted first, and then the oldest valid entries to make space for the new entry. |
+| C10.FR.08 | When IdTokenInfoType does not contain a value for cacheExpiryDateTime | The time a token is considered to be present in the cache is determined by the Configuration Variable AuthCacheLifeTime. This variable indicates how long it takes until a token expires in the Authorization Cache since it is last used. | This expiry of the cache is not the same as the expiration date that is set for the IdToken (e.g. RFID card expiry date). |
+| C10.FR.09 | The Charging Station supports Tariff & Cost | The Charging Station SHALL NOT store the tariff information in the Cache. |  |
+| C10.FR.10 | NOT C10.FR.13 AND<br>when more than AuthCacheLifeTime seconds have passed since idTokenInfo was last updated | The Authorization Cache entry SHALL be removed from the cache or changed to Expired. | A cacheExpiryDateTime in the past will prevent an idToken from being stored in the authorization cache, or remove it from authorization cache if it was already present. This is used e.g. for prepaid accounts that should not be kept in authorization cache. |
+| C10.FR.11 |  | Whether the Authorization Cache is enabled or disabled SHALL be controlled by the AuthCacheEnabled Configuration Variable. |  |
+| C10.FR.12 |  | It is RECOMMENDED to store personal information in the Authorization Cache securely | E.g. by only storing hashed idTokens in the cache. |
+| C10.FR.13 | When IdTokenInfoType contains a value for cacheExpiryDateTime and current time is greater than idTokenInfo.cacheExpiryDateTime | The Authorization Cache entry SHALL be removed from the cache or changed to Expired. | This expiry of the cache is not the same as the expiration date that is set for the IdToken (e.g. RFID card expiry date). |
+
+##### C11 - Clear Authorization Data in Authorization Cache
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Clear Authorization Data in Authorization Cache |
+| 2 | ID | C11 |
+| 3 | Objective(s) | To clear all IdTokens in the Authorization Cache. |
+| 4 | Description | This use case covers how the CSMS can request a Charging Station to clear its Authorization Cache. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSMS requests the Charging Station to clear its Authorization Cache by sending ClearCacheRequest.<br>2. The Charging Station responds with the status Accepted. |
+| 5 | Prerequisite(s) | Authorization Cache is supported and enabled by the AuthCacheEnabled Configuration Variable. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station Successfully cleared the Authorization Cache.<br><br>Failure postcondition:<br>The Charging Station was not able to clear the Authorization Cache. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P1->>P2: ClearCacheRequest()
+    P1-->>P2: ClearCacheResponse(status)
+```
+
+> *Figure 30. Sequence Diagram: Clear Authorization Data in Authorization Cache*
+
+###### C11 - Clear Authorization Data in Authorization Cache - Requirements
+
+Table 52. C11 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| C11.FR.01 | If the CSMS sends a ClearCacheRequest. | The Charging Station SHALL attempt to clear its Authorization Cache. |
+| C11.FR.02 | C11.FR.01 | The Charging Station SHALL send ClearCacheResponse message indicating whether it was able to clear its Authorization Cache. |
+| C11.FR.03 | C11.FR.02 AND<br>Charging Station successfully cleared its Authorization Cache. | The Charging Station SHALL send ClearCacheResponse message with the status Accepted. |
+| C11.FR.04 | C11.FR.02 AND<br>Configuration variable AuthCacheEnabled is false | The Charging Station SHALL send ClearCacheResponse message with the status Rejected. |
+| C11.FR.05 | C11.FR.02 AND<br>Charging Station failed to clear its Authorization Cache. | The Charging Station SHALL send ClearCacheResponse message with the status Rejected. |
+
+##### C12 - Start Transaction - Cached Id
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Start Transaction - Cached Id |
+| 2 | ID | C12 |
+| 3 | Objective(s) | To enable the EV Driver to Online start a transaction by using the Authorization Cache. So the Charging Station can respond faster, as no AuthorizeRequest is being sent. |
+| 4 | Description | This use case describes how the EV Driver is authorized to start a transaction while the Charging Station uses Cached IdToken. |
+|  | Actors | Charging Station, CSMS, EV Driver |
+|  | Scenario description | 1. The EV Driver plugs in the cable.<br>2. The Charging Station starts the transaction.<br>3. The EV Driver presents an IdToken.<br>4. The Charging Station verifies the IdToken with the Authorization Cache.<br>5. The Charging Station updates the transaction.<br>6. The Charging Station starts charging.<br>7. E02 - Start Transaction - Cable Plugin First applies. |
+| 5 | Prerequisite(s) | AuthCacheEnabled = true<br>LocalPreAuthorize = true<br>The Id of the EV Driver is Cached in the Authorization Cache<br>Id is valid |
+| 6 | Postcondition(s) | Successful postcondition:<br>The EV Driver is authorized to start a transaction by using the Authorization Cache.<br><br>Failure postcondition:<br>The UserId was not found in the Authorization Cache and:<br>\* Online Charging Station: the Charging Station issues an AuthorizeRequest and that fails too.<br>\* In an offline situation, behaviour of the Charging Station is defined by Configuration Variable OfflineTxForUnknownIdEnabled. |
+| 7 | Error handling | When the Charging Station has an IdToken in the Authorization Cache, which is valid in the Authorization Cache, but is no longer valid in the CSMS: The Charging Station will receive the IdTokenInfo in the TransactionEventResponse which contains the newer invalid status. What happens in such a cases depends on the Configuration Variables: MaxEnergyOnInvalidId and StopTxOnInvalidId. |
+| 8 | Remark(s) | If the Charging Station has implemented an Authorization Cache, then upon receipt of a AuthorizeResponse message the Charging Station updates the Cache entry.<br><br>For a Cached valid IdToken it is not logical to send AuthorizeRequest. The TransactioneventResponse message also contains the IdToken information. If the IdToken has become no longer valid, the Charging Station will learn this from this TransactioneventResponse. So if the IdToken is no longer valid, the Charging Station might decide to stop the energy offering, and depending on the configuration even stop the transaction.<br><br>The scenario description and sequence diagram above are based on the Configuration Variable for start transaction being configured as follows:<br>TxStartPoint: EVConnected<br>This use-case is also valid for other configurations, but then the transaction might start/stop at another moment, which might change the sequence in which message are send. For more details see the use case: E01 - Start Transaction options. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    P1->>P2: Plugin cable
+    P2->>P3: StatusNotificationRequest(Occupied)
+    P3-->>P2: StatusNotificationResponse()
+    P2->>P3: TransactionEventRequest(eventType = Started, triggerReason = CablePluggeIn, ...)
+    P3-->>P2: TransactionEventResponse(...)
+    P1->>P2: Present IdToken
+    P2->>P2: check authorization cache()
+    opt
+        P2->>P1: notification
+    end
+    opt if cable not permanently attached
+        P2->>P2: lock connector
+    end
+    P2->>P2: Start energy offer
+    P2->>P3: TransactionEventRequest(eventType = Updated, triggerReason = Authorized,<br/>chargingState = Charging,...)
+    P3-->>P2: TransactionEventResponse(...)
+    Note right of P2: continue E01 - Start Transaction - Cable Plugin First
+```
+
+> *Figure 31. Sequence Diagram: Start Transaction - Cached Id*
+
+###### C12 - Start Transaction - Cached Id - Requirements
+
+Table 53. C12 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| C12.FR.02 | When an identifier is presented that is stored in the Authorization Cache as Accepted. | The Charging Station SHALL send a TransactionEventRequest with idToken to the CSMS. |  |
+| C12.FR.03 | C12.FR.02 | The CSMS SHALL check the authorization status of the IdToken when processing this TransactionEventRequest. |  |
+| C12.FR.04 | C12.FR.02 AND<br>The cable is plugged in. | The Charging Station SHALL start the energy offer. |  |
+| C12.FR.05 | When an identifier is presented that is stored in the Authorization Cache with status other than Accepted, and the Charging Station is online. | The Charging Station SHALL send an AuthorizeRequest to the CSMS. | To check the current state of the identifier. |
+| C12.FR.06 | When IdTokenInfo is received for an identifier in the Cache. | The Authorization Cache SHALL be updated using the received IdTokenInfo. |  |
+| C12.FR.09 | IdTokens that have a groupId equal to MasterPassGroupId | SHALL NOT be allowed to start a transaction. |  |
+
+##### 2.5. Local Authorization list
+
+##### C13 - Offline Authorization through Local Authorization List
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Offline Authorization through Local Authorization List |
+| 2 | ID | C13 |
+| 3 | Objective(s) | To authorize an idToken by using the Local Authorization List while Offline. |
+| 4 | Description | This use case describes how to authorize an IdToken, when communication with the CSMS is not possible.<br><br>The Local Authorization List is a list of idTokens that can be synchronized with the CSMS. The list contains the authorization status of a selected set of idTokens as managed by the CSMS. |
+|  | Actors | EV Driver, Charging Station |
+|  | Scenario description | 1. The Charging Station is Offline<br>2. The EV Driver presents IdToken.<br>3. The Charging Station checks if the IdToken is known and has status Accepted in the Local Authorization List.<br>4. The Charging Station start charging. |
+| 5 | Prerequisite(s) | Local Authorization List is available<br>Local Authorization List is enabled via LocalAuthListEnabled<br>Charging Station is Offline<br>The Id of the EV Driver is in the Local Authorization List<br>Id is valid |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station accepts tokens on the Local Authorization List when it is offline.<br>Failure postcondition:<br>The Charging Station does not accept tokens on the Local Authorization List when it is offline. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    P2->>P2: connection loss
+    P1->>P2: Present IdToken
+    P2->>P2: check local authorization list()<br/>[cached tariff: 0.23/kWh]
+    opt
+        P2-->>P1: notification<br/>[tariff: 0.23/kWh]
+    end
+    P2->>P2: lock connector
+    P2->>P2: start energy offer
+```
+
+> *Figure 32. Sequence Diagram: Offline Authorization through Local Authorization List*
+
+###### C13 - Offline Authorization through Local Authorization List - Requirements
+
+Table 54. C13 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| C13.FR.01 |  | Where both Authorization Cache and Local Authorization List are supported, a Charging Station SHALL treat Local Authorization List entries as having priority over Authorization Cache entries for the same identifiers. |  |
+| C13.FR.02 | If configuration variable OfflineTxForUnknownIdEnabled is false AND<br>The Charging Station is offline AND LocalAuthListSupportsExpiryD ateTime does not exist or is false | Only identifiers that are present in a Local Authorization List that have a status Accepted SHALL be allowed to authorize a transaction. | This means that Charging Station does not check for cacheExpiryDateTime. |
+| C13.FR.03 |  | The Charging Station MAY authorize the IdToken locally without involving the CSMS. | As described in Local Authorization List. |
+| C13.FR.04 | If configuration variable OfflineTxForUnknownIdEnabled is true AND<br>The Charging Station is offline AND LocalAuthListSupportsExpiryD ateTime does not exist or is false | Any identifier that is present in neither the Authorization Cache nor the Local Authorization List SHALL be allowed to authorize a transaction AND<br>any identifiers that are present in a Local Authorization List that have a status Accepted SHALL be allowed to authorize a transaction. | This means that Charging Station does not check for cacheExpiryDateTime. See also C15.FR.08 |
+| C13.FR.05 | If configuration variable OfflineTxForUnknownIdEnabled is false AND<br>The Charging Station is offline AND LocalAuthListSupportsExpiryD ateTime = true | Only identifiers that are present in a Local Authorization List that have a status Accepted and for which cacheExpiryDateTime has not passed SHALL be allowed to authorize a transaction. | When cacheExpiryDateTime is absent, the idToken will not expire in Local Authorization List. |
+| C13.FR.06 | If configuration variable OfflineTxForUnknownIdEnabled is true AND<br>The Charging Station is offline AND LocalAuthListSupportsExpiryD ateTime = true | Any identifier that is present in neither the Authorization Cache nor the Local Authorization List SHALL be allowed to authorize a transaction AND<br>any identifiers that are present in a Local Authorization List that have a status Accepted and for which cacheExpiryDateTime has not passed SHALL be allowed to authorize a transaction. | This means that an expired token in the Local Authorization List is not authorized, because it is not an "unknown id". |
+
+##### C14 - Online Authorization through Local Authorization List
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Online Authorization through Local Authorization List |
+| 2 | ID | C14 |
+| 3 | Objective(s) | To authorize an idToken by using the Local Authorization List while Online. |
+| 4 | Description | This use case describes how to authorize an IdToken via the Local Authorization List while the Charging Station is online. When online the Charging Station can then locally authorize the IdToken, and is not required to send an AuthorizeRequest for a known IdToken. |
+|  | Actors | EV Driver, Charging Station |
+|  | Scenario description | 1. The EV Driver presents IdToken<br>2. The Charging Station checks if the IdToken is known and has status Accepted in the Local Authorization List.<br>3. If the IdToken is not known, or the IdToken is not Accepted the Charging Station sends an AuthorizeRequest<br>4. The Charging Station starts charging. |
+| 5 | Prerequisite(s) | Local Authorization List is available<br>Local Authorization List is enabled via LocalAuthListEnabled<br>The Id of the EV Driver is in the Local Authorization List<br>Id is valid LocalPreAuthorize is set to true |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station accepts tokens on the Local Authorization List.<br>Failure postcondition:<br>The Charging Station does not accept tokens on the Local Authorization List. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    P1->>P2: Present IdToken
+    P2->>P2: check local authorization list()<br/>[cached tariff: 0.23/kWh]
+    alt IdToken not known or IdToken status not Accepted
+        P2->>P3: AuthorizeRequest(IdToken)
+        P3->>P2: AuthorizeResponse(Accepted)
+    end
+    opt
+        P2->>P1: notification<br/>[tariff: 0.23/kWh]
+    end
+    P2->>P2: lock connector
+    P2->>P2: start energy offer
+```
+
+> *Figure 33. Sequence Diagram: Online Authorization through Local Authorization List*
+
+###### C14 - Online Authorization through Local Authorization List - Requirements
+
+Table 55. C14 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| C14.FR.01 |  | Where both Authorization Cache and Local Authorization List are supported, a Charging Station SHALL treat Local Authorization List entries as having priority over Authorization Cache entries for the same identifiers. | Same as C13.FR.01 |
+| C14.FR.02 | Identifier presented is in the Local Authorization List with a status Accepted AND LocalAuthListSupportsExpiryD ateTime does not exist or is false | The Charging Station SHALL start charging without sending an AuthorizeRequest. | This means that Charging Station does not check for cacheExpiryDateTime. |
+| C14.FR.03 | Identifiers presented is in the Local Authorization List with a status OTHER than Accepted | The Charging Station SHALL send an AuthorizeRequest to try to authorize this IdToken. |  |
+| C14.FR.04 | Identifier presented is in the Local Authorization List with a status Accepted AND LocalAuthListSupportsExpiryD ateTime = true AND<br>the cacheExpiryDateTime has not passed | The Charging Station SHALL start charging without sending an AuthorizeRequest. | When cacheExpiryDateTime is absent, the idToken will not expire in Local Authorization List. |
+| C14.FR.05 | Identifier presented is in the Local Authorization List with a status Accepted AND LocalAuthListSupportsExpiryD ateTime = true AND<br>the cacheExpiryDateTime has passed | The Charging Station SHALL send an AuthorizeRequest to try to authorize this IdToken. | IdToken will be disregarded, as if not present in Local Authorization List, when cacheExpiryDateTime has passed. |
+
+##### 2.6. Offline Authorization
+
+##### C15 - Offline Authorization of unknown Id
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Offline Authorization of unknown Id |
+| 2 | ID | C15 |
+|  | Parent use case | C12 - Start Transaction - Cached Id |
+| 3 | Objective(s) | To allow automatic authorization of any "unknown" identifiers that cannot be explicitly authorized by Authorization Cache entries. |
+| 4 | Description | This use case describes the scenario of presented "unknown" identifiers, other than are present in an Authorization Cache or Local Cache entry using OfflineTxForUnknownIdEnabled. |
+|  | Actors | Charging Station, EV Driver |
+|  | Scenario description | 1. The EV Driver wants to start charging the EV and presents the IdToken.<br>2. The Charging Station checks the Local Authorization List, the IdToken is not present in the Local Authorization List.<br>3. The Charging Station checks the Authorization Cache, the IdToken is not present in the Authorization Cache.<br>4. The Charging Station accepts the unknown IdToken if OfflineTxForUnknownIdEnabled is set True<br>5. The Charging Station rejects the unknown IdToken if OfflineTxForUnknownIdEnabled is set False |
+|  | Alternative scenario(s) | C01 - EV Driver Authorization using RFID<br>C02 - Authorization using a start button<br>C03 - Authorization using credit/debit card<br>C04 - Authorization using PIN-code<br>C05 - Authorization for CSMS initiated transactions<br>C06 - Authorization using local id type<br>C07 - Authorization using Contract Certificates<br>C08 - Authorization at EVSE using ISO 15118 External Identification Means (EIM) |
+| 5 | Prerequisite(s) | The Charging Station is Offline.<br>Unknown IdToken presented (Not in the Authorization Cache and/or Local Authorization List). |
+| 6 | Postcondition(s) | Successful postcondition:<br>The authorization status in TransactionEventResponse, that is received once the Charging Station is online, is Accepted.<br><br>Failure postcondition:<br>The authorization status in TransactionEventResponse that is received once the Charging Station is online, is not Accepted, although OfflineTxForUnknownIdEnabled is True. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | This applies to all types of identifiers, including an eMAID that is presented as part of an ISO 15118 contract certificate. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    Note over P1,P2: The Charging Station is Offline.
+    P1->>P2: present IdToken
+    opt If enabled
+        P2->>P2: check Local Authorization List
+    end
+    opt If implemented & enabled
+        P2->>P2: check Authorization Cache
+    end
+    Note over P2: IdToken unknown
+    alt OfflineTxForUnknownIdEnabled() = True
+        P2->>P2: accept identifier
+        opt
+            P2->>P1: notification
+        end
+    else OfflineTxForUnknownIdEnabled() = False
+        P2->>P2: reject identifier
+        opt
+            P2->>P1: notification
+        end
+    end
+```
+
+> *Figure 34. Sequence Diagram: Start Transaction - Unknown Offline Authorization*
+
+###### C15 - Offline Authorization of unknown Id - Requirements
+
+Table 56. C15 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| C15.FR.01 | If the identifier is authorized via OfflineTxForUnknownIdEnabled | The Charging Station SHALL NOT add the token to Authorization Cache |  |
+| C15.FR.02 | When connection to the CSMS is restored | The Charging Station SHALL send a TransactionEventRequest for any transaction that was authorized offline. | As explained in transaction-related message handling |
+| C15.FR.03 | C15.FR.02 AND<br>The authorization status in TransactionEventResponse is not Accepted AND<br>The transaction is still ongoing AND StopTxOnInvalidId is true AND TxStopPoint does NOT contain: (Authorized OR PowerPathClosed OR EnergyTransfer) | The Charging Station SHALL stop the energy transfer and send TransactionEventRequest (eventType = Updated) with triggerReason set to Deauthorized and chargingState set to SuspendedEVSE or preferably to EVConnected. | Since the effect of setting chargingState to SuspendedEVSE or EVConnected both have the same effect of not delivering any energy, the use of SuspendedEVSE is still allowed in this situation in order to avoid breaking existing implementations that adhere to the original requirement.<br>Use of SuspendedEVSE in this situation will become deprecated in the next OCPP release. |
+| C15.FR.04 | C15.FR.02 AND<br>The authorization status in TransactionEventResponse is not Accepted AND<br>The transaction is still ongoing AND StopTxOnInvalidId is true AND TxStopPoint does contain: (Authorized OR PowerPathClosed OR EnergyTransfer) | The Charging Station SHALL stop the transaction and send TransactionEventRequest (eventType = Ended) with triggerReason set to Deauthorized and stoppedReason set to DeAuthorized. |  |
+| C15.FR.05 | C15.FR.04 AND<br>If the Charging Station has the possibility to lock the Charging Cable | The Charging Station SHOULD keep the Charging Cable locked until the owner presents his identifier. |  |
+| C15.FR.06 | C15.FR.02 AND<br>The authorization status in TransactionEventResponse is not Accepted AND<br>The transaction is still ongoing AND StopTxOnInvalidId is set to false AND<br>MaxEnergyOnInvalidId is not implemented or has been exceeded. TxStopPoint does NOT contain: EnergyTransfer | The Charging Station SHALL stop the energy delivery to the EV immediately and send TransactionEventRequest (eventType = Updated) with triggerReason set to ChargingStateChanged and chargingState set to SuspendedEVSE |  |
+| C15.FR.07 | C15.FR.02 AND<br>The authorization status in TransactionEventResponse is not Accepted AND<br>The transaction is still ongoing AND StopTxOnInvalidId is set to false AND<br>MaxEnergyOnInvalidId is set and has NOT been exceeded. | Energy delivery to the EV SHALL be allowed until the amount of energy specified in MaxEnergyOnInvalidId has been reached. |  |
+| C15.FR.08 | When an unknown identifier is presented AND OfflineTxForUnknownIdEnabled is set to true | The Charging Station SHALL accept the presented IdToken. |  |
+
+##### 2.7. Master Pass
+
+##### C16 - Stop Transaction with a Master Pass
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Stop Transaction with a Master Pass |
+| 2 | ID | C16 |
+| 3 | Objective(s) | Enable stopping of transactions by use of a Master Pass (for example for: Law Enforcement officials). |
+| 4 | Description | This use case covers how somebody with a Master Pass (User) can stop (selected) ongoing transactions, so the cable becomes unlocked. This Master Pass can be configured in: MasterPassGroupId. |
+|  | Actors | Charging Station, CSMS, User |
+|  | Scenario description | 1. The User (Law Enforcement official) presents his IdToken at the Charging Station.<br>2. The Charging Station sends AuthorizeRequest to the CSMS to request authorization.<br>3. Upon receipt of AuthorizeRequest, the CSMS responds with AuthorizeResponse. This response message contains a GroupId that equals the value of the Configuration Variable MasterPassGroupId and the idToken is valid.<br>4a. If the Charging Station has a UI, then the Charging Station "Shows" the Master Pass UI.<br>5a. The user selects which transactions to stop.<br>6a. The Charging Station stops the selected transaction(s) AND sends a TransactionEventRequest (eventType = Ended, stopReason = MasterPass) to the CSMS for every stopped transaction.<br>7a. Upon receipt of TransactionEventRequest the CSMS responds with TransactionEventResponse.<br>4b. If the Charging Station does NOT have a UI, then the Charging Station stops all transactions AND sends a TransactionEventRequest (eventType = Ended, stopReason = MasterPass) to the CSMS for every stopped transaction.<br>5b. Upon receipt of TransactionEventRequest the CSMS responds with TransactionEventResponse. |
+|  | Alternative scenario(s) | C01 - EV Driver Authorization |
+| 5 | Prerequisites | Ongoing Transaction(s)<br>Configuration Variable: MasterPassGroupId set.<br>Users IdToken has groupId equal to the configured MasterPassGroupId. |
+| 6 | Postcondition(s) | (Selected) transaction(s) stopped. |
+| 7 | Error Handling | When the user does not make a selection before an acceptable timeout, the Charging Station SHALL go back to normal operation. |
+| 8 | Remarks | The scenario description and sequence diagram above are based on the Configuration Variable for stop transaction being configured as follows.<br>TxStopPoint: Authorized, PowerPathClosed, EnergyTransfer<br>This use-case is also valid for other configurations, but then the transaction might stop at another moment, which might change the sequence in which message are send. For more details see the use case: E06 - Stop Transaction options |
+
+```mermaid
+sequenceDiagram
+    participant P1 as User
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P2: one or more transactions are ongoing
+    P1->>P2: Present IdToken
+    P2->>P3: AuthorizeRequest(...)
+    P3-->>P2: AuthorizeResponse(GroupId = MasterPassGroupId)
+    alt if idToken valid
+        alt if Master Pass UI available
+            P2-->>P1: show Master Pass UI
+            P1->>P2: select transaction(s)
+        end
+        loop for all (selected) transactions
+            P2->>P2: stop energy offer
+            alt if cable not permanently attached
+                P2->>P2: unlock connector
+            end
+            P2->>P3: TransactionEventRequest(eventType = Ended,<br/>chargingState = EVConnected, stopReason = MasterPass,...)
+            P3-->>P2: TransactionEventResponse(...)
+        end
+    end
+```
+
+> *Figure 35. Sequence Diagram: Stop Transaction with a Master Pass*
+
+###### C16 - Stop Transaction with a Master Pass - Requirements
+
+Table 57. C16 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| C16.FR.01 | User presents an IdToken that has a groupId equal to MasterPassGroupId AND<br>The Charging Station has a UI with input capabilities. | The Charging Station SHALL "show" the Master Pass UI to let user select which transaction to stop. |
+| C16.FR.02 | User presents an IdToken that has a groupId equal to MasterPassGroupId AND the Charging Station does NOT have a UI. | The Charging Station SHALL stop all ongoing transactions as described in use case E07. |
+| C16.FR.03 | IdTokens that have a groupId equal to MasterPassGroupId | SHALL NOT be allowed to start a transaction. |
+| C16.FR.04 | IdTokens that have a groupId equal to MasterPassGroupId present in the Authorization Cache. | The Charging Station MAY also allow authorization of "Master Pass" tokens based on information in the Authorization Cache. |
+| C16.FR.05 | IdTokens that have a groupId equal to MasterPassGroupId present in the Local Authorization List. | The Charging Station MAY also allow authorization of "Master Pass" tokens based on information in the Local Authorization List. |
+| C16.FR.07 | C16.FR.01 | Charging Station SHALL stop the transaction as described in use case E07. |
+| C16.FR.08 | C16.FR.02 OR C16.FR.07 | Charging Station SHALL set transactionInfo.stoppedReason = MasterPass in TransactionEventRequest with eventType = Ended. |
+
+### D. Local Authorization List Management
+
+#### 1. Introduction
+
+As explained in C1.4 - Local Authorization List, the Local Authorization List is a list of identifiers that can be
+synchronized with the CSMS. It allows authorization of a user when offline and when online it can be used to reduce
+authorization response time. This Functional Block is for enabling the CSMS to synchronize the list by either sending a
+complete list of identifiers to replace the Local Authorization List or by sending a list of changes (add, update,
+delete) to apply to the Local Authorization List. The operations to support this are GetLocalListVersion and
+SendLocalList.<br>The list contains the authorization status of all (or a selection of) identifiers and the
+corresponding expiration date. These values may be used to provide more fine grained information to users (e.g. by
+display message) during local authorization.
+
+#### 2. Use cases & Requirements
+
+##### D01 - Send Local Authorization List
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Send Local Authorization List |
+| 2 | ID | D01 |
+| 3 | Objective(s) | To enable the CSMS to send a Local Authorization List which a Charging Station can use for the authorization of idTokens. |
+| 4 | Description | The CSMS sends a Local Authorization List which a Charging Station can use for the authorization of idTokens. The list MAY be either a full list to replace the current list in the Charging Station or it MAY be a differential list with updates to be applied to the current list in the Charging Station. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSMS sends a SendLocalListRequest to install or update the Local Authorization List.<br>2. Upon receipt of the SendLocalListRequest the Charging Station responds with a SendLocalListResponse with its status. |
+| 5 | Prerequisite(s) | Local Authorization List is enabled with Configuration Variable LocalAuthListEnabled. |
+| 6 | Postcondition(s) | Successful postcondition:<br>- A new Local Authorization List is installed on the Charging Station.<br>Failure postcondition:<br>- The Local Authorization List on the Charging Station stays as it was.<br>- If the status is Failed or VersionMismatch. |
+| 7 | Error handling | If the status is Failed or VersionMismatch and the updateType was Differential, the CSMS will transmit the full Local Authorization List. When this list is too large for one message, it will start by sending an initial list with updateType Full and adding identifiers using updateType Differential until the list is completely sent (the amount of identifiers that can be sent in a single SendLocalListRequest is limited as described in requirement D01.FR.11). |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    P1->>P2: SendLocalListRequest(versionNumber, updateType,...)
+    P2-->>P1: SendLocalListResponse(Accepted)
+```
+
+> *Figure 36. Sequence Diagram: Send Local Authorization List*
+
+###### D01 - Send Local Authorization List - Requirements
+
+Table 58. D01 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| D01.FR.01 |  | SendLocalListRequest SHALL contain the type of update (updateType) and a version number (versionNumber) that the Charging Station MUST associate with the Local Authorization List after it has been updated. |  |
+| D01.FR.02 |  | SendLocalListResponse SHALL indicate whether the Charging Station has accepted the update of the Local Authorization List |  |
+| D01.FR.03 | If the status in SendLocalListResponse is Failed or VersionMismatch and the updateType was Differential | It is RECOMMENDED that the CSMS sends the full Local Authorization List. | When this list is too large for one message (see D01.FR.11), it shall start by sending an initial list with updateType Full and adding identifiers using updateType Differential until the list is completely sent. |
+| D01.FR.04 | If no localAuthorizationList is given and the updateType is Full. | The Charging Station SHALL remove all IdTokens from the list. | Note, that the version number of the list is still updated to value of versionNumber in the request. |
+| D01.FR.05 |  | Requesting a Differential update without or with empty localAuthorizationList SHALL have no effect on the list. | Note, that the version number of the list is still updated to value of versionNumber in the request. |
+| D01.FR.06 |  | All IdTokens in the Local Authorization List SHALL be unique. | No duplicate values are allowed. |
+| D01.FR.09 |  | The Charging Station SHALL NOT modify the contents of the Authorization List by any other means than upon a the receipt of a SendLocalList message from the CSMS. |  |
+| D01.FR.10 |  | The Local Authorization List SHOULD be maintained by the Charging Station in non-volatile memory, and SHOULD be persisted across reboots and power outages. |  |
+| D01.FR.11 |  | The size of a single SendLocalListRequest is limited by the Configuration Variables ItemsPerMessageSendLocalList and BytesPerMessageSendLocalList. |  |
+| D01.FR.12 |  | A Charging Station that supports Local Authorization List SHALL implement the Configuration Variable: LocalAuthListEntries. | This gives the CSMS a way to known the current amount and maximum possible number of Local Authorization List elements in a Charging Station. |
+| D01.FR.13 |  | The Charging Station indicates whether the Local Authorization List is enabled. This is reported and controlled by the LocalAuthListEnabled Configuration Variable. |  |
+| D01.FR.15 | If the Charging Station receives a SendLocalListRequest with updateType is Full AND localAuthorizationList is non-empty | The Charging Station SHALL replace its current Local Authorization List with the one in the SendLocalListRequest and set the version number to the value specified in the message | Otherwise, there is no way to sync the initial Charging Station and CSMS lists. When this list is too large for one message (see D01.FR.11), it shall start by sending an initial list with_updateType_ Full and adding identifiers using updateType Differential until the list is completely sent. |
+| D01.FR.16 | If the Charging Station receives a SendLocalListRequest with updateType is Differential AND localAuthorizationList contains AuthorizationData elements with idTokenInfo | The Charging Station SHALL update its Local Authorization List with these elements and set the version number to the value specified in the message. | Add them if not yet present, update with new information when already present in the Local Authorization List. |
+| D01.FR.17 | If the Charging Station receives a SendLocalListRequest with updateType is Differential AND localAuthorizationList contains AuthorizationData elements without idTokenInfo | The Charging Station SHALL remove these elements from its Local Authorization List and set the version number to the value specified in the message. |  |
+| D01.FR.18 |  | versionNumber in a SendLocalListRequest SHALL be greater than 0. | In GetLocalListVersionResponse the versionNumber = 0 has a special meaning: No Local List installed. So the value 0 should never be used. |
+| D01.FR.19 | If the Charging Station receives a SendLocalListRequest with updateType = Differential AND versionNumber is less or equal to the version number of its Local Authorization List | The Charging Station SHALL refuse to update its Local Authorization List and SHALL return a SendLocalListResponse with status set to VersionMismatch. |  |
+
+##### D02 - Get Local List Version
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Get Local List Version |
+| 2 | ID | D02 |
+|  | Parent use case | D01 - Send Local Authorization List |
+| 3 | Objective(s) | To support synchronization of Local Authorization List. |
+| 4 | Description | The CSMS can request a Charging Station for the version number of the Local Authorization List by sending a GetLocalListVersionRequest. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSMS sends a GetLocalListVersionRequest to request this value.<br>2. Upon receipt of the GetLocalListVersionRequest Charging Station responds with a GetLocalListVersionResponse containing the version number of its Local Authorization List. |
+| 5 | Prerequisite(s) |  |
+| 6 | Postcondition(s) | The CSMS received the GetLocalListVersionResponse with the Local Authorization List version. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | A versionNumber of 0 (zero) is reserved to indicate that no local authorization list exists, either because it is not enabled or because it has not yet received any update from CSMS and thus does not have a version number to return.<br>In contrast, a local authorization list that was emptied, because CSMS sent a SendLocalListRequest with an empty localAuthorizationList, does have a versionNumber &gt; 0. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P2->>P1: GetLocalListVersionRequest()
+    P1-->>P2: GetLocalListVersionResponse(versionNumber)
+```
+
+> *Figure 37. Sequence Diagram: Get Local List Version*
+
+###### D02 - Get Local List Version - Requirements
+
+Table 59. D02 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| D02.FR.01 | LocalAuthListEnabled is true | When Charging Station receives GetLocalListVersionRequest then Charging Station SHALL respond with a GetLocalListVersionResponse containing the version number of its Local Authorization List. |
+| D02.FR.02 | LocalAuthListEnabled is true AND<br>the CSMS has not yet sent any update to the Charging Station for Local Authorization List (via SendLocalListRequest) | When Charging Station receives GetLocalListVersionRequest then Charging Station SHALL respond with a GetLocalListVersionResponse with versionNumber is 0 (zero) to indicate that there is no Local Authorization List. |
+| D02.FR.03 | LocalAuthListEnabled is not true | When Charging Station receives GetLocalListVersionRequest then Charging Station SHALL respond with a GetLocalListVersionResponse with versionNumber is 0 (zero) to indicate that there is no Local Authorization List. |
+
+### E. Transactions
+
+#### 1. Introduction
+
+This Functional Block describes the OCPP Transaction related functionalities. Transactions are started/stopped on the
+Charging Station. Note that at most one transaction can be active on an EVSE at any point in time.
+
+##### 1.1. Flexible transaction start/stop
+
+To support as many business cases as possible, and to prevent sending too many messages when not needed for certain
+business cases, OCPP 2.0.1 supports flexible configuration of the start and stop of a transaction.
+
+For this the following Configuration Variables are defined:
+
+- TxStartPoint
+- TxStopPoint
+
+These 2 Configuration Variables make it possible to define when a transaction should start: TransactionEventRequest
+(eventType = Started) and when a transaction should stop: TransactionEventRequest (eventType = Ended)
+
+With the introduction in OCPP 2.0.1 of flexible start/stop points of a transaction, it is important to provide a
+definition of a transaction.
+
+A transaction is the portion of a charging session that is recorded by CSMS. It is a single time frame with a start and
+stop<br>time. This information can be used by the operator for billing.
+
+It is up to the Charging Station Operator to define the values for TxStartPoint and TxStopPoint (unless these are preset
+as read-only values in the charging station), but not all combinations make sense.
+
+The following three variants are most common:
+
+- If connection time is billed, then start and stop points should be EVConnected.
+- If time of use is billed, then the start points should be EVConnected, Authorized and the stop point EVConnected.
+  (Such that upon authorization first, the charger is already seen as 'in use').
+
+- If charging time is billed, then start and stop points should be PowerPathClosed. (This starts as soon as charger is
+  ready to provide power and stops when authorization is revoked or vehicle disconnected.) Pauses in between (i.e.
+  SuspendedEV(SE)) do not end the transaction. Billing on the amount of energy or power can be done based on the meter
+  values that are collected during the transaction.
+
+> **WARNING**: Certain combinations of start and stop points can lead to a situation where a started transaction is
+> never stopped. For example: when the start point is ParkingBayOccupancy and the stop point is EVConnected, then a
+> transaction starts when an EV occupies the parking bay, but when the user never connects the EV, but simply drives
+> away, then the transaction will remain open, because ParkingBayOccupancy is not<br>configured as a stop point.
+
+###### 1.1.1. Readonly or Read/Write
+
+OCPP 2.0.1 supports 2 options for the transaction start/stop Configuration Variables. They can either be: RW
+(read-write) or R (read-only).
+
+When a Charging Station supports RW, the CSO can configure the settings. To support all possible settings, the software
+in the Charging Station has to be more flexible.
+
+With only R, the settings are fixed in firmware, the CSO can read the settings to learn how a Charging Station will
+behave, but cannot configure it. This makes for a simpler implementation. When the needs of the target market are well
+known there might be no need to implement the flexible model.
+
+###### 1.1.2. OCPP 1.6 Transaction compatibility
+
+If transactions similar to OCPP 1.6 are wanted, this section describes how the transaction start and stop point should
+be configured.<br>In OCPP 1.x the moment a Charging Station should send StartTransaction.req was not defined very
+precise, generally this was done when the Charging Station was ready to deliver energy: cable is connected and user is
+authorized.
+
+To support similar transaction start behaviour, the value: PowerPathClosed is to be used.
+
+Table 60. The settings for an OCPP 1.6 compatible transaction
+
+| Configuration Variable | Values |
+| --- | --- |
+| TxStartPoint | PowerPathClosed |
+| TxStopPoint | EVConnected, Authorized |
+
+##### 1.2. TransactionId generation
+
+New in OCPP 2.0.1: Transaction IDs are now generated by the Charging Station.
+
+In OCPP 1.x this was done by the CSMS. This had some drawbacks. When a Charging Station was offline it had a transaction
+which did not have a transactionId.
+
+The TransactionId generated by a Charging Station has to be unique for this Charging Station. During the lifetime of a
+Charging Station it should never use the same TransactionId twice. Also when the Charging Station is rebooted, power
+cycled, firmware updated, repaired etc.
+
+OCPP does not specify an algorithm to use, but it is RECOMMENDED to use UUIDs.
+
+##### 1.3. Delivering transaction-related messages
+
+The primary purpose of TransactionEventRequest messages is to give the CSMS the information that it will later use to
+bill the transaction. To be sure that the CSMS receives all the necessary information for billing a transaction, OCPP
+uses two mechanisms: retrying and sequence numbers.
+
+###### 1.3.1. Retrying
+
+The Charging Station sends TransactionEventRequest messages to the CSMS System as soon as possible after the events they
+report on have occurred.
+
+If the Charging Station is offline, or if an error occurs processing the message in transport, the CSMS will be missing
+billing information. In order to repair the missing information in the CSMS, the Charging Station should retry to
+deliver this information. When the Charging Station fails to receive a TransactionEventResponse for a
+TransactionEventRequest message within the message timeout period, the Charging Station should follow the retry
+procedure described in use case E13 - Transaction-related message not accepted by CSMS.
+
+###### 1.3.2. Sequence numbers
+
+When delivery of TransactionEventRequest messages fails and will be retried later, the result is that
+TransactionEventRequest messages may arrive in the CSMS in a different order from the one in which the transaction
+events occurred at the Charging Station. This in turn would make it difficult for the CSMS to know if it received all
+TransactionEventRequest messages about a transaction, which the CSMS may want to know before it starts billing the
+transaction.
+
+In order to make it possible to know that all TransactionEventRequest messages about a transaction were received, OCPP
+uses sequence numbers in TransactionEventRequest messages. For every EVSE, the Charging Station maintains a counter of
+the number of TransactionEventRequest messages generated about that EVSE. When generating a new TransactionEventRequest
+message, the Charging Station includes the current value of the EVSE’s counter in the seqNo field of the request, and
+then increments the counter. With this mechanism, a CSMS can check if it has full information about a transaction by
+checking that:
+
+- It received a TransactionEventRequest about the start of the transaction, with a seqNo a
+- It received a TransactionEventRequest about the stop of the transaction, with a seqNo o greater than a.
+- It received a TransactionEventRequest about the transaction with seqNo n for every integer n between a and o
+
+**1.3.2.1. Sequence number generation**
+
+This section is normative.<br>When a transaction starts, the Charging Station SHOULD set the seqNo field for the
+TransactionEventRequest message to 0. (Implementations with a continuously increasing seqNo are still allowed.)
+
+After each TransactionEventRequest Charging Station SHALL increase the seqNo by 1.
+
+##### 1.4. Authorization
+
+To simplify the use cases in this functional block, the way an EV Driver is authorized is not part of these use cases.
+It will simply be called something like: "User authorization successful" or "The EV Driver is authorized by the Charging
+Station and/or CSMS.". This may be any way of authorizing an EV Driver. See functional block: C Authorization for all
+the options and requirements for authorization.
+
+##### 1.5. Clarification for optional fields in TransactionEventRequest
+
+This section is informative.
+
+The TransactionEventRequest contains several optional fields. Some of these fields should only be sent once and should
+not be repeated in every TransactionEventRequest. The following summary points to the requirements related to these
+optional fields.
+
+evse<br>(E01.FR.16) The field evse is only provided in the first TransactionEventRequest that occurs after the EV has
+connected. It is not repeated in all future TransactionEventRequests.
+
+idToken<br>(E03.FR.01) The field idToken is provided once in the first TransactionEventRequest that occurs after the
+transaction has been authorized.<br>(E07.FR.02) The field idToken is provided once in the TransactionEventRequest that
+occurs when the authorization of the transaction has been ended.<br>(C12.FR.02) The above is also the case when
+authorization was granted because the idToken is present in the authorization cache with a Accepted
+status.<br>(F02.FR.05): The above is also the case when the idToken is provided by a RequestStartTransactionRequest.
+
+reservationId<br>(E03.FR.03/H01.FR.15) The field reservationId is only provided in the first TransactionEventRequest
+that occurs when the transaction has been authorized by the idToken for which a reservation existed in the charging
+station.<br>(F02.FR.06) The above is also the case when the idToken is provided by a RequestStartTransactionRequest.
+
+meterValue<br>(E02.FR.09) The TransactionEventRequest(eventType=Started) must contain the meter values that have been
+configured in SampledDataCtrlr.TxStartedMeasurands.<br>(E02.FR.10) A TransactionEventRequest(eventType=Updated) must be
+sent at every interval configured in SampledDataCtrlr.TxUpdatedInterval and contain the meter values that have been
+configured in SampledDataCtrlr.TxUpdatedMeasurands. If TxUpdatedInterval == 0, then no meter values are
+sent.<br>(E06.FR.11) The TransactionEventRequest(eventType=Ended) must contain the meter values that have been
+configured in SampledDataCtrlr.TxEndedMeasurands. If SampledDataCtrlr.TxEndedInterval == 0, then only the values taken
+at start and end of the transaction are included.
+
+transactionInfo.chargingState<br>(E02.FR.13) Whenever the charging state changes, the Charging Station must send a
+TransactionEventRequest containing chargingState. This implies that a TransactionEventRequest(eventType = Started)
+always has a chargingState, because the state goes from non-existent to a value.<br>If the change of charging state is
+the only event, then TransactionEventRequest has a triggerReason = ChargingStateChanged, but if a change in charging
+state occurs together with other events, such as those represented by triggerReason CablePluggedIn or (Stop)Authorized,
+for example, then chargingState can simply be reported as part of that message.<br>A TransactionEventRequest with
+triggerReason = ChargingStateChanged must contain chargingState.
+
+transactionInfo.stoppedReason
+
+(B12.FR.04, B12.FR.08) stoppedReason ImmediateReset is sent when transaction ended as result of a reset.<br>(C15.FR.04,
+C16.FR.08) stoppedReason DeAuthorized or MasterPass<br>(E03.FR.05, E05.FR.10, E06.FR.08/09, E07.FR.04/05/06, E15.FR.04,
+E17.FR.21/22, E18.FR.25) The stoppedReason must be provided in the TransactionEventRequest(eventType=Ended), unless the
+value is Local, in which case it may be omitted. (F02.FR.07, F03.FR.03, F04.FR.03) The above also applies to
+transactions that are stopped by a RequestStopTransactionRequest, however in this case the stoppedReason value must be
+Remote.<br>(K18.FR.23, K19.FR.16, Q01.FR.05) stoppedReason ReqEnergyTransferRejected is sent when transaction is ended,
+because requested energy transfer type is not granted.
+
+> **Errata 2026-09, item 2.12: Page 123 - (2026-06) - transactionInfo.stoppedReasons mentions OCPP 2.1 use cases
+> [1247]**
+>
+> The last sentence of the following paragraph is referring to K18, K19 and Q01 which are OCPP 2.1 use cases that do not
+> exist in OCPP 2.0.1. The sentence has been removed.
+>
+> transactionInfo.stoppedReason
+>
+> (B12.FR.04, B12.FR.08) stoppedReason ImmediateReset is sent when transaction ended as result of a
+> reset.<br>(C15.FR.04, C16.FR.08) stoppedReason DeAuthorized or MasterPass<br>(E03.FR.05, E05.FR.10, E06.FR.08/09,
+> E07.FR.04/05/06, E15.FR.04, E17.FR.21/22, E18.FR.25) The stoppedReason must be provided in the
+> TransactionEventRequest(eventType=Ended), unless the value is Local, in which case it may be omitted.<br>(F02.FR.07,
+> F03.FR.03, F04.FR.03) The above also applies to transactions that are stopped by a RequestStopTransactionRequest,
+> however in this case the stoppedReason value must be Remote.<br>~~(K18.FR.23, K19.FR.16, Q01.FR.05) stoppedReason
+> ReqEnergyTransferRejected is sent when transaction is ended, because requested energy transfer type is not granted.~~
+
+transactionInfo.remoteStartId<br>(C05.FR.03, F01.FR.25, F02.FR.01) The remoteStartId must be sent in the next
+TransactionEventRequest after the RequestStartTransactionRequest with the same remoteStartId.
+
+#### 2. Use cases & Requirements
+
+##### 2.1. OCPP transaction mechanism
+
+##### E01 - Start Transaction options
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Start Transaction options |
+| 2 | ID | E01 |
+| 3 | Objective(s) | To inform the CSMS that a transaction at the Charging Station has started. |
+| 4 | Description | This use case describes the different moments a Charging Station can start a transaction (send TransactionEventRequest with eventType = Started), depending on the configuration of the Charging Station. |
+| 5 | Actors | Charging Station, CSMS, EV Driver |
+| S1 | Scenario objective | To start a transaction when a parking bay occupancy detector detects an "EV". |
+|  | Scenario description | 1. The EV Driver parks his "EV" at a Charging Station with a parking bay occupancy detector, which triggers the detector.<br>2. The Charging Station sends a TransactionEventRequest (eventType = Started) notifying the CSMS about a transaction that has started (even when the driver is not yet known.<br>3. The CSMS responds with a TransactionEventResponse, confirming that the TransactionEventRequest was received. |
+|  | Prerequisite(s) | No transaction is ongoing on the EVSE.<br>Configuration Variable: TxStartPoint contains: ParkingBayOccupancy |
+|  | Postcondition(s) | Successful postcondition:<br>The transaction is ongoing and the CSMS is Successfully informed.<br><br>Failure postcondition:<br>The transaction is not ongoing, or<br>The CSMS is not informed. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P2: EV parked.
+    Note right of P2: Parking bay<br/>detector triggers
+    P2->>P3: TransactionEventRequest(eventType = Started,<br/>triggerReason = EVDetected)
+    P2-->>P3: TransactionEventResponse()
+```
+
+> *Figure 38. Sequence Diagram: Start Transaction options - ParkingBayOccupancy*
+
+| No. | Type | Description |
+| --- | --- | --- |
+| S2 | Scenario objective | To start a transaction when communication is set up between the Charging Station and an EV (for example: cable plugged in correctly on both sides) |
+|  | Scenario description | 1. The Charging Station sets up a connection with the EV.<br>2. The Charging Station sends a TransactionEventRequest (eventType = Started) notifying the CSMS about a transaction that has started (even when the driver is not yet known).<br>3. The CSMS responds with a TransactionEventResponse, confirming that the TransactionEventRequest was received. |
+|  | Prerequisite(s) | No transaction is ongoing on the EVSE.<br>Configuration Variable: TxStartPoint: EVConnected |
+|  | Postcondition(s) | Successful postcondition:<br>The transaction is ongoing and the CSMS is Successfully informed.<br><br>Failure postcondition:<br>The transaction is not ongoing, or<br>The CSMS is not informed. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    P1->>P2: charging cable plugged in
+    P2->>P3: TransactionEventRequest(eventType = Started, chargingState = EVConnected,<br/>triggerReason = CablePluggedIn)
+    P3-->>P2: TransactionEventResponse()
+```
+
+> *Figure 39. Sequence Diagram: Start Transaction options - EVConnected*
+
+| No. | Type | Description |
+| --- | --- | --- |
+| S3 | Scenario objective | To start a transaction when the EV Driver is authorised to charge. |
+|  | Scenario description | 1. The EV Driver provides his identification<br>2. The Charging Station validates the provided identification (for example via the Authorization Cache or an AuthorizeRequest).<br>3. The Charging Station sends a TransactionEventRequest (eventType = Started) notifying the CSMS about a transaction that has started.<br>4. The CSMS responds with a TransactionEventResponse, confirming that the TransactionEventRequest was received. |
+|  | Prerequisite(s) | No transaction is ongoing on the EVSE.<br>Configuration Variable: TxStartPoint: Authorized. |
+|  | Postcondition(s) | Successful postcondition:<br>The transaction is ongoing and the CSMS is Successfully informed.<br><br>Failure postcondition:<br>The transaction is not ongoing, or<br>The CSMS is not informed. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    P1->>P2: provides identification
+    Note over P2: User authorization successful,
+    P2->>P3: TransactionEventRequest(eventType = Started,<br/>triggerReason = Authorized)
+    P2-->>P3: TransactionEventResponse()
+```
+
+> *Figure 40. Sequence Diagram: Start Transaction options - Authorized*
+
+| No. | Type | Description |
+| --- | --- | --- |
+| S4 | Scenario objective | To start a transaction when the meter has provided the first signed meter values before starting with charging. |
+|  | Scenario description | 1. The EV Driver plugs in the cable at the Charging Station and the EV.<br>2. The Charging Station request the Meter for a signed value.<br>3. The Meter provides a signed value (this might take some time).<br>4. The Charging Station sends a TransactionEventRequest (eventType = Started) notifying the CSMS about a transaction that has started.<br>5. The CSMS responds with a TransactionEventResponse, confirming that the TransactionEventRequest was received. |
+|  | Prerequisite(s) | No transaction is ongoing on the EVSE.<br>Configuration Variable: TxStartPoint: DataSigned.<br>The Charging Station has a meter that can sign measured values<br>Configuration Variable: SampledDataSignReadings set to true. |
+|  | Postcondition(s) | Successful postcondition:<br>The transaction is ongoing and the CSMS is Successfully informed.<br><br>Failure postcondition:<br>The transaction is not ongoing, or<br>The CSMS is not informed. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P2: EV Connected.
+    Note over P2: User authorization successful.
+    Note right of P2: get signed meter value<br/>(might take some time)
+    P2->>P3: TransactionEventRequest(eventType = Started,<br/>triggerReason = SignedDataReceived)
+    P2-->>P3: TransactionEventResponse()
+```
+
+> *Figure 41. Sequence Diagram: Start Transaction options - DataSigned*
+
+| No. | Type | Description |
+| --- | --- | --- |
+| S5 | Scenario objective | To start a transaction when all preconditions have been met to start charging (authorized and connected), but energy does not yet have to be transfered. |
+|  | Scenario description | 1. The EV Driver is authorized by the Charging Station and/or CSMS.<br>2. The Charging Station is connected to the EV.<br>3. The Charging Station sends a TransactionEventRequest (eventType = Started) notifying the CSMS about a transaction that has started.<br>4. The CSMS responds with a TransactionEventResponse, confirming that the TransactionEventRequest was received. |
+|  | Prerequisite(s) | No transaction is ongoing on the EVSE.<br>Configuration Variable: TxStartPoint: PowerPathClosed.<br>Charging Cable plugged in. |
+|  | Postcondition(s) | Successful postcondition:<br>The transaction is ongoing and the CSMS is Successfully informed.<br><br>Failure postcondition:<br>The transaction is not ongoing, or<br>The CSMS is not informed. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    alt Plug-in first
+        Note over P2: EV Connected.
+        Note over P2: User authorization successful.
+        P2->>P3: TransactionEventRequest(eventType = Started, chargingState = EVConnected,<br/>triggerReason = Authorized,...)
+        P3-->>P2: TransactionEventResponse()
+    else Authorization first
+        Note over P2: User authorization successful.
+        Note over P2: EV Connected.
+        P2->>P3: TransactionEventRequest(eventType = Started, chargingState = EVConnected,<br/>triggerReason = CablePluggedIn,...)
+        P3-->>P2: TransactionEventResponse()
+    end
+    P2->>P2: start energy offer
+    P2->>P3: TransactionEventRequest(eventType = Update, chargingState = Charging,<br/>triggerReason = ChargingStateChanged,...)
+    P3-->>P2: TransactionEventResponse()
+```
+
+> *Figure 42. Sequence Diagram: Start Transaction options - PowerPathClosed*
+
+| No. | Type | Description |
+| --- | --- | --- |
+| S6 | Scenario objective | To start a transaction when the energy flow starts. |
+|  | Scenario description | 1. The EV Driver is authorized by the Charging Station and/or CSMS.<br>2. The Charging Station closes the power relay.<br>3. The EV starts charging, energy flow starts.<br>4. The Charging Station sends a TransactionEventRequest (eventType = Started) notifying the CSMS about a transaction that has started.<br>5. The CSMS responds with a TransactionEventResponse, confirming that the TransactionEventRequest was received. |
+|  | Prerequisite(s) | Configuration Variable: TxStartPoint: EnergyTransfer. |
+|  | Postcondition(s) | Successful postcondition:<br>The transaction is ongoing and the CSMS is Successfully informed.<br><br>Failure postcondition:<br>The transaction is not ongoing, or<br>The CSMS is not informed. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P2: EV Connected.
+    Note over P2: User authorization successful.
+    P2->>P2: close power relay
+    P2->>P1: energy transfer
+    P2->>P3: TransactionEventRequest(eventType = Started, chargingState = Charging,<br/>triggerReason = ChargingStateChanged)
+    P3-->>P2: TransactionEventResponse()
+```
+
+> *Figure 43. Sequence Diagram: Start Transaction options - EnergyTransfer*
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+###### E01 - Start Transaction options - Requirements
+
+Table 61. E01 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| E01.FR.01 | TxStartPoint contains: ParkingBayOccupancy<br>AND<br>Parking Bay Detector detects an "EV" AND<br>No transaction has started yet | The Charging Station SHALL start a transaction and send a TransactionEventRequest (eventType = Started) to the CSMS. |
+| E01.FR.02 | TxStartPoint contains: EVConnected AND<br>The Charging Station has a connection with the EV<br>AND<br>No transaction has started yet on this EVSE | The Charging Station SHALL start a transaction and send a TransactionEventRequest (eventType = Started) to the CSMS. |
+| E01.FR.03 | TxStartPoint contains: Authorized AND<br>The EV Driver is authorized<br>AND<br>No transaction has started yet | The Charging Station SHALL start a transaction and send a TransactionEventRequest (eventType = Started) to the CSMS. |
+| E01.FR.04 | TxStartPoint contains: DataSigned AND<br>The Charging Station has a meter that can sign measured values<br>AND<br>Configuration Variable: SampledDataSignReadings set to true. AND<br>The Charging Station has retrieved a signed meter value<br>AND<br>No transaction has started yet | The Charging Station SHALL start a transaction and send a TransactionEventRequest (eventType = Started) to the CSMS. |
+| E01.FR.05 | TxStartPoint contains: PowerPathClosed<br>AND<br>The EV Driver is authorized AND<br>The Charging Station has connection with the EV<br>AND<br>No transaction has started yet on this EVSE | The Charging Station SHALL start a transaction and send a TransactionEventRequest (eventType = Started) to the CSMS. |
+| E01.FR.06 | TxStartPoint contains: EnergyTransfer AND<br>Energy flow starts<br>AND<br>No transaction has started yet on this EVSE | The Charging Station SHALL start a transaction and send a TransactionEventRequest (eventType = Started) to the CSMS. |
+| E01.FR.07 | When a TransactionEventRequest has to be created | The Charging Station SHALL set the message’s seqNo field as specified in Sequence Number Generation. |
+| E01.FR.08 |  | The transactionId generated by the Charging Station MUST be unique for each transaction started by that Charging Station, even when the Charging Station is rebooted, repaired, firmware is updated etc, it SHALL ensure that it never generates the same TransactionId twice. |
+| E01.FR.09 | When configured to send meter data in the TransactionEventRequest (eventType = Started), See: Meter Values - Configuration AND<br>EVSE is known at start of transaction | The Charging Station SHALL add the configured measurands to the optional meterValue field with context = Transaction.Begin in the TransactionEventRequest(eventType = Started) sent to the CSMS to provide more details during the transaction. |
+| E01.FR.10 | After the EV Driver is authorized for this transaction | The Charging Station SHALL send a TransactionEventRequest that contains IdTokenType information. |
+| E01.FR.11 | E01.FR.10 | The CSMS SHALL verify the validity of the identifier in TransactionEventRequest. |
+| E01.FR.12 | E01.FR.11 | The CSMS SHALL send a TransactionEventResponse that includes in idTokenInfo an authorization status value and the groupIdToken if one exists for the idToken. |
+| E01.FR.13 | This transaction ends a reservation | The next TransactionEventRequest SHALL contain the reservationId. |
+| E01.FR.14 | After TransactionEventRequest(eventType = Started) has been sent for a specific EVSE and Connector | The Charging Station SHALL NOT start another transaction on a different Connector of the same EVSE until this transaction has ended. |
+| E01.FR.15 | When sending a TransactionEventRequest | The Charging Station SHALL set the triggerReason to inform the CSMS about what triggered the event. What reason to use is described in the description of TriggerReasonEnumType. |
+| E01.FR.16 | After the EV is connected with the Charging Station. | The next TransactionEventRequest SHALL contain evse.id AND evse.connectorId. |
+| E01.FR.17 | When configured to send meter data in the TransactionEventRequest (eventType = Started), See: Meter Values - Configuration AND<br>EVSE is not known at start of transaction | The Charging Station SHALL add the measurands for eventType = Started to the optional meterValue field with context = Transaction.Begin in the TransactionEventRequest(eventType = Updated) that occurs when charging starts. |
+| E01.FR.18 | If the charging state changes | The Charging Station SHALL send a TransactionEventRequest including the chargingState element. |
+| E01.FR.19 | When EV temporarily suspends the energy transfer | The Charging Station SHOULD send a TransactionEventRequest with chargingState = SuspendedEV |
+| E01.FR.20 | E01.FR.19 AND<br>The Charging Station is not able to handle temporary suspension of energy transfer | The Charging Station SHOULD send a TransactionEventRequest with chargingState = EVConnected. |
+
+##### E02 - Start Transaction - Cable Plugin First
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Start Transaction - Cable Plugin First |
+| 2 | ID | E02 |
+| 3 | Objective(s) | To inform the CSMS that a transaction at the Charging Station has started. |
+| 4 | Description | The EV Driver begins the interaction with the Charging Station by plugging in the charging cable first. The CSMS is notified about this. Then, when the communication between EV and EVSE is established, the transaction is started and the CSMS is notified of this. The EV starts charging. |
+|  | Actors | Charging Station, CSMS, EV Driver |
+|  | Scenario description | 1. The EV Driver plugs in the cable at the Charging Station.<br>2. The Charging Station sends a StatusNotificationRequest to the CSMS to inform it about a Connector that became Occupied.<br>3. The Charging Station sends a TransactionEventRequest (eventType = Started) notifying the CSMS about a transaction that has started (even when the driver is not yet known.)<br>4. The CSMS responds with a TransactionEventResponse, confirming that the TransactionEventRequest was received.<br>5. The EV Driver is authorized by the Charging Station and/or CSMS.<br>6. The energy offer starts.<br>7. The Charging Station sends a TransactionEventRequest (eventType = Updated) with the authorized idToken information to the CSMS to inform about the charging status and which idToken belongs to the transaction.<br>8. The CSMS responds with a TransactionEventResponse to the Charging Station with the IdTokenInfo.status Accepted.<br>9. During the charging process, the Charging Stations continues to send TransactionEventRequest (Updated) messages for transaction-related notifications. |
+|  | Alternative scenario(s) | E03 - Start Transaction - IdToken First<br>E04 - Offline Start Transaction<br>E05 - Start Transaction - Id not Accepted |
+| 5 | Prerequisite(s) | The Charging Cable is plugged in first. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The transaction is ongoing and the CSMS is Successfully informed.<br><br>Failure postcondition:<br>The transaction is not ongoing. or<br>The CSMS is not informed. or<br>Start Transaction - Id not accepted. |
+| 7 | Error handling | Failing to respond with TransactionEventResponse will only cause the Charging Station to try the same message again as specified in E12 - Transaction-related message not accepted by CSMS. |
+| 8 | Remark(s) | If the Charging Station has implemented an Authorization Cache, then upon receipt of TransactionEventResponse, the Charging Station updates the cache entry.<br><br>The scenario description and sequence diagram above are based on the Configuration Variable for start & stop transaction being configured as follows:<br>TxStartPoint: EVConnected<br>This use-case is also valid for other configurations, but then the transaction might start at another moment, which might change the sequence in which message are sent. For more details see the use cases: E01 - Start Transaction options and E06 - Stop Transaction options. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    P1->>P2: plugin cable
+    P2->>P3: StatusNotificationRequest(Occupied)
+    P3-->>P2: StatusNotificationResponse()
+    P2->>P3: TransactionEventRequest(eventType = Started, triggerReason = CablePluggedIn, chargingState = EVConnected,<br/>transactionId = AB1234, timestamp, evse.id = 1, evse.connectorId = 1, meterValues, ...)
+    P3-->>P2: TransactionEventResponse(...)
+    Note over P1,P3: User authorization successful.
+    P2->>P3: TransactionEventRequest(eventType = Updated, transactionId = AB1234, idToken.id = 1234,<br/>timestamp, triggerReason = Authorized, meterValues, ...)
+    P3-->>P2: TransactionEventResponse(...)
+    alt if cable not permanently attached
+        P2->>P2: lock connector
+    end
+    P2->>P2: start energy offer
+    P2->>P3: TransactionEventRequest(eventType = Updated, transactionId = AB1234,<br/>timestamp, chargingState = Charging, triggerReason = ChargingStateChanged, meterValues, ...)
+    P3-->>P2: TransactionEventResponse(...)
+```
+
+> *Figure 44. Sequence Diagram: Start Transaction - Cable Plugin First*
+
+###### E02 - Start Transaction - Cable Plugin First - Requirements
+
+Table 62. E02 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| E02.FR.01 | After the EV Driver is authorized for this transaction. | The next TransactionEventRequest SHALL contain triggerReason: Authorized AND IdTokenType information. |  |
+| E02.FR.02 | E02.FR.01 | The CSMS SHALL send a TransactionEventResponse that includes an authorization status value. |  |
+| E02.FR.03 | This transaction ends a reservation. | The next TransactionEventRequest SHALL contain the reservationId. | See H. Reservation. (Same as E01.FR.13) |
+| E02.FR.04 |  | The CSMS SHALL verify the validity of the identifier in TransactionEventRequest. | Because the identifier might have been authorized locally by the Charging Station using outdated information. |
+| E02.FR.05 | When a cable is plugged in | The Charging Station SHALL send a StatusNotificationRequest with status: Occupied | Alternatively, a NotifyEventRequest message for component( name = 'Connector', evse.id = &lt;x&gt;, evse.connectorId = &lt;y&gt; ), variable( name = 'AvailabilityState' ),<br>and actualValue = 'Occupied'<br>MAY be sent to signal that Connector &lt;y&gt; of EVSE &lt;x&gt; is now occupied. |
+| E02.FR.06 | When a cable is plugged in<br>AND TxStartPoint contains EVConnected | The Charging Station SHALL send a TransactionEventRequest. |  |
+| E02.FR.07 | When a TransactionEventRequest has to be created | The Charging Station SHALL set the message’s seqNo field as specified in Sequence Number Generation. | This enables the CSMS to track the completeness of transaction information. (Same as E01.FR.07) |
+| E02.FR.08 |  | The transactionId generated by the Charging Station MUST be unique for each transaction started by that Charging Station, even when the Charging Station is rebooted, repaired, firmware is updated etc, it SHALL ensure that it never generates the same TransactionId twice. | (Same as E01.FR.08) |
+| E02.FR.09 | When configured to send meter data in the TransactionEventRequest (eventType = Started), See: Meter Values - Configuration<br>AND<br>EVSE is known at start of transaction | The Charging Station SHALL add the configured measurands to the optional meterValue field with context = Transaction.Begin in the TransactionEventRequest(eventType = Started) sent to the CSMS to provide more details during the transaction. | (Same as E01.FR.09) |
+| E02.FR.10 | When configured to send meter data in the TransactionEventRequest (eventType = Updated), See: Meter Values - Configuration | The Charging Station SHALL add the configured measurands to the optional meterValue field in the TransactionEventRequest(eventType = Updated) sent to the CSMS to provide more details during the transaction. | (Same as E01.FR.11) |
+| E02.FR.11 | E02.FR.10<br>AND<br>Amount of meter data is too much for 1 TransactionEventRequest (eventType = Updated) | The Charging Station MAY split meter data over multiple TransactionEventRequest(eventType = Updated) messages with the same timestamp. | (Same as E01.FR.14) |
+| E02.FR.13 | If the charging state changes | The Charging Station SHALL send a TransactionEventRequest including the chargingState element. | (Same as E01.FR.18) |
+| E02.FR.14 | SampledDataSignReadings is true | The Charging Station SHALL retrieve signed meter values and put them in the signedMeterValue field of sampledValues. |  |
+| E02.FR.15 | When sending a TransactionEventRequest | The Charging Station SHALL set the triggerReason to inform the CSMS about what triggered the event. What reason to use is described in the description of TriggerReasonEnumType. | (Same as E01.FR.15) |
+| E02.FR.16 | After a transaction has been started | The Charging Station MAY send additional TransactionEventRequest(eventType = Updated) messages during the transaction when a trigger event occurs. |  |
+| E02.FR.17 | When a transaction-related trigger event occurs, listed in TriggerReasonEnumType AND<br>the transaction is ongoing. | The Charging Station SHALL send a TransactionEventRequest with a triggerReason corresponding to the occurred event. | When two trigger reasons overlap, the more specific one should be used. For example, when a cable is plugged in, triggerReason CablePluggedIn should be used, not ChargingStateChanged. It is not forbidden to send separate TransactionEventRequest messages for each trigger, though. |
+| E02.FR.18 | When the energy transfer starts AND If the Charging Station is able to report the number of phases used | The Charging Station SHALL provide the number of phases used, using the numberOfPhasesUsed field. |  |
+| E02.FR.19 | E02.FR.18 AND<br>during the transaction the number of phases used changes | The Charging Station SHALL provide the adjusted number of phases used, using the numberOfPhasesUsed field, in the next TransactionEventRequest. |  |
+| E02.FR.20 | When a transaction has not been authorized before AND<br>the Charging Station authorizes an idToken to start charging | The next TransactionEventRequest from Charging Station SHALL contain the idToken and have triggerReason = Authorized. | If authorization is not successful, then no TransactionEventRequest is sent, because this event has no effect on the running transaction. (For authorization to stop charging, see E07). |
+| E02.FR.21 | When configured to send meter data in the TransactionEventRequest (eventType = Started), See: Meter Values - Configuration<br>AND<br>EVSE is not known at start of transaction | The Charging Station SHALL add the measurands for eventType = Started to the optional meterValue field with context = Transaction.Begin in the TransactionEventRequest(eventType = Updated) that occurs when charging starts. | (Same as E01.FR.17) |
+
+##### E03 - Start Transaction - IdToken First
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Start Transaction - IdToken First |
+| 2 | ID | E03 |
+| 3 | Objective(s) | To enable the EV Driver to start a transaction by first presenting an IdToken at the Charging Station. |
+| 4 | Description | This use case covers how the EV Driver is first authorized by presenting an IdToken before the cable is plugged in and a transaction starts. |
+|  | Actors | Charging Station, CSMS, EV Driver |
+|  | Scenario description | 1. The EV Driver is authorized by the Charging Station and/or CSMS.<br>2. The Charging Station informs the CSMS that a transaction has started by sending a TransactionEventRequest (eventType = Started).<br>3. The EV Driver plugs in the Charging Cable at the Charging Station.<br>4. The Charging Station sends StatusNotificationRequest to, and receives StatusNotificationResponse from the CSMS.<br>5. The Charging Station informs the CSMS that the EV started charging by sending a TransactionEventRequest (eventType = Updated, chargingState = Charging).<br>6. The CSMS responds with TransactionEventResponse, accepting the transaction. |
+| 5 | Prerequisite(s) | IdToken is presented prior to plugin cable. |
+| 6 | Postcondition(s) | Successful postcondition:<br>A transaction is started and the ChargingState is Charging<br>Failure postcondition:<br>No transaction is started |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | It is likely that the CSMS applies sanity checks to the data contained in TransactionEventRequest messages it received. The outcome of such sanity checks SHALL NOT ever cause the CSMS to not respond with a TransactionEventResponse. Failing to do so will only cause the Charging Station to try the same message again as specified in E12 - Transaction-related message not accepted by CSMS.<br><br>The scenario description and sequence diagram above are based on the Configuration Variable for start transaction being configured as follows:<br>TxStartPoint: Authorized<br>This use-case is also valid for other configurations, but then the transaction might start/stop at another moment, which might change the sequence in which message are sent. For more details see the use cases: E01 - Start Transaction options. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P1,P3: User authorization successful.
+    P2->>P3: TransactionEventRequest(eventType = Started, transactionId = AB1234, triggerReason = Authorized,<br/>seqNo = N, timestamp, idToken.id = 1234, ...)
+    P3-->>P2: TransactionEventResponse(idTokenInfo.status = Accepted,...)
+    alt if within ConnectionTimeOut
+        P1->>P2: plugin cable
+        P2->>P3: StatusNotificationRequest(Occupied)
+        P3-->>P2: StatusNotificationResponse()
+        P2->>P3: TransactionEventRequest(eventType = Updated, transactionId = AB1234, seqNo = N + 1,<br/>timestamp, chargingState = EVConnected, triggerReason = CablePluggedIn, ...)
+        P3-->>P2: TransactionEventResponse(...)
+        alt if cable not permanently attached
+            P2->>P2: lock connector
+        end
+        P2->>P2: start energy offer
+        P2->>P3: TransactionEventRequest(eventType = Updated, transactionId = AB1234, seqNo = N + 1,<br/>timestamp, chargingState = Charging, triggerReason = ChargingStateChanged, ...)
+        P3-->>P2: TransactionEventResponse(...)
+    else if not within Connection Timeout
+        P2->>P3: TransactionEventRequest(eventType = Ended, triggerReason = EVConnectTimeout, transactionId = AB1234, seqNo = N + 1,<br/>timestamp, meterValues, stoppedReason = Timeout)
+        P3-->>P2: TransactionEventResponse()
+    end
+    opt
+        P2->>P1: notification
+    end
+```
+
+> *Figure 45. Sequence Diagram: Start Transaction - IdToken First*
+
+###### E03 - Start Transaction - IdToken First - Requirements
+
+Table 63. E03 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| E03.FR.01 | When the IdToken information is known. | The next TransactionEventRequest SHALL contain IdTokenType information. | (Same as E01.FR.10) |
+| E03.FR.02 | E03.FR.01 | The CSMS SHALL send a TransactionEventResponse that includes an authorization status. |  |
+| E03.FR.03 | This transaction ends a reservation for the specific IdToken. | The next TransactionEventRequest SHALL contain the reservationId. | See H. Reservation. |
+| E03.FR.05 | When the EV Driver does not plug-in the charging cable before the timeout set by the Configuration Variable: EVConnectionTimeOut AND TxStopPoint does not contain ParkingBayOccupancy | The Charging Station SHOULD end the transaction and send a TransactionEventRequest (eventType = Ended, stoppedReason = Timeout, triggerReason = EVConnectionTimeout) to the CSMS. | This requirement is an additional safety measure to make sure the transaction is ended when the EVConnectionTimeOut is triggered. However it is up to the CSMS to make sure that sensible TxStartPoint / TxStopPoint combinations are configured. E.g. if Authorized is used as TxStartPoint, it should also be used as TxStopPoint. |
+| E03.FR.06 | When a TransactionEventRequest has to be created | The Charging Station SHALL set the message’s seqNo field as specified in Sequence Number Generation. | This enables the CSMS to track the completeness of transaction information. (Same as E01.FR.07) |
+| E03.FR.07 | When configured to send meter data in the TransactionEventRequest (eventType = Started), See: Meter Values - Configuration<br>AND<br>EVSE is known at start of transaction | The Charging Station SHALL add the configured measurands to the optional meterValue field with context = Transaction.Begin in the TransactionEventRequest(eventType = Started) sent to the CSMS to provide more details during the transaction. | (Same as E01.FR.09) |
+| E03.FR.08 | When configured to send meter data in the TransactionEventRequest (eventType = Updated), See: Meter Values - Configuration | The Charging Station SHALL add the configured measurands to the optional meterValue field in the TransactionEventRequest(eventType = Updated) sent to the CSMS to provide more details during the transaction. | (Same as J02.FR.11) |
+| E03.FR.09 | E03.FR.08<br>AND<br>Amount of meter data is too much for 1 TransactionEventRequest (eventType = Updated) | The Charging Station MAY split meter data over multiple TransactionEventRequest(eventType = Updated) messages with the same timestamp. | (Same as J02.FR.14) |
+| E03.FR.10 | SampledDataSignReadings is true | The Charging Station SHALL retrieve signed meter values and put them in the signedMeterValue field of sampledValues. | (Same as E02.FR.14) |
+| E03.FR.11 | When configured to send meter data in the TransactionEventRequest (eventType = Started), See: Meter Values - Configuration<br>AND<br>EVSE is not known at start of transaction | The Charging Station SHALL add the measurands for eventType = Started to the optional meterValue field with context = Transaction.Begin in the TransactionEventRequest(eventType = Updated) that occurs when charging starts. | (Same as E01.FR.17) |
+| E03.FR.12 | When a transaction-related trigger event occurs, listed in TriggerReasonEnumType AND<br>the transaction is ongoing. | The Charging Station SHALL send a TransactionEventRequest with a triggerReason corresponding to the occurred event. | When two trigger reasons overlap, the more specific one should be used. For example, when a cable is plugged in, triggerReason CablePluggedIn should be used, not ChargingStateChanged. When two events occur at the same time, they need transmitted using two separate TransactionEventRequest messages. This is to prevent information loss, when something goes wrong. (Same as E02.FR.17) |
+| E03.FR.13 | When the energy transfer starts AND If the Charging Station is able to report the number of phases used | The Charging Station SHALL provide the number of phases used, using the numberOfPhasesUsed field. | (Same as E02.FR.18) |
+| E03.FR.14 | E03.FR.13 AND<br>during the transaction the number of phases used changes | The Charging Station SHALL provide the adjusted number of phases used, using the numberOfPhasesUsed field in the next TransactionEventRequest. | (Same as E02.FR.19) |
+| E03.FR.15 | When the EV Driver does not plug-in the charging cable before the timeout set by the Configuration Variable: EVConnectionTimeOut AND TxStopPoint contains ParkingBayOccupancy | The Charging Station SHALL deauthorize the transaction and send a TransactionEventRequest (triggerReason = EVConnectionTimeout) to the CSMS. | Transaction will be ended normally when driver leaves the parking bay. |
+
+##### E04 - Transaction started while Charging Station is offline
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Transaction started while Charging Station is offline |
+| 2 | ID | E04 |
+| 3 | Objective(s) | To enable the EV Driver to start a transaction while the Charging Station is Offline. |
+| 4 | Description | This use case covers how the Charging Station, while Offline, is able to start a transaction using the Local Authorization List or the Authorization Cache. |
+|  | Actors | Charging Station, CSMS, EV Driver |
+|  | Scenario description | 1. The transaction starts.<br>2. The TransactionEventRequest (eventType = Started) is stored/queued by the Charging Station. 3. The connection between Charging Station and CSMS is restored.<br>4. The Charging Station starts to send queued messages<br>5. The stored TransactionEventRequest is sent, notifying the CSMS about the transaction that was started. |
+|  | Alternative scenario(s) | E10 - Connection Loss During Transaction |
+| 5 | Prerequisite(s) | The Charging Station is Offline.<br>The EV Driver is offline/locally authorized by the Charging Station. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The TransactionEventRequest has been responded to by the CSMS AND has been removed from the queue of the Charging Station.<br>Failure postcondition:<br>The TransactionEventRequest was NOT responded to by the CSMS AND remains in the queue of the Charging Station. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | The scenario description and sequence diagram above are not based on a specific TxStartPoint. For more details see the use cases: E01 - Start Transaction options. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P2,P3: Charging Station is Offline
+    Note over P1,P3: Offline user authorization successful
+    opt
+        P2->>P1: notification
+    end
+    P2->>P2: lock connector
+    P2->>P2: start energy offer
+    P2->>P2: store TransactionEventRequest(offline = true)
+    Note over P2,P3: Connection loss can be minutes, but can also be days.
+    Note over P2,P3: Connection restored.
+    P2->>P3: HeartbeatRequest()
+    P3-->>P2: HeartbeatResponse()
+    P2->>P2: send queued message()
+    loop for all queued transaction messages
+        P2->>P3: TransactionEventRequest(offline = true)
+        P3-->>P2: TransactionEventResponse(...)
+    end
+```
+
+> *Figure 46. Sequence Diagram: Transaction started while Charging Station is offline*
+
+###### E04 - Transaction started while Charging Station is offline - Requirements
+
+Table 64. E04 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| E04.FR.01 | When Offline. | The Charging Station MUST queue any TransactionEventRequest messages. | Same as E12.FR.01 |
+| E04.FR.02 | After the connection is restored. | The Charging Station MUST send queued TransactionEventRequest messages. | Same as E12.FR.02 |
+| E04.FR.03 | E04.FR.02 | The flag: "offline" SHALL be set to TRUE for any TransactionEventRequest that occurred while the Charging Station was offline. | Same as E12.FR.02 |
+| E04.FR.04 | When a TransactionEventRequest has to be created | The Charging Station SHALL set the message’s seqNo field as specified in Sequence Number Generation. | This enables the CSMS to track the completeness of transaction information. Same E01.FR.07 |
+| E04.FR.05 | When configured to send meter data in the TransactionEventRequest (eventType = Started), See: Meter Values - Configuration<br>AND<br>EVSE is known at start of transaction | The Charging Station SHALL add the configured measurands to the optional meterValue field with context = Transaction.Begin in the TransactionEventRequest(eventType = Started) sent to the CSMS to provide more details during the transaction. | Same as E01.FR.09 |
+| E04.FR.06 | When configured to send meter data in the TransactionEventRequest (eventType = Updated), See: Meter Values - Configuration | The Charging Station SHALL add the configured measurands to the optional meterValue field in the TransactionEventRequest(eventType = Updated) sent to the CSMS to provide more details during the transaction. | Same as J02.FR.11 |
+| E04.FR.09 | E04.FR.06<br>AND<br>Amount of meter data is too much for 1 TransactionEventRequest (eventType = Updated) | The Charging Station MAY split meter data over multiple TransactionEventRequest(eventType = Updated) messages with the same timestamp. | Same as J02.FR.14 |
+| E04.FR.10 | SampledDataSignReadings is true | The Charging Station SHALL retrieve signed meter values and put them in the signedMeterValue field of sampledValues. | Same as E02.FR.14 |
+| E04.FR.11 | When configured to send meter data in the TransactionEventRequest (eventType = Started), See: Meter Values - Configuration<br>AND<br>EVSE is not known at start of transaction | The Charging Station SHALL add the measurands for eventType = Started to the optional meterValue field with context = Transaction.Begin in the TransactionEventRequest(eventType = Updated) that occurs when charging starts. | Same as E01.FR.17 |
+
+##### E05 - Start Transaction - Id not Accepted
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Start Transaction - Id not Accepted |
+| 2 | ID | E05 |
+| 3 | Objective(s) | To enable the Charging Station to suspend a transaction when the IdToken has an AuthorizationStatus that does not allow charging. |
+| 4 | Description | This use case covers how the Charging Station wants to start a transaction while the IdToken is not accepted by the CSMS.<br>Since the identifier might have been authorized locally by the Charging Station using outdated information, the CSMS has to validate the IdTokenType in every TransactionEventRequest message it receives that contains an idToken. When receiving a TransactionEventResponse message with idTokenInfo.status is not Accepted, the Charging Station will stop the energy delivery to the EV (depending on MaxEnergyOnInvalidId). |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The Charging Station sends TransactionEventRequest (eventType = Started) that contains the IdToken provided by the EV Driver.<br>2. The CSMS responds with TransactionEventResponse, with an idTokenInfo.status that does not allow charging.<br>3. The Charging Station suspends the energy offer. (Taking into account: MaxEnergyOnInvalidId, if supported)<br><br>4. If StopTxOnInvalidId = false, then<br>4a. The Charging Station sends TransactionEventRequest (eventType = Updated) with triggerReason = ChargingStateChanged and the chargingState = SuspendedEVSE and receives TransactionEventResponse from the CSMS.<br><br>5. If StopTxOnInvalidId = true, then<br>5a. If TxStopPoint = "EVConnected" the Charging Station sends TransactionEventRequest (eventType = Updated) with triggerReason = Deauthorized and the chargingState = EVConnected and receives TransactionEventResponse from the CSMS.<br>else<br>5b. If TxStopPoint = "Authorized" the Charging Station sends TransactionEventRequest (eventType = Ended) with triggerReason = Deauthorized and the chargingState = EVConnected and receives TransactionEventResponse from the CSMS. |
+| 5 | Prerequisite(s) | The EV Driver is offline/locally authorized by the Charging Station.<br>The IdToken is not allowed to charge by the CSMS. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The transaction is kept ongoing, and the cable remains locked, but no energy is delivered.<br><br>Failure postcondition:<br>n/a |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | The scenario description and sequence diagram above are based on the Configuration Variable for start & stop transaction being configured as follows:<br>TxStartPoint: PowerPathClosed<br>TxStopPoint: either EVConnected or Authorized/PowerPathClosed<br>This use-case is also valid for other configurations, but then the transaction might start/stop at another moment, which might change the sequence in which message are sent. For more details see the use cases: E01 - Start Transaction options and E06 - Stop Transaction options.<br><br>NOTE: The configuration parameter MaxEnergyOnInvalidId only plays a role when StopTxOnInvalidId is set to false. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    Note over P1: EV Driver locally authorized<br/>by the Charging Station.
+    P1->>P2: TransactionEventRequest(eventType = Started, transactionId = AB1234, seqNo = N, timestamp,<br/>evse.id = 1, evse.connectorId = 1, meterValues,...)
+    P2-->>P1: TransactionEventResponse(idTokenInfo.status = Blocked / Invalid / Expired / Unknown,...)
+    P1->>P1: stop energy offer
+    alt StopTxOnInvalidId = false
+        P1->>P2: TransactionEventRequest(eventType = Updated, transactionId = AB1234, seqNo = N + 1, timestamp,<br/>chargingState = SuspendedEVSE, triggerReason = ChargingStateChanged, meterValues,...)
+        P2-->>P1: TransactionEventResponse(...)
+    else StopTxOnInvalidId = true
+        alt TxStopPoint = EVConnected
+            P1->>P2: TransactionEventRequest(eventType = Updated, transactionId = AB1234, seqNo = N + 1, timestamp,<br/>chargingState = EVConnected, triggerReason = Deauthorized, meterValues,...)
+            P2-->>P1: TransactionEventResponse(...)
+        else TxStartPoint = Authorized or PowerPathClosed
+            P1->>P2: TransactionEventRequest(eventType = Ended, transactionId = AB1234, seqNo = N + 1, timestamp,<br/>chargingState = EVConnected, triggerReason = Deauthorized, stoppedReason = Deauthorzed,<br/>meterValues,...)
+            P2-->>P1: TransactionEventResponse(...)
+        end
+    end
+```
+
+> *Figure 47. Sequence Diagram: Start Transaction - Id not Accepted*
+
+###### E05 - Start Transaction - Id not Accepted - Requirements
+
+Table 65. E05 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| E05.FR.01 |  | The CSMS MUST verify validity of the identifier in the TransactionEventRequest message. | The identifier might have been authorized locally by the Charging Station using outdated information. The identifier, for instance, may have been blocked since it was added to the Charging Station’s Authorization Cache. |
+| E05.FR.02 | E05.FR.01 AND<br>The authorization status in TransactionEventResponse is not Accepted AND<br>The transaction is still ongoing AND StopTxOnInvalidId is set to false AND<br>MaxEnergyOnInvalidId is not implemented or has been exceeded. TxStopPoint does NOT contain: EnergyTransfer | The Charging Station SHALL stop the energy delivery to the EV immediately and send TransactionEventRequest (eventType = Updated) with triggerReason set to ChargingStateChanged and chargingState set to SuspendedEVSE | The transaction is not deauthorized, but transfer of energy stops, since MaxEnergyOnInvalid Id has been exceeded or is not set. If TxStopPoint contains EnergyTransfer then this would have ended the transaction. |
+| E05.FR.03 | E05.FR.01 AND<br>The authorization status in TransactionEventResponse is not Accepted AND<br>The transaction is still ongoing AND StopTxOnInvalidId is set to false AND<br>MaxEnergyOnInvalidId is set and has NOT been exceeded. | Energy delivery to the EV SHALL be allowed until the amount of energy specified in MaxEnergyOnInvalidId has been reached. |  |
+| E05.FR.04 | When a TransactionEventRequest has to be created | The Charging Station SHALL set the message’s seqNo field as specified in Sequence Number Generation. | This enables the CSMS to track the completeness of transaction information. Same as E01.FR.07 |
+| E05.FR.05 | When configured to send meter data in the TransactionEventRequest (eventType = Started), See: Meter Values - Configuration AND<br>EVSE is known at start of transaction | The Charging Station SHALL add the configured measurands to the optional meterValue field with context = Transaction.Begin in the TransactionEventRequest(eventType = Started) sent to the CSMS to provide more details during the transaction. | Same as E01.FR.09 |
+| E05.FR.06 | SampledDataSignReadings is true | The Charging Station SHALL retrieve signed meter values and put them in the signedMeterValue field of sampledValues. | Same as E01.FR.14 |
+| E05.FR.08 | When configured to send meter data in the TransactionEventRequest (eventType = Started), See: Meter Values - Configuration AND<br>EVSE is not known at start of transaction | The Charging Station SHALL add the measurands for eventType = Started to the optional meterValue field with context = Transaction.Begin in the TransactionEventRequest(eventType = Updated) that occurs when charging starts. | Same as E01.FR.17 |
+| E05.FR.09 | E05.FR.01 AND<br>The authorization status in TransactionEventResponse is not Accepted AND<br>The transaction is still ongoing AND StopTxOnInvalidId is true AND TxStopPoint does NOT contain: (Authorized OR PowerPathClosed OR EnergyTransfer) | The Charging Station SHALL stop the energy transfer and send TransactionEventRequest (eventType = Updated) with triggerReason set to Deauthorized and in the same or next TransactionEventRequest report chargingState set preferably to EVConnected, or alternatively to SuspendedEVSE. | If the physical change of charging state in the Charging Station occurs a few seconds or milliseconds later than the trigger Deauthorized, then the chargingState change may be reported separately as a triggerReason = ChargingStateChanged. Use of charging state SuspendedEVSE that is not followed by EVConnected in this situation will become deprecated in the next OCPP release. |
+| E05.FR.10 | E05.FR.01 AND<br>The authorization status in TransactionEventResponse is not Accepted AND<br>The transaction is still ongoing AND StopTxOnInvalidId is true AND TxStopPoint does contain: (Authorized OR PowerPathClosed OR EnergyTransfer) | The Charging Station SHALL stop the transaction and send TransactionEventRequest (eventType = Ended) with triggerReason set to Deauthorized and stoppedReason set to DeAuthorized. |  |
+| E05.FR.11 | E05.FR.10 AND<br>If the Charging Station has the possibility to lock the Charging Cable | The Charging Station SHOULD keep the Charging Cable locked until the owner presents his identifier. |  |
+
+##### E06 - Stop Transaction options
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Stop Transaction options |
+| 2 | ID | E06 |
+| 3 | Objective(s) | To inform the CSMS that a transaction at the Charging Station has stopped. |
+| 4 | Description | This use case describes the different moments a Charging Station can stop a transaction (send TransactionEventRequest (eventType = Ended), depending on the configuration of the Charging Station. |
+| 5 | Actors | Charging Station, CSMS, EV Driver |
+| S1 | Scenario objective | Stop a transaction when a parking bay occupancy no longer detector detects the EV. |
+|  | Scenario description | 1. The Charging Stations parking bay occupancy detector stops detecting the EV.<br>2. The Charging Station sends a TransactionEventRequest (eventType = Ended) notifying the CSMS about a transaction that has ended.<br>3. The CSMS responds with a TransactionEventResponse, confirming that the TransactionEventRequest was received. |
+|  | Prerequisite(s) | A transaction is ongoing.<br>Configuration Variable: TxStopPoint contains: ParkingBayOccupancy |
+|  | Postcondition(s) | Successful postcondition:<br>The transaction is ended and the CSMS is Successfully informed.<br><br>Failure postcondition:<br>The transaction is still ongoing. or<br>The CSMS is not informed. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    Note over P1,P2: A transaction is ongoing.
+    Note right of P1: parking bay detector<br/>no longer detects the EV
+    P1->>P2: TransactionEventRequest(eventType = Ended,<br/>triggerReason = EVDeparted, stoppedReason = Local, ...)
+    P2-->>P1: TransactionEventResponse()
+```
+
+> *Figure 48. Sequence Diagram: Stop Transaction options - ParkingBayOccupancy*
+
+| No. | Type | Description |
+| --- | --- | --- |
+| S2 | Scenario objective | Stop a transaction when communication between the Charging Station and the EV is lost. (for example: cable unplugged) |
+|  | Scenario description | 1. Communication between Charging Station and the EV is lost (Charging cable is unplugged).<br>2. If charging cable unplugged on the Charging Station side: send StatusNotificationRequest to the CSMS to inform it about a Connector that became Available.<br>3. The Charging Station sends a TransactionEventRequest (eventType = Ended) notifying the CSMS about a transaction that has ended.<br>4. The CSMS responds with a TransactionEventResponse, confirming that the TransactionEventRequest was received. |
+|  | Prerequisite(s) | A transaction is ongoing.<br>Configuration Variable: TxStopPoint contains: EVConnected |
+| S2 | Scenario objective | Stop a transaction when communication between the Charging Station and the EV is lost. (for example: cable unplugged) |
+|  | Postcondition(s) | Successful postcondition:<br>The transaction is ended and the CSMS is Successfully informed.<br><br>Failure postcondition:<br>The transaction is still ongoing. or<br>The CSMS is not informed. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P2,P3: A transaction is ongoing.
+    P1->>P2: unplug charging cable
+    P2->>P2: stop energy offer
+    P2->>P3: TransactionEventRequest(eventType = Ended, chargingState = idle,<br/>triggerReason = EVCommunicationLost, stoppedReason = EVDisconnected)
+    P3-->>P2: TransactionEventResponse()
+```
+
+> *Figure 49. Sequence Diagram: Stop Transaction options - EVConnected*
+
+| No. | Type | Description |
+| --- | --- | --- |
+| S3 | Scenario objective | Stop a transaction when the driver is no longer authorized. |
+|  | Scenario description | 1. The Charging Station sends a TransactionEventRequest to the CSMS.<br>2. An invalid IdToken is received in a TransactionEventResponse.<br>3. The Charging Station sends a TransactionEventRequest (eventType = Ended) notifying the CSMS about a transaction that has ended.<br>4. The CSMS responds with a TransactionEventResponse, confirming that the TransactionEventRequest was received. |
+|  | Prerequisite(s) | A transaction is ongoing.<br>Configuration Variable: TxStopPoint contains: Authorized |
+|  | Postcondition(s) | Successful postcondition:<br>The transaction is ended and the CSMS is Successfully informed.<br><br>Failure postcondition:<br>The transaction is still ongoing. or<br>The CSMS is not informed. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    Note over P1: TxStopPoint<br/>contains "Authorized".
+    Note over P1,P2: User locally authorized by the Charging Station
+    P1->>P2: TransactionEventRequest(...)
+    P2-->>P1: TransactionEventResponse(idTokenInfo.status != Accepted, ...)
+    P1->>P1: stop energy offer
+    alt If StopTxOnInvalidId is true
+        P1->>P2: TransactionEventRequest(eventType = Ended,<br/>triggerReason = Deauthorized, stoppedReason = DeAuthorized, ...)
+        P2-->>P1: TransactionEventResponse(...)
+    else If StopTxOnInvalidId is false
+        P1->>P2: TransactionEventRequest(eventType = Updated,<br/>triggerReason = ChargingStateChanged, ...)
+        P2-->>P1: TransactionEventResponse(...)
+    end
+```
+
+> *Figure 50. Sequence Diagram: Stop Transaction options - Deauthorized*
+
+| No. | Type | Description |
+| --- | --- | --- |
+| S5 | Scenario objective | Stop a transaction when the EV driver is no longer authorized and/or the EV is disconnected. |
+|  | Scenario description | 1. The Charging Station is disconnected from EV and/or the EV driver is no longer authorized.<br>2. The Charging Station sends a TransactionEventRequest (eventType = Ended) notifying the CSMS about a transaction that has ended.<br>3. The CSMS responds with a TransactionEventResponse, confirming that the TransactionEventRequest was received. |
+|  | Prerequisite(s) | A transaction is ongoing.<br>Configuration Variable: TxStopPoint contains: PowerPathClosed |
+|  | Postcondition(s) | Successful postcondition:<br>The transaction is ended and the CSMS is Successfully informed.<br><br>Failure postcondition:<br>The transaction is still ongoing. or<br>The CSMS is not informed. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    Note over P1,P2: A transaction is ongoing.
+    P1->>P2: TransactionEventRequest(eventType = Ended, chargingState = EVConnected, ...)
+    P2-->>P1: TransactionEventResponse()
+```
+
+> *Figure 51. Sequence Diagram: Stop Transaction options - PowerPathClosed*
+
+| No. | Type | Description |
+| --- | --- | --- |
+| S6 | Scenario objective | Stop a transaction when energy transfer stops. This will also mean the transaction stops when the EV stops taking energy, for example when the battery is too hot. |
+|  | Scenario description | 1. The energy transfer between EV and the Charging Station stops (for example: EV stops charging).<br>2. The Charging Station sends a TransactionEventRequest (eventType = Ended) notifying the CSMS about a transaction that has ended.<br>3. The CSMS responds with a TransactionEventResponse, confirming that the TransactionEventRequest was received. |
+|  | Prerequisite(s) | A transaction is ongoing.<br>Configuration Variable: TxStopPoint contains: EnergyTransfer |
+|  | Postcondition(s) | Successful postcondition:<br>The transaction is ended and the CSMS is Successfully informed.<br><br>Failure postcondition:<br>The transaction is still ongoing. or<br>The CSMS is not informed. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P2,P3: A transaction is ongoing.
+    P2->>P1: energy transfer stopped
+    P2->>P2: stop energy offer
+    P2->>P3: TransactionEventRequest(eventType = Ended, ...)
+    P3-->>P2: TransactionEventResponse()
+```
+
+> *Figure 52. Sequence Diagram: Stop Transaction options - EnergyTransfer*
+
+| No. | Type | Description |
+| --- | --- | --- |
+| S7 | Scenario objective | Stop a transaction when EV driver ends authorization |
+|  | Scenario description | 1. The EV drivers presents an IdToken to end the charging.<br>2. The Charging Station sends a TransactionEventRequest (eventType = Ended) notifying the CSMS about a transaction that has ended.<br>3. The CSMS responds with a TransactionEventResponse, confirming that the TransactionEventRequest was received. |
+|  | Prerequisite(s) | A transaction is ongoing.<br>Configuration Variable: TxStopPoint contains: Authorized (or PowerPathClosed). |
+|  | Postcondition(s) | Successful postcondition:<br>The transaction is ended and the CSMS is Successfully informed.<br><br>Failure postcondition:<br>The transaction is still ongoing. or<br>The CSMS is not informed. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P1,P3: User authorization successful.
+    opt if cable not permanently attached & (same identification or authorized)
+        P2->>P2: unlock connector
+    end
+    P2->>P3: TransactionEventRequest(eventType = Ended, transactionId = AB1234, seqNo = N + 1, timestamp,<br/>chargingState = EVConnected, triggerReason = StopAuthorized, idToken.id = 1234, stoppedReason = Local)
+    P3-->>P2: TransactionEventResponse(idTokenInfo.status = Accepted / Blocked / Invalid / Expired)
+```
+
+> *Figure 53. Sequence Diagram: Stop Transaction options - Authorized*
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+###### E06 - Stop Transaction options - Requirements
+
+Table 66. E06 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| E06.FR.01 | TxStopPoint contains: ParkingBayOccupancy<br>AND<br>Parking Bay Detector no longer detects the "EV" | The Charging Station SHALL stop the transaction and send a TransactionEventRequest (eventType = Ended) to the CSMS. |
+| E06.FR.02 | TxStopPoint contains: EVConnected AND<br>Connection between Charging Station and EV is lost. | The Charging Station SHALL stop the transaction and send a TransactionEventRequest (eventType = Ended) to the CSMS. |
+| E06.FR.03 | TxStopPoint contains: Authorized<br>AND<br>EV Driver is authorized to stop a transaction. | The Charging Station SHALL stop the transaction and send a TransactionEventRequest (eventType = Ended) to the CSMS. |
+| E06.FR.04 | TxStopPoint contains: Authorized<br>AND<br>CSMS returns a non-valid idTokenInfo in a TransactionEventResponse | See use case E05 - Start Transaction - Id not Accepted, |
+| E06.FR.06 | TxStopPoint contains: PowerPathClosed<br>AND (<br>Connection between Charging Station and EV is lost<br>OR<br>Authorization has ended or idToken is deauthorized ) | The Charging Station SHALL stop the transaction and send a TransactionEventRequest (eventType = Ended) to the CSMS. |
+| E06.FR.07 | TxStopPoint contains: EnergyTransfer AND<br>Energy transfer stops | The Charging Station SHALL stop the transaction and send a TransactionEventRequest (eventType = Ended) to the CSMS. |
+| E06.FR.08 | If a transaction is not ended by the EV Driver at the Charging Station | The Charging Station SHALL include the stoppedReason element in the TransactionEventRequest(eventType = Ended). What reason to use is described in the description of reasonEnumType. |
+| E06.FR.09 | If a transaction is ended by the EV Driver at the Charging Station (e.g. EV Driver presented IdToken to stop the transaction) | The Charging Station MAY omit the stoppedReason element in the TransactionEventRequest (eventType = Ended) (hence the CSMS can interpret the reason as local when omitted). |
+| E06.FR.10 | As part of the normal transaction termination. | The Charging Station SHALL unlock the cable (if not permanently attached). |
+|  |  |  |
+| E06.FR.11 | When configured to send meter data in the TransactionEventRequest (eventType = Ended), See: Meter Values - Configuration | The Charging Station SHALL add the configured measurands to the optional meterValue field with context = Transaction.End in the TransactionEventRequest(eventType = Ended) sent to the CSMS to provide more details about transaction usage. |
+| E06.FR.12 | E06.FR.11<br>AND<br>The Charging Station is running low on memory | The Charging Station MAY drop meter data in the TransactionEventRequest(eventType = Ended) message. |
+| E06.FR.13 | E06.FR.12 | When dropping meter data, the Charging Station SHALL drop intermediate values first (2nd value, 4th value, 6th etc), not drop the start and end values from the list. |
+| E06.FR.14 | When a TransactionEventRequest has to be created | The Charging Station SHALL set the message’s seqNo field as specified in Sequence Number Generation. (Same as E01.FR.07) |
+| E06.FR.15 | When sending a TransactionEventRequest | The Charging Station SHALL set the triggerReason to inform the CSMS about what triggered the event. What reason to use is described in the description of TriggerReasonEnumType. (Same as E01.FR.15) |
+| E06.FR.16 | A transaction was stopped by an Abnormal Error or Fault Condition. | The Charging Station SHALL send TransactionEventRequest(eventType = Ended, triggerReason=AbnormalCondition) to the CSMS. |
+
+##### E07 - Transaction locally stopped by IdToken
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Transaction locally stopped by IdToken |
+| 2 | ID | E07 |
+| 3 | Objective(s) | The EV Driver wants to stop an ongoing transaction, by locally presenting his IdToken. |
+| 4 | Description | This use case covers how the EV Driver can stop a transaction when he wants to leave the charging station. |
+|  | Actors | Charging Station, CSMS, EV Driver |
+|  | Scenario description Reporting StopAuthorized with end of transaction | TxStopPoint = Authorized (or PowerPathClosed)<br><br>1. The EV Driver presents IdToken a second time to end charging.<br>2. The Charging Station stops the energy transfer and if the cable is not permanently attached, the Charging Station unlocks the cable.<br>3. The Charging Station sends a TransactionEventRequest (eventType = Ended) with triggerReason = StopAuthorized and stoppedReason = Local.<br>4. The CSMS responds with a TransactionEventResponse. |
+|  | Alternative scenario(s) Reporting StopAuthorized in Update event first, then end transaction | TxStopPoint = Authorized (or PowerPathClosed)<br><br>1. The EV Driver presents IdToken a second time to end charging.<br>2. The Charging Station sends a TransactionEventRequest (eventType = Updated) with triggerReason = StopAuthorized<br>3. The CSMS responds with a TransactionEventResponse.<br>4. The Charging Station stops the energy transfer and if the cable is not permanently attached, the Charging Station unlocks the cable.<br>5. The Charging Station sends a TransactionEventRequest (eventType = Ended) with triggerReason = ChargingStateChanged, transactionInfo.chargingState = EVConnected<br>6. The CSMS responds with a TransactionEventResponse. |
+| 5 | Prerequisite(s) | A transaction is ongoing. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The CSMS has received all relevant information about the transaction and the Charging Station is in Idle status.<br>Failure postcondition:<br>The transaction is still ongoing or the Charging Station is in Idle status and still holds information about the transaction that it has to deliver to the CSMS. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | The scenario descriptions are based on TxStopPoint containing Authorized or PowerPathClosed. The sequence diagrams also show behavior for other TxStopPoint values in the alt-blocks.<br><br>The CSMS cannot prevent a transaction from stopping. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P1,P3: User authorization successful.
+    alt TxStopPoint = Authorized OR TxStopPoint = PowerPathClosed
+        P2->>P3: TransactionEventRequest(eventType = Ended, transactionId = AB1234, seqNo = N + 1, timestamp,<br/>triggerReason = StopAuthorized, stoppedReason = Local, idToken.id = 1234, meterValues)
+        P3-->>P2: TransactionEventResponse(idTokenInfo.status)
+    else TxStopPoint = EVConnected OR TxStopPoint = ParkingBayOccupancy OR TxStopPoint = EnergyTransfer
+        P2->>P3: TransactionEventRequest(eventType = Updated, transactionId = AB1234, seqNo = N + 1, timestamp,<br/>triggerReason = StopAuthorized, idToken.id = 1234)
+        P3-->>P2: TransactionEventResponse(idTokenInfo.status)
+    end
+    opt if cable not permanently attached & (same identification or authorized)
+        P2->>P2: unlock connector
+    end
+    alt TxStopPoint = EnergyTransfer
+        P2->>P3: TransactionEventRequest(eventType = Ended, transactionId = AB1234, seqNo = N + 2, timestamp,<br/>triggerReason = ChargingStateChanged, chargingState = EVConnected, stoppedReason = Local, meterValues)
+        P3-->>P2: TransactionEventResponse()
+    else TxStopPoint = EVConnected OR TxStopPoint = ParkingBayOccupancy
+        P2->>P3: TransactionEventRequest(eventType = Updated, transactionId = AB1234, seqNo = N + 1, timestamp,<br/>triggerReason = ChargingStateChanged, chargingState = EVConnected)
+        P3-->>P2: TransactionEventResponse()
+    end
+    P1->>P2: Unplug cable
+    P2->>P3: StatusNotificationRequest(Available)
+    P3-->>P2: StatusNotificationResponse()
+    alt TxStopPoint = EVConnected
+        P2->>P3: TransactionEventRequest(eventType = Ended, transactionId = AB1234, seqNo = N + 3, timestamp,<br/>triggerReason = EVCommunicationLost, stoppedReason = Local)
+        P3-->>P2: TransactionEventResponse()
+    else TxStopPoint = ParkingBayOccupancy
+        P2->>P3: TransactionEventRequest(eventType = Updated, transactionId = AB1234, seqNo = N + 3, timestamp,<br/>triggerReason = EVCommunicationLost)
+        P3-->>P2: TransactionEventResponse()
+    end
+    P1->>P2: Drive out of parking bay
+    alt TxStopPoint = ParkingBayOccupancy
+        P2->>P3: TransactionEventRequest(eventType = Ended, transactionId = AB1234, seqNo = N + 3, timestamp,<br/>triggerReason = EVDeparted, stoppedReason = Local)
+        P3-->>P2: TransactionEventResponse()
+    end
+```
+
+> *Figure 54. Sequence Diagram: Transaction locally stopped by IdToken with TransactionEventRequest reported strictly by
+> TxStopPoint*
+
+configuration
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P1,P3: User authorization successful.
+    P2->>P3: TransactionEventRequest(eventType = Updated, transactionId = AB1234, seqNo = N + 1, timestamp,<br/>triggerReason = StopAuthorized, idToken.id = 1234)
+    P3-->>P2: TransactionEventResponse(idTokenInfo.status)
+    opt if cable not permanently attached & (same identification or authorized)
+        P2->>P2: unlock connector
+    end
+    alt TxStopPoint = Authorized OR PowerPathClosed OR EnergyTransfer
+        P2->>P3: TransactionEventRequest(eventType = Ended, transactionId = AB1234, seqNo = N + 2, timestamp,<br/>triggerReason = ChargingStateChanged, chargingState = EVConnected, stoppedReason = Local, meterValues)
+        P3-->>P2: TransactionEventResponse()
+    else TxStopPoint = EVConnected OR TxStopPoint = ParkingBayOccupancy
+        P2->>P3: TransactionEventRequest(eventType = Updated, transactionId = AB1234, seqNo = N + 2, timestamp,<br/>triggerReason = ChargingStateChanged, chargingState = EVConnected, meterValues)
+        P3-->>P2: TransactionEventResponse()
+    end
+    P2->>P1: Unplug cable
+    P2->>P3: StatusNotificationRequest(Available)
+    P3-->>P2: StatusNotificationResponse()
+    alt TxStopPoint = EVConnected
+        P2->>P3: TransactionEventRequest(eventType = Ended, transactionId = AB1234, seqNo = N + 3, timestamp,<br/>triggerReason = EVCommunicationLost, stoppedReason = Local)
+        P3-->>P2: TransactionEventResponse()
+    else TxStopPoint = ParkingBayOccupancy
+        P2->>P3: TransactionEventRequest(eventType = Updated, transactionId = AB1234, seqNo = N + 3, timestamp,<br/>triggerReason = EVCommunicationLost)
+        P3-->>P2: TransactionEventResponse()
+    end
+    P1->>P2: Drive out of parking bay
+    alt TxStopPoint = ParkingBayOccupancy
+        P2->>P3: TransactionEventRequest(eventType = Ended, transactionId = AB1234, seqNo = N + 3, timestamp,<br/>triggerReason = EVDeparted, stoppedReason = Local)
+        P3-->>P2: TransactionEventResponse()
+    end
+```
+
+> *Figure 55. Sequence Diagram: Transaction locally stopped by IdToken with delayed TransactionEventRequest eventType =
+> Ended for*
+
+TxStopPoint = Authorized OR PowerPathClosed
+
+###### E07 - Transaction locally stopped by IdToken - Requirements
+
+Table 67. E07 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| E07.FR.01 | When an idToken is presented during a transaction that has been authorized AND<br>(a) the presented idToken is the same as the idToken that started the authorization<br>OR<br>(b) when the presented idToken is in the Local Authorization List or Authorization Cache AND is valid AND has the same GroupIdToken as the IdToken that started the authorization. | The Charging Station SHALL end the authorization of the transaction, without first sending an AuthorizeRequest | The idToken that started the authorization can always be used to end the authorization. Ending authorization will end delivery of energy. Depending on the TxStopPoint ending of the authorization may also end the transaction. Read use case C09 (C09.FR.05/07) for detailed description of stopping based on groupId. |
+| E07.FR.02 | E07.FR.01 | The Charging Station SHALL send a TransactionEventRequest with triggerReason = StopAuthorized and SHOULD include the idToken used to stop authorization. | The stopping idToken may differ from the starting idToken, when they share the same GroupId. |
+| E07.FR.04 | If a transaction is stopped on request of the EV driver at the Charging Station. | Charging Station MAY omit the stoppedReason element from the final TransactionEventRequest with eventType = Ended | e.g. EV-driver presented IdToken to stop the transaction or pressed a "stop" button (not the emergency stop).<br>See use case F03 for remotely stopping. |
+| E07.FR.05 | If a transaction is stopped on request of the EV driver at the Charging Station. | Charging Station SHOULD use a stoppedReason = Local in the final TransactionEventRequest with eventType = Ended. | e.g. EV-driver presented IdToken to stop the transaction or pressed a "stop" button (not the emergency stop).<br>See use case F03 for remotely stopping. |
+| E07.FR.06 | If a transaction is stopped, but not on request of the EV driver at the Charging Station. | Charging Station SHOULD use the most appropriate value from ReasonEnumType for stoppedReason in the final TransactionEventRequest with eventType = Ended. | Apart from remotely stopping (Remote), CSMS revoking authorization (DeAuthorized) or disconnecting the EV (EVDisconnected), most other reasons are related to technical faults or energy limitations. |
+| E07.FR.07 | E07.FR.02 | The Charging Station SHALL unlock the cable (if not permanently attached). |  |
+| E07.FR.08 | When configured to send meter data in the TransactionEventRequest (eventType = Ended), See: Meter Values - Configuration | The Charging Station SHALL add the configured measurands to the optional meterValue field with context = Transaction.End in the TransactionEventRequest(eventType = Ended) sent to the CSMS to provide more details about transaction usage. | Same as E06.FR.11 |
+| E07.FR.09 | E07.FR.08<br>AND<br>The Charging Station is running low on memory | The Charging Station MAY drop meter data in the TransactionEventRequest(eventType = Ended) message. | Same as E06.FR.12 |
+| E07.FR.10 | E07.FR.09 | When dropping meter data, the Charging Station SHALL drop intermediate values first (2nd value, 4th value, 6th etc), not drop the start and end values from the list. | Same as E06.FR.13 |
+| E07.FR.11 | When a TransactionEventRequest has to be created | The Charging Station SHALL set the message’s seqNo field as specified in Sequence Number Generation. | This enables the CSMS to track the completeness of transaction information. Same as E01.FR.07 |
+| E07.FR.12 | SampledDataSignReadings is true | The Charging Station SHALL retrieve signed meter values and put them in the signedMeterValue field of sampledValues. | Same as E02.FR.14 |
+
+##### E08 - Transaction stopped while Charging Station is offline
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Transaction stopped while Charging Station is offline |
+| 2 | ID | E08 |
+|  | Parent use case | E07 - Local Stop Transaction |
+| 3 | Objective(s) | To enable the EV Driver to stop a transaction while the Charging Station is Offline. |
+| 4 | Description | This use case describes how an EV Driver can stop a transaction while the Charging Station is Offline. While a transaction is ongoing and the Charging Station is Offline, the EV Driver presents his IdToken, if the Charging Stations knows locally (without asking the CSMS) that this IdToken is allowed to stop the transaction, it will stop the ongoing transaction.<br>When the Charging Station restores the connection with the CSMS, it needs to send the information about this Offline stop transaction to the CSMS. |
+|  | Actors | Charging Station, CSMS, EV Driver |
+|  | Scenario description | 1. The EV Driver presents IdToken to stop the transaction.<br>2. When this is the same IdToken as was used to start the transaction, or via the Local Authorization List and / or Authorization Cache the GroupId can be validated: the transaction is stopped.<br>3. The Charging Station stops the energy offer.<br>4. The TransactionEventRequest (eventType = Ended) is stored/queued by the Charging Station. 5. The connection between Charging Station and CSMS is restored.<br>6. The Charging Station starts to send queued messages<br>7. The stored TransactionEventRequest is sent, notifying the CSMS about the transaction that was stopped. |
+| 5 | Prerequisite(s) | Transaction ongoing and connection lost. |
+| 6 | Postcondition(s) | Charging Station is in Idle status. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | groupId check must be done on Local Authorization List and / or Authorization Cache if available.<br><br>The scenario description and sequence diagram above are based on the Configuration Variable for stop transaction being configured as follows.<br>TxStopPoint: ParkingBayOccupancy, EVConnected, Authorized<br>This use-case is also valid for other configurations, but then the transaction might stop at another moment, which might change the sequence in which message are sent. For more details see the use case: E06 - Stop Transaction options |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P2,P3: Charging Station is Offline and a transaction is ongoing.
+    P1->>P2: present idToken
+    alt if idToken matches or groupId can be validated
+        P2->>P2: stop energy offer
+        alt if cable not permanently attached
+            P2->>P2: unlock connector
+        end
+        P2->>P2: Store TransactionEventRequest(eventType = Ended,<br/>offline = true)
+        Note over P2,P3: Connection loss can be minutes, but can also be days.
+        Note over P2,P3: Connection restored.
+        P2->>P3: HeartbeatRequest()
+        P3-->>P2: HeartbeatResponse()
+        P2->>P2: send queued message()
+        P2->>P3: TransactionEventRequest(eventType = Ended,<br/>offline = true)
+        P3-->>P2: TransactionEventResponse()
+    end
+```
+
+> *Figure 56. Sequence Diagram: Transaction stopped while Charging Station is offline*
+
+###### E08 - Transaction stopped while Charging Station is offline - Requirements
+
+Table 68. E08 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| E08.FR.01 | If the IdToken presented is the same as the IdToken used to start the transaction. | The Charging Station SHALL stop the energy offering. |  |
+| E08.FR.02 | If the IdToken presented has the same GroupId as the IdToken used to start the transaction. | The Charging Station SHALL stop the energy offering. |  |
+| E08.FR.03 | (E08.FR.01 OR E08.FR.02)<br>AND<br>Cable not permanently attached | The Charging Station SHALL unlock the connector. |  |
+| E08.FR.04 | (E08.FR.01 OR E08.FR.02) | The Charging Station SHALL "generate" a TransactionEventRequest (eventType = Ended). |  |
+| E08.FR.05 | When Offline. | The Charging Station MUST queue any TransactionEventRequest messages. | Same as E12.FR.01 |
+| E08.FR.06 | After the connection is restored. | The Charging Station MUST send queued TransactionEventRequest messages. | E12.FR.02 |
+| E08.FR.07 |  | The flag: offline SHALL be set to TRUE for any TransactionEventRequest that occurred while the Charging Station was offline. | E12.FR.02 |
+| E08.FR.08 | When a TransactionEventRequest has to be created | The Charging Station SHALL set the message’s seqNo field as specified in Sequence Number Generation. | This enables the CSMS to track the completeness of transaction information. Same E01.FR.07 |
+| E08.FR.09 | When configured to send meter data in the TransactionEventRequest (eventType = Ended), See: Meter Values - Configuration | The Charging Station SHALL add the configured measurands to the optional meterValue field in the TransactionEventRequest(eventType = Ended) sent to the CSMS to provide more details about transaction usage. |  |
+| E08.FR.10 | E08.FR.09<br>AND<br>The Charging Station is running low on memory | The Charging Station MAY drop meter data in the TransactionEventRequest(eventType = Ended) message. | Same as E06.FR.12 |
+| E08.FR.11 | E08.FR.10 | When dropping meter data, the Charging Station SHALL drop intermediate values first (2nd value, 4th value, 6th etc), not drop the start and end values from the list. | Same as E06.FR.13 |
+| E08.FR.12 | SampledDataSignReadings is true | The Charging Station SHALL retrieve signed meter values and put them in the signedMeterValue field of sampledValues. | Same as E02.FR.14 |
+
+##### E09 - When cable disconnected on EV-side: Stop Transaction
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | When cable disconnected on EV-side: Stop Transaction |
+| 2 | ID | E09 |
+|  | Parent use case | E07 - Local Stop Transaction |
+| 3 | Objective(s) | To stop an ongoing transaction when the Charging Cable is unplugged on the EV side. |
+| 4 | Description | This use case covers how a transaction is stopped when the EV Driver unplugs the cable at the EV side. In this use case the Configuration Variable: StopTxOnEVSideDisconnect = true.<br><br>The Charging Cable is unplugged at the EV side. This is detected by the Charging Station. The Charging Station stops the transaction and sends a TransactionEventRequest to the CSMS. The Charging Cable, if locked and UnlockOnEvSideDisconnect = false, will remain locked at the Charging Station until the EV Driver returns and presents his/hers IdToken. Otherwise it will unlock the cable. |
+|  | Actors | Charging Station, CSMS, EV Driver |
+|  | Scenario description | 1. The cable is unplugged at the EV.<br>2. The energy offer is suspended.<br>3. The Charging Station sends TransactionEventRequest (eventType = Ended, stoppedReason = EVDisconnected) to the CSMS.<br>4. The CSMS responds with TransactionEventResponse.<br>5. The EV Driver is authorized and unplugs the cable.<br>6. The Charging Station sends StatusNotificationRequest to the CSMS with the status Available. 7. The CSMS responds with StatusNotificationResponse. |
+|  | Alternative scenario(s) | E10 - When cable disconnected on EV-side: Suspend Transaction |
+| 5 | Prerequisite(s) | Configuration Variable: StopTxOnEVSideDisconnect = true<br>A transaction is ongoing |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station is in Idle status.<br>Failure postcondition:<br>n/a |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | When the Charging Cable is plugged back in, the charging will not resume/continue.<br><br>The scenario description and sequence diagram above are based on the Configuration Variable for stop transaction being configured as follows.<br>TxStopPoint: Authorized<br>This use-case is also valid for other configurations, but then the transaction might stop at another moment, which might change the sequence in which message are sent. For more details see the use case: E06 - Stop Transaction options |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P1,P3: A transaction is ongoing.
+    P1->>P2: unplug cable at car side
+    P2->>P2: suspend energy offer
+    P2->>P3: TransactionEventRequest(eventType = Ended, transactionId = AB1234, seqN = N + 1, timestamp,<br/>triggerReason = EVCommunicationLost, stoppedReason = EVDisconnected, meterValues)
+    P3-->>P2: TransactionEventResponse()
+    alt if cable not permanently attached & UnlockOnEVSideDisconnect = true
+        P2->>P2: unlock connector
+    else if cable not permanently attached & UnlockOnEVSideDisconnect = false
+        Note over P1,P3: User authorization successful.
+        P2->>P2: unlock connector
+    end
+    P1->>P2: Unplug cable
+    P2->>P3: StatusNotificationRequest(Available)
+    P3-->>P2: StatusNotificationResponse()
+```
+
+> *Figure 57. Sequence Diagram: When cable disconnected on EV-side: Stop Transaction*
+
+###### E09 - When cable disconnected on EV-side: Stop Transaction - Requirements
+
+Table 69. E09 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| E09.FR.01 | If StopTxOnEVSideDisconnect = true . | The transaction SHALL be deauthorized when the cable is disconnected from the EV. If the EV is reconnected, energy transfer is not allowed until the transaction is authorized once again. | Setting StopTxOnEVSideDisconnect to true will prevent sabotage acts when unplugging not locked cables on EV side. |
+| E09.FR.02 | E09.FR.01<br>AND<br>the cable is not permanently attached AND UnlockOnEvSideDisconnect = true. | The Charging Station SHALL unlock the Charging Cable. |  |
+| E09.FR.03 | E09.FR.01<br>AND<br>the cable is not permanently attached AND UnlockOnEvSideDisconnect = false. | The Charging Station SHALL unlock the Charging Cable only after authorization by the EV Driver. |  |
+| E09.FR.04 | When a TransactionEventRequest has to be created | The Charging Station SHALL set the message’s seqNo field as specified in Sequence Number Generation. | This enables the CSMS to track the completeness of transaction information. Same as E01.FR.07 |
+| E09.FR.05 | When configured to send meter data in the TransactionEventRequest (eventType = Ended), See: Meter Values - Configuration | The Charging Station SHALL add the configured measurands to the optional meterValue field in the TransactionEventRequest(eventType = Ended) sent to the CSMS to provide more details about transaction usage. | Same as E08.FR.09 |
+| E09.FR.06 | E09.FR.05<br>AND<br>The Charging Station is running low on memory | The Charging Station MAY drop meter data in the TransactionEventRequest(eventType = Ended) message. | Same as E06.FR.12 |
+| E09.FR.07 | E09.FR.06 | When dropping meter data, the Charging Station SHALL drop intermediate values first (2nd value, 4th value, 6th etc), not drop the start and end values from the list. | Same as E06.FR.13 |
+| E09.FR.08 | SampledDataSignReadings is true | The Charging Station SHALL retrieve signed meter values and put them in the signedMeterValue field of sampledValues. | Same as E02.FR.14 |
+
+##### E10 - When cable disconnected on EV-side: Suspend Transaction
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | When cable disconnected on EV-side: Suspend Transaction |
+| 2 | ID | E10 |
+|  | Parent use case | E07 - Local Stop Transaction |
+| 3 | Objective(s) | To suspend an ongoing transaction when the Charging Cable is unplugged on the EV side. |
+| 4 | Description | This use case covers how a transaction is suspended when the EV Driver unplugs the cable at the EV side. In this use case the Configuration Variable: StopTxOnEVSideDisconnect = false.<br><br>The Charging Cable is unplugged at the EV side. This is detected by the Charging Station. The Charging Station stops the energy offering (safety), but does not stop the transaction. The Charging Cable, if locked, will remain locked at the Charging Station until the EV Driver returns and presents his/hers IdToken. |
+|  | Actors | Charging Station, CSMS, EV Driver |
+|  | Scenario description | 1. EV Driver unplugs the cable at the EV while a transaction is ongoing.<br>2. The energy offer is suspended.<br><br>When the EV Driver plugs the cable back in, the transaction is resumed.<br>A1. The Charging Station sends a TransactionEventRequest (eventType = Updated, trigger = CablePluggedIn)<br>A2. The CSMS responds with a TransactionEventResponse.<br><br>If cable not permanently attached<br>B1. The EV Driver is authorized by the Charging Station and/or CSMS to unlock the charging cable.<br>B2. The cable is unlocked.<br>B3. The Charging Station sends a TransactionEventRequest (eventType = Ended, trigger = StopAuthorized).<br>B4. The EV Driver removes the charging cable.<br>B5. The Charging Station sends a StatusNotificationRequest to the CSMS with the status Available.<br>B6. The CSMS responds with a StatusNotificationResponse.<br><br>If cable permanently attached<br>C1. The cable is not plugged in within timeout.<br>C2. The Charging Station sends a TransactionEventRequest (eventType = Ended, trigger = EVCommunicationLost, stoppedReason = EVDisconnected).<br>C3. The Charging Station sends a StatusNotificationRequest to the CSMS with the status Available.<br>C4. The CSMS responds with a StatusNotificationResponse. |
+|  | Alternative scenario(s) | E09 - When cable disconnected on EV-side: Stop Transaction |
+| 5 | Prerequisite(s) | Configuration Variable: StopTxOnEVSideDisconnect = false<br>A transaction is ongoing |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station is in Idle status.<br>The regular transaction is resumed.<br>Failure postcondition:<br>n/a |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | When the Charging Cable is plugged back in, the charging is resumed.<br><br>When the cable is permanently attached and the cable is not plugged in within a certain timeout, the Charging Station stops the transaction. This timeout is not defined by OCPP, it is left to the implementor of the Charging Station.<br>The scenario description and sequence diagram above are based on the Configuration Variable for stop transaction being configured as follows.<br>TxStopPoint: ParkingBayOccupancy, Authorized<br><br>This use-case is also valid for other configurations, but then the transaction might stop at another moment, which might change the sequence in which message are sent. For more details see the use case: E06 - Stop Transaction options<br><br>The combination of StopTxOnEVSideDisconnect = false (transaction remains authorized) together with UnlockOnEVSideDisconnect = true (charging station side is unlocked when EV side is unlocked) is not specified and behavior is undefined. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P1,P3: A transaction is ongoing.
+    P1->>P2: unplug cable at car side
+    P2->>P2: suspend energy offer
+    P2->>P3: TransactionEventRequest(eventType = Updated, transactionId = AB1234, seqNo = N + 1,<br/>timestamp, chargingState = SuspendedEV, triggerReason = EVCommunicationLost, meterValues)
+    P3-->>P2: TransactionEventResponse()
+    alt if Cable is plugged in
+        P1->>P2: plugin cable
+        P2->>P2: resume energy offer
+        P2->>P3: TransactionEventRequest(eventType = Updated, transactionId = AB1234, seqNo = N + 2,<br/>timestamp, chargingState = Charging, triggerReason = CablePluggedIn, meterValues)
+        P3-->>P2: TransactionEventResponse()
+        Note right of P2: Continue with E02 - Start Transaction - Cable Plugin First from Ref #1.
+    else if cable not permanently attached.
+        Note over P1,P3: User authorization successful.
+        P1->>P2: 
+        P2->>P2: unlock connector
+        P2->>P3: TransactionEventRequest(eventType = Ended, transactionId = AB1234, seqNo = N + 2,<br/>timestamp, triggerReason = StopAuthorized, meterValues)
+        P3-->>P2: TransactionEventResponse()
+        P1->>P2: unplug cable
+        P2->>P3: StatusNotificationRequest(Available)
+        P3-->>P2: StatusNotificationResponse()
+    else if cable permanently attached
+        P2->>P2: timeout()
+        P2->>P3: TransactionEventRequest(eventType = Ended, stoppedReason = Timeout,<br/>transactionId = AB1234, seqNo = N + 2,timestamp, meterValues)
+        P3-->>P2: TransactionEventResponse()
+        P2->>P3: StatusNotificationRequest(Available)
+        P3-->>P2: StatusNotificationResponse()
+    end
+```
+
+> *Figure 58. Sequence Diagram: When cable disconnected on EV-side: Suspend Transaction*
+
+###### E10 - When cable disconnected on EV-side: Suspend Transaction - Requirements
+
+Table 70. E10 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| E10.FR.01 | If StopTxOnEVSideDisconnect = false AND<br>Cable not permanently attached | The Connector SHALL remain locked at the Charging Station until the EV Driver presents the IdToken. |  |
+| E10.FR.02 | If StopTxOnEVSideDisconnect = false AND<br>Cable permanently attached AND Cable not plugged in within timeout | The Charging Station SHALL deauthorize the transaction. |  |
+| E10.FR.03 | When a TransactionEventRequest has to be created | The Charging Station SHALL set the message’s seqNo field as specified in Sequence Number Generation. | This enables the CSMS to track the completeness of transaction information. Same as E01.FR.07 |
+| E10.FR.04 | When configured to send meter data in the TransactionEventRequest (eventType = Ended), See: Meter Values - Configuration | The Charging Station SHALL add the configured measurands to the optional meterValue field in the TransactionEventRequest(eventType = Ended) sent to the CSMS to provide more details about transaction usage. | Same as E08.FR.09 |
+| E10.FR.05 | E10.FR.04<br>AND<br>The Charging Station is running low on memory | The Charging Station MAY drop meter data in the TransactionEventRequest(eventType = Ended) message. | Same as E06.FR.12 |
+| E10.FR.06 | E10.FR.05 | When dropping meter data, the Charging Station SHALL drop intermediate values first (2nd value, 4th value, 6th etc), not drop the start and end values from the list. | Same as E06.FR.13 |
+| E10.FR.07 | SampledDataSignReadings is true | The Charging Station SHALL retrieve signed meter values and put them in the signedMeterValue field of sampledValues. | Same as E02.FR.14 |
+
+##### E11 - Connection Loss During Transaction
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Connection Loss During Transaction |
+| 2 | ID | E11 |
+| 3 | Objective(s) | To enable a Charging Station to continue a transaction while the Charging Station loses its connection |
+| 4 | Description | This use cases describes how a Charging Station can continue an ongoing transaction while losing and regaining the connection with the CSMS. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The connection of the Charging Station is lost, while a transaction is ongoing.<br>2. The transaction events of the Charging Station are stored.<br>3. The connection with the CSMS is restored.<br>4. The Charging Station sends the stored transaction events to the CSMS using TransactionEventRequest (offline = TRUE).<br>5. The Charging Station resumes regular communication. |
+|  | Alternative scenario(s) | E04 - Offline Start Transaction |
+| 5 | Prerequisite(s) | Transaction ongoing and connection lost. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station resumes regular communication.<br>Failure postcondition:<br>n/a |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    Note over P1,P2: A transaction is ongoing.
+    Note over P1,P2: Connection loss.
+    opt
+        loop while transaction running
+            P1->>P1: store TransactionEventRequest() messages
+        end
+    end
+    Note over P1,P2: Connection restored.
+    loop for all stored TransactionEventRequest() messages
+        P1->>P2: TransactionEventRequest(offline = true)
+        P2-->>P1: TransactionEventResponse()
+    end
+    Note right of P1: Resume regular communication
+```
+
+> *Figure 59. Sequence Diagram: Connection Loss During Transaction*
+
+###### E11 - Connection Loss During Transaction - Requirements
+
+Table 71. E11 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| E11.FR.01 | When Offline | The Charging Station MUST queue all TransactionEventRequest messages, that it would have sent to the CSMS if the Charging Station had been online. (Same as E12.FR.01) |
+| E11.FR.02 | After the connection is restored. | The Charging Station MUST send queued TransactionEventRequest messages with the flag offline set to TRUE. (Same as E12.FR.02) |
+| E11.FR.03 | When configured to send meter data in the TransactionEventRequest(eventType = Updated), See: Meter Values - Configuration | The Charging Station SHALL add the configured measurands to the optional meterValue field in the TransactionEventRequest (eventType = Updated) sent to the CSMS to provide more details during the transaction. (Same as J02.FR.11) |
+| E11.FR.04 | E11.FR.03<br>AND<br>Offline<br>AND<br>The Charging Station is running low on memory | The Charging Station MAY drop TransactionEventRequest (eventType = Updated) messages. (Same as J02.FR.12) |
+| E11.FR.05 | E11.FR.04 | When dropping TransactionEventRequest(eventType = Updated) messages, the Charging Station SHALL drop intermediate messages first (2nd message, 4th message, 6th message etc.), not start dropping messages from the start or stop adding messages to the queue. (Same as J02.FR.13) |
+| E11.FR.06 | E11.FR.03<br>AND<br>Amount of meter data is too much for 1 TransactionEventRequest(eventType = Updated) | The Charging Station MAY split the meter data over multiple TransactionEventRequest(eventType = Updated) messages with the same timestamp. (Same as J02.FR.14) |
+| E11.FR.07 |  | If the Charging Station goes offline, every message that is still in the queue SHALL be set Offline. |
+| E11.FR.08 | SampledDataSignReadings is true | The Charging Station SHALL retrieve signed meter values and put them in the signedMeterValue field of sampledValues. (Same as E02.FR.14) |
+
+##### E12 - Inform CSMS of an Offline Occurred Transaction
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Inform CSMS of an Offline Occurred Transaction |
+| 2 | ID | E12 |
+| 3 | Objective(s) | To enable the Charging Station to inform the CSMS that a transaction occurred while the Charging Station was Offline. |
+| 4 | Description | This use case covers how the Charging Station starts and stops a transaction since connection loss. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The connection with the CSMS is restored.<br>2. The Charging Station sends a Heartbeat message to the CSMS.<br>3. The Charging Station sends TransactionEventRequest (eventType = Started, offline = TRUE) to the CSMS.<br>4. The CSMS responds with TransactionEventResponse, accepting the transaction.<br>5. The Charging Station sends TransactionEventRequest (eventType = Updated, offline = TRUE) 6. The CSMS responds with TransactionEventResponse.<br>7. The Charging Station sends TransactionEventRequest (eventType = Ended, offline = TRUE)<br>8. The CSMS responds with TransactionEventResponse. |
+| 5 | Prerequisite(s) | At least one Offline transaction has taken place. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The CSMS has processed all transactions that occurred Offline.<br>Failure postcondition:<br>n/a |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    Note over P1,P2: Charging Station is Offline and a transaction has occurred.
+    Note over P1,P2: Connection restored.
+    P1->>P2: HeartbeatRequest()
+    P2-->>P1: HeartbeatResponse()
+    P1->>P1: send queued message()
+    loop for all queued TransactionEvent messages since connection loss
+        P1->>P2: TransactionEventRequest(transactionId = X, offline = true)
+        P2-->>P1: TransactionEventResponse()
+    end
+```
+
+> *Figure 60. Sequence Diagram: Inform CSMS of an Offline Occurred Transaction*
+
+###### E12 - Inform CSMS of an Offline Occurred Transaction - Requirements
+
+Table 72. E12 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| E12.FR.01 | When Offline | The Charging Station MUST queue all TransactionEventRequest messages, that it would have sent to the CSMS if the Charging Station had been online. |
+| E12.FR.02 | After the connection is restored. | The Charging Station MUST send queued TransactionEventRequest messages with the flag offline set to TRUE. |
+| E12.FR.03 | When configured to send meter data in the TransactionEventRequest(eventType = Updated), See: Meter Values - Configuration | The Charging Station SHALL add the configured measurands to the optional meterValue field in the TransactionEventRequest (eventType = Updated) sent to the CSMS to provide more details during the transaction. (Same as J02.FR.11) |
+| E12.FR.04 | E12.FR.03<br>AND<br>Offline<br>AND<br>The Charging Station is running low on memory | The Charging Station MAY drop TransactionEventRequest (eventType = Updated) messages. (Same as J02.FR.12) |
+| E12.FR.05 | E12.FR.04 | When dropping TransactionEventRequest(eventType = Updated) messages, the Charging Station SHALL drop intermediate messages first (2nd message, 4th message, 6th message etc.), not start dropping messages from the start or stop adding messages to the queue. (Same as J02.FR.13) |
+| E12.FR.06 | E12.FR.03<br>AND<br>Amount of meter data is too much for 1 TransactionEventRequest(eventType = Updated) | The Charging Station MAY split the meter data over multiple TransactionEventRequest(eventType = Updated) messages with the same timestamp. (Same as J02.FR.14) |
+| E12.FR.07 | When configured to send meter data in the TransactionEventRequest(eventType = Ended), See: Meter Values - Configuration | The Charging Station SHALL add the configured measurands to the optional meterValue field in the TransactionEventRequest (eventType = Ended) sent to the CSMS to provide more details about transaction usage. (Same as E08.FR.09) |
+| E12.FR.08 | E12.FR.07<br>AND<br>The Charging Station is running low on memory | The Charging Station MAY drop meter data in the TransactionEventRequest(eventType = Ended) message. (Same as E06.FR.12) |
+| E12.FR.09 | E12.FR.08 | When dropping meter data, the Charging Station SHALL drop intermediate values first (2nd value, 4th value, 6th etc), not drop the start and end values from the list. (Same as E06.FR.13) |
+| E12.FR.10 | SampledDataSignReadings is true | The Charging Station SHALL retrieve signed meter values and put them in the signedMeterValue field of sampledValues. (Same as E06.FR.14) |
+
+##### E13 - Transaction-related message not accepted by CSMS
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Transaction-related message not accepted by CSMS |
+| 2 | ID | E13 |
+| 3 | Objective(s) | To define how a Charging Station shall handle not accepted messages. |
+| 4 | Description | There are a situations/issues why a CSMS might not accept a transaction related message, or does not reply within the MessageTimeout. Most are error scenarios. When something like this happens, the Charging Station SHALL retry the messages a couple of times. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The Charging Station sends a transaction-related message to the CSMS.<br>2. The message is not accepted and MessageAttemptsTransactionEvent not reached.<br>3. The Charging Station waits the number of preceding transmissions of this same message times MessageAttemptIntervalTransactionEvent seconds.<br>4. The Charging Station resends the transaction-related message to the CSMS. |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | Successful postcondition:<br>MessageAttemptsTransactionEvent is not reached AND the transaction-related message is accepted. MessageAttemptsTransactionEvent is reached AND the transaction-related message is disposed.<br>Failure postcondition:<br>MessageAttemptsTransactionEvent is not reached AND the transaction-related message is disposed. MessageAttemptsTransactionEvent is reached AND the transaction-related message is not disposed and still being re-sent. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | This use case describes the expected behaviour when the CSMS does not accept a message, or does not reply within the message timeout, this is different from a situation where the communication between Charging Station and CSMS is Offline. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P1->>P2: transaction related message request()
+    loop while number of messages sent has not reached MessageAttemptsTransactionEvent
+        alt if message delivered successfully
+            P2-->>P1: transaction related message response()
+            Note right of P1: Continue processing next message()
+        else if message not accepted
+            P2-->>P1: failure to process the message()
+            P1->>P1: wait number of attempts x<br/>MessageAttemptIntervalTransactionEvent seconds
+            P1->>P2: resend message()
+        end
+    end
+    P1->>P1: dispose message()
+```
+
+> *Figure 61. Sequence Diagram: Transaction-related message not accepted by CSMS*
+
+###### E13 - Transaction-related message not accepted by CSMS - Requirements
+
+Table 73. E13 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| E13.FR.01 |  | The number of times and the interval with which the Charging Station should retry such failed transaction-related messages MAY be configured using the MessageAttemptsTransactionEvent and MessageAttemptIntervalTransactionEvent Configuration Variables. |
+| E13.FR.02 | When the Charging Station encounters a first failure to deliver a certain transaction-related message. | The Charging Station SHALL send this message again as long as it keeps resulting in a failure to process this message and it has not yet encountered as many failures to process this message for this message as specified in its MessageAttemptsTransactionEvent Configuration Variable. |
+| E13.FR.03 | The CSMS does not accept a transaction-related message. | The Charging Station SHALL wait as many seconds as specified in its MessageAttemptIntervalTransactionEvent key, multiplied by the number of preceding transmissions of this same message. |
+| E13.FR.04 | If the final attempt fails. | The Charging Station SHALL discard the message and continue with the next transaction-related message, if there is any. |
+
+###### E13 - Transaction-related message not accepted by CSMS - Example
+
+As an example, consider a Charging Station that has the value "3" for the MessageAttemptsTransactionEvent Configuration
+Variable and the value "60" for the MessageAttemptIntervalTransactionEvent Configuration Variable. It sends a
+TransactionEventRequest message and detects a failure to process the message in the CSMS. The Charging Station SHALL
+wait for 60 seconds, and resend the message. In the case when there is a second failure, the Charging Station SHALL wait
+for 120 seconds, before resending the message. If this final attempt fails, the Charging Station SHALL discard the
+message and continue with the next transaction-related message, if there is any.
+
+##### E14 - Check transaction status
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Check transaction status |
+| 2 | ID | E14 |
+| 3 | Objective(s) | To enable the CSMS to request the status of a transaction and to find out whether there are queued transaction-related messages. |
+| 4 | Description | There are scenarios where a CSMS needs to know whether there are still messages for a transaction that need to be delivered. For example: A CSMS receives a TransactionEventRequest (eventType = Ended), it wants to start the billing process for this transaction but detects it is still missing some intermediate messages (it can check this via the sequence number in the messages). It can ask if the Charging Station has still messages in the queue for this transaction with the GetTransactionStatusRequest specifying the transactionId. Depending on the result the CSMS might for example: wait for the messages to be delivered, or start the billing process without the information. It may also need to know whether a transaction is still ongoing.<br>If the CSMS wants to know if there are transaction-related messages in the queue at all (not just for a specific transaction), it can send a GetTransactionStatusRequest without a transactionId. |
+|  | Actors | CSMS, Charging Station |
+|  | Scenario description | 1. The CSMS sends a GetTransactionStatusRequest with or without a transactionId to the Charging Station.<br>2. The Charging Station responds with a GetTransactionStatusResponse. |
+| 5 | Prerequisites | The CSMS knows the transactionId of a transaction it wants to know the status of. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The CSMS knows the status of the requested transaction.<br>Failure postcondition:<br>The CSMS does not know the status of the requested transaction. |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | When the CSMS receives a GetTransactionStatusResponse with both fields (ongoingIndicator and messagesInQueue) set to false, this might mean that the transaction is finished and there are no more messages in the queue for this transaction, or the Charging Station doesn’t know anything about this transaction (anymore). |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    alt For a specific transaction
+        P1->>P2: GetTransactionStatusRequest(transactionId)
+        P2-->>P1: GetTransactionStatusResponse(ongoing, messagesInQueue)
+    else Not for a specific transaction
+        P1->>P2: GetTransactionStatusRequest()
+        P2-->>P1: GetTransactionStatusResponse(messagesInQueue)
+    end
+```
+
+> *Figure 62. Sequence Diagram: Check transaction status*
+
+###### E14 - Check transaction status - Requirements
+
+| ID | Precondition | Requirements |
+| --- | --- | --- |
+| E14.FR.01 | The Charging Station receives a GetTransactionStatusRequest with a transactionId AND<br>It did not do a transaction with that transactionId | The Charging Station SHALL respond with ongoingIndicator = false AND messagesInQueue = false. |
+| E14.FR.02 | The Charging Station receives a GetTransactionStatusRequest with a transactionId AND<br>The transaction with that transactionId has not stopped yet | The Charging Station’s response SHALL have ongoingIndicator = true. |
+| E14.FR.03 | The Charging Station receives a GetTransactionStatusRequest with a transactionId AND<br>The transaction with that transactionId has stopped | The Charging Station’s response SHALL have ongoingIndicator = false. |
+| E14.FR.04 | The Charging Station receives a GetTransactionStatusRequest with a transactionId AND<br>It has transaction-related messages to be delivered about the transaction with that transactionId | The Charging Station’s response SHALL have messagesInQueue = true. |
+| E14.FR.05 | The Charging Station receives a GetTransactionStatusRequest with a transactionId AND<br>It has no transaction-related messages to be delivered about the transaction with that transactionId | The Charging Station’s response SHALL have messagesInQueue = false. |
+| E14.FR.06 | The Charging Station receives a GetTransactionStatusRequest without a transactionId | The Charging Station’s response SHALL NOT have ongoingIndicator set. |
+| E14.FR.07 | The Charging Station receives a GetTransactionStatusRequest without a transactionId AND<br>It has transaction-related messages to be delivered | The Charging Station’s response SHALL have messagesInQueue = true. |
+| E14.FR.08 | The Charging Station receives a GetTransactionStatusRequest without a transactionId AND<br>It has no transaction-related messages to be delivered | The Charging Station’s response SHALL have messagesInQueue = false. |
+
+##### 2.2. Interrupting and Stopping Charging
+
+##### E15 - End of charging process
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | End of charging process. |
+| 2 | ID | E15 |
+|  | Reference | ISO15118-1 H1 - End of charging process |
+| 3 | Objective(s) | See ISO15118-1, use case Objective H1, page 44. |
+| 4 | Description | See ISO15118-1, use case Description H1, page 44. |
+|  | Actors | EV, Charging Station, EV Driver |
+|  | Scenario description | See ISO15118-1, use case Description H1, Basic elementary use case description, first 5 bullets and last 2 remarks, page 44.<br><br>6. The EV driver unplugs the cable from the EV<br>7. The Charging Station sends a TransactionEventRequest with eventType eventType = Ended to the CSMS. |
+| 5 | Prerequisites | See ISO15118-1, use case Prerequisites H1, page 44. |
+| 6 | Postcondition(s) | The CSMS has received all relevant information about the transaction.<br><br>See ISO15118-1, use case End Conditions H1, page 44. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | See ISO15118-1, use case Requirements H1, page 44 for the trigger.<br><br>The scenario description and sequence diagram above are based on the Configuration Variable for stop transaction being configured as follows.<br>TxStopPoint: ParkingBayOccupancy, EVConnected, Authorized, PowerPathClosed<br>This use-case is also valid for other configurations, but then the transaction might stop at another moment, which might change the sequence in which message are sent. For more details see the use case: E06 - Stop Transaction options |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P1,P3: OCPP
+    P1->>P2: PowerDeliveryReq(ChargeProgress=Stop)
+    P2->>P2: open contactor
+    P2-->>P1: PowerDeliveryRes()
+    P1->>P2: SessionStopReq()
+    P2-->>P1: SessionStopRes()
+    P1->>P1: unplug cable
+    Note over P1,P3: unplug cable
+    P2->>P3: TransactionEventRequest(eventType = Ended)
+    P3-->>P2: TransactionEventResponse()
+```
+
+> *Figure 63. End of charging process*
+
+Source: ISO15118-1
+
+###### E15 - End of charging process - Requirements
+
+Table 74. E15 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| E15.FR.01 | When configured to send meter data in the TransactionEventRequest (eventType = Ended), See: Meter Values - Configuration | The Charging Station SHALL add the configured measurands to the optional meterValue field in the TransactionEventRequest (eventType = Ended) sent to the CSMS to provide more details about transaction usage. (Same as E08.FR.09) |
+| E15.FR.02 | E15.FR.01<br>AND<br>The Charging Station is running low on memory | The Charging Station MAY drop meter data in the TransactionEventRequest(eventType = Ended) message. (Same as E06.FR.12) |
+| E15.FR.03 | E15.FR.02 | When dropping meter data, the Charging Station SHALL drop intermediate values first (2nd value, 4th value, 6th etc), not drop the start and end values from the list. (Same as E06.FR.13) |
+| E15.FR.04 | When TxStopPoint contains "Authorized" or "PowerPathClosed" or "EnergyTransfer" AND Charging Station has not yet sent a TransactionEventRequest with triggerReason = StopAuthorized when it receives a ISO 15118 SessionStopReq(Terminate) message from the EV | Charging Station SHALL send a TransactionEventRequest message with eventType = Ended and triggerReason = StopAuthorized and stoppedReason = StoppedByEV to inform the CSMS that the charging transaction has been stopped (by the EV). |
+| E15.FR.05 | When TxStopPoint does not contain "Authorized" or "PowerPathClosed" or "EnergyTransfer" AND<br>Charging Station has not yet sent a TransactionEventRequest with triggerReason = StopAuthorized when it receives a ISO 15118 SessionStopReq(Terminate) message from the EV | Charging Station SHALL send a TransactionEventRequest message with eventType = Updated and triggerReason = StopAuthorized to inform the CSMS that the authorization has ended. |
+
+### F. Remote Control
+
+#### Introduction
+
+This Functional Block describes three types of use cases for remote control management from the CSMS:
+
+1. Remote Transaction Control. These use cases describe the functionality which enable the CSO (or indirect a third
+   party) to start/stop a transaction with a remote command.
+
+2. Unlocking a Connector. These use cases describe the functionality that enables the CSO (or indirect a third party) to
+   unlock the Connector with a remote command. This can for example be used to assist customers when they have problems
+   unplugging their cable.
+
+3. Remote Trigger. These use cases describe all the remote trigger functionality of OCPP. This functionality enables
+   remote triggering of messages. For example, requesting messages to be resend or request current status of some
+   ongoing processes in the Charging Station.
+
+#### Use cases & Requirements
+
+##### Remote Transaction Control
+
+##### F01 - Remote Start Transaction - Cable Plugin First
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Remote Start Transaction - Cable Plugin First |
+| 2 | ID | F01 |
+| 3 | Objective(s) | 1. To remotely start a transaction by the CSMS.<br>2. To enable a CSO to help an EV Driver that has problems starting a transaction.<br>3. To enable third parties (e.g. mobile apps) to control charging transactions via the CSMS. |
+| 4 | Description | This use case describes how the CSMS remotely requests the Charging Station to start a transaction by sending RequestStartTransactionRequest. Upon receipt, the Charging Station responds with RequestStartTransactionResponse and a status indicating whether it is able to try to start a transaction or not. |
+|  | Actors | Charging Station, CSMS, CSO |
+|  | Scenario description | 1. The EV Driver plugs in the cable at the Charging Station.<br>2. The Charging Station sends a StatusNotificationRequest to the CSMS to inform it about a Connector that became Occupied.<br>3. The CSMS responds with a StatusNotificationResponse, confirming that the StatusNotificationRequest was received.<br>4. The Charging Station sends a TransactionEventRequest (eventType = Started) notifying the CSMS about a transaction that has started (even when the driver is not yet known.)<br>5. The CSMS responds with a TransactionEventResponse, confirming that the TransactionEventRequest was received.<br>6. An external trigger (as example in this use case: EV Driver) triggers the remote start.<br>7. The CSMS sends a RequestStartTransactionRequest to the Charging Station.<br>8 The Charging Station responds with a RequestStartTransactionResponse with the transactionId of the already started transaction to the CSMS.<br>9. Optionally: the EV Driver is authorized by the CSMS.<br>10. The Charging Station sends a TransactionEventRequest (eventType = Updated, chargingState = Charging) message to inform the CSMS that the charging has started. |
+|  | Alternative scenario(s) | Remote Start Transaction - Remote Start First F02 - Remote Start Transaction - Remote Start First |
+| 5 | Prerequisite(s) | Charging Cable plugged in first. |
+| 6 | Postcondition(s) | The Charging Station offers energy. If the value of AuthorizeRemoteStart is true, the Charging Station will only offer energy when it successfully authorized the IdToken, using Local Authorization List, Authorization Cache and/or an AuthorizeRequest. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | An external trigger can be e.g. a Charging Station Operator or an EV Driver app.<br><br>The RequestStartTransactionResponse contains a status which indicates whether the Charging Station has accepted the request and will attempt to start a transaction.<br><br>The CSMS is allowed to send a RequestStartTransactionRequest with IdTokenType of type: NoAuthorization. The operator should be aware that if the Charging Station supports local stop transaction, this transaction can be stopped by anyone.<br><br>The scenario description and sequence diagram above are based on the Configuration Variable for start transaction being configured as follows:<br>TxStartPoint: EVConnected<br>This use-case is also valid for other configurations, but then the transaction might start/stop at another moment, which might change the sequence in which message are send. For more details see the use cases: E01 - Start Transaction options. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    P1->>P2: Plugin cable
+    P2->>P3: StatusNotificationRequest(Occupied)
+    P3-->>P2: StatusNotificationResponse()
+    P2->>P3: TransactionEventRequest(eventType = Started, triggerReason = CablePluggedIn,<br/>chargingState = EVConnected, transactionId = AB1234,<br/>evse.id = 1, evse.connectorId = 1, meterValues, ...)
+    P3-->>P2: TransactionEventResponse(...)
+    P1->>P3: remote start()
+    P3->>P2: RequestStartTransactionRequest(idToken, remoteStartId = 123)
+    P2-->>P3: RequestStartTransactionResponse(status = Accepted, transactionId = AB1234)
+    P3->>P3: Match remoteStartId<br/>with TransactionId()
+    opt
+        P3->>P1: notification
+    end
+    alt AuthorizeRemoteStart = true
+        P2->>P3: AuthorizeRequest(idToken)
+        P3-->>P2: AuthorizeResponse(idTokenInfo)
+    end
+    alt if cable not permanently attached
+        P2->>P2: lock connector
+    end
+    P2->>P2: start energy offer
+    P2->>P3: TransactionEventRequest(eventType = Updated, chargingState = Charging,<br/>triggerReason = RemoteStart, remoteStartId = 123, ...)
+    P3-->>P2: TransactionEventResponse(...)
+    Note right of P2: continue regular transaction
+```
+
+> *Figure 64. Sequence Diagram: Remote Start Transaction - Cable Plugged in First*
+
+###### F01 - Remote Start Transaction - Cable Plugin First - Requirements
+
+Table 75. F01 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| F01.FR.01 | Charging Station receives a RequestStartTransactionRequest AND ( AuthorizeRemoteStart = true AND<br>idToken.type is NOT Central or NoAuthorization ) | The Charging Station SHALL behave as if in response to a local action at the Charging Station to allow energy transfer after successful authorization of the IdToken given in RequestStartTransactionRequest message. | Charging Station will first respond to the request and then try to authorize the IdToken, using the Local Authorization List, Authorization Cache and/or an AuthorizeRequest. Energy transfer is only allowed after authorization was obtained. |
+| F01.FR.02 | Charging Station receives a RequestStartTransactionRequest AND ( AuthorizeRemoteStart = false OR<br>idToken.type is Central or NoAuthorization ) | The Charging Station SHALL allow energy transfer for the IdToken given in RequestStartTransactionRequest message without checking authorization. | Charging Station will first respond to the request, and send a TransactionEventRequest with the idToken to the CSMS, and the CSMS will check the authorization status of the IdToken when processing this TransactionEventRequest. |
+| F01.FR.03 | F01.FR.01 OR F01.FR.02 | The Charging Station SHALL send a TransactionEventRequest to the CSMS, and the CSMS will check the authorization status of the IdToken when processing this TransactionEventRequest. | If CSMS returns an authorization status that is not Accepted, then Charging Station must stop energy transfer as per use case E05. |
+| F01.FR.04 |  | RequestStartTransactionRequest SHALL contain an IdToken, which Charging Station SHALL use, if it is able to start a transaction, in the TransactionEventRequest sent to the CSMS. |  |
+| F01.FR.05 |  | The transaction SHALL be started in the same way as described in E02 - Start Transaction - Cable Plugin First. |  |
+| F01.FR.06 |  | RequestStartTransactionRequest MAY contain an evseId if the transaction is to be started on a specific EVSE. | When no evseId is provided, the Charging Station is in control of the EVSE selection. |
+| F01.FR.07 | If the RequestStartTransactionRequest does not contain an evseId. | The Charging Station MAY reject the RequestStartTransactionRequest. |  |
+| F01.FR.08 |  | The CSMS MAY include a ChargingProfile in the RequestStartTransactionRequest. |  |
+| F01.FR.09 | F01.FR.08 | The purpose of this ChargingProfile SHALL be set to TxProfile. |  |
+| F01.FR.10 | F01.FR.08 | The Charging Station SHALL use this ChargingProfile for the transaction that is started by this RequestStartTransaction. |  |
+| F01.FR.11 | F01.FR.08 | The transactionId in the ChargingProfile SHALL NOT be set. |  |
+| F01.FR.12 | If a Charging Station without support for Smart Charging receives a RequestStartTransactionRequest with a ChargingProfile. | The Charging Station SHALL ignore the specified ChargingProfile. | The device model variable SmartChargingCtrlr.Enabled tells CSMS whether smart charging is supported. |
+| F01.FR.13 | When a transaction is created on the Charging Station, but has not been authorized.<br>AND RequestStartTransactionRequest is received. | The Charging Station SHALL return the transactionId in the RequestStartTransactionResponse. |  |
+| F01.FR.14 | When configured to send meter data in the TransactionEventRequest (eventType = Started), See: Meter Values - Configuration | The Charging Station SHALL add the configured measurands to the optional meterValue field in the TransactionEventRequest(eventType = Started) sent to the CSMS to provide more details at the start of the transaction. |  |
+| F01.FR.15 | When configured to send meter data in the TransactionEventRequest (eventType = Updated), See: Meter Values - Configuration | The Charging Station SHALL add the configured measurands to the optional meterValue field in the TransactionEventRequest(eventType = Updated) sent to the CSMS to provide more details during updates of the transaction. | Same as J02.FR.11 |
+| F01.FR.16 | F01.FR.15<br>AND<br>Amount of meter data is too much for 1 TransactionEventRequest (eventType = Updated) | The Charging Station MAY split meter data over multiple TransactionEventRequest(eventType = Updated) messages with the same timestamp. | Same as J02.FR.14 |
+| F01.FR.17 | When sending a TransactionEventRequest | The Charging Station SHALL set the triggerReason to inform the CSMS about what triggered the event. What reason to use is described in the description of TriggerReasonEnumType. | Same as E01.FR.15 |
+| F01.FR.18 | After a transaction has been started | The Charging Station MAY send additional TransactionEventRequest(eventType = Updated) messages during the transaction when a trigger event occurs. |  |
+| F01.FR.19 | When a RequestStartTransactionRequest is received. | The next TransactionEventRequest SHALL contain triggerReason: RemoteStart. |  |
+| F01.FR.20 | If the RequestStartTransactionRequest does not contain an evseId AND<br>the Charging Station is capable of selecting an EVSE or accepts a plug-in at an arbitrary EVSE | The Charging Station SHALL report in later TransactionEventRequests the selected EVSE or the EVSE where cable is plugged in. | See also F01.FR.07 if Charging Station does not support starting at an arbitrary EVSE. |
+| F01.FR.21 | When the evseId for RequestStartTransactionRequest is Reserved for an idToken that differs from idToken in the request AND<br>has no reservation for a groupIdToken | The Charging Station SHALL respond with RequestStartTransactionResponse with status = Rejected. |  |
+| F01.FR.22 | When the evseId for RequestStartTransactionRequest is Reserved for an idToken that differs from idToken in the request AND<br>is Reserved for a groupIdToken that differs from groupIdToken in the request | The Charging Station SHALL respond with RequestStartTransactionResponse with status = Rejected. | EV is not allowed to use station if neither idToken nor idGroupToken match the reservation. |
+| F01.FR.23 | When the evse for RequestStartTransactionRequest is Unavailable or Faulted | The Charging Station SHALL respond with RequestStartTransactionResponse with status = Rejected. |  |
+| F01.FR.24 | When the evseId for RequestStartTransactionRequest is Occupied AND<br>this evseId has a transaction that has been authorized | The Charging Station SHALL respond with RequestStartTransactionResponse with status = Rejected. | Only an EVSE with no transaction or with a transaction that has not yet been authorized can be matched with the RequestStartTransaction Request |
+| F01.FR.25 | F01.FR.13 | The Charging Station SHALL put the remoteStartId in the next TransactionEventRequest it sends for the associated transaction. |  |
+| F01.FR.26 | If a Charging Station with support for Smart Charging receives a RequestStartTransactionRequest with an invalid ChargingProfile. | The Charging Station SHALL respond with RequestStartTransactionResponse with status = Rejected and optionally with reasonCode = "InvalidProfile" or "InvalidSchedule". | The device model variable SmartChargingCtrlr.Enabled tells CSMS whether smart charging is supported. |
+
+> **Errata 2026-09, item 2.14: Page 178 - (2026-06) - New F01.FR.27 and F02.FR.28 for evseId in
+> RequestStartTransactionRequest [1281]**
+>
+> There has always been an implicit (silent) requirement that a CSMS is able to provide an EVSE ID in a
+> RequestStartTransactionRequest. It is only for flexibility that the option was given to let the charging station
+> decide
+> which EVSE to use if it is able to do so. A charging station that cannot do this can reject the request. In that case
+> CSMS will have to send a new RequestStartTransaction with an EVSE ID.
+>
+> Unfortunately, due to the evseId being an optional field, a CSMS could be implemented that is never sending an evseId
+> and still comply to the requirements. Therefore, a new requirement is added to close this gap.
+>
+> New requirement
+>
+> | ID | Precondition | Requirement definition | Note |
+> | --- | --- | --- | --- |
+> | F01.FR.27 |  | CSMS SHALL be able to provide an evseId in a RequestStartTransactionRequest for interoperability with Charging Stations that do not accept RequestStartTransactionRequest without it. | F01.FR.07 allows a charging station to reject a request without evseId. F01.FR.06 allows CSMS to send a request without evseId, but in case of F01.FR.07 it must be able to provide a evseId. |
+
+##### F02 - Remote Start Transaction - Remote Start First
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Remote Start Transaction - Remote Start first |
+| 2 | ID | F02 |
+|  | Parent use case | F01 - Remote Start Transaction - Cable Plugin First |
+| 3 | Objective(s) | To enable the CSMS to remotely start a transaction while the RequestStartTransactionRequest is sent first, before the connection between Charging Station and EV is established. |
+| 4 | Description | This use case covers how the CSMS is able to remotely start a transaction for the User. |
+|  | Actors | Charging Station, CSMS, External Trigger |
+|  | Scenario description | 1. An External Trigger triggers the remote start.<br>2. The CSMS sends RequestStartTransactionRequest to the Charging Station.<br>3. The Charging Station responds with RequestStartTransactionResponse to the CSMS.<br>4. The EV Driver is authorized by the CSMS, dependent on the Configuration Variable settings.<br>5. The Charging Station sends a TransactionEventRequest (eventType = Started) notifying the CSMS about a transaction that has started<br>6. The cable is plugged in.<br>6a. Charging Station sends a StatusNotificationRequest with Occupied.<br>6b. CSMS sends a StatusNotificationResponse to the Charging Station<br>7. The energy offer is started.<br>8. The Charging Station sends a TransactionEventRequest (eventType = Updated, chargingState = Charging) message to inform the CSMS that the charging has started.<br>9. The CSMS sends TransactionEventResponse to the Charging Station |
+| 5 | Prerequisite(s) | Charging Cable not plugged in.<br>Remote start first.<br>Enable mobile apps to control charging transactions via the CSMS. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The transaction for which a start was request has started and the EV is charging.<br><br>Failure postcondition:<br>The transaction for which a start was request did not start or the EV is not charging. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | An external trigger can be e.g. a Charging Station Operator or an EV Driver app.<br><br>It is advised not to start transactions remotely without evseId due to the uncertainty which EVSE is started. In case of a Logic Controller with many EVSEs, the EV Driver might not be in front of the activated EVSE.<br><br>The CSMS is allowed to send a RequestStartTransactionRequest with IdTokenType of type: NoAuthorization. The operator should be aware that if the Charging Station supports local stop transaction, this transaction can be stopped by anyone.<br><br>The scenario description and sequence diagram above are based on the Configuration Variable for start transaction being configured as follows:<br>TxStartPoint: either EVConnected or Authorized<br>This use-case is also valid for other configurations, but then the transaction might start/stop at another moment, which might change the sequence in which message are send. For more details see the use cases: E01 - Start Transaction options. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as External Trigger
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    Note right of P2: TxStartPoint = Authorized
+    P1->>P2: remote start()
+    P2->>P3: RequestStartTransactionRequest(idToken = ABCD, remoteStartId = 123)
+    P3-->>P2: RequestStartTransactionResponse(status = Accepted)
+    opt
+        P2->>P1: notification
+    end
+    opt AuthorizeRemoteStart = true
+        P3->>P2: AuthorizeRequest(idToken = ABCD)
+        P2-->>P3: AuthorizeResponse(idTokenInfo)
+    end
+    Note right of P2: Using triggerReason = RemoteStart instead of Authorized! (F02.FR.21)
+    P3->>P2: TransactionEventRequest(eventType = Started, transactionId = AB1234,<br/>idToken = ABCD, meterValues,<br/>triggerReason = RemoteStart, remoteStartId = 123, ...)
+    P2-->>P3: TransactionEventResponse(...)
+    alt within ConnectionTimeOut
+        P3->>P1: Plugin cable
+        P3->>P2: StatusNotificationRequest(Occupied)
+        P2-->>P3: StatusNotificationResponse()
+        P3->>P2: TransactionEventRequest(eventType = Updated, chargingState = EVConnected,<br/>evse.id = 1, evse.connectorId = 1, triggerReason = CablePluggedIn, ...)
+        P2-->>P3: TransactionEventResponse(...)
+        opt if cable not permanently attached
+            P3->>P3: lock connector
+        end
+        P3->>P3: start energy offer
+        P3->>P2: TransactionEventRequest(eventType = Updated, chargingState = Charging,<br/>triggerReason = ChargingStateChanged, ...)
+        P2-->>P3: TransactionEventResponse(...)
+    else not within ConnectionTimeOut
+        P3->>P2: TransactionEventRequest(eventType = Ended, stoppedReason = Timeout,<br/>triggerReason = EVConnectTimeout...)
+        P2-->>P3: TransactionEventResponse(...)
+    end
+```
+
+> *Figure 65. Sequence Diagram: Remote Start Transaction - Remote Start First with TxStartPoint=Authorized*
+
+```mermaid
+sequenceDiagram
+    participant P1 as External Trigger
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    Note right of P2: TxStartPoint = EVConnected
+    P1->>P2: remote start()
+    P2->>P3: RequestStartTransactionRequest(idToken = ABCD, remoteStartId = 123)
+    P3-->>P2: RequestStartTransactionResponse(status = Accepted)
+    opt
+        P2->>P1: notification
+    end
+    opt AuthorizeRemoteStart = true
+        P3->>P2: AuthorizeRequest(idToken = ABCD)
+        P2-->>P3: AuthorizeResponse(idTokenInfo)
+    end
+    P1->>P3: Plugin cable
+    P3->>P2: StatusNotificationRequest(Occupied)
+    P2-->>P3: StatusNotificationResponse()
+    Note right of P2: Using triggerReason = RemoteStart instead of CablePluggedIn! (F02.FR.21)
+    P3->>P2: TransactionEventRequest(eventType = Started, transactionId = AB1234, idToken = ABCD,<br/>chargingState = EVConnected, evse.id = 1, evse.connectorId = 1, meterValues,<br/>triggerReason = RemoteStart, remoteStartId = 123, ...)
+    P2-->>P3: TransactionEventResponse(...)
+    opt if cable not permanently attached
+        P3->>P3: lock connector
+    end
+    P3->>P3: start energy offer
+    P3->>P2: TransactionEventRequest(eventType = Updated, chargingState = Charging,<br/>triggerReason = ChargingStateChanged, ...)
+    P2-->>P3: TransactionEventResponse(...)
+```
+
+> *Figure 66. Sequence Diagram: Remote Start Transaction - Remote Start First with TxStartPoint=EVConnected*
+
+###### F02 - Remote Start Transaction - Remote Start First - Requirements
+
+Table 76. F02 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| F02.FR.01 | When a transaction is started as a result of a RequestStartTransactionRequest. | The Charging Station SHALL put the remoteStartId in the first TransactionEventRequest it sends for this new transaction. |  |
+| F02.FR.02 | When configured to send meter data in the TransactionEventRequest (eventType = Started), See: Meter Values - Configuration | The Charging Station SHALL add the configured measurands to the optional meterValue field in the TransactionEventRequest(eventType = Started) sent to the CSMS to provide more details at the start of the transaction. | Same as F01.FR.14 |
+| F02.FR.03 | When configured to send meter data in the TransactionEventRequest (eventType = Updated), See: Meter Values - Configuration | The Charging Station SHALL add the configured measurands to the optional meterValue field in the TransactionEventRequest(eventType = Updated) sent to the CSMS to provide more details during updates of the transaction. | Same as J02.FR.11 |
+| F02.FR.04 | F02.FR.03<br>AND<br>Amount of meter data is too much for 1 TransactionEventRequest (eventType = Updated) | The Charging Station MAY split meter data over multiple TransactionEventRequest(eventType = Updated) messages with the same timestamp. | Same as J02.FR.14 |
+| F02.FR.05 | When the IdToken information is known. | The next TransactionEventRequest SHALL contain IdTokenType information. | Same as E03.FR.01 |
+| F02.FR.06 | This transaction ends a reservation for the specific IdToken. | The next TransactionEventRequest SHALL contain the reservationId. | See H. Reservation. |
+| F02.FR.07 | When the EV Driver does not plug-in the charging cable before the timeout set by the Configuration Variable: EVConnectionTimeOut AND TxStopPoint does not contain ParkingBayOccupancy | The Charging Station SHALL end the transaction and send a TransactionEventRequest (eventType = Ended, stoppedReason = Timeout, triggerReason = EVConnectionTimeout) to the CSMS. | Otherwise the transaction would not be ended in case the TxStopPoint does not contain Authorized. Same as E03.FR.05 |
+| F02.FR.08 | When the EV Driver does not plug-in the charging cable before the timeout set by the Configuration Variable: EVConnectionTimeOut AND TxStopPoint contains ParkingBayOccupancy | The Charging Station SHALL deauthorize the transaction and send a TransactionEventRequest (triggerReason = EVConnectionTimeout) to the CSMS. | Transaction will be ended normally when driver leaves the parking bay. Same as E03.FR.15 |
+| F02.FR.09 | Charging Station receives a RequestStartTransactionRequest AND ( AuthorizeRemoteStart = true AND<br>idToken.type is NOT Central or NoAuthorization ) | The Charging Station SHALL behave as if in response to a local action at the Charging Station to start a transaction after successful authorization of the IdToken given in RequestStartTransactionRequest message. | Charging Station will first respond to the request and then try to authorize the IdToken, using the Local Authorization List, Authorization Cache and/or an AuthorizeRequest.<br>A transaction is only started after authorization was obtained. Same as F01.FR.01 |
+| F02.FR.10 | Charging Station receives a RequestStartTransactionRequest AND ( AuthorizeRemoteStart = false OR<br>idToken.type is Central or NoAuthorization ) | The Charging Station SHALL start a transaction for the IdToken given in RequestStartTransactionRequest message without checking authorization. | Note that after the transaction has been started, the Charging Station will send a TransactionEventRequest with the idToken to the CSMS, and the CSMS will check the authorization status of the IdToken when processing this TransactionEventRequest. Same as F01.FR.02 |
+| F02.FR.11 | F02.FR.09 OR F02.FR.10 | The Charging Station SHALL send a TransactionEventRequest to the CSMS, and the CSMS will check the authorization status of the IdToken when processing this TransactionEventRequest. | Same as F01.FR.03 |
+| F02.FR.12 |  | RequestStartTransactionRequest SHALL contain an IdToken, which Charging Station SHALL use, if it is able to start a transaction, in the TransactionEventRequest sent to the CSMS. | Same as F01.FR.04 |
+| F02.FR.13 |  | The transaction SHALL be started in the same way as described in E03 - Start Transaction - Id Token First. |  |
+| F02.FR.14 |  | RequestStartTransactionRequest MAY contain an evseId if the transaction is to be started on a specific EVSE. | When no evseId is provided, the Charging Station is in control of the EVSE selection. Same as F01.FR.06 |
+| F02.FR.15 | If the RequestStartTransactionRequest does not contain an evseId. | The Charging Station MAY reject the RequestStartTransactionRequest. | Same as F01.FR.07 |
+| F02.FR.16 |  | The CSMS MAY include a ChargingProfile in the RequestStartTransactionRequest. | Same as F01.FR.08 |
+| F02.FR.17 | F02.FR.16 | The purpose of this ChargingProfile SHALL be set to TxProfile. | Same as F01.FR.09 |
+| F02.FR.18 | F02.FR.16 | The Charging Station SHALL use this ChargingProfile for the transaction that is started by this RequestStartTransaction. | Same as F01.FR.10 |
+| F02.FR.19 | F02.FR.16 | The transactionId in the ChargingProfile SHALL NOT be set. | Same as F01.FR.11 |
+| F02.FR.20 | If a Charging Station without support for Smart Charging receives a RequestStartTransactionRequest with a ChargingProfile. | The Charging Station SHALL ignore the specified ChargingProfile. | The device model variable SmartChargingCtrlr.Enabled tells CSMS whether smart charging is supported. Same as F01.FR.12 |
+| F02.FR.21 | When a RequestStartTransactionRequest is received. | The next TransactionEventRequest SHALL contain triggerReason: RemoteStart and the remoteStartId from the RequestStartTransactionRequest. | This is to notify CSMS that this is the result of RequestStartTransaction .<br>Note, that if TxStartPoint=EVConnected the transaction will be started upon cable connection, but the triggerReason = RemoteStart must still be sent. The connection event is reported by the fact that chargingState = EVConnected. |
+| F02.FR.22 | If the RequestStartTransactionRequest does not contain an evseId AND<br>the Charging Station is capable of selecting an EVSE or accepts a plug-in at an arbitrary EVSE | The Charging Station SHALL report in later TransactionEventRequests the selected EVSE or the EVSE where cable is plugged in. | See also F02.FR.15 if Charging Station does not support starting at an arbitrary EVSE. Same as F01.FR.20 |
+| F02.FR.23 | When the evseId for RequestStartTransactionRequest is Reserved for an idToken that differs from idToken in the request AND<br>has no reservation for a groupIdToken | The Charging Station SHALL respond with RequestStartTransactionResponse with status = Rejected. | Same as F01.FR.21 |
+| F02.FR.24 | When the evseId for RequestStartTransactionRequest is Reserved for an idToken that differs from idToken in the request AND<br>is Reserved for a groupIdToken that differs from groupIdToken in the request | The Charging Station SHALL respond with RequestStartTransactionResponse with status = Rejected. | EV is not allowed to use station if neither idToken nor idGroupToken match the reservation. Same as F01.FR.22 |
+| F02.FR.25 | When the evseId for RequestStartTransactionRequest is Unavailable or Faulted | The Charging Station SHALL respond with RequestStartTransactionResponse with status = Rejected. | Same as F01.FR.23 |
+| F02.FR.26 | When the evseId for RequestStartTransactionRequest is Occupied AND<br>this evseId has a transaction that has been authorized | The Charging Station SHALL respond with RequestStartTransactionResponse with status = Rejected. | Only an EVSE with no transaction or with a transaction that has not yet been authorized can be matched with the RequestStartTransaction Request. Same as F01.FR.24 |
+| F02.FR.27 | If a Charging Station with support for Smart Charging receives a RequestStartTransactionRequest with an invalid ChargingProfile. | The Charging Station SHALL respond with RequestStartTransactionResponse with status = Rejected and optionally with reasonCode = "InvalidProfile" or "InvalidSchedule". | The device model variable SmartChargingCtrlr.Enabled tells CSMS whether smart charging is supported. Same as F01.FR.26 |
+
+> **Errata 2026-09, item 2.14: Page 178 - (2026-06) - New F01.FR.27 and F02.FR.28 for evseId in
+> RequestStartTransactionRequest [1281]**
+>
+> The same requirement is also for F02.
+>
+> New requirement
+>
+> | ID | Precondition | Requirement definition | Note |
+> | --- | --- | --- | --- |
+> | F02.FR.28 |  | CSMS SHALL be able to provide an evseId in a RequestStartTransactionRequest for interoperability with Charging Stations that do not accept RequestStartTransactionRequest without it. | (Same as F01.FR.27) F02.FR.15 allows a charging station to reject a request without evseId. F02.FR.14 allows CSMS to send a request without evseId, but in case of F02.FR.15 it must be able to provide a evseId. |
+
+##### F03 - Remote Stop Transaction
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Remote Stop Transaction |
+| 2 | ID | F03 |
+| 3 | Objective(s) | 1. To enable a CSO to help an EV Driver who has problems stopping a transaction. or<br>2. Enable mobile apps to control transactions via the CSMS. |
+| 4 | Description | This use case describes how the CSMS requests the Charging Station to stop a transaction. |
+|  | Actors | Charging Station, CSMS, CSO, EV Driver |
+|  | Scenario description | 1. An External Trigger triggers a remote stop.<br>2. The CSMS requests a Charging Station to stop a transaction by sending RequestStopTransactionRequest to the Charging Station with the transactionId of the transaction.<br>3. The Charging Station responds with RequestStopTransactionResponse and a status indicating whether it has accepted the request and a transaction with the given transactionId is ongoing and will be stopped.<br>4. Charging is stopped, the Charging Station sends TransactionEventRequest (eventType = Updated) and, if applicable, unlocks the Connector.<br>5. After the EV Driver unplugs the cable, the Charging Station sends StatusNotificationRequest with status Available.<br>6. The Charging Station ends the transaction and sends a TransactionEventRequest (eventType = Ended, stoppedReason = Remote) message to the CSMS. |
+| 5 | Prerequisite(s) | A transaction is ongoing. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The transaction for which a stop was request has ended.<br>Failure postcondition:<br>The transaction for which a stop was requested is still ongoing. |
+| 7 | Remark(s) | This remote request to stop a transaction is equal to a local action to stop a transaction.<br><br>The scenario description and sequence diagram above are based on the Configuration Variable for stop transaction being configured as follows.<br>TxStopPoint: ParkingBayOccupancy, EVConnected<br>This use-case is also valid for other configurations, but then the transaction might stop at another moment, which might change the sequence in which message are send. For more details see the use case: E06 - Stop Transaction options |
+
+```mermaid
+sequenceDiagram
+    participant P1 as External Trigger
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    P1->>P2: remote stop()
+    P2->>P3: RequestStopTransactionRequest(transactionId)
+    P3-->>P2: RequestStopTransactionResponse(Accepted)
+    opt
+        P2->>P1: notification
+    end
+    P3->>P3: stop energy offer
+    opt if cable not permanently attached
+        P3->>P3: Unlock connector
+    end
+    P3->>P2: TransactionEventRequest(eventType = Updated, chargingState = EVConnected,<br/>triggerReason = RemoteStop, ...)
+    P2-->>P3: TransactionEventResponse(...)
+    opt
+        P2->>P1: notification
+    end
+    P1->>P3: Unplug cable
+    P3->>P2: StatusNotificationRequest(Available)
+    P2-->>P3: StatusNotificationResponse()
+    P3->>P2: TransactionEventRequest(eventType = Ended, stoppedReason = Remote, ...)
+    P2-->>P3: TransactionEventResponse(...)
+```
+
+> *Figure 67. Sequence Diagram: Remote Stop Transaction*
+
+###### F03 - Remote Stop Transaction - Requirements
+
+Table 77. F03 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| F03.FR.01 | When the CSMS receives a remote stop transaction trigger (For example when terminating using a smartphone app, exceeding a (non local) prepaid credit.) | The CSMS SHALL send a RequestStopTransactionRequest to the Charging Station with the transactionId of the transaction. |  |
+| F03.FR.02 | F03.FR.01 AND<br>TxStopPoint configuration does not cause transaction to end (E.g. TxStopPoint is NOT Authorized or PowerPathClosed) | The Charging Station SHALL stop the energy offer and send a TransactionEventRequest (eventType = Updated, triggerReason = RemoteStop) to the CSMS. | For example when TxStopPoint = EVConnected the transaction will not be ended until EV is disconnected. |
+| F03.FR.03 | F03.FR.01 AND<br>TxStopPoint configuration causes transaction to end (E.g. TxStopPoint is Authorized or PowerPathClosed) | The Charging Station SHALL send a TransactionEventRequest (eventType = Ended, triggerReason = RemoteStop, stoppedReason = Remote) to the CSMS. |  |
+| F03.FR.04 | When configured to send meter data in the TransactionEventRequest (eventType = Ended), See: Meter Values - Configuration | The Charging Station SHALL add the configured measurands to the optional meterValue field in the TransactionEventRequest(eventType = Ended) sent to the CSMS to provide more details about transaction usage. | Same as E08.FR.09 |
+| F03.FR.05 | F03.FR.04<br>AND<br>The Charging Station is running low on memory | The Charging Station MAY drop meter data. | Same as E06.FR.12 |
+| F03.FR.06 | F03.FR.05 | When dropping meter data, the Charging Station SHALL drop intermediate values first (2nd value, 4th value, 6th etc), not drop the start and end values from the list. | Same as E06.FR.13 |
+| F03.FR.07 | When the Charging Station receives a RequestStopTransactionRequest AND the TransactionId can be matched to an active transaction. | The Charging Station SHALL respond with a RequestStopTransactionResponse with status set to Accepted. |  |
+| F03.FR.08 | When the Charging Station receives a RequestStopTransactionRequest AND the TransactionId cannot be matched to an active transaction. | The Charging Station SHALL respond with a RequestStopTransactionResponse with status set to Rejected. |  |
+| F03.FR.09 | When sending a TransactionEventRequest | The Charging Station SHALL set the triggerReason to inform the CSMS about what triggered the event. What reason to use is described in the description of TriggerReasonEnumType. | Same as E06.FR.15 |
+
+##### F04 - Remote Stop ISO 15118 Charging from CSMS
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Remote Stop ISO 15118 Charging from CSMS |
+| 2 | ID | F04 |
+|  | Reference | ISO15118-1 F2 Charging loop with interrupt from the SECC. |
+| 3 | Objective(s) | See ISO15118-1, use case Objective F2, page 38. |
+| 4 | Description | See ISO15118-1, use case Description F2, page 38. |
+|  | Actors | EV, CSMS, Charging Station |
+|  | Combined scenario description | OCPP:<br>1. The CSMS sends a RequestStopTransactionRequest to the Charging Station.<br>2. The Charging Station responds with a RequestStopTransactionResponse.<br><br>ISO 15118-2:<br>3. The EV sends a ChargingStatus (in case of AC charging) or CurrentDemandReq (in case of DC Charging) PDU to the Charging Station.<br>4. The Charging Station responds with an EVSENotification = StopCharging. |
+| 5 | Prerequisites | - If authorization according use cases in Functional Block C is applied, it SHALL be finished successfully.<br>See ISO15118-1, use case Prerequisites F2, page 38. |
+| 6 | Postcondition(s) | See ISO15118-1, use case End conditions F2, page 38. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    P3->>P2: RequestStopTransactionRequest(transactionId)
+    P2-->>P3: RequestStopTransactionResponse(Accepted)
+    alt if AC Charging
+        P2->>P1: ChargingStatusReq()
+        P2-->>P1: ChargingStatusRes(EVSENotification=StopCharging)
+    else if DC Charging
+        P1->>P2: CurrentDemandReq()
+        P2-->>P1: CurrentDemandRes(EVSENotification=StopCharging)
+    end
+```
+
+> *Figure 68. Charging loop with interrupt from the Charging Station*
+
+###### F04 - Remote Stop ISO 15118 Charging from CSMS - Requirements
+
+These requirements are normative.
+
+Table 78. F04 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| F04.FR.01 | When the CSMS receives a remote stop transaction trigger (For example when terminating using a smartphone app, exceeding a (non local) prepaid credit.) | The CSMS SHALL send a RequestStopTransactionRequest to the Charging Station with the transactionId of the transaction. | Same as F03.FR.01 |
+| F04.FR.02 | F04.FR.01 | The Charging Station SHALL stop the energy offer, unlock the cable and send a TransactionEventRequest (eventType = Updated) to the CSMS. | Cable unlocked if not permanently attached. Same as F03.FR.02 |
+| F04.FR.03 | F04.FR.02 AND<br>When the EV Driver unplugs the cable. | The Charging Station SHALL send a TransactionEventRequest (eventType = Ended, stoppedReason = Remote) to the CSMS. | Same as F03.FR.03 |
+| F04.FR.04 | When configured to send meter data in the TransactionEventRequest (eventType = Ended), See: Meter Values - Configuration | The Charging Station SHALL add the configured measurands to the optional meterValue field in the TransactionEventRequest(eventType = Ended) sent to the CSMS to provide more details about transaction usage. | Same as E08.FR.09 |
+| F04.FR.05 | F04.FR.04<br>AND<br>The Charging Station is running low on memory | The Charging Station MAY drop meter data. | Same as E06.FR.12 |
+| F04.FR.06 | F04.FR.05 | When dropping meter data, the Charging Station SHALL drop intermediate values first (2nd value, 4th value, 6th etc), not drop the start and end values from the list. | Same as E06.FR.13 |
+
+##### .1. Unlock Connector
+
+##### F05 - Remotely Unlock Connector
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Remotely Unlock Connector |
+| 2 | ID | F05 |
+| 3 | Objective(s) | To enable the CSO to help an EV-driver that has problems unplugging his charging cable because the unlock process failed after the transaction has ended. |
+| 4 | Description | It sometimes happens that a connector of a Charging Station socket does not unlock correctly. This happens most of the time when there is tension on the charging cable. This means the driver cannot unplug his charging cable from the Charging Station. To help a driver, the CSO can send a UnlockConnectorRequest to the Charging Station. The Charging Station will then try to unlock the connector again. |
+|  | Actors | Charging Station, CSMS, External Trigger |
+|  | Scenario description | 1. An External Trigger (probably the CSO) request the unlocking of a specific connector of a Charging Station.<br>2. The CSMS sends an UnlockConnectorRequest to the Charging Station.<br>3. Upon receipt of UnlockConnectorRequest, the Charging Station responds with UnlockConnectorResponse.<br>4. The response message indicates whether the Charging Station was able to unlock its Connector. |
+| 5 | Prerequisite(s) | No ongoing transaction on the specified connector<br>The Charging Station has a connector lock. |
+| 6 | Postcondition(s) | The Charging Station was able to unlock the Connector. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | An external trigger, triggering the Unlock command, can be e.g. a Charging Station Operator or an EV Driver app.<br><br>UnlockConnectorRequest is intended only for unlocking the cable retention lock on the Connector, not for unlocking a Connector access door. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as External Trigger
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    P1->>P2: unlock connector
+    P2->>P3: UnlockConnectorRequest(evseId, connectorId)
+    P3->>P3: unlock connector
+    P3-->>P2: UnlockConnectorResponse(unlocked)
+    opt
+        P2->>P1: notification
+    end
+```
+
+> *Figure 69. Sequence Diagram: Unlock Connector*
+
+###### F05 - Remotely Unlock Connector - Requirements
+
+Table 79. F05 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| F05.FR.01 | Upon receipt of an UnlockConnectorRequest. | The Charging Station SHALL respond with UnlockConnectorResponse. |
+| F05.FR.02 | F05.FR.01 AND<br>There is an authorized transaction ongoing on the specified connector. | The Charging Station SHALL NOT try to unlock the connector (or stop the transaction) but use the status: OngoingAuthorizedTransaction in the UnlockConnectorResponse. |
+| F05.FR.03 | F05.FR.01 AND<br>Specified connector unknown. | The Charging Station SHALL use the status: UnknownConnector in the UnlockConnectorResponse. |
+| F05.FR.04 | F05.FR.01 AND<br>The Charging Station was able to unlock the specified connector. | The Charging Station SHALL use the status: Unlocked in the UnlockConnectorResponse. |
+| F05.FR.05 | F05.FR.01 AND<br>The Charging Station was NOT able to unlock the specified connector. | The Charging Station SHALL use the status: UnlockFailed in the UnlockConnectorResponse. |
+| F05.FR.06 | F05.FR.01 AND<br>No cable is connected to the connector. | The Charging Station SHALL attempt to unlock the connector, even if no cable is detected and SHALL return the result of the unlock attempt. |
+| F05.FR.07 | F05.FR.01 AND<br>The connector has no lock or a manual lock (e.g. sType1) | The Charging Station SHOULD respond with RPC Framework CALLERROR: NotSupported. |
+
+##### .2. Remote Trigger
+
+##### F06 - Trigger Message
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Trigger Message |
+| 2 | ID | F06 |
+| 3 | Objective(s) | To enable the CSMS to request a Charging Station to send a Charging Station-initiated message. |
+| 4 | Description | This use case describes the use of the TriggerMessageRequest message: how a CSMS can request a Charging Station to send Charging Station-initiated messages. In the request the CSMS indicates which message it wishes to receive. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSMS sends a TriggerMessageRequest to the Charging Station.<br>2. The Charging Station responds with a TriggerMessageResponse, indicating whether it will send it or not, by returning Accepted, Rejected or NotImplemented.<br>3. Message, requested by the CSMS, that the Charging Station marked as Accepted, is being sent. |
+| 5 | Prerequisite(s) | The Functional Block Remote Trigger is installed. |
+| 6 | Postcondition(s) | Successful postconditions:<br>1. The CSMS has Successfully received a TriggerMessageResponse message.<br>2. The CSMS has Successfully received a TriggerMessageResponse message with status Accepted AND has Successfully received the requested message.<br>Failure postconditions:<br>1. The CSMS has NOT received a TriggerMessageResponse message.<br>2. The CSMS has Successfully received a TriggerMessageResponse message with status Accepted AND has NOT received the requested message. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | The TriggerMessage mechanism is not intended to retrieve historic data. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P2->>P1: TriggerMessageRequest(requestedMessage, ...)
+    P1-->>P2: TriggerMessageResponse(status)
+```
+
+> *Figure 70. Sequence Diagram: Trigger Message*
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P2->>P1: TriggerMessageRequest(RequestedMessage: TransactionEvent, evse.id = 1, ...)
+    P1-->>P2: TriggerMessageResponse(Status: Accepted)
+    P1->>P2: TransactionEventRequest(eventType = Updated, trigger = Trigger, evse.id = 1, chargingState = Charging, ...)
+    P2-->>P1: TransactionEventResponse(...)
+```
+
+> *Figure 71. Sequence Diagram: Trigger Message Example*
+
+###### F06 - Trigger Message - Requirements
+
+Table 80. F06 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| F06.FR.01 |  | In the TriggerMessageRequest message, the CSMS SHALL indicate which message(s) it wishes to receive. |  |
+| F06.FR.02 | F06.FR.01.<br>For every such requested message. | The CSMS MAY indicate to which EVSE this request applies. |  |
+| F06.FR.03 | F06.FR.02 | The requested message SHALL be leading. If the specified evseId is not relevant to the message, it SHALL be ignored. In such cases the requested message SHALL still be sent. |  |
+| F06.FR.04 | If a Charging Station receives a TriggerMessageRequest. | The Charging Station SHALL first send the TriggerMessage response, before sending the requested message. |  |
+| F06.FR.05 | F06.FR.04 | In the TriggerMessageResponse the Charging Station SHALL indicate whether it will send the requested message or not, by returning Accepted or Rejected. | It is up to the Charging Station if it accepts or rejects the request to send. |
+| F06.FR.06 | If a Charging Station accepts a TriggerMessageRequest with requestedMessage set to: MeterValues | The Charging Station SHALL send a MeterValuesRequest to the CSMS with the most recent measurements for all measurands configured in Configuration Variable: AlignedDataMeasurands. |  |
+| F06.FR.07 | If a Charging Station accepts a TriggerMessageRequest with requestedMessage set to: TransactionEvent | The Charging Station SHALL send a TransactionEventRequest to the CSMS with triggerReason = Trigger, transactionInfo with at least the chargingState, and meterValue with the most recent measurements for all measurands configured in Configuration Variable: SampledDataTxUpdatedMeasurands. |  |
+| F06.FR.08 | When the Charging Station receives a TriggerMessageRequest with a requestedMessage that it has not implemented | The Charging Station SHALL respond with TriggerMessageResponse with status NotImplemented. |  |
+| F06.FR.09 |  | The messages it triggers SHALL only give current information. |  |
+| F06.FR.10 |  | Messages that the Charging Station marks as Accepted SHALL be sent. | E.g. the situation could occur that, between accepting the request and actually sending the requested message, that same message gets sent because of normal operations. In such cases the message just sent MAY be considered as complying with the request. |
+| F06.FR.11 | If the field evse is relevant but absent in the TriggerMessageRequest. | The Charging Station SHALL interpret this as "for all allowed evse values". | StatusNotifications can only be requested for a specific connector, see F06.FR.12/13 |
+| F06.FR.12 | If a Charging Station receives a TriggerMessageRequest with requestedMessage set to: StatusNotification AND<br>( evse is omitted OR evse.connectorId is omitted ) | The Charging Station MAY respond with a TriggerMessageResponse with status Rejected. | StatusNotification messages can only be requested at connector level. |
+| F06.FR.13 | When sending a TriggerMessageRequest with requestedMessage set to: StatusNotification | The CSMS SHALL set the connectorId field | StatusNotification messages can only be sent at connector level. |
+| F06.FR.14 | If a Charging Station receives a TriggerMessageRequest with requestedMessage set to: LogStatusNotification AND<br>The Charging Station is uploading a log file | The Charging Station SHALL send a LogStatusNotificationRequest to the CSMS with status Uploading. |  |
+| F06.FR.15 | If a Charging Station receives a TriggerMessageRequest with requestedMessage set to: LogStatusNotification AND<br>The Charging Station is NOT uploading a log file | The Charging Station SHALL send a LogStatusNotificationRequest to the CSMS with status Idle. |  |
+| F06.FR.16 | If a Charging Station receives a TriggerMessageRequest with requestedMessage set to: FirmwareStatusNotification AND<br>The Charging Station is not performing firmware update related tasks. | The Charging Station SHALL send a FirmwareStatusNotificationRequest to the CSMS with status Idle. |  |
+| F06.FR.17 | If Charging Station receives a TriggerMessageRequest with requestedMessage set to: BootNotification<br>AND the response it received from CSMS to the last BootNotificationRequest was: Accepted | Charging Station SHALL respond with a TriggerMessageResponse with status Rejected. | A trigger to request a Charging Station to send a BootNotification is only meant to be used when the BootNotification has not yet been accepted. |
+
+### G. Availability
+
+#### 1. Introduction
+
+This Functional Block specifies how the Charging Station can inform the CSMS of its current availability for starting
+new transactions.
+
+For the CSO it is important to know if a Charging Station is available for new EVs to be charged. The CSO wants to know
+this information so they can tell EV Drivers whether the Charging Station is available. To know this, the Charging
+Station should send any status changes of itself or one of its EVSEs to the CSMS. See for an example: B04 - Offline
+Behavior Idle Charging Station.
+
+For the CSO it is very helpful to know the status of the transaction, therefore the Charging Station can send detailed
+statuses to the CSMS. This can be very useful when helping an EV Driver when he experiences problems during charging.
+
+When a fault is detected by the Charging Station it can send a message notifying the CSMS about the fault.
+
+When the CSO wants the Charging Station to no longer start new transactions, it can change the availability. For
+example: they need to do maintenance on the Charging Station, and for this reason they don’t want the Charging Station
+to be in use.
+
+The CSO can also change the availability for one or more EVSEs. For example: A customer calls, complaining about a
+broken EVSE on the Charging Station. The CSO can then set the Connector to unavailable, making it impossible for an EV
+Driver to use that Connector.
+
+Obviously, it is also possible to make the Charging Station or a Connector available again with a command from the CSMS.
+
+> **NOTE**: An overview of the Connectors Statuses can be found in: ConnectorStatusEnumType.
+
+#### 2. Use cases & Requirements
+
+##### G01 - Status Notification
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Status Notification |
+| 2 | ID | G01 |
+| 3 | Objective(s) | To inform the CSMS about a Connector status change. |
+| 4 | Description | This use case covers the functionality that a Charging Station sends a notification to the CSMS to inform the CSMS about a Connector status change. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. A connector status changed, the Charging Station sends a StatusNotificationRequest to the CSMS to inform the CSMS about the new status.<br>2. The CSMS responds with StatusNotificationResponse to the Charging Station. |
+|  | Alternative scenario | 1. Instead of a StatusNotificationRequest a Charging Station can send a NotifyEventRequest with trigger = Delta for component.name = "Connector" and the EVSE number in evse.id and the connector number in evse.connectorId, and variable = "AvailabilityState" with the value of the new status to the CSMS.<br>1a. Optionally, Charging Station can also include the state of component = "ChargingStation" and component = "EVSE" in the NotifyEventRequest.<br>2. The CSMS responds with NotifyEventResponse to the Charging Station. |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | Successful postconditions:<br>The CSMS is Successfully informed about the status change.<br>Failure postconditions:<br>n/a |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | The Charging Station MAY use the Unavailable status internally for other purposes (e.g. while updating firmware or waiting for an initial Accepted RegistrationStatus). When one of the connectors on an EVSE is Reserved/Occupied, the CSMS has to take care of the status of the other connectors when presenting availability information to another system or user. The CSMS knows which connectors belong to the same EVSE.<br><br>Notifying a connector status from the Charging Station to the CSMS will be taken over by the new Device Management Monitoring feature, however this mechanism has not been proven in the field yet. So the old StatusNotificationRequest message remains available for use for now. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P1->>P2: StatusNotificationRequest(evseId, connectorId, connectorStatus)
+    P1-->>P2: StatusNotificationResponse()
+```
+
+> *Figure 72. Sequence Diagram: Status Notification*
+
+###### G01 - Report connector AvailabilityState - State transition overview for connecting/disconnecting
+
+| Initial | Cable plugin | Cable unplug |
+| --- | --- | --- |
+| Available | → Occupied | - |
+| Occupied | - | → Available<br>( → Unavailable, if scheduled<br>to become Unavailable) |
+| Reserved | - | - |
+| Unavailable | - | - |
+| Faulted | - | - |
+
+###### G01 - Status Notification - Requirements
+
+Table 81. G01 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| G01.FR.01 |  | A Charging Station Connector MUST have one of the valid statuses from the ConnectorStatus enumeration. |
+| G01.FR.02 | When an EVSE is set to status Unavailable by a ChangeAvailabilityRequest message. | The EVSE’s Unavailable status SHALL be persistent across reboots. |
+| G01.FR.03 | The connector is Available when an EV is connecting | The Charging Station SHALL send a NotifyEventRequest for component = "Connector", variable = "AvailabilityState", actualValue = "Occupied" and trigger = "Delta"<br>or a StatusNotificationRequest with connectorStatus = Occupied. |
+| G01.FR.04 | The connector is Occupied when an EV is disconnecting AND<br>connector is not scheduled to become Unavailable (G03.FR.05) | The Charging Station SHALL send a NotifyEventRequest for component = "Connector", variable = "AvailabilityState", actualValue = "Available" and trigger = "Delta" when an EV is disconnected<br>or a StatusNotificationRequest with connectorStatus = Available. |
+| G01.FR.05 | The connector is Occupied when an EV is disconnecting AND<br>connector is scheduled to become Unavailable (G03.FR.05) | The Charging Station SHALL send a NotifyEventRequest for component = "Connector", variable = "AvailabilityState", actualValue = "Unavailable" and trigger = "Delta" when an EV is disconnected<br>or a StatusNotificationRequest with connectorStatus = Unavailable. |
+| G01.FR.06 | The connector is Reserved when an EV is connecting AND<br>EV driver presents an IdToken matching the reservation | The Charging Station SHALL send a NotifyEventRequest for component = "Connector", variable = "AvailabilityState", actualValue = "Occupied" and trigger = "Delta"<br>or a StatusNotificationRequest with connectorStatus = Occupied. |
+| G01.FR.07 | When a ChangeAvailabilityRequest leads to a connector status change | The Charging Station SHALL send a NotifyEventRequest for component = "Connector", variable = "AvailabilityState", trigger = "Delta" and the corresponding actualValue of "AvailabilityState" or a StatusNotificationRequest with the corresponding connectorStatus. |
+| G01.FR.08 | When a cable is plugged in to a connector of an EVSE AND<br>the EVSE has multiple connectors | The Charging Station SHOULD NOT send a NotifyEventRequest or StatusNotificationRequest for the other connector(s), even though they are no longer usable. |
+| G01.FR.09 | The connector is Reserved when an EV is connecting AND<br>( No IdToken is presented OR<br>EV driver presents an IdToken not matching the reservation ) | Connector status SHALL NOT change. |
+
+##### G02 - Heartbeat
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Heartbeat |
+| 2 | ID | G02 |
+| 3 | Objective(s) | To let the CSMS know that a Charging Station is still connected, optionally the Heartbeat can be used for time synchronisation. |
+| 4 | Description | This use case describes a way to let the CSMS know the Charging Station is still connected, a Charging Station sends a heartbeat after a configurable time interval. Depending on the configuration the Heartbeat can be used for time synchronisation. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. If there is no activity for a certain time, the Charging Station sends HeartbeatRequest for ensuring that the CSMS knows that a Charging Station is still alive.<br>2. Upon receipt of HeartbeatRequest, the CSMS responds with HeartbeatResponse. The response message contains the current time of the CSMS, which the Charging Station MAY use to synchronize its internal clock. |
+| 5 | Prerequisite(s) | The heartbeat interval is set. |
+| 6 | Postcondition(s) | Successful postconditions::<br>The CSMS knows the Charging Station is still connected.<br><br>Failure postconditions:<br>The CSMS concludes that the Charging Station is Offline. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | With JSON over WebSocket, sending heartbeats is not instrumental to keeping websockets alive, since websockets already provide a mechanism for this. However, if the Charging Station uses the heartbeat for time synchronization, it is advised to at least send one heartbeat per 24 hours. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P1->>P2: HeartbeatRequest()
+    P2-->>P1: HeartbeatResponse(currentTime)
+```
+
+> *Figure 73. Sequence Diagram: Heartbeat*
+
+###### G02 - Heartbeat - Requirements
+
+Table 82. G02 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| G02.FR.01 | When the CSMS responds with BootNotificationResponse with a status Accepted. | The Charging Station SHALL adjust the heartbeat interval in accordance with the interval from the response message. |  |
+| G02.FR.02 |  | The Charging Station SHALL send HeartbeatRequest after a configurable time interval. | To ensure that the CSMS knows that a Charging Station is still alive. |
+| G02.FR.03 |  | The HeartbeatResponse message SHALL contain the current time of the CSMS. |  |
+| G02.FR.04 | Whenever a message from a Charging Station has been received. | The CSMS SHALL assume availability of that Charging Station. |  |
+| G02.FR.05 |  | It is RECOMMENDED that the Charging Station resets its heartbeat interval timer when another message has been sent to the CSMS. |  |
+| G02.FR.06 | When the Charging Station receives a HeartbeatResponse. | It is RECOMMENDED that the Charging Station uses the current time to synchronize its internal clock. |  |
+| G02.FR.07 | When the heartbeat interval timer is continuously reset because of continuous sending of messages AND<br>HeartbeatRequest is used for time synchronisation | It is RECOMMENDED that the Charging Station sends a HeartbeatRequest at least once every 24 hours to synchronise the clock. |  |
+
+##### G03 - Change Availability EVSE/Connector
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Change Availability EVSE/Connector |
+| 2 | ID | G03 |
+| 3 | Objective(s) | To enable the CSMS to change the availability of an EVSE or Connector to Operative or Inoperative . |
+| 4 | Description | This use case covers how the CSMS requests the Charging Station to change the availability of one of the EVSEs or Connectors to Operative or Inoperative. An EVSE/Connector is considered Operative in any status other than Faulted and Unavailable. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSMS sends ChangeAvailabilityRequest requesting a Charging Station to change the availability of an EVSE or Connector.<br>2. The Charging Station changes the availability to the EVSE/Connector to the requested operationalStatus from the ChangeAvailabilityRequest.<br>3. Upon receipt of ChangeAvailabilityRequest, the Charging Station responds with ChangeAvailabilityResponse. In case that the status 'Scheduled' is reported in the ChangeAvailabilityResponse, a transaction was running and this will be finished first.<br>4. The Charging Station reports the status of the EVSE/Connector using a NotifyEventRequest. |
+|  | Alternative scenario(s) | G04 - Change Availability Charging Station |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | Successful postcondition:<br>When changing the availability of an EVSE/Connector to Operative, the status of the EVSE has changed to Available, Occupied or Reserved.<br>When changing the availability of an EVSE/Connector to Inoperative , the status of the EVSE has changed to Unavailable.<br><br>Failure postcondition:<br>The status of the EVSE is as it was just before the Charging Station received ChangeAvailabilityRequest and not according to the requested Availability. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | Availabilty state set by ChangeAvailabilityRequest persists after a reboot. For example, if EVSE is set to Unavailable it remains unavailable after reboot. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P2->>P1: ChangeAvailabilityRequest(EVSE.id, type)
+    P1-->>P2: ChangeAvailabilityResponse(status)
+    alt if availability changed
+        alt if a transaction is ongoing
+            Note over P1,P2: Wait for transaction on EVSE to finish.
+        end
+        loop for all Connectors of the specified EVSE
+            P1->>P2: StatusNotificationRequest(evseId, connectorId, connectorStatus)
+            P2-->>P1: StatusNotificationResponse()
+        end
+    end
+```
+
+> *Figure 74. Sequence Diagram: Change Availability*
+
+###### G03 - Change Availability EVSE - Requirements
+
+Table 83. G03 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| G03.FR.01 | Upon receipt of ChangeAvailabilityRequest. | The Charging Station SHALL respond with ChangeAvailabilityResponse. | As described in ChangeAvailabilityStatus EnumType. |
+| G03.FR.02 | G03.FR.01 | This response message SHALL indicate whether the Charging Station is able to change to the requested availability. |  |
+| G03.FR.03 | In the event that CSMS requests the Charging Station to change an EVSE or Connector to the state it is already in. | The Charging Station SHALL respond with availability status Accepted. |  |
+| G03.FR.04 | When an availability change request with ChangeAvailabilityRequest has changed the state of a Connector. | The Charging Station SHALL inform the CSMS of its new Connector availability status with StatusNotificationRequest or NotifyEventRequest. |  |
+| G03.FR.05 | When a transaction is in progress AND NOT G03.FR.03 | The Charging Station SHALL respond with availability status Scheduled to indicate that it is scheduled to occur after the transaction has finished. |  |
+| G03.FR.06 | When the availability of an EVSE becomes Inoperative (Unavailable, Faulted) | All operative connectors (i.e. not Faulted) of that EVSE SHALL become Unavailable. |  |
+| G03.FR.07 | When the availability of an EVSE becomes Operative | The Charging Station SHALL revert the status of all connectors of that EVSE to their original status. | See Note 1. |
+| G03.FR.08 | When the availability of an EVSE or Connector has been set explicitly via ChangeAvailabilityRequest | The set availability state SHALL be persistent across reboot/power loss. |  |
+| G03.FR.09 | The connector is Reserved when an EV is connecting AND<br>EV driver has not presented an IdToken matching the reservation | Connector status SHALL NOT change. | Connector stays reserved until IdToken matching reservation is presented or reservation expires. |
+
+> **NOTE**: 1. The Charging Station, EVSEs and Connectors have separate / individual states. This means (for example)
+> that when setting a connector to Inoperative, then setting the connected EVSE to Inoperative and thereafter
+> change<br>the EVSE back to operative, the connector will remain Inoperative.
+
+<!-- -->
+
+> **NOTE**: 2. It is only required to report a status change of a connector. StatusNotificationRequest only supports
+> the<br>reporting of connector statuses.
+
+##### G04 - Change Availability Charging Station
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Change Availability Charging Station |
+| 2 | ID | G04 |
+|  | Parent use case | G03 - Change Availability EVSE/Connector |
+| 3 | Objective(s) | To enable the CSMS to change the availability of a Charging Station. |
+| 4 | Description | This use case describes how the CSMS requests the Charging Station to change the availability.<br><br>A Charging Station is considered Operative when it is charging or ready for charging.<br><br>A Charging Station is considered Inoperative when it does not allow any charging. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSMS sends a ChangeAvailabilityRequest for requesting a Charging Station to change its availability.<br>2. Upon receipt of a ChangeAvailabilityRequest, the Charging Station responds with ChangeAvailabilityResponse. |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | Successful postcondition:<br>The CSMS was able to change the availability of the Charging Station.<br>When changing the availability of a Charging Station to Operative, the status of the Charging Station has changed to Available.<br>When changing the availability of a Charging Station to Inoperative, the status of the Charging Station has changed to Unavailable.<br><br>Failure postcondition:<br>The CSMS was not able to change the requested Charging Station’s availability. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | Availabilty state set by ChangeAvailabilityRequest persists after a reboot. For example, if Charging Station is set to Unavailable it remains unavailable after reboot. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P2->>P1: ChangeAvailabilityRequest(type)
+    P1-->>P2: ChangeAvailabilityResponse(status)
+    alt if availability changed
+        alt if a transaction is ongoing
+            Note over P1,P2: Wait for transaction on EVSE to finish.
+        end
+        loop for all Connectors
+            P1->>P2: StatusNotificationRequest(evseId, connectorId, connectorStatus)
+            P2-->>P1: StatusNotificationResponse()
+        end
+    end
+```
+
+> *Figure 75. Sequence Diagram: Change Availability Charging Station*
+
+###### G04 - Change Availability Charging Station - Requirements
+
+Table 84. G04 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| G04.FR.01 | In the case the evse field is omitted in ChangeAvailabilityRequest. | The Charging Station status change SHALL apply to the whole Charging Station. |  |
+| G04.FR.02 | Upon receipt of ChangeAvailabilityRequest. | The Charging Station SHALL respond with ChangeAvailabilityResponse. |  |
+| G04.FR.03 | G04.FR.02 | This response message SHALL indicate whether the Charging Station is able to change to the requested availability. |  |
+| G04.FR.04 | In the event that CSMS requests the Charging Station to change to the state it is already in. | The Charging Station SHALL respond with availability status Accepted. |  |
+| G04.FR.05 | When an availability change request with ChangeAvailabilityRequest has happened. | The Charging Station SHALL inform the CSMS by sending the status of each of the changed connectors via a NotifyEventRequest or a StatusNotificationRequest. | As described in ConnectorStatusEnumType |
+| G04.FR.06 | When a transaction is in progress. | The Charging Station SHALL respond with availability status Scheduled to indicate that it is scheduled to occur after the transaction has finished. |  |
+| G04.FR.07 | When the availability of the Charging Station becomes Inoperative (Unavailable, Faulted) | All operative EVSEs and connectors (i.e. not Faulted) SHALL become Unavailable. |  |
+| G04.FR.08 | When the availability of the Charging Station becomes Operative | The Charging Station SHALL revert the status of all EVSEs and connectors to their original status. | See Note 1. |
+| G04.FR.09 | When the availability of a Charging Station has been set explicitly via ChangeAvailabilityRequest | The set availability state SHALL be persistent across reboot/power loss. |  |
+
+> **NOTE**: 1. The Charging Station, EVSEs and Connectors have separate / individual states. This means (for example)
+> that when setting a connector to Inoperative, then setting the connected EVSE to Inoperative and thereafter
+> change<br>the EVSE back to operative, the connector will remain Inoperative.
+
+<!-- -->
+
+> **NOTE**: 2. It is only required to report a status change of a connector. StatusNotificationRequest only supports
+> the<br>reporting of connector statuses.
+
+##### G05 - Lock Failure
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Lock Failure |
+| 2 | ID | G05 |
+| 3 | Objective(s) | To prevent the EV Driver from charging because the Connector is not properly locked. |
+| 4 | Description | This use case describes how the EV Driver is prevented from starting a charge session at the Charging Station because the Connector is not locked properly. |
+|  | Actors | Charging Station, CSMS, EV Driver |
+|  | Scenario description | 1. The EV Driver is authorized by the Charging Station and/or CSMS.<br>2. The lock Connector attempt fails.<br>3. A NotifyEventRequest for the ConnectorPlugRetentionLock component, variable = Problem, value = true. |
+| 5 | Prerequisite(s) | Charging Cable plugged in (status = Occupied)<br>Charging Station has the ConnectorPlugRetentionLock component defined in its Device Model. MonitoringLevel is set to a level that a connector lock event failure will be reported. |
+| 6 | Postcondition(s) | Transaction is not started and connector lock event failure is reported. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | It is advisable to provide some sort of notification to the EV Driver ("cable cannot be locked"). A lock failure can also be reported when unlocking of the connector fails. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as User
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P2: Cable plugged in
+    Note over P1,P3: User authorization successful
+    P2->>P2: lock connector attempt failed()
+    P2->>P3: NotifyEventRequest(component = ConnectorPlugRetentionLock,<br/>variable = Problem, value = true)
+    P3-->>P2: NotifyEventResponse()
+    P2-->>P1: optional notification
+```
+
+> *Figure 76. Sequence Diagram: Lock Failure*
+
+###### G05 - Lock Failure - Requirements
+
+Table 85. G05 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| G05.FR.01 | If the locking of the connector retention lock fails. | The Charging Station SHALL NOT start charging. |  |
+| G05.FR.02 | G05.FR.01 | The Charging Station SHALL send a NotifyEventRequest to the CSMS for the ConnectorPlugRetentionLock component with variable = Problem, Value = True. |  |
+| G05.FR.03 | G05.FR.02 | The CSMS SHALL respond with a NotifyEventResponse. |  |
+| G05.FR.04 | G05.FR.01 | The Charging Station MAY show an optional notification to the EV Driver. | To notify the EV driver of the lock failure. |
+
+### H. Reservation
+
+#### 1. Introduction
+
+This Functional Block describes the reservation functionality of OCPP. The reservation functionality enables an EV
+Driver to reserve an EVSE at a Charging Station until a certain time in order to ensure that this EVSE cannot be
+occupied by another user.
+
+OCPP allows to reserve a specific EVSE at a Charging Station or a specific connector type. The EV Driver can also
+reserve an unspecified EVSE, in which case the Charging Station will make sure that at least one EVSE remains available
+for the EV Driver.
+
+Only available EVSEs can be reserved, since a Charging Station cannot know in advance when an occupied EVSE will become
+available again. This makes it impossible to guarantee a reservation for an EVSE that is currently occupied.
+
+> **NOTE**: A CSMS would still be able to support the reservation functionality for occupied EVSEs by delaying the
+> sending of the reservation message to the Charging Station until the EVSE becomes available, but there is no guarantee
+> that<br>it is available in time.
+
+#### 2. Use cases & Requirements
+
+##### H01 - Reservation
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Reservation |
+| 2 | ID | H01 |
+| 3 | Objective(s) | To ensure the EV Driver can charge his EV at a Charging Station, the EV Driver can make a reservation until a certain expiry time. |
+| 4 | Description | This use case describes how a Charging Station can be reserved for a specific IdTokenType. |
+| 5 | Actors | Charging Station, CSMS, EV Driver |
+| S1 | Scenario objective | Reserve an unspecified EVSE at a Charging Station |
+|  | Scenario description | 1. EV Driver asks the CSMS to reserve an unspecified EVSE at the Charging Station.<br>2. The CSMS sends ReserveNowRequest without evseId to a Charging Station.<br>3. Upon receipt of ReserveNowRequest, the Charging Station responds with ReserveNowResponse with status Accepted. |
+|  | Prerequisite(s) | The Charging Station has at least one available EVSE |
+|  | Postcondition(s) | Successful postcondition:<br>The Charging Station has accepted the ReserveNowRequest<br>Failure postcondition:<br>The Charging Station has rejected the ReserveNowRequest |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    P1->>P2: reserve
+    P2->>P3: ReserveNowRequest(reservation.id, no evseId)
+    P3-->>P2: ReserveNowResponse(status = Accepted)
+    opt
+        P2-->>P1: notification
+    end
+```
+
+> *Figure 77. Sequence Diagram: S1 - Reserve a unspecified EVSE at a Charging Station*
+
+| No. | Type | Description |
+| --- | --- | --- |
+| S2 | Scenario objective | Reserve a specific EVSE at a Charging Station |
+|  | Scenario description | 1. EV Driver asks the CSMS to reserve a specific EVSE at the Charging Station.<br>2. The CSMS sends ReserveNowRequest with a EVSE to a Charging Station.<br>3. Upon receipt of ReserveNowRequest, the Charging Station responds with ReserveNowResponse with status Accepted.<br>4. The Charging Station sends StatusNotificationRequest with the status Reserved for all Connectors of that EVSE.<br>5. The CSMS responds with StatusNotificationResponse to the Charging Station. |
+|  | Alternative scenario | Steps 1, 2 and 3 as above.<br>4. Instead of a StatusNotificationRequest a Charging Station can send a NotifyEventRequest with trigger = Delta for component.name = "Connector" and the EVSE number in evse.id and the connector number in evse.connectorId, variable = "AvailabilityState" and actualValue = "Reserved". 5a. Optionally, Charging Station can also report a NotifyEventRequest for component = "EVSE", variable = "AvailabilityState" and actualValue = "Reserved" , and when applicable, also report this for component = "ChargingStation". |
+|  | Prerequisite(s) | The specified EVSE of the Charging Station has status Available |
+|  | Postcondition(s) | Successful postcondition:<br>The Charging Station has accepted the ReserveNowRequest<br>AND<br>sent StatusNotificationRequests with status Reserved.<br>Failure postcondition:<br>The Charging Station has rejected the ReserveNowRequest<br>OR<br>The Charging Station has NOT sent StatusNotificationRequests with status Reserved. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    P1->>P2: reserve
+    P2->>P3: ReserveNowRequest(evseId, ...)
+    P3-->>P2: ReserveNowResponse(status = Accepted)
+    opt
+        P2-->>P1: notification
+    end
+    P3->>P2: StatusNotificationRequest(status = Reserved, ...)
+    P2-->>P3: StatusNotificationResponse()
+```
+
+> *Figure 78. Sequence Diagram: S2 - Reserve a specified EVSE at a Charging Station*
+
+| No. | Type | Description |
+| --- | --- | --- |
+| S3 | Scenario objective | Reserve a connector type at a Charging Station |
+|  | Scenario description | 1. EV Driver asks the CSMS to reserve a connector type at the Charging Station.<br>2. The CSMS sends ReserveNowRequest with a connector type to a Charging Station.<br>3. Upon receipt of ReserveNowRequest, the Charging Station responds with ReserveNowResponse with status Accepted. |
+|  | Prerequisite(s) | The Charging Station has at least one available EVSE with the specified connector type |
+|  | Postcondition(s) | Successful postcondition:<br>The Charging Station has accepted the ReserveNowRequest<br>Failure postcondition:<br>The Charging Station has rejected the ReserveNowRequest |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    P1->>P2: reserve
+    P2->>P3: ReserveNowRequest(ConnectorType is specified AND no evseId)
+    P3-->>P2: ReserveNowResponse(status = Accepted)
+    opt
+        P2-->>P1: notification
+    end
+```
+
+> *Figure 79. Sequence Diagram: S3 - Reserve a connector type at a Charging Station*
+
+| 6 | Error handling |  |
+| --- | --- | --- |
+| 7 | Remark(s) | It is RECOMMENDED to validate the Identifier with an AuthorizeRequest after reception of ReserveNowRequest and before the start of the transaction. |
+
+###### H01 - Reservation - Requirements
+
+Table 86. H01 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| H01.FR.01 | If the Charging Station is configured not to accept reservations. | The Charging Station SHALL return Rejected. |  |
+| H01.FR.02 | If the id in the ReserveNowRequest matches a reservation in the Charging Station. | The Charging Station SHALL replace that reservation with the new reservation in the request. |  |
+| H01.FR.03 | If the id in the ReserveNowRequest does not match any reservation in the Charging Station. | The Charging Station SHALL return the status value Accepted if it succeeds in reserving an EVSE. |  |
+| H01.FR.04 | If the Charging Station receives a ReserveNowRequest without evseId AND at least one EVSE is Available AND H01.FR.18 | The Charging Station SHALL accept the reservation AND respond with a ReserveNowResponse with status Accepted. |  |
+| H01.FR.06 | If the Charging Station receives a ReserveNowRequest with a connector type<br>AND at least one EVSE with the specified connector type is Available<br>AND H01.FR.18 | The Charging Station SHALL accept the reservation AND respond with a ReserveNowResponse with status Accepted. |  |
+| H01.FR.07 | When the Charging Station has Accepted a ReserveNowRequest without evseId | The Charging Station SHALL make sure that at any time during the validity of the reservation, one EVSE remains available for the reserved IdTokenType. |  |
+| H01.FR.09 | When the Charging Station has Accepted a ReserveNowRequest with a connector type | The Charging Station SHALL make sure that at any time during the validity of the reservation, one Connector with the specified type remains available for the reserved IdTokenType. |  |
+| H01.FR.11 | When receiving a ReserveNowRequest AND<br>(all) targeted EVSEs have status Reserved or Occupied | The Charging Station SHALL return Occupied. |  |
+| H01.FR.12 | When receiving a ReserveNowRequest AND (all) targeted EVSEs have status Faulted | The Charging Station SHALL return Faulted. |  |
+| H01.FR.14 | When receiving a ReserveNowRequest AND (all) targeted EVSEs have status Unavailable | The Charging Station SHALL return Unavailable. |  |
+| H01.FR.15 | If a transaction for the reserved IdTokenType is started. | The Charging Station SHALL send the reservationId in a TransactionEventRequest. | To notify the CSMS that the reservation is terminated. See E. Transactions. |
+| H01.FR.16 | When the status of a targeted EVSE changes to Faulted | The Charging Station SHALL cancel the reservation AND send a ReservationStatusUpdate with status Removed. |  |
+| H01.FR.17 | When the status of a targeted EVSE changes to Unavailable | The Charging Station SHALL cancel the reservation AND send a ReservationStatusUpdate with status Removed. |  |
+| H01.FR.18 | If the Configuration Variable: ReservationNonEvseSpecific is set to true. | The Charging Station SHALL accept reservations on an unspecified EVSE. |  |
+| H01.FR.19 | If the Configuration Variable: ReservationNonEvseSpecific is not set or set to false. | The Charging Station SHALL reject reservations on an unspecified EVSE. |  |
+| H01.FR.20 | H01.FR.04<br>AND<br>amount of EVSEs available equals the amount of reservations | The Charging Station SHALL send for all connectors of the EVSE:<br>- a NotifyEventRequest with component = "Connector", variable = "AvailabilityState", trigger = "Delta", actualValue = "Reserved", OR<br>- a StatusNotificationRequest with connectorStatus = Reserved. | If an EVSE is reserved, all of its connectors are reported as reserved. |
+| H01.FR.23 | If the Charging Station receives a ReserveNowRequest for evseId<br>AND this EVSE is Available | The Charging Station SHALL respond with a ReserveNowResponse with status Accepted AND SHALL send for all connectors of the EVSE:<br>- a NotifyEventRequest with component = "Connector", variable = "AvailabilityState", trigger = "Delta", actualValue = "Reserved" OR<br>- a StatusNotificationRequest with connectorStatus = Reserved. | If an EVSE is reserved, all of its connectors are reported as reserved. |
+| H01.FR.24 | H01.FR.06<br>AND<br>amount of reservations for a specific connectorType equals the amount of available EVSEs with that specific connectorType | The Charging Station SHALL send for all connectors of the EVSEs that have the specific connectorType<br>- a NotifyEventRequest with component = "Connector", variable = "AvailabilityState", trigger = "Delta", actualValue = "Reserved" OR<br>- a StatusNotificationRequest with connectorStatus = Reserved. | If an EVSE is reserved for a specific connectorType, all connectors on the EVSE are reported as reserved. |
+
+##### H02 - Cancel Reservation
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Cancel Reservation |
+| 2 | ID | H02 |
+| 3 | Objective(s) | To cancel a reservation on a Charging Station. |
+| 4 | Description | This use case describes how an EV Driver can cancel an existing reservation. The CSMS can cancel the reservation the EV Driver has on a Charging Station. |
+|  | Actors | Charging Station, CSMS, EV Driver |
+|  | Scenario description | 1. EV Driver asks the CSMS to cancel a reservation.<br>2. To cancel a reservation, the CSMS sends CancelReservationRequest to the Charging Station. 3. If the Charging Station has a reservation matching the reservationId in the request PDU, it returns the status Accepted.<br>4. If needed, the Charging Station sends StatusNotificationRequest with the status Available or a NotifyEventRequest with AvailabilityState set to Available for all the Connectors of EVSEs that became available.<br>5. The CSMS responds with StatusNotificationResponse or NotifyEventResponse to the Charging Station.<br>6. The reservation is canceled. |
+| 5 | Prerequisite(s) | - The Functional Block Reservation is installed.<br>- EV Driver has a reservation at the Charging Station. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The CSMS was able to cancel the EV Driver’s reservation at the Charging Stations.<br><br>Failure postcondition:<br>n/a. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | The Charging Station does not send a ReservationStatusUpdate, because it was explicitly canceled by CSMS, so it is already aware of the event. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as User
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    P1->>P2: Cancel reservation
+    P2->>P3: CancelReservationRequest(reservationId)
+    P3-->>P2: CancelReservationResponse(status = Accepted)
+```
+
+> *Figure 80. Sequence Diagram: Cancel Reservation*
+
+###### H02 - Cancel Reservation - Requirements
+
+Table 87. H02 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| H02.FR.01 | The Charging Station has received a CancelReservationRequest and no matching reservationId. | The Charging Station SHALL return Rejected. |
+| H02.FR.02 | If a Charging Station receives a CancelReservationRequest with a valid, known reservationId. | The reservation SHALL be canceled. |
+| H02.FR.03 | H02.FR.02 AND<br>If a specific EVSE was reserved for this reservation | The Charging Station SHALL allow charging again on this EVSE. |
+| H02.FR.04 | H02.FR.03 | The Charging Station SHALL send a StatusNotificationRequest with status Available or a NotifyEventRequest with AvailabilityState set to Available to the CSMS for each connector, notifying the CSMS that all the connectors of this EVSE are available again for any EV Driver. |
+| H02.FR.05 | H02.FR.02 AND<br>If no specific EVSE was reserved for this reservation | The Charging Station SHALL allow charging on all EVSE which were not reserved explicitly. |
+| H02.FR.06 | H01.FR.05 AND<br>before cancelling the reservation the amount of EVSEs reserved was equal to the amount of reservations | The Charging Station SHALL send for all connectors of all EVSEs which were not reserved explicitly:<br>- a NotifyEventRequest with component = "Connector", variable = "AvailabilityState", trigger = "Delta", actualValue = "Available", OR<br>- a StatusNotificationRequest with connectorStatus = Available. |
+
+##### H03 - Use a reserved EVSE
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Use a reserved EVSE |
+| 2 | ID | H03 |
+| 3 | Objective(s) | Use a reserved EVSE |
+| 4 | Description | This use cases covers how a reserved EVSE can be used based on IdToken and GroupIdToken information. |
+|  | Actors | Charging Station, CSMS, EV Driver |
+| S1 | Scenario objective | Use an EVSE with connector status Reserved, that is reserved for this IdToken |
+|  | Scenario description | TxStartPoint = "Authorized"; IdToken presented first<br><br>1. The EV Driver presents an IdTokenType at the Charging Station that is the same as the reservation’s IdTokenType.<br>2. Charging Station matches IdTokenType with the reservation.<br>3. Connector status becomes Available, since reservation has now been consumed.<br>4. Charging Station optionally authorizes the IdTokenType via an AuthorizeRequest.<br>5. If authorization accepted, or authorization step was skipped:<br>a. Charging Station starts a transaction as in E03 - Start Transaction - IdToken First.<br>b. Connector status will become Occupied when cable is connected. |
+|  | Scenario description #2 | TxStartPoint = "EVConnected"; Cable plugged in first<br><br>1. The EV Driver connects the cable.<br>2. Charging Station starts a transaction, but EVSE connector status remains Reserved.<br>3. The EV Driver presents an IdTokenType at the Charging Station that is the same as the reservation’s IdTokenType<br>4. Charging Station matches IdTokenType with the reservation<br>5. Connector status becomes Occupied, since reservation has now been consumed<br>6. Charging Station optionally authorizes the IdTokenType via an AuthorizeRequest<br>7. If authorization accepted, or authorization step was skipped:<br>a. Charging Station starts a transaction as in E02 - Start Transaction - Cable Plugin First |
+| 5 | Prerequisite(s) | EVSE has been reserved for IdToken and connector status is Reserved. |
+| 6 | Postcondition(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    Note over P3: Connector is reserved<br/>for TOKEN_A
+    P1->>P3: Present IdToken(TOKEN_A)
+    opt
+        alt Authorize from Authorization Cache or List
+            P3->>P3: 
+        else Send AuthorizeRequest for TOKEN_A
+            P3->>P2: AuthorizeRequest(idToken = TOKEN_A)
+            P2-->>P3: AuthorizeResponse(idTokenInfo.status = Accepted)
+        end
+    end
+    Note right of P3: Continue regular charging session
+```
+
+> *Figure 81. Sequence Diagram: Use a reserved EVSE with IdToken*
+
+| No. | Type | Description |
+| --- | --- | --- |
+| S2 | Scenario objective | Use an EVSE with connector status Reserved, that is reserved for this GroupIdToken |
+|  | Scenario description | TxStartPoint = "Authorized"; IdToken presented first<br><br>1. The EV Driver presents an IdTokenType at the Charging Station that is not the same as the reservation’s IdTokenType, but the reservation contains a groupIdToken.<br>2. Charging Station authorizes the IdTokenType via an AuthorizeRequest, Local Authorization List or Authorization Cache, and checks if the groupIdToken of the IdTokenType matches with the reservation.<br>3. If groupIdTokens match:<br>a. Connector status becomes Available, since reservation has now been consumed.<br>b. Charging Station starts a transaction as in E03 - Start Transaction - IdToken First<br>c. Connector status will become Occupied when cable is connected |
+|  | Scenario description #2 | TxStartPoint = "EVConnected"; Cable plugged in first<br><br>1. The EV Driver connects the cable.<br>2. Charging Station starts a transaction, but connector status remains Reserved.<br>3. The EV Driver presents an IdTokenType at the Charging Station that is not the same as the reservation’s IdTokenType, but the reservation contains a groupIdToken.<br>4. Charging Station authorizes the IdTokenType via an AuthorizeRequest, Local Authorization List or Authorization Cache, and checks if the groupIdToken of the IdTokenType matches with the reservation.<br>5. If groupIdTokens match:<br>a. Connector status becomes Occupied, since reservation has now been consumed.<br>b. Charging Station starts a transaction as in E02 - Start Transaction - Cable Plugin First |
+| 5 | Prerequisite(s) | EVSE has been reserved for GroupIdToken. EVSE connectorStatus = Reserved. |
+| 6 | Postcondition(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    Note over P3: Connector is reserved<br/>for groupIdToken B
+    P1->>P3: Present IdToken(TOKEN_A)
+    alt Lookup groupIdToken of TOKEN_A in Authorization Cache or List
+        P3->>P3: 
+    else If TOKEN_A is NOT found in Authorization Cache or Local Authorization List
+        P3->>P2: AuthorizeRequest(idToken = TOKEN_A)
+        P2-->>P3: AuthorizeResponse(idTokenInfo.groupIdToken = TOKEN_B))
+    end
+    Note right of P3: Continue regular transaction
+```
+
+> *Figure 82. Sequence Diagram: Use a reserved EVSE with GroupId*
+
+| No. | Type | Description |
+| --- | --- | --- |
+| S3 | Scenario objective | Use an EVSE when Charging Station has a reservation for idToken, but connector status is Available.<br>This happens when reservation is for an unspecified EVSE and multiple EVSEs are available. |
+|  | Scenario description | TxStartPoint = "Authorized"; IdToken presented first<br><br>Identical to scenario S1 above. |
+|  | Scenario description #2 | TxStartPoint = "EVConnected"; Cable plugged in first<br><br>1. The EV Driver connects the cable<br>2. Charging Station reports connector status as Occupied<br>3. Charging Station starts a transaction<br>4. The EV Driver presents an IdTokenType at the Charging Station that is the same as the reservation’s IdTokenType<br>5. Charging Station matches IdTokenType with the reservation<br>6. Charging Station optionally authorizes the IdTokenType via an AuthorizeRequest<br>7. If authorization accepted, or authorization step was skipped:<br>a. Charging Station starts a transaction as in E02 - Start Transaction - Cable Plugin First |
+| 5 | Prerequisite(s) | Unspecified EVSE has been reserved for idToken. EVSE connector status is Available. |
+| 6 | Postcondition(s) | n/a |
+
+| 7 | Error handling | n/a |
+| --- | --- | --- |
+| 8 | Remark(s) | It is RECOMMENDED to validate the Identifier with an AuthorizeRequest after reception of ReserveNowRequest and before the start of the transaction.<br><br>If an idToken is presented that does not match the reservation (and groupIdTokens do not match either), then this idToken is not authorized to charge.<br>If TxStartPoint = Authorized or PowerPathClosed then a transaction would not be started in this case.<br>If TxStartPoint = EVConnected or ParkingBayOccupancy then a transaction would be started by cable plug-in or occupancy of parking bay, but charging would not start. Assuming a TxStopPoint of EVConnected the transaction would be ended at cable plug-out. |
+
+###### H03 - Use a reserved EVSE - Requirements
+
+Table 88. H03 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| H03.FR.01 | Reservation is pending for a specific idToken for a specific evseId | The Charging Station SHALL allow charging on that EVSE when IdToken presented for authorization matches the specific idToken from the reservation. |  |
+| H03.FR.02 | Reservation is pending for a specific idToken for a specific connectorType | The Charging Station SHALL allow charging on an EVSE with a connector of type connectorType when IdToken presented for authorization matches the specific idToken from the reservation. |  |
+| H03.FR.03 | Reservation is pending for a specific idToken without a specific evseId or connectorType | The Charging Station SHALL allow charging on an EVSE when IdToken presented for authorization matches the specific idToken from the reservation. |  |
+| H03.FR.04 | H03.FR.01 AND<br>attribute groupIdToken in reservation has a value | The Charging Station SHALL allow charging on that EVSE when IdToken presented for authorization matches the specific idToken from the reservation or when the associated groupIdToken matches. |  |
+| H03.FR.05 | H03.FR.02 AND<br>attribute groupIdToken in reservation has a value | The Charging Station SHALL allow charging on an EVSE with a connector of type connectorType when IdToken presented for authorization matches the specific idToken from the reservation or when the associated groupIdToken matches. |  |
+| H03.FR.06 | H03.FR.03 AND<br>attribute groupIdToken in reservation has a value | The Charging Station SHALL allow charging on any EVSE when IdToken presented for authorization matches the specific idToken from the reservation or when the associated groupIdToken matches. |  |
+| H03.FR.07 | If attribute groupIdToken in the reservation has a value (it is optional). | In order to determine the groupIdToken that is associated with an incoming IdToken, the Charging Station MAY look it up in its Local Authorization List or Authorization Cache. |  |
+| H03.FR.08 | H03.FR.07 AND<br>If the incoming IdToken is not found in the Local Authorization List or Authorization Cache. | The Charging Station SHALL send an AuthorizeRequest for the incoming IdToken to the CSMS in order to get its associated groupIdToken. (Note: This AuthorizeRequest may already have been performed when the idToken was presented for authorization.) |  |
+| H03.FR.09 | When an idToken or groupIdToken is presented that matches a reservation | Charging Station SHALL consider the reservation to be used (consumed) | The (group)IdToken can be presented locally at a card reader, but can also be part of a RequestStartTransaction . |
+| H03.FR.10 | H03.FR.09 AND<br>Connector associated with reservation has status Reserved | Charging Station SHALL set connector status to Available if no cable has been plugged-in, or Occupied if a cable has already been plugged-in. |  |
+
+##### H04 - Reservation Ended, not used
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Reservation Ended, not used |
+| 2 | ID | H04 |
+| 3 | Objective(s) | To enable a Charging Station to notify the CSMS about a reservation that has expired. |
+| 4 | Description | This use cases covers how the Charging Station notifies the CSMS about a reservation, that has ended/timed out before the EV Driver starts using the Charging Station. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The Charging Station has a reservation.<br>2. The expiryDate of the reservation is reached.<br>3. The Charging Station removes the reservation .<br>4. If a specific EVSE was reserved for this reservation, the Charging Station makes the EVSE available again and notifies the CSMS about this by sending a StatusNotificationRequest with the status Available or a NotifyEventRequest with AvailabilityState set to Available for all the Connectors of that EVSE.<br>5. The CSMS responds with a StatusNotificationResponse or NotifyEventResponse.<br>6. The Charging Station sends a ReservationStatusUpdateRequest with status Expired to the CSMS.<br>7. The CSMS responds with a ReservationStatusUpdateResponse. |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | n/a |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | Use of StatusNotificationRequest instead of NotifyEventRequest is deprecated, but still allowed. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P1->>P1: Reservation ended,<br/>expiryDateTime is reached
+    alt Specific EVSE reserved
+        P1->>P2: StatusNotificationRequest(Available)
+        P2-->>P1: StatusNotificationResponse()
+    end
+    P1->>P2: ReservationStatusUpdateRequest(reservationId, reservationUpdateStatus = Expired)
+    P2->>P1: ReservationStatusUpdateResponse()
+```
+
+> *Figure 83. Sequence Diagram: Reservation Ended, not used*
+
+###### H04 - Reservation Ended, not used - Requirements
+
+Table 89. H04 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| H04.FR.01 | The reservation ends (expiryDateTime reached) | The Charging Station SHALL send a ReservationStatusUpdateRequest with status Expired. |
+| H04.FR.02 | H04.FR.01 AND<br>If a specific EVSE was reserved for this reservation | The Charging Station SHALL allow charging again on this EVSE. |
+| H04.FR.03 | H04.FR.02 | The Charging Station SHALL send a StatusNotificationRequest with status Available or a NotifyEventRequest with AvailabilityState set to Available to the CSMS for each connector, notifying the CSMS that all the connectors of this EVSE are available again for any EV Driver. |
+
+### I. Tariff And Cost
+
+#### 1. Introduction
+
+This Functional Block provides tariff and cost information to an EV Driver, when a Charging Station is capable of
+showing this on a display.
+
+Before a driver starts charging he needs to be given tariff information, given detailed prices for all the components
+that make up the tariff plan applicable to this driver at this Charging Station. As this is a human readable text
+message, it can also be used for other things, like a personal welcome message.
+
+Some business cases might require the EV Driver to be shown the running total cost during charging, updated at a
+regular, fitting interval. When the EV Driver stops charging, he needs to be shown to the total cost of the just stopped
+transaction.
+
+All tariffs and costs are in the currency configured in the Configuration Variable Currency.
+
+##### 1.1. Why no structured tariff information?
+
+Because tariff structures can become very complex it will be difficult to convert these to human-readable text in the
+Charging Station. The CSO is the owner of the tariffs and should be able to provide the Charging Station with a
+human-readable tariff text. If the CSO is not able to generate human-readable texts from its own tariffs, how can a
+Charging Station be expected to be able to this. That is why we have kept the complexity of tariffs out of OCPP.
+
+#### 2. Use cases & Requirements
+
+##### I01 - Show EV Driver-specific Tariff Information
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Show EV Driver-specific Tariff Information |
+| 2 | ID | I01 |
+| 3 | Objective(s) | To show an EV Driver-specific tariff before the start of a transaction. |
+| 4 | Description | When an EV Driver wants to charge an EV he wants to know how much charging will cost him at the Charging Station he is at. The EV Driver is authenticated by his (RFID) token. The Charging Station asks the CSMS for information about the presented token. The CSMS returns information about the token, including the tariff applicable to this EV Driver. |
+|  | Actors | Charging Station, CSMS, EV Driver |
+|  | Scenario description | 1. The EV Driver wants to charge an EV, he presents his IdTokenType.<br>2. The Charging Station sends AuthorizeRequest to the CSMS to request authorization.<br>3. Upon receipt of AuthorizeRequest, the CSMS responds with AuthorizeResponse. This response message indicates whether or not the IdTokenType is accepted by the CSMS, and reports the EV Driver-specific tariff in the IdTokenInfo.personalMessage field.<br>4. The Charging Station shows the EV Driver-specific tariff to the EV Driver. |
+|  | Alternative scenario(s) | I04 - Show Fallback Tariff Information |
+| 5 | Prerequisite(s) | The Charging Station supports Tariff Information and uses central cost calculation by CSMS. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The EV Driver is authorized, knows which tariff is applicable for him/her and can start charging.<br><br>Failure postcondition:<br>If the authorization status is other than Accepted, the EV Driver can not start and might not know the tariff. |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | The tariff information presented might be the same for any token presented.<br><br>If known, and applicable, it is advisable to show the tariff information in a language understood by the EV Driver.<br><br>It is advisable to give the driver the option to cancel the transaction when he does not agree with the tariff. This could be not plugging in the cable, or a cancel button in the user interface etc. As long at it is clear to the driver how a transaction can be canceled. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P2: No ongoing transaction<br/>for this User
+    P1->>P2: present IdToken
+    P2->>P3: AuthorizeRequest(idToken = '123456')
+    P3-->>P2: AuthorizeResponse(status = Accepted,<br/>idTokenInfo.personalMessage = '0.25/kWh')
+    P2-->>P1: tariff: 0.25/kWh
+```
+
+> *Figure 84. Sequence Diagram: Show EV Driver-specific tariff information*
+
+###### I01 - Show EV Driver-specific Tariff Information - Requirements
+
+| ID. | Precondition | Requirements |
+| --- | --- | --- |
+| I01.FR.01 |  | The CSMS MAY send EV Driver-specific tariff information in the IdTokenInfo.personalMessage field of an AuthorizeResponse message. |
+| I01.FR.02 |  | The CSMS SHALL only send the tariff information if the Charging Station supports the tariff or DisplayMessage functionality. |
+| I01.FR.03 | I01.FR.01 | The Charging Station SHALL show the EV Driver-specific tariff information to the EV Driver. |
+
+##### I02 - Show EV Driver Running Total Cost During Charging
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Show EV Driver Running Total Cost During Charging |
+| 2 | ID | I02 |
+| 3 | Objective(s) | To show an EV Driver the running total cost during charging |
+| 4 | Description | While a transaction is ongoing, the driver wants to know how much the running total cost is, updated at a relevant interval. |
+|  | Actors | Charging Station, CSMS, EV Driver |
+|  | Scenario description | 1. Every Y seconds the CSMS sends a CostUpdatedRequest to the Charging Station to update the current total cost.<br>2. Upon receipt of the CostUpdatedRequest, the Charging Station responds with a CostUpdatedResponse.<br>3. The Charging Station shows the current total cost to the EV Driver. |
+|  | Alternative scenario | 1. Upon receipt of a TransactionEventRequest with eventType = Updated the CSMS returns the running cost corresponding to the timestamp and meterValue in the field totalCost in the TransactionEventResponse.<br>2. The Charging Station shows the current total cost to the EV Driver. |
+| 5 | Prerequisites | The Charging Station supports Tariff Information<br>Ongoing transaction and uses central cost calculation by CSMS. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The EV Driver knows the running total cost during charging.<br><br>Failure postcondition:<br>Total cost not known to the EV Driver during charging. |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | Updating the running cost very often will create a lot of messages, which might result in high mobile data cost. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    participant P3 as EV Driver
+    Note over P2: Ongoing transaction
+    loop while transaction ongoing, every Y seconds
+        P1->>P2: CostUpdatedRequest(transactionId, cost = X.XX)
+        P2-->>P1: CostUpdatedResponse()
+        P2-->>P3: show cost: X.XX
+    end
+```
+
+> *Figure 85. Sequence Diagram: Show EV Driver Running Total Cost During Charging*
+
+###### I02 - Show EV Driver Running Total Cost During Charging - Requirements
+
+| ID. | Precondition | Requirements |
+| --- | --- | --- |
+| I02.FR.01 |  | The CSMS SHALL send either a CostUpdatedRequest at a relevant interval/moment or return the running cost in a TransactionEventResponse. This might depend on the charging speed, running cost, etc. |
+| I02.FR.02 | Upon receipt of a CostUpdatedRequest message. | The Charging Station SHALL respond with a CostUpdatedResponse message. |
+| I02.FR.03 | I02.FR.02 | The Charging Station SHALL show the current total cost to the EV Driver. |
+| I02.FR.04 | When running cost is reported in TransactionEventResponse | The Charging Station SHALL show the current running cost to the EV Driver. |
+
+##### I03 - Show EV Driver Final Total Cost After Charging
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Show EV Driver Final Total Cost After Charging |
+| 2 | ID | I03 |
+| 3 | Objective(s) | To show an EV Driver the total cost after the transaction is finished. |
+| 4 | Description | An EV Driver stops an ongoing transaction by presenting his identification token (for example RFID). The transaction is stopped and the total cost of the transaction is shown to the EV Driver. |
+|  | Actors | Charging Station, CSMS, EV Driver |
+|  | Scenario description | 1. The EV Driver presents an IdTokenType to stop the transaction.<br>2. The Charging Station sends TransactionEventRequest (eventType = Ended)<br>3. The CSMS responds with TransactionEventResponse containing the total cost of the transaction.<br>4. The Charging Station shows the total cost to the EV Driver. |
+|  | Alternative scenario(s) | I05 - Show Fallback Total Cost Message |
+| 5 | Prerequisites | The Charging Station supports Tariff Information<br>Ongoing transaction and uses central cost calculation by CSMS. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The EV Driver knows the total cost of the transaction.<br><br>Failure postcondition:<br>The EV Driver does NOT know the total cost of the transaction. |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | If the Charging Station was offline when the transaction ended and the TransactionEventResponse with totalCost is received when the Charging Station comes back online some time after that, then there is no use in displaying the cost, because the driver has likely left already. A similar situation applies when TxStopPoint is defined as ParkingBayOccupancy, in which case the EV must leave the Charging Station to cause the transaction to end.<br><br>The scenario description and sequence diagram above are based on the Configuration Variable for stop transaction being configured as follows.<br>TxStopPoint: ParkingBayOccupancy, EVConnected, Authorized<br>This use-case is also valid for other configurations, but then the transaction might stop at another moment, which might change the sequence in which message are send. For more details see the use case: E06 - Stop Transaction options |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P2: Ongoing transaction
+    P1->>P2: Present IdToken
+    opt
+        P2->>P1: notification
+    end
+    Note over P3: TransactionEvent / NotifyEvent<br/>messages left out for readability
+    P2->>P3: TransactionEventRequest(eventType = Ended, ...)
+    P3-->>P2: TransactionEventResponse([idTokenInfo], totalCost = X.XX,...)
+    P2-->>P1: show cost: X.XX
+```
+
+> *Figure 86. Sequence Diagram: Show EV Driver Final Total Cost After Charging*
+
+###### I03 - Show EV Driver Final Total Cost After Charging - Requirements
+
+| ID. | Precondition | Requirements |
+| --- | --- | --- |
+| I03.FR.01 | When transaction is stopped | The Charging Station SHALL send a TransactionEventRequest (eventType = Ended) to the CSMS. |
+| I03.FR.02 | I03.FR.01 AND<br>When Total Cost is known to the CSMS. | The CSMS SHALL send the total cost of the transaction in the totalCost field of the TransactionEventResponse message. |
+| I03.FR.03 | I03.FR.02 AND<br>Charging Station was online when transaction stopped | The Charging Station SHALL display the total cost to the EV Driver. |
+| I03.FR.04 |  | To indicate a free transaction, the CSMS SHALL set totalCost to 0.00. Thus omitting totalCost does not imply that the transaction was free. |
+| I03.FR.05 | I02.FR.02 AND<br>TxStopPoint is defined as ParkingBayOccupancy | The Charging Station SHOULD NOT display the total cost to the EV Driver. (Driver has left already). |
+
+##### I04 - Show Fallback Tariff Information
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Show Fallback Tariff Information |
+| 2 | ID | I04 |
+| 3 | Objective(s) | To show an EV Driver some information, generic tariff, a message etc., when the Charging Station cannot retrieve tariff information for this EV Driver. |
+| 4 | Description | When an EV Driver wants to charge an EV, he wants an indication of how much charging will cost him at the Charging Station he is at, but the Charging Station cannot get a specific tariff for this EV Driver (for example: the Charging Station is Offline, or no EV Driver-specific tariff is available). For such scenarios, a fallback tariff information message can be configured in the Charging Station. |
+|  | Actors | Charging Station, EV Driver |
+|  | Scenario description | 1. The EV Driver wants to charge an EV, he presents his IdTokenType.<br>2. The Charging Station authorizes the EV Driver against the Authorization Cache<br>3. The Charging Station shows the TariffFallbackMessage to the EV Driver. |
+|  | Alternative scenario(s) | I01 - Show EV Driver-specific Tariff Information |
+| 5 | Prerequisites | The Charging Station supports Tariff Information<br>the Configuration Variable: TariffFallbackMessage is configured. |
+| 6 | Postcondition(s) | Successful postcondition:<br>EV Driver has been shown the fallback tariff information message<br><br>Failure postcondition:<br>EV Driver has no information about the tariff at this Charging Station. |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    P1->>P2: present IdToken
+    alt if Charging Station is offline
+        P2->>P2: check authorization cache()
+        P2-->>P1: TariffFallbackMessage
+    else No specific tariff is available
+        P2->>P3: AuthorizeRequest(idToken)
+        P3->>P2: AuthorizeResponse(...)
+        P2-->>P1: TariffFallbackMessage
+    end
+```
+
+> *Figure 87. Sequence Diagram: Show Fallback Tariff Information*
+
+###### I04 - Show Fallback Tariff Information - Requirements
+
+| ID. | Precondition | Requirements |
+| --- | --- | --- |
+| I04.FR.01 | When the Charging Station cannot get a specific tariff for the EV Driver (for example: the Charging Station is Offline, or no EV Driver-specific tariff is available.) | The Charging Station SHALL display a fallback tariff information message to the EV Driver, which is configured in the Configuration Variable: TariffFallbackMessage. |
+| I04.FR.02 |  | The CSMS MAY configure the TariffFallbackMessage via the Configuration Variable: TariffFallbackMessage. |
+
+##### I05 - Show Fallback Total Cost Message
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Show Fallback Total Cost Message |
+| 2 | ID | I05 |
+| 3 | Objective(s) | To show an EV Driver a message instead of the actual total cost when the Charging Station is Offline when a transaction is stopped. |
+| 4 | Description | When an EV Driver wants to stop an ongoing transaction, but the Charging Station is Offline. The transaction will be stopped as described earlier. The Charging Station cannot retrieve the total cost for the stopped transaction. The EV Driver needs to be given some message, this message can be configured in the Configuration Variable: TotalCostFallbackMessage. |
+|  | Actors | Charging Station, EV Driver |
+|  | Scenario description | 1. The EV Driver presents IdTokenType to stop the transaction.<br>2. The Charging Station stops the energy offer.<br>3. The Charging Station shows the TotalCostFallbackMessage to the EV Driver. |
+|  | Alternative scenario(s) | I03 - Show EV Driver Final Total Cost After Charging |
+| 5 | Prerequisites | The Charging Station supports Tariff Information<br>The Charging Station is Offline<br>the Configuration Variable: TotalCostFallbackMessage is configured. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The EV Driver has received a pre-configured fallback message.<br>Failure postcondition:<br>The EV Driver has not received a pre-configured fallback message. |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as Charging Station
+    Note over P2: Ongoing transaction
+    P1->>P2: present IdToken
+    opt if (id = startId) or (GroupId = GroupId of startId)
+        P2->>P2: stop energy offer
+        opt if cable not permanently attached
+            P2->>P2: unlock connector
+        end
+        P2-->>P1: TotalCostFallbackMessage
+    end
+```
+
+> *Figure 88. Sequence Diagram: Show Fallback Total Cost Message*
+
+###### I05 - Show Fallback Total Cost Message - Requirements
+
+| ID. | Precondition | Requirements |
+| --- | --- | --- |
+| I05.FR.01 |  | The CSMS MAY configure the fallback total cost information message via the Configuration Variable: TotalCostFallbackMessage. |
+| I05.FR.02 | When the Charging Station cannot retrieve the total cost for the stopped transaction, because the Charging Station is offline. | The Charging Station SHALL show a fallback total cost information message to the EV Driver. |
+
+##### I06 - Update Tariff Information During Transaction
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Update Tariff Information During Transaction |
+| 2 | ID | I06 |
+| 3 | Objective(s) | To show an EV Driver updated tariff information during a transaction. |
+| 4 | Description | During charging (especially DC fast charging) it might be useful to show the EV driver updated tariff information when it becomes available.<br>Example: If a tariff has a bandwidth:<br>charging will cost between 0,25 and 0,40 euro/kWh depending on current energy price. Current price is 0,28 euro/kWh.<br>Then when the price changing, this tariff information needs to be updated:<br>charging will cost between 0,25 and 0,40 euro/kWh depending on current energy price. Current price is 0,32 euro/kWh. |
+|  | Scenario description | 1. The Charging Station sends TransactionEventRequest (eventType = Updated) messages during the transaction.<br>2. When the CSMS receives a TransactionEventRequest message it checks if there is updated tariff information available.<br>3. The CSMS acknowledges with a TransactionEventResponse message, which contains the updated tariff information if available. |
+| 5 | Prerequisites | The Charging Station supports Tariff Information<br>There is a transaction ongoing |
+| 6 | Postcondition(s) | Successful postcondition:<br>The updated tariff information is shown to the EV Driver.<br><br>Failure postcondition:<br>The EV Driver has not been shown the updated tariff information. |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | There may be a policy or a legal requirement in place, that the tariff communicated at the start of the transaction must be used for the entire transaction, in which case no updated tariff information should be sent during the transaction. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    Note over P1: A transaction is ongoing.
+    P1->>P2: TransactionEventRequest(eventType = Updated,...)
+    P2->>P2: Check for updated<br/>tariff information
+    P2-->>P1: TransactionEventResponse(updatedPersonalMessage,...)
+```
+
+> *Figure 89. Sequence Diagram: Update Tariff Information During Transaction*
+
+###### I06 - Update Tariff Information During Transaction - Requirements
+
+| ID. | Precondition | Requirements |
+| --- | --- | --- |
+| I06.FR.01 | When the CSMS receives a TransactionEventRequest (eventType = Updated) from the Charging Station. | The CSMS SHALL check if there is updated tariff information available. |
+| I06.FR.02 | I06.FR.01 AND<br>When there is updated tariff information available. | The CSMS SHALL respond with a TransactionEventResponse message to the Charging Station, containing the updated tariff information in the updatedPersonalMessage field. |
+| I06.FR.03 | I06.FR.02 | The Charging Station SHALL display the updated tariff information to the EV Driver. |
+
+> **Errata 2026-09, item 2.13: Page 224 - (2026-02) - I06.FR.03 - added note about privacy [715]**
+>
+> A note has been added about protecting privacy when showing messages.
+>
+> |  | ID. | Precondition | Requirements |
+> | --- | --- | --- | --- |
+> | Old | I06.FR.03 | I06.FR.02 | The Charging Station SHALL display the updated tariff information to the EV Driver. |
+> | New | I06.FR.03 | I06.FR.02 | The Charging Station SHALL display the updated tariff information to the EV Driver.<br>Note: Charging Station should take measures to protect the privacy of the EV Driver, for example by ensuring that only the authenticated user can view the message. |
+
+### J. Meter Values
+
+#### 1. Introduction
+
+This Functional Block describes the functionality that enables a Charging Station to send periodic, possibly
+clock-aligned MeterValues.
+
+The transfer of the MeterValues from the Charging Station to the CSMS will be taken over by the new Device Management
+Monitoring feature, however this mechanism has not been proven in the field yet. So the old MeterValuesRequest message
+remains available for use for now.
+
+Extensive metering data relating to transactions can be recorded and transmitted in different ways depending on its
+intended purpose. There are two obvious use cases (but the use of meter values is not limited to these two):
+
+- Transaction Meter Values
+- Clock-Aligned Meter Values
+
+Both types of meter readings MAY be reported in the meterValue element of the TransactionEventRequest message.
+Clock-Aligned Meter Values MAY be reported in standalone MeterValuesRequest messages.
+
+#### 2. Configuration
+
+This section is normative.
+
+##### 2.1. Transaction Meter Values
+
+Frequent (e.g. 1-5 minute interval) meter readings taken and transmitted (usually in "real time") to the CSMS, to allow
+it to provide information updates to the EV user (who is usually not at the Charging Station), via web, app, SMS, etc.,
+as to the progress of the transaction. In OCPP, this is called "sampled meter data", as the exact frequency and time of
+readings is not very significant, as long as it is "frequent enough". "Sampled meter data" can be configured with the
+following Configuration Variables:
+
+- SampledDataTxStartedMeasurands
+- SampledDataTxUpdatedMeasurands
+- SampledDataTxUpdatedInterval
+- SampledDataTxEndedMeasurands
+- SampledDataTxEndedInterval
+
+SampledDataTxUpdatedInterval is the time (in seconds) between sampling of metering (or other) data, intended to be
+transmitted by TransactionEventRequest (eventType = Updated) messages during a transaction. A value of "0" (numeric
+zero), by convention, is to be interpreted to mean that no sampled data should be transmitted.
+
+SampledDataTxEndedInterval is the time (in seconds) between sampling of metering (or other) data, intended to be
+transmitted in the TransactionEventRequest (eventType = Ended) message.
+
+SampledDataTxStartedMeasurands is a comma separated list that prescribes the set of measurands to be included in the
+meterValues field of a TransactionEventRequest (eventType = Started).
+
+SampledDataTxUpdatedMeasurands is a comma separated list that prescribes the set of measurands to be included in the
+meterValues field of a TransactionEventRequest (eventType = Updated), every SampledDataTxUpdatedInterval seconds.
+
+SampledDataTxEndedMeasurands is a comma separated list that prescribes the sampled measurands to be included in the
+meterValues field of a TransactionEventRequest (eventType = Ended), these measurands have to be taken every
+SampledDataTxEndedInterval seconds from the start of the transaction, and will only be sent in the
+TransactionEventRequest (eventType = Ended).
+
+Care should be taken to ensure that the amount of measurands that is expected at the end of a transaction fits in one
+TransactionEventRequest(eventType=Ended) message. Keep the number of measurands in SampledDataTxEndedMeasurands to a
+minimum and configure a large interval in SampledDataTxEndedInterval to keep the number of samples small.
+
+> **NOTE**: Please note: Transaction related MeterValues are never transmitted in MeterValuesRequest.
+
+##### 2.2. Clock-Aligned Meter Values
+
+Grid Operator might require meter readings to be taken from fiscally certified energy meters, at specific Clock aligned
+times (usually every quarter hour, or half hour).
+
+"Clock-Aligned Meter Values" can be configured with the following Configuration Variables:
+
+- AlignedDataMeasurands
+- AlignedDataInterval
+- AlignedDataTxEndedMeasurands
+- AlignedDataTxEndedInterval
+- AlignedDataSendDuringIdle
+
+AlignedDataInterval is the size of the clock-aligned data interval (in seconds). This defines the set of evenly spaced
+meter data aggregation intervals per day, starting at 00:00:00 (midnight), at which time the Charging Station should
+take measurements and send them to the CSMS in a MeterValuesRequest message. A value of "0" (numeric zero), by
+convention, is to be interpreted to mean that no clock-aligned data should be transmitted.
+
+AlignedDataTxEndedInterval is the size of the clock-aligned data interval (in seconds). This defines the set of evenly
+spaced meter data aggregation intervals per day, starting at 00:00:00 (midnight) intended to be transmitted in the
+TransactionEventRequest (eventType = Ended) message.
+
+For example, a value of 900 (15 minutes) indicates that every day should be broken into 96 15-minute intervals, starting
+at 0:00 and then measured every 15 minutes: 0:15, 0:30, 0:45, 1:00, 1:15 etc.
+
+AlignedDataMeasurands is a comma separated list that prescribes the set of measurands to be included in a
+MeterValuesRequest PDU, every AlignedDataInterval seconds.
+
+AlignedDataTxEndedMeasurands is a comma separated list that prescribes the set of clock-aligned periodic measurands to
+be included in the meterValue elements of TransactionEventRequest (eventType = Ended) PDU for every
+AlignedDataTxEndedInterval of the transaction.
+
+- AlignedDataUpstreamMeasurands
+- AlignedDataUpstreamInterval
+
+AlignedDataSendDuringIdle can be used to only send clock aligned meter values when there are no ongoing transactions.
+
+> **NOTE**: Clock-aligned meter values for an EVSE that is involved in a transaction MAY be transmitted in
+> TransactionEventRequests with context = Sample.Clock instead of in MeterValuesRequests.
+
+##### 2.3. Multiple Locations/Phases
+
+When a Charging Station has measurands configured in SampledDataTxStarted/Updated/EndedMeasurands and/or
+AlignedDataMeasurands/AlignedDataTxEndedMeasurands, that can be measured on multiple locations or phases, then all
+possible locations and/or phases SHALL be reported.
+
+For example: A Charging Station capable of measuring Current.Import on Inlet (all 3 phases) (grid connection) and Outlet
+(3 phases per EVSE on both its EVSEs). Current.Import is set in AlignedDataMeasurands. AlignedDataInterval is set to 900
+(seconds). Then the Charging Station should send: (every 15 minutes)
+
+- a MeterValuesRequest with: evseId = 0; with 3 SampledValue elements, one per phase with location = Inlet.
+- a MeterValuesRequest with: evseId = 1; with 3 SampledValue elements, one per phase with location = Outlet.
+- a MeterValuesRequest with: evseId = 2; with 3 SampledValue elements, one per phase with location = Outlet.
+
+> **NOTE**: When the configuration variable SampledDataRegisterValuesWithoutPhases has the value true, then<br>meter
+> values of measurand Energy.Active.Import.Register will only report the total energy over all<br>phases without
+> reporting the individual phase values.
+
+##### 2.4. Signed Meter Values
+
+OCPP 2.0.1 supports signed meter values. When a Charging Station supports signed meter values it can use the
+Configuration Variables AlignedDataSignReadings and SampledDataSignReadings to report this. The CSMS can then use this
+same variables to turn the use of signed meter values on or off.
+
+When enabled, the Charging Station shall put the signed meter value in the SignedMeterValue field of the SampledValue.
+
+##### 2.5. Configuration Examples
+
+Below are a few examples of configurations for transaction-related measurands:
+
+Only sampled energy register values for start/stop at end of transaction
+
+- SampledDataCtrlr.TxStartedMeasurands and TxUpdatedMeasurands are left empty.
+- SampledDataCtrlr.TxEndedMeasurands = "Energy.Active.Import.Register"
+- SampledDataCtrlr.TxEndedInterval = 0 Values of energy register at start, during and end of transaction
+
+- SampledDataCtrlr.TxStartedMeasurands = "Energy.Active.Import.Register"
+- SampledDataCtrlr.TxUpdatedMeasurands = "Energy.Active.Import.Register"
+- SampledDataCtrlr.TxUpdatedInterval = 300 (every 5 minutes)
+- SampledDataCtrlr.TxEndedMeasurands = "Energy.Active.Import.Register"
+- SampledDataCtrlr.TxEndedInterval = 0 Only clock-aligned register values during transaction and start/stop at end
+
+- SampledDataCtrlr.TxStartedMeasurands and TxUpdatedMeasurands are left empty.
+- SampledDataCtrlr.TxEndedMeasurands = "Energy.Active.Import.Register"
+- SampledDataCtrlr.TxEndedInterval = 0
+- AlignedDataCtrlr.Measurands = "Energy.Active.Import.Register"
+- AlignedDataCtrlr.Interval = 300 (every 5 minutes)
+
+#### 3. Use cases & Requirements
+
+##### 3.1. MeterValues
+
+##### J01 - Sending Meter Values not related to a transaction
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Sending Meter Values not related to a transaction |
+| 2 | ID | J01 |
+| 3 | Objective(s) | To sample the electrical meter or other sensor/transducer hardware to provide information about the Charging Stations' Meter Values. |
+| 4 | Description | The Charging Station samples the electrical meter or other sensor/transducer hardware to provide information about its Meter Values. Depending on configuration settings, the Charging Station will send Meter Values. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The Charging Station sends a MeterValuesRequest message, for offloading Meter Values to the CSMS.<br>2. Upon receipt of a MeterValuesRequest message, the CSMS responds with a MeterValuesResponse message. |
+| 5 | Prerequisite(s) | The Charging Station is configured to send Meter values every XX seconds.<br>No transaction is running. |
+| 6 | Postcondition(s) | Successful postcondition:<br>n/a<br><br>Failure postcondition:<br>n/a |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | The phase field is not applicable to all Measurands.<br><br>The phase rotation of a Connector relative to the grid connection can be derived by querying the PhaseRotation Configuration Variables of all components in the chain from grid connection up to Connector.<br><br>The nature of each sampledValue is determined by the optional Measurand, context, location, unit and phase fields.<br><br>The optional SignedMeterValue field can contain digitally signed binary meter value data. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P1->>P2: MeterValuesRequest(evseId, meterValue)
+    P2-->>P1: MeterValuesResponse()
+```
+
+> *Figure 90. Sequence Diagram: Sending Meter Values*
+
+###### J01 - Sending Meter Values not related to a transaction - Requirements
+
+Table 90. J01 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| J01.FR.01 |  | The Charging Station MAY sample the energy meter (or other sensor/transducer hardware) to provide extra information about its Meter Values. | It is up to the Charging Station when it will send Meter Values. This can be configured using the SetVariablesRequest message to data acquisition intervals and specify data to be acquired & reported. |
+| J01.FR.02 |  | The MeterValuesRequest message SHALL contain the id of the EVSE from which samples were taken. |  |
+| J01.FR.03 | J01.FR.02 AND<br>The evseId is 0. | The MeterValuesRequest message SHALL be associated with the entire Charging Station. |  |
+| J01.FR.04 | J01.FR.03 AND<br>Measurand is energy related. | The sample SHALL be taken from the main energy meter. |  |
+| J01.FR.05 | If all captured at the same point in time. | Each MeterValue element SHALL contain a timestamp. |  |
+| J01.FR.06 | If all captured at the same point in time. | Each MeterValue(s) element SHALL contain a set of one or more individual SampledValue elements. |  |
+| J01.FR.07 |  | The optional measurand field SHALL specify the type of value being measured/reported. |  |
+| J01.FR.08 |  | The optional context field SHALL specify the reason/event triggering the reading. |  |
+| J01.FR.09 |  | The optional location field SHALL specify where the measurement is taken. | (e.g. Inlet, Outlet). |
+| J01.FR.10 |  | The optional phase field SHALL specify to which phase or phases of the electric installation the value applies. |  |
+| J01.FR.11 |  | The Charging Station SHALL report all phase number dependent values from the electrical meter (or grid connection when absent) point of view. |  |
+| J01.FR.13 | When reporting phase rotation of a component | The Charging Station SHALL report the phase rotation relative to the grid connection |  |
+| J01.FR.14 | When AlignedDataCtrlr.Interval &gt; 0 AND<br>EVSE for which measurands are sent, is not involved in a transaction | The Charging Station SHALL send a MeterValuesRequest message to the CSMS for the measurands in AlignedDataCtrlr.Measurands at every AlignedDataCtrlr.Interval for all evseIds, locations and phases for which a configured measurand is supported. | It is possible that certain measurands are not available for every location. For example, evseId = 0 (grid meter) will not have a "Current.Offered" or "SoC" measurand.<br>See also J01.FR.22 |
+| J01.FR.15 | J01.FR.14<br>AND<br>Amount of measurands is too much for 1 MeterValuesRequest | The Charging Station MAY use multiple MeterValuesRequest messages to send all measurands. |  |
+| J01.FR.17 |  | The timestamp of a MeterValue SHALL apply to all its SampledValues. |  |
+| J01.FR.18 | When CSMS receives a MeterValuesRequest | CSMS SHALL respond with MeterValuesResponse. | Failing to respond with MeterValuesResponse might cause the Charging Station to try the same message again. |
+| J01.FR.19 | If AlignedDataSendDuringIdle is set to true for an EVSE AND<br>the specified EVSE has an ongoing transaction. | The Charging Station SHALL stop sending the clock aligned meter values for this EVSE. |  |
+| J01.FR.20 | If AlignedDataSendDuringIdle is set to true for a Charging Station AND the Charging Station has an ongoing transaction. | The Charging Station SHALL stop sending the clock aligned meter values for all EVSEs and the main power meter. |  |
+| J01.FR.21 | AlignedDataSignReadings is true | The Charging Station SHALL retrieve signed meter values from components that support data signing and put them in the signedMeterValue field. |  |
+| J01.FR.22 | When AlignedDataCtrlr.Interval &gt; 0 AND<br>EVSE for which measurands are sent, is involved in a transaction | The Charging Station SHALL send either:<br>- a MeterValuesRequest message or<br>- a TransactionEventRequest with triggerReason = Sample.Clock<br>to the CSMS for the measurands in AlignedDataCtrlr.Measurands at every AlignedDataCtrlr.Interval. | See also J01.FR.14 |
+
+##### J02 - Sending transaction related Meter Values
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Sending transaction related Meter Values |
+| 2 | ID | J02 |
+| 3 | Objective(s) | To sample the energy meter or other sensor/transducer hardware to provide information about the Charging Stations' transaction related Meter Values. |
+| 4 | Description | The Charging Station samples the energy meter or other sensor/transducer hardware to provide information about its transaction related Meter Values. Depending on configuration settings, the Charging Station will send Meter Values during a transaction. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The Charging Station sends a TransactionEventRequest (eventType = Updated) message, for offloading Meter Values to the CSMS.<br>2. Upon receipt of a TransactionEventRequest message, the CSMS responds with a TransactionEventResponse message. |
+| 5 | Prerequisite(s) | The Charging Station is configured to send Meter Values every XX seconds.<br>A transaction is running. |
+| 6 | Postcondition(s) | Successful postcondition:<br>n/a<br><br>Failure postcondition:<br>n/a |
+| 7 | Error handling | When Offline, the Charging Station MUST queue any transaction-related messages (Meter Values belonging to a transaction) that it would have sent to the CSMS if the Charging Station had been online. |
+| 8 | Remark(s) | The phase field is not applicable to all Measurands.<br><br>The phase rotation of a Connector relative to the grid connection can be derived by querying the PhaseRotation Configuration Variables of all components in the chain from grid connection up to Connector.<br><br>The nature of each sampledValue is determined by the optional Measurand, context, location, unit and phase fields.<br><br>The optional SignedMeterValue field can contain digitally signed binary meter value data. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P1->>P2: TransactionEventRequest(eventType = Updated, transactionId, meterValues)
+    P2-->>P1: TransactionEventResponse()
+```
+
+> *Figure 91. Sequence Diagram: Sending transaction related Meter Values*
+
+###### J02 - Sending transaction related Meter Values - Requirements
+
+Table 91. J02 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| J02.FR.01 |  | The Charging Station MAY sample the energy meter (or other sensor/transducer hardware) to provide extra information about its Meter Values. | It is up to the Charging Station when it will send Meter Values. This can be configured using the SetVariablesRequest message to data acquisition intervals and specify data to be acquired & reported. |
+| J02.FR.02 | If all captured at the same point in time. | Each MeterValue element SHALL contain a set of one or more individual SampledValue elements. |  |
+| J02.FR.03 |  | The optional measurand field SHALL specify the type of value being measured/reported. |  |
+| J02.FR.04 |  | The optional context field SHALL specify the reason/event triggering the reading. |  |
+| J02.FR.05 |  | The optional location field SHALL specify where the measurement is taken. | (e.g. Inlet, Outlet). |
+| J02.FR.06 |  | The optional phase field SHALL specify to which phase or phases of the electric installation the value applies. |  |
+| J02.FR.07 |  | The Charging Station SHALL report all phase number dependent values from the power meter (or grid connection when absent) point of view. |  |
+| J02.FR.09 | When reporting phase rotation of a component | The Charging Station SHALL report the phase rotation relative to the grid connection. |  |
+| J02.FR.10 | If a TransactionEventRequest message with eventType = Started or eventType = Update contains multiple meterValue elements, rather than one meterValue with one or more sampledValue elements | All meterValue elements SHALL have a timestamp that is within the current sampling interval, i.e.: (transaction event timestamp - SampledDataTxUpdatedInterval) &lt; meterValue.timestamp &lt;= transaction event timestamp | Only for eventType = Ended can a TransactionEventRequest have meter values for multiple intervals. |
+| J02.FR.11 | When SampledDataTxUpdatedInterval &gt; 0 | The Charging Station SHALL send a TransactionEventRequest(eventType = Updated with triggerReason = MeterValuePeriodic with the measurands configured in SampledDataCtrlr.TxUpdatedMeasurands in the meterValue field at every SampledDataCtrlr.TxUpdatedInterval. | See E02 for sending of SampledDataCtrlr.TxStartedMeasurands and Ee06 for SampledDataCtrlr.TxEndedMeasurands. |
+| J02.FR.12 | J02.FR.11<br>AND<br>Offline<br>AND<br>The Charging Station is running low on memory | The Charging Station MAY drop TransactionEventRequest(eventType = Updated) messages. |  |
+| J02.FR.13 | J02.FR.12 | When dropping TransactionEventRequest (eventType = Updated) messages, the Charging Station SHALL drop intermediate messages first (2nd message, 4th message, 6th message etc.), not start dropping messages from the start or stop adding messages to the queue. |  |
+| J02.FR.14 | J02.FR.11<br>AND<br>Amount of meter data is too much for 1 TransactionEventRequest (eventType = Updated) | The Charging Station MAY use multiple TransactionEventRequest(eventType = Updated) messages with the same timestamp to send all measurands. |  |
+| J02.FR.16 |  | All "Register" values relating to a single charging transaction, or a non-transactional consumer (e.g. Charging Station internal power supply, overall supply) MUST be monotonically increasing in time. | Except in the case of a meter replacement. See MeasurandEnumType. |
+| J02.FR.17 |  | For improved auditability, ".Register" values SHOULD be reported exactly as they are directly read from a non-volatile register in the electrical metering hardware, and SHOULD NOT be re-based to zero at the start of transactions | This allows any "missing energy" between sequential transactions, due to hardware fault, meter replacement, mis-wiring, fraud, etc. to be identified, by allowing the CSMS to confirm that the starting register value of any transaction is identical to the finishing register value of the preceding transaction on the same connector. |
+| J02.FR.18 |  | The timestamp of a MeterValue SHALL apply to all its SampledValues. |  |
+| J02.FR.19 | When CSMS receives a TransactionEventRequest | CSMS SHALL respond with TransactionEventResponse. | Failing to respond with TransactionEventResponse might cause the Charging Station to try the same message again. |
+| J02.FR.20 | When configured to send meter data in the TransactionEventRequest (eventType = Ended) AND<br>amount of meter data is too much for one TransactionEventRequest (eventType = Ended) message | Charging Station MAY remove samples until it fits in a message. When removing samples, the Charging Station SHOULD remove intermediate samples first (for example: 2nd sample, 4th sample, 6th sample etc.). | Samples should be removed in a way that it does not affect billing. See also E06.FR.12. |
+| J02.FR.21 | SampledDataSignReadings is true | The Charging Station SHALL retrieve signed meter values from components that support data signing and put them in the signedMeterValue field. |  |
+| J02.FR.22 |  | Meter values reported in a TransactionEventRequest message SHALL all be related to EVSE on which the transaction is taking place. |  |
+
+##### 3.2. ISO 15118 MeterValue signing
+
+##### J03 - Charging Loop with metering information exchange
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Charging Loop with metering information exchange |
+| 2 | ID | J03 |
+|  | Reference | ISO15118-1 F1 |
+| 3 | Objective(s) | See ISO15118-1, use case Objective F1, page 37. |
+| 4 | Description | See ISO15118-1, use case Description F1, page 37. |
+|  | Actors | EV, CSMS, Charging Station |
+|  | Combined scenario description | 15118<br>1a. The EV sends a ChargingStatusReq (in case of AC charging) message to the Charging Station, upon which EVSE returns a ChargingStatusRes containing the meter value from the fiscal meter. 1b. The EV sends a CurrentDemandReq (in case of DC charging) message to the Charging Station, upon which EVSE returns a CurrentDemandRes containing the meter value from the fiscal meter.<br>2. The EV sends a MeteringReceiptReq to the Charging Station to acknowledge receipt of the meter value. |
+| 5 | Prerequisites | - If authorization according use cases in Functional Block C is applied, it SHALL be finished successfully.<br><br>See ISO15118-1, use case Prerequisites F1, page 37. |
+| 6 | Postcondition(s) | See ISO15118-1, use case End conditions F1, page 37. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P1,P3: OCPP
+    Note over P1,P3: OCPP
+    P1->>P2: ChargingStatusReq()
+    P2-->>P1: ChargingStatusRes(MeterInfoRecord { MeterId,<br/>[MeterReading], MeterStatus,<br/>SignedMeterReading, timeStamp },ReceiptRequired: True)
+    P1->>P2: MeteringReceiptReq(Signature to confirm ChargingStatus Data)
+    P2-->>P1: MeteringReceiptRes()
+    Note over P1,P3: MeteringReceiptRes()
+    P2->>P3: TransactionEventRequest(eventType = Updated, transactionID,<br/>timestamp, chargingState = Charging, Signed metervalues)
+    P3-->>P2: TransactionEventResponse()
+```
+
+> *Figure 92. Charging Loop with metering information exchange*
+
+###### J03 - Charging Loop with metering information exchange - Requirements
+
+Table 92. J03 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| J03.FR.04 | When the Charging Station receives ISO 15118 signed MeteringReceiptReq message from EV | The Charging Station SHOULD NOT pass the meter value from the MeteringReceiptReq message to CSMS in a TransactionEventRequest (eventType = Updated) message. Instead, Charging Station sends transaction-related meter values as described in use case J02. | This does not imply that a Charging Station cannot require EV to send MeteringReceiptReq messages. An implementation at a Charging Station can be such, that every meter value from the fiscal meter that is sent to CSMS (as per use case J02) must first have been acknowledged by a MeterReceiptReq from the EV. |
+
+### K. Smart Charging
+
+#### 1. Introduction
+
+This Functional Block describes all the functionalities that enable the CSO (or a third party) to influence the charging
+current/power transferred during a transaction, or set limits to the amount of current/power a Charging Station can draw
+from the grid.
+
+Smart Charging in general has more than one definition. It can mean that the grid capacity is used in such a manner that
+consumers are able to charge their batteries fully at any time, even if large groups of consumers wish to ‘fill up’
+simultaneously. Smart can also mean that energy prices can be taken into consideration when charging. Or again smart can
+be taken as using a local supply of sustainable energy from solar panels. And it is even 'smarter' when the Electric
+Vehicle (EV) driver wishes to be part of the solution. Within OCPP, Smart Charging means that a CSMS gains the ability
+to influence the (de-)charging power or current of a specific EV, or the total allowed energy consumption on an entire
+Charging Station / a group of Charging Stations. Different setups can be used. The following four typical kinds of smart
+charging will be used to illustrate the possible behavior of smart charging using OCPP:
+
+- Internal Load Balancing
+- Central Smart Charging
+- Local Smart Charging
+- External Smart Charging Control Signals
+
+These types will be explained in Types of Smart Charging. Of course, more complex use cases are possible in which two or
+more of the above use cases are combined into one more complex system.
+
+> **NOTE**: A mapping of the ISO 15118 and OCPP terminology is provided in ISO 15118 and OCPP terminology mapping
+
+#### 2. Types of Smart Charging
+
+This section is informative.
+
+##### 2.1. Internal Load Balancing
+
+The simplest form of smart charging is the Load Balancing use case. This concerns internal load balancing within the
+Charging Station, where the Charging Station controls current/power per EVSE. The Charging Station is configured with a
+fixed limit, e.g. the maximum current of the connection to the grid. The Charging Station in this case is responsible
+for optimizing charging for all its EVSEs. When a charging station is not directly connected to the grid, the energy
+system of a client will be responsible for the power supply.<br>This setup is typically used to set limits that are
+necessary due to known physical limits.
+
+```mermaid
+flowchart LR
+    note1["CSMS sets known physical<br/>grid connections limits."] -.- CSMS
+    subgraph CS10G["Charging Station: CS10"]
+        CS10["Charging Station<br/>CS10"]
+        CS10E1["EVSE<br/>1"]
+        CS10E2["EVSE<br/>2"]
+    end
+    subgraph CS11G["Charging Station: CS11"]
+        CS11["Charging Station<br/>CS11"]
+        CS11E1["EVSE<br/>1"]
+        CS11E2["EVSE<br/>2"]
+    end
+    CSMS -- "OCPP charging profile" --> CS10
+    CSMS -- "OCPP charging profile" --> CS11
+    CS10 --- CS10E1
+    CS10 --- CS10E2
+    CS11 --- CS11E1
+    CS11 --- CS11E2
+    CS10E1 -. "Control Pilot signal<br/>or ISO 15118" .-> EV1((EV1))
+    CS10E2 -. "Control Pilot signal<br/>or ISO 15118" .-> EV2((EV2))
+```
+
+> *Figure 93. Internal Load Balancing Smart Charging Topology*
+
+##### 2.2. Central Smart Charging
+
+The next level in smart charging is when the CSMS has the ability to influence the charging power or current of a
+specific EV, the total allowed energy consumption on an entire Charging Station or a group of Charging Stations. Central
+Smart Charging assumes that charge limits are controlled by the CSMS. This could for example be based on a grid
+connection, energy availability on the grid (e.g. capacity forecast from the grid operator (DSO)) or the wiring of a
+building. In this setup, the CSMS can optimize charging not only on one Charging Station, but one level "up": it can
+optimize more than one Charging Station that share a connection and thus calculate a more efficient schedule for
+charging.
+
+```mermaid
+flowchart LR
+    note1["CSMS receives a capacity<br/>forecast from an external<br/>party (e.g. DSO)."] -.- CSMS
+    CS10["Charging Station<br/>CS10"]
+    CS11["Charging Station<br/>CS11"]
+    CS12["Charging Station<br/>CS12"]
+    CSMS --- CS10
+    CSMS -- "OCPP charging profile" --> CS11
+    CSMS -- "OCPP charging profile" --> CS12
+    CS11 -. "Control Pilot signal<br/>or ISO 15118" .-> EV1((EV1))
+    CS12 -. "Control Pilot signal<br/>or ISO 15118" .-> EV2((EV2))
+```
+
+> *Figure 94. Central Smart Charging Topology*
+
+Central Smart Charging can be done with a Control Pilot signal, albeit with some limitations, because an EV cannot
+communicate its charging needs via the Control Pilot signal. In analogy to the Local Smart Charging use case, an EVSE
+can execute a charging schedule by the Control Pilot signal.
+
+##### 2.3. Local Smart Charging
+
+Local Smart Charging describes a use case in which smart charging enabled Charging Stations have charging limits
+controlled locally by a Local Controller, not the CSMS. This type of smart charging assumes the existence of a Local
+Controller, which is a logical component that controls a group of Charging Stations. A typical use would be a number of
+Charging Stations in a parking garage where the rating of the connection to the grid is less than the sum the ratings of
+the Charging Stations. Another application might be that the Local Controller receives information about the
+availability of power from a DSO or a local smart grid node.
+
+```mermaid
+flowchart LR
+    CSMS -- "OCPP ChargingStationMaxProfile" --> LC
+    subgraph LG["Local group"]
+        LC["Local Controller<br/>CS00"]
+        CS03["Charging Station<br/>CS03"]
+        CS02["Charging Station<br/>CS02"]
+        CS01["Charging Station<br/>CS01"]
+        note1["Local Controller limits<br/>power usage of total<br/>group to pre-configured<br/>maximum capacity."] -.- LC
+        LC -- "OCPP charging profile" --> CS03
+        LC -- "OCPP charging profile" --> CS02
+        LC --- CS01
+    end
+    CS03 -. "Control Pilot signal<br/>or ISO 15118" .-> EV2((EV2))
+    CS02 -. "Control Pilot signal<br/>or ISO 15118" .-> EV1((EV1))
+```
+
+> *Figure 95. Local Smart Charging Topology*
+
+##### 2.4. External Smart Charging Control Signals
+
+The OCPP protocol is developed for communication between a CSMS and one or more Charging Stations. As described in the
+above, this means that a CSMS of a Charging Station Operator (CSO) controls a Charging Station and, based on the
+charging limits of both the EV and the Charging Station, the CSO controls how fast the EV is charged. In some situations
+there are other factors that might control charging power: A DSO can send signals to change charging power (e.g. via IEC
+61850 [IEC61850-7-420], IEC 60870 [IEC60870-5-104], DNP3 [DNP3] or OpenADR [OPENADR]), or a Home Energy Management
+System or a smart meter may be in place to limit charging power.
+
+An external actor can connect to a Charging Station with any protocol that is supported by the Charging Station for this
+purpose, like Modbus, EEBUS, and even OCPP. This control signal can be a single limit value or a schedule. In both cases
+Charging Station will represent the limit internally as a charging profile of purpose
+ChargingStationExternalConstraints.
+
+A CSMS may need to be informed of changes in charging rate as a result of external signals. OCPP provides a
+NotifyChargingLimitRequest message to report such changes.
+
+```mermaid
+flowchart TB
+    subgraph Site
+        DSO
+        GC((" ")) --- GCL["Grid_connection"]
+        LG["Local Generation"]
+        OL["Other loads"]
+        EMS
+        CS1["Charging<br/>Station 1"]
+        CS2["Charging<br/>Station 2"]
+        DSO -.-> EMS
+        GCL -.-> EMS
+        LG -.-> EMS
+        OL -.-> EMS
+        EMS -. "control" .-> CS1
+        EMS -.-> CS2
+    end
+    CS1 -- "NotifyChargingLimit" --> CSMS{{CSMS}}
+    CS2 -- "NotifyChargingLimit" --> CSMS
+```
+
+> *Figure 96. EMS control directly to Charging Stations*
+
+#### 3. Charging profiles
+
+##### 3.1. Introduction
+
+Influencing the charge power or current is based on sending energy transfer limits at specific points in time to a
+Charging Station. Those limits are combined in a ChargingProfile. A ChargingProfile holds the ChargingSchedule which
+defines a block of charging Power or Current limits and can contain a start time and duration. These can be applied to
+Charging Stations as well as to EVSEs of the Charging Stations. In Example ChargingProfile an example of a
+ChargingProfile is given to illustrate how these charging profiles can be used.
+
+A CSMS can send a charging profile to a Charging Station using the message SetChargingProfileRequest, in the following
+situations:
+
+- At the start of a transaction to set the charging profile for the transaction
+- In a RequestStartTransaction request sent to a Charging Station
+- During a transaction to change the active profile for the transaction
+- Outside the context of a transaction as a separate message to set a charging profile to a local controller, Charging
+  Station, or a default charging profile to an EVSE.
+
+##### 3.2. Charging profile purposes
+
+This section describes a number of types of charging profiles that are supported in OCPP. There are four different types
+of charging profiles, depending on their purpose:
+
+| ChargingProfile Purpose | Description |
+| --- | --- |
+| ChargingStationMaxProfile | In internal load balancing scenarios, the Charging Station has one or more local charging profiles that limit the power or current to be shared by all EVSEs of the Charging Station. The CSMS SHALL configure such a profile with ChargingProfilePurpose set to "ChargingStationMaxProfile". ChargingStationMaxProfile can only be set at Charging Station evseId 0. |
+| TxProfile | A transaction-specific profile with purpose TxProfile overrules the TxDefaultProfile for the duration of the current transaction only or until the TxProfile expires, whichever occurs earlier. |
+| TxDefaultProfile | Default schedules for new transactions that MAY be used to impose charging policies. An example could be a policy that prevents charging during the day. |
+| ChargingStationExternal Constraints | When an external system, not the CSMS, sets a charging limit or schedule, the Charging Station uses this purpose to report such a limit/schedule. |
+
+##### 3.3. Charging profile kind
+
+This section explains the different kinds of charging schedules that can be use in a charging profile, as defined by the
+value of the attribute chargingProfileKind:
+
+| ChargingProfile<br>Kind | Description |
+| --- | --- |
+| Absolute | The charging schedule periods are relative to an absolute point in time defined in the schedule. This requires that startSchedule is set to a starting point in time. Use this, for example, to define a schedule that reduces charging between 17:00h and 21:00h, regardless of when charging session was started. |
+| Recurring | The charging schedule restarts periodically at the first schedule period. To be most useful, this requires that startSchedule is set to a starting point in time. Use this in combination with recurrencyKind = Daily, for example, to define a schedule that reduces charging between 17:00h and 21:00h every day, regardless of when charging session was started. |
+| Relative | Charging schedule periods should start when the EVSE is ready to deliver energy. i.e. when the EV driver is authorized and the EV is connected. When a ChargingProfile is received for a transaction that is already charging, then the charging schedule periods should remain relative to the PowerPathClosed moment.<br>No value for startSchedule should be supplied. |
+
+##### 3.4. Stacking charging profiles
+
+It is allowed to stack charging profiles of the same ChargingProfile purpose in order to describe complex calendars. For
+example, one can define ChargingProfile of purpose TxDefaultProfile with a duration and recurrence of one week that
+allows full power or current charging on weekdays from 23:00h to 06:00h and from 00:00h to 24:00h in weekends and
+reduced power or current charging at other times. On top of that, one can define other TxDefaultProfiles that define
+exceptions to this rule, for example for holidays.
+
+A ChargingProfile holds a ChargingSchedule that defines limits for a certain time interval. Precedence of
+ChargingSchedules is determined by the stackLevel of their ChargingProfile. When more than one ChargingProfile with the
+same chargingProfilePurpose is valid, then a ChargingSchedule of a ChargingProfile with a higher stack level overrules a
+ChargingSchedule from a ChargingProfile with a lower stack level.
+
+To avoid conflicts, it is not allowed to have multiple charging profiles with the same stackLevel and same
+chargingProfilePurpose to be valid on the same EVSE at a given time. Note, that a charging profile for EVSE #0 is
+considered to be active on all EVSEs!
+
+##### 3.5. Combining Charging Profile Purposes
+
+The Composite Schedule that will guide the charging level is a combination of the prevailing Charging Profiles of the
+different chargingProfilePurposes and stack levels.
+
+As mentioned before, for each charging profile purpose, at any point in time, the leading charging schedule for that
+purpose is the charging schedule that has a schedule period defined for that time and that belongs to a charging profile
+with the highest stack level that is valid at that time, as determined by their validFrom and validTo parameters. The
+Composite Schedule is then calculated by taking the lowest charging limit (taking the different chargingRateUnits into
+account) among the leading profiles of the different purposes for each time interval.
+
+The only exception is when both a TxDefaultProfile and a TxProfile are valid. In that case, the TxProfile will always
+overrule the TxDefaultProfile, hence the Composite Schedule will not take the leading profile of purpose
+TxDefaultProfile into account in this specific situation. Note that time intervals do not have to be of fixed length,
+nor do they have to be the same for every ChargingProfile purpose. This means that a resulting Composite Schedule MAY
+contain intervals of different lengths.
+
+In case the Charging Station is equipped with more than one EVSE, the limit value of ChargingStationMaxProfile is the
+limit for all EVSEs combined.
+
+The two figures below will be used to give an example of combining multiple charging profiles with different stackLevels
+and Purposes.
+
+```mermaid
+flowchart LR
+    subgraph MAX["ChargingStationMaxProfile"]
+        M0["profile with stackLevel=0"]
+    end
+    subgraph TXD["TxDefaultProfile"]
+        D2["profile with stackLevel=2"]
+        D1["profile with stackLevel=1"]
+        D0["profile with stackLevel=0"]
+    end
+    subgraph EXT["ChargingStationExternalConstraints"]
+        E1["profile with stackLevel=1"]
+        E0["profile with stackLevel=0"]
+    end
+```
+
+> *Figure 97. Multiple valid charging profiles - situation 1*
+
+Suppose that at a certain time interval the valid charging profiles are as in the above figure (situation 1). The
+composite schedule for this time interval will then be the lowest of the charging limits given in the
+ChargingStationMaxProfile with stackLevel 0, the TxDefaultProfile with stackLevel 2 and the
+ChargingStationExternalConstraints profile with stackLevel 1.
+
+```mermaid
+flowchart LR
+    subgraph MAX["ChargingStationMaxProfile"]
+        M0["profile with stackLevel=0"]
+    end
+    subgraph TXP["TxProfile"]
+        P1["profile with stackLevel=1"]
+        P0["profile with stackLevel=0"]
+    end
+    subgraph TXD["TxDefaultProfile"]
+        D2["profile with stackLevel=2"]
+        D1["profile with stackLevel=1"]
+        D0["profile with stackLevel=0"]
+    end
+    subgraph EXT["ChargingStationExternalConstraints"]
+        E1["profile with stackLevel=1"]
+        E0["profile with stackLevel=0"]
+    end
+```
+
+> *Figure 98. Multiple valid charging profiles - situation 2*
+
+On the other hand, consider the situation in which for a certain time interval the valid charging profiles are as in the
+above figure (situation 2). The composite schedule for this time interval will then be the lowest of the charging limits
+given in the ChargingStationMaxProfile with stackLevel 0, the TxProfile with stackLevel 1 and the
+ChargingStationExternalConstraints profile with stackLevel 1. Note that in this situation the TxProfile overrules the
+TxDefaultProfile.
+
+##### 3.6. Example Charging Profile
+
+This section is informative.
+
+The following data structure describes a daily default profile that limits the power to 6 kW between 08:00h and 20:00h
+and to 11 kW between 00:00h and 08:00h and between 20:00h and 00:00h.
+
+| ChargingProfile |  |  |  |
+| --- | --- | --- | --- |
+| chargingProfileId | 100 |  |  |
+| stackLevel | 0 |  |  |
+| chargingProfilePurpose | TxDefaultProfile |  |  |
+| chargingProfileKind | Recurring |  |  |
+| recurrencyKind | Daily |  |  |
+| chargingSchedule | (List of 1 ChargingSchedule elements) |  |  |
+|  | ChargingSchedule |  |  |
+|  | duration | 86400 (= 24 hours) |  |
+|  | startSchedule | 2013-01-01T00:00Z |  |
+|  | chargingRateUnit | W |  |
+|  | chargingSchedulePeriod | (List of 3 ChargingSchedulePerio | d elements) |
+|  |  | ChargingSchedulePeriod |  |
+|  |  | startPeriod | 0 (=00:00) |
+|  |  | limit | 11000 |
+|  |  | numberPhases | 3 |
+|  |  | ChargingSchedulePeriod |  |
+|  |  | startPeriod | 28800 (=08:00) |
+|  |  | limit | 6000 |
+|  |  | numberPhases | 3 |
+|  |  | ChargingSchedulePeriod |  |
+|  |  | startPeriod | 72000 (=20:00) |
+|  |  | limit | 11000 |
+|  |  | numberPhases | 3 |
+
+The amount of phases used during charging is limited by the capabilities of: The Charging Station, EV and IMPORTANT
+Cable between CS and EV. If any of these three is not capable of 3 phase charging, the EV will be charged using the
+number of phases that is supported by all three.
+
+Switching the number of used phases during a schedule or transaction should be done with care. Some<br>EVs MAY not
+support this and changing the amount of phases MAY result in physical damage. With the IMPORTANT<br>Configuration
+Variable: Phases3to1 The Charging Station can tell if it supports switching the amount of phases during a transaction.
+
+On days on which daylight saving goes into or out of effect, a special profile might be needed (e.g. for relative
+profiles).
+
+###### 3.6.1. Example Using Stacked Charging Profiles
+
+A CSO wishes to limit charging to 2 kW during the peak hours of the day from 17:00h to 20:00h. This limit does not apply
+to Sundays and this limit does not apply to Christmas Day either.
+
+If this applies to a large number or charging stations, then it is not practical to delete the charging profile every
+Sunday and then add it again on Monday. A possible solution is to add profiles with higher stack level for the
+exceptions to the base profile. See the following JSON examples where stack levels #2 and #3 are used to define
+exceptions for Sunday and Christmas.
+
+(1) TxDefaultProfile, stack #1: time-of-day limitation to 2 kW, recurring every day from 17:00h to 20:00h.
+"chargingProfile": {<br>"id": 10, "stackLevel": 1, "chargingProfilePurpose":
+"TxDefaultProfile",<br>"chargingProfileKind": "Recurring", "recurrencyKind": "Daily",<br>"chargingSchedule": [
+{<br>"id": 1, "startSchedule": "2020-01-09T17:00:00", "duration": 1080,<br>"chargingRateUnit":
+"W",<br>"chargingSchedulePeriod": [ { "startPeriod": 0, "limit": 2000 } ]<br>} ]<br>}
+
+(2) TxDefaultProfile, stack #2: overruling Sundays to no limit, recurring every week starting 2020-01-05.
+
+"chargingProfile": {<br>"id": 11, "stackLevel": 2, "chargingProfilePurpose":
+"TxDefaultProfile",<br>"chargingProfileKind": "Recurring", "recurrencyKind": "Weekly",<br>"chargingSchedule": [
+{<br>"id": 1, "startSchedule": "2020-01-05T00:00:00", "duration": 86400,<br>"chargingRateUnit":
+"W",<br>"chargingSchedulePeriod": [ { "startPeriod": 0, "limit": 999999 } ]<br>} ]<br>}
+
+(3) TxDefaultProfile, stack #3: overruling Christmas Day 2020 to no limit, fixed date 2020-12-25.<br>Note, that this
+profile is only valid in the year 2020.
+
+"chargingProfile": {<br>"id": 12, "stackLevel": 3, "chargingProfilePurpose":
+"TxDefaultProfile",<br>"chargingProfileKind": "Absolute",<br>"validFrom": "2020-01-01T00:00:00", "validTo":
+"2021-01-01T00:00:00",<br>"chargingSchedule": [ {<br>"id": 1, "startSchedule": "2020-12-25T00:00:00", "duration":
+86400,<br>"chargingRateUnit": "W",<br>"chargingSchedulePeriod": [ { "startPeriod": 0, "limit": 999999 } ]<br>} ]<br>}
+
+> **NOTE**: Normally, when no limits are desired for charging, one will not define a charging schedule period for those
+> hours (see stack level #1 for hours outside 17:00h - 20:00h). However, when overruling a charging schedule by one
+> from<br>a profile with a higher stack level, it is not possible to define a charging schedule period that has no
+> limit.<br>Therefore, the charging schedules for stack #2 and #3 in the above example use a (arbitrary) high value
+> of<br>999999.
+
+##### 3.7. Avoiding Phase Conflicts
+
+In the situation where a ChargingStationMaxProfile or a ChargingStationExternalConstraints define a value for
+numberPhases or phaseToUse, then a possible conflict might arise if such values are also specified in a TxDefaultProfile
+or TxProfile. The following rules apply in that case:<br>numberPhases<br>The lowest value for a schedule period of all
+applicable profiles is used for the composite schedule period. If ChargingStationMaxProfile has numberPhases = 2 or 3
+and TxProfile has numberPhases = 1, then the value 1 is used. The same applies to the reverse situation.
+
+phaseToUse<br>When there is a conflicting value of phaseToUse between the schedule periods of applicable profiles, then
+there is no way to create a composite schedule period. For example, a CSMS should not submit a charging profile of
+purpose ChargingStationMaxProfile for phaseToUse = 1 and then a TxProfile for phaseToUse = 3, because the charging
+station will not know which value has preference. Therefore, a SetChargingProfileRequest that causes such a conflict
+will have to be rejected.<br>When a relative TxProfile is being used and different phases occur in various schedule
+periods, then it may become difficult to detect if and where such a phase conflict occurs. A charging station should
+only accept a SetChargingProfileRequest when it can be certain, that there is a no risk of a phase conflict. This means,
+that when the charging station is not able to verify that no phase conflict occurs in any schedule period (which can
+happen when the TxProfile is received for a transaction, but charging has not yet started, so that start time of the
+first schedule period is not known), that it cannot accept a charging profile if any of the schedule periods contains a
+value for phaseToUse that differs from the value used in the ChargingStationMaxProfile or
+ChargingStationExternalConstraints.
+
+> **NOTE**: A value of phaseToUse may only be used when numberOfPhases = 1.
+
+#### 4. Smart Charging Signals to a Charging Station from Multiple Actors
+
+This section is normative.
+
+Within OCPP, multiple mechanism are supported for Smart Charging, i.e. multiple mechanisms are available that can add a
+limit when charging an EV:
+
+1. The CSMS can influence charging by sending a SetChargingProfile message to the Charging Station. See K01 -
+   SetChargingProfile.
+
+2. The EV can influence charging based on the PlugAndCharge functionality: the ISO 15118 enables EV initiated Charging
+   Limits. See Section 5.3. ISO 15118 based Smart Charging.
+
+3. Some local input, for example a Home Energy Management System (HEMS) or DSO, can influence the charging, for example
+   via an External Smart Charging Control signal. See K11 - Set / Update External Charging Limit.
+
+4. A Charging Station can limit charging when it is load balancing when more than 1 EV is charging.
+
+The assumption is that all parties that might be involved in setting limits for charging an EV will use one of the above
+mechanisms directly or indirectly.
+
+To determine how a Charging Station should respond to simultaneous smart charging signals from multiple actors, the
+following rules should be followed:
+
+Table 93. Smart Charging rules for multiple actor situation
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| SC.01 |  | At any point in time, the charging limit, which is the result of merging the schedules from external sources and the OCPP charging profiles with the highest stackLevel from each of the purposes ChargingStationMaxProfile, ChargingStationExternalConstraints and TxDefaultProfile (or TxProfile), SHALL be less than or equal to the lowest value of available power or current in any of the merged schedules. | For safety purposes. |
+| SC.02 | When the ChargingProfile has changed | The Charging Station SHALL always inform the CSMS. | The message used for this varies depending on the which of the mechanisms mentioned at the start of this section is applicable:<br>1. n/a<br>2. NotifyEVChargingScheduleRequest<br>3. NotifyChargingLimitRequest<br>4. TransactionEventRequest |
+| SC.03 |  | Reporting to the CSMS concerning a changed limit in the ChargingProfile for mechanisms 3 and 4 as described in SC.02 MAY be skipped if the change in the limit is smaller than the percentage defined in the Configuration Variable: LimitChangeSignificance. | This is to prevent the Charging Station to send a lot of messages for small fluctuations (e.g. due to HEMS / smart meter input at the Charging Station) |
+| SC.04 |  | The GetCompositeScheduleResponse message SHALL always report the expected charging schedule, i.e. the lowest limit for charging. This means that when an EV has a charging limit X and indicates (e.g. using the ISO 15118 protocol) that it will use less energy than offered, amount Y, the Charging Station SHALL report limit Y. |  |
+
+#### 5. Use cases & Requirements
+
+##### 5.1. General Smart Charging
+
+##### K01 - SetChargingProfile
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | SetChargingProfile |
+| 2 | ID | K01 |
+| 3 | Objective(s) | To enable the CSMS to influence the charging power or current drawn from a specific EVSE or the entire Charging Station over a period of time. |
+| 4 | Description | The CSMS sends a SetChargingProfileRequest to the Charging Station to influence the power or current drawn by EVs. The CSMS calculates a ChargingSchedule to stay within certain limits, which MAY be imposed by any external system. |
+|  | Actors | Charging Station, CSMS, EV |
+|  | Scenario description | 1. The CSMS sets charging limits by sending SetChargingProfileRequest to the Charging Station. 2. The Charging Station responds with SetChargingProfileResponse. |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station Successfully influences the charging power or current of a specific EV, following the SetChargingProfileRequest sent by the CSMS.<br><br>Failure postcondition:<br>The Charging Station was not able to influence the charging power or current of a specific EV, following the SetChargingProfileRequest sent by the CSMS. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    P1->>P2: SetChargingProfileRequest(evseId, chargingProfile)
+    P2-->>P1: SetChargingProfileResponse(Accepted)
+```
+
+> *Figure 99. Sequence Diagram: SetChargingProfile*
+
+###### K01 - SetChargingProfile - Requirements
+
+Table 94. K01 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| K01.FR.01 |  | The CSMS MAY choose to set charging limits to a transaction using TxProfile. |  |
+| K01.FR.02 |  | The CSMS MAY send a new charging profile for the EVSE that SHALL be used as a limit schedule for the EV. |  |
+| K01.FR.03 |  | The CSMS SHALL include the transactionId in the SetChargingProfileRequest when setting a TxProfile. | The transactionId is used to match the profile to a specific transaction. |
+| K01.FR.04 | K01.FR.03 AND<br>the given transactionId is known | The Charging Station SHALL apply the sent TxProfile to the transaction with the specified transactionId. |  |
+| K01.FR.05 | When a SetChargingProfileRequest with an already known ChargingProfile.id is received AND<br>the existing ChargingProfile does NOT have chargingProfilePurpose = ChargingStationExternalConstraints | The Charging Station SHALL replace the existing ChargingProfile with the one specified. | ChargingStationExternalConstraints profile cannot be replaced by CSMS. |
+| K01.FR.06 | When chargingProfilePurpose is NOT TxProfile | The CSMS SHALL NOT send a ChargingProfile with a stackLevel - chargingProfilePurpose - evseId combination that already exists in another ChargingProfile (with different id) on the Charging Station and has an overlapping validity period. | This is to ensure that no two charging profiles with same stack level and purpose can be valid at the same time. (See also K01.FR.39) |
+| K01.FR.07 | When the Charging Station accepts a SetChargingProfileRequest | The Charging Station SHALL re-evaluate its collection of charging profiles to determine which ChargingProfile will become active. |  |
+| K01.FR.08 |  | The CSMS MAY send charging profiles to a Charging Station that are to be used as default charging profiles. |  |
+| K01.FR.09 | When a SetChargingProfileRequest with a TxProfile is received AND there is no transaction active on the specified EVSE | The Charging Station SHALL send a SetChargingProfileResponse with status Rejected. | It is recommended to include reasonCode = "TxNotFound". |
+| K01.FR.10 | When validFrom and validTo of a ChargingProfile are not set | The Charging Station SHALL consider the ChargingProfile to be valid indefinitely until it is explicitly replaced. |  |
+| K01.FR.11 | If ChargingSchedule has a duration AND ChargingSchedulePeriod.startPeriod &gt;= ChargingSchedule.duration | The Charging Station SHALL NOT execute the ChargingSchedulePeriod, because it is past the duration of the ChargingSchedule. |  |
+| K01.FR.12 |  | A ChargingSchedulePeriod remains active until the next ChargingSchedulePeriod in the list starts or until ChargingSchedule.duration has elapsed. |  |
+| K01.FR.13 | When recurrencyKind is used in combination with a ChargingSchedule duration shorter than recurrencyKind period. | The Charging Station SHALL fall back to default behavior after ChargingSchedule duration ends. |  |
+| K01.FR.14 | When a SetChargingProfileRequest with a TxDefaultProfile and evseId = 0 is received AND No other TxDefaultProfile with the same stackLevel is installed on any specific EVSE. | The Charging Station SHALL apply, but not copy, this profile to all EVSEs. | A TxDefaultProfile charging profile on EVSE #0 is “owned by” EVSE #0, but has effect on all EVSEs. |
+| K01.FR.15 | When a SetChargingProfileRequest with a TxDefaultProfile and evseId &gt; 0 is received AND No TxDefaultProfile with the same stackLevel is installed on EVSE #0. | The Charging Station SHALL only apply this profile to the specified EVSE. |  |
+| K01.FR.16 |  | TxProfile SHALL only be used with evseId &gt;0. |  |
+| K01.FR.17 |  | When more than one ChargingProfile with the same chargingProfilePurpose is valid, as determined by their validFrom and validTo fields, then a ChargingSchedule from a ChargingProfile with a higher stackLevel overrules a ChargingSchedule from a ChargingProfile with a lower stackLevel. |  |
+| K01.FR.19 |  | The CSMS SHALL NOT set phaseToUse in a SetChargingProfileRequest when numberPhases is other than 1. |  |
+| K01.FR.20 |  | The CSMS SHALL NOT set phaseToUse in a SetChargingProfileRequest when the EVSE does not have ACPhaseSwitchingSupported defined and set to true. |  |
+| K01.FR.21 |  | The optional ChargingSchedule field minChargingRate MAY be used by the Charging Station to optimize the power distribution between the EVSEs. | The parameter informs the Local Controller that charging below minChargingRate is inefficient, giving the possibility to select another balancing strategy. |
+| K01.FR.22 |  | The CSMS SHALL NOT set chargingProfilePurpose to ChargingStationExternalConstraints in a SetChargingProfileRequest. | This purpose is only used when an external system has set a charging limit/schedule. |
+| K01.FR.26 | When a SetChargingProfileRequest is received with a value for chargingRateUnit, that is not configured in the configuration variable ChargingScheduleChar gingRateUnit. | Charging Station SHALL respond with SetChargingProfileResponse with status Rejected. | It is recommended to include reasonCode = "UnsupportedRateUnit". |
+| K01.FR.27 |  | ChargingProfiles set via SetChargingProfileRequest SHALL be persistent across reboots/power cycles. |  |
+| K01.FR.28 | When a SetChargingProfileRequest is received for an evseId that does not exist. | Charging Station SHALL respond with SetChargingProfileResponse with status Rejected | It is recommended to include reasonCode = "UnknownEVSE". |
+| K01.FR.29 | When Charging Station does not support smart charging. | Charging Station SHALL respond with RPC Framework CALLERROR: NotSupported or NotImplemented. |  |
+| K01.FR.30 | chargingProfile has a chargingSchedule with startSchedule set to a time in the future | The Charging Station SHALL only start imposing the limitation of this schedule as of point in time set by startSchedule |  |
+| K01.FR.31 |  | The startPeriod of the first chargingSchedulePeriod in a chargingSchedule SHALL always be 0. |  |
+| K01.FR.32 | (K01.FR.14 OR K01.FR.15) AND a transaction is active on the specified EVSE(s) (evseId = 0 refers to all EVSEs.) | The Charging Station SHALL continue the transaction on the specified EVSE(s), but switch to using the new/updated TxDefaultProfile. |  |
+| K01.FR.33 | K01.FR.03 AND<br>the given transactionId is not known | The Charging Station SHALL reject the SetChargingProfileRequest. |  |
+| K01.FR.34 | The CSMS has not received a NotifyEVChargingNeedsRequest for the current transaction, i.e. charging session is not using ISO 15118 | The ChargingProfile in the SetChargingProfileRequest SHALL contain only one ChargingScheduleType. | See use cases K15-K17 for ISO 15118 smart charging. |
+| K01.FR.35 |  | The list of ChargingSchedulePeriod elements in a chargingSchedule SHALL be ordered by increasing values of ChargingSchedulePeriod.startPeriod. | This means the list is in chronological order |
+| K01.FR.36 | When validFrom of a ChargingProfile is set | The Charging Station SHALL consider the ChargingProfile to be valid when current time &gt;= validFrom. |  |
+| K01.FR.37 | When validTo of a ChargingProfile is set | The Charging Station SHALL consider the ChargingProfile to be valid when current time &lt; validTo. |  |
+| K01.FR.38 | When chargingProfilePurpose = ChargingStationMaxProfile | chargingProfileKind SHALL NOT be Relative |  |
+| K01.FR.39 | When chargingProfilePurpose is TxProfile | The CSMS SHALL NOT send a ChargingProfile with a stackLevel - transactionId combination that already exists in another ChargingProfile (with different id) with purpose TxProfile. | This is to ensure that no two charging profiles with same stack level and purpose can be valid at the same time. (See also K01.FR.06) |
+| K01.FR.40 | When chargingProfileKind of a ChargingProfile is Absolute or Recurring | A value for startSchedule SHALL exist in the ChargingSchedule of the ChargingProfile. | This determines start date-time of the schedule and of the recurrency sequence. |
+| K01.FR.41 | When chargingProfileKind of a ChargingProfile is Relative | The field startSchedule SHALL be absent in the ChargingSchedule of the ChargingProfile. | A relative profile starts from when the profile is activated. (See K01.FR.42) |
+| K01.FR.42 | K01.FR.41 | It is RECOMMENDED to make the ChargingSchedulePeriods relative to the moment the Charging Station is ready to deliver energy. i.e. when the EV driver is authorized and the EV is connected. | This is the point in a transaction where the charging station is ready to deliver energy. If PowerPathClosed is a TxStartPoint, then this will concur with the start of a transaction.<br>In the next OCPP version, this will become a more strict requirement. |
+| K01.FR.43 | When a SetChargingProfileRequest with a value for numberPhases is received AND<br>the EVSE is of type AC AND the Charging Station cannot ensure that no more than the received numberPhases will be used | The Charging Station SHALL respond with status = Rejected | Is is recommended to include reasonCode = "InvalidSchedule".<br>Note that even when for example the ChargingProfile defines 3 phases and the Charging Station is able to charge with 3 phases, it is not guaranteed that the EV or cable are able to charge with 3 phases.<br>Based on received MeterValues the CSMS can determine the used number of phases.<br>Please refer to requirement K01.FR.50 and K01.FR.51, for correctly calculating the limits per phase. |
+| K01.FR.44 | When a SetChargingProfileRequest with a value for numberPhases or phaseToUse is received AND<br>the EVSE is of type DC | The Charging Station MAY respond with status = Accepted, instead of Rejected and ignore the provided values for numberPhases and phaseToUse. |  |
+| K01.FR.45 | When a SetChargingProfileRequest with a value for numberPhases is received AND<br>the EVSE is of type AC AND the received numberPhases is NOT supported by the Charging Station and higher than the numberPhases that are supported by the Charging Station | The Charging Station MAY respond with status = Accepted, instead of Rejected and impose the limits to a lower numberPhases | Please refer to requirement K01.FR.50 and K01.FR.51, for correctly calculating the limits per phase. |
+| K01.FR.46 | When a SetChargingProfileRequest with numberPhases = 1 and a value for phaseToUse is received AND<br>the EVSE is of type AC AND the EVSE is capable of switching the phase connected to the EV, which is indicated by ACPhaseSwitchingSupported defined as true OR<br>the EVSE is already going to use the received phaseToUse | The Charging Station SHALL use the phase indicated by the received phaseToUse to connect to the EV. |  |
+| K01.FR.47 | When a SetChargingProfileRequest with numberPhases = 1 and phaseToUse is omitted is received AND<br>the EVSE is of type AC | The Charging Station SHALL select the phase on its own. |  |
+| K01.FR.48 | When a SetChargingProfileRequest with a value for phaseToUse is received AND<br>the EVSE is NOT capable of switching the phase connected to the EV, which is indicated by ACPhaseSwitchingSupported not being implemented or defined as false AND<br>the EVSE is NOT going to use the received phaseToUse | The Charging Station SHALL respond with status = Rejected. | It is recommended to include reasonCode = "InvalidSchedule". |
+| K01.FR.49 | When a SetChargingProfileRequest without a value for numberPhases is received AND<br>the EVSE is of type AC | The Charging Station SHALL assume numberPhases = 3 as a default value. | Regions with a single phase network should always provide numberPhases = 1, otherwise 3 phases will be assumed. |
+| K01.FR.50 | When a SetChargingProfileRequest with a chargingRateUnit = W is received AND<br>The charging profile is used for AC charging | The Charging Station SHALL calculate the phase current limit via: Current per phase = limit / (Line Voltage * numberPhases), in which limit and numberPhases are the values from the ChargingSchedulePeriod. | The "Line Voltage" used in the calculation is not the measured voltage, but the set voltage for the area (for example, 230 or 110 V). When numberPhases is not specified, a value of 3 is assumed (see K01.FR.49). It is usually more convenient to use chargingRateUnit = A for AC charging, since in that case the power does not change depending on number of phases in use. |
+| K01.FR.51 | When a SetChargingProfileRequest with a chargingRateUnit = A is received | The Charging Station SHALL use the provided limits, to limit the amount of Ampere per phase, not the sum of all phases. |  |
+| K01.FR.52 | When a SetChargingProfileRequest with a TxDefaultProfile and evseId = 0 is received AND A TxDefaultProfile with the same stackLevel is installed on a specific EVSE and its chargingProfile.id does NOT equal the received chargingProfile.id | The Charging Station SHALL respond with a SetChargingProfileResponse with status Rejected and optionally with reasonCode = DuplicateProfile. |  |
+| K01.FR.53 | When a SetChargingProfileRequest with a TxDefaultProfile and evseId &gt; 0 is received AND A TxDefaultProfile with the same stackLevel is installed on EVSE #0 and its chargingProfile.id does NOT equal the received chargingProfile.id | The Charging Station SHALL respond with a SetChargingProfileResponse with status Rejected and optionally with reasonCode = DuplicateProfile. |  |
+| K01.FR.60 | Only when chargingProfileKind of a ChargingProfile is Recurring | A value for recurrencyKind SHALL be supplied in the ChargingProfile. |  |
+| K01.FR.61 | A transaction is ongoing AND Charging rate changed by more than: LimitChangeSignificance | The Charging Station MAY send a TransactionEventRequest message to the CSMS with triggerReason = ChargingRateChanged | In the case of an External control system influencing the charging rate, the Charging Station SHALL send a TransactionEventRequest message to the CSMS with triggerReason = ChargingRateChanged (see K11.FR.04 and K13.FR.03) |
+
+> **Errata 2026-09, item 2.15: Page 252 - (2026-09) - K01 - added missing requirement to reject ExternalConstraints from
+> CSMS [1327]**
+>
+> A CSMS is forbidden to send a ChargingStationExternalConstraints profile to a charging station, but a matching
+> requirement that Charging Station must reject it if it receives such a charging profile was missing.
+>
+> New requirement
+>
+> | ID | Precondition | Requirement definition | Note |
+> | --- | --- | --- | --- |
+> | K01.FR.62 | When a Charging Station receives a SetChargingProfileRequest from CSMS with chargingProfilePurpose set to ChargingStationExternalConstraints | Charging Station SHALL respond with a status = Rejected and optionally a statusInfo.reasonCode = UnsupportedPurpose | Purpose not allowed from CSMS. |
+
+##### K02 - Central Smart Charging
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Central Smart Charging |
+| 2 | ID | K02 |
+| 3 | Objective(s) | To enable the CSMS to influence the charging power or current drawn from a specific EVSE or the entire Charging Station over a period of time. |
+| 4 | Description | The CSMS sends a SetChargingProfileRequest to the Charging Station to influence the power or current drawn by the EV. The CSMS calculates a ChargingSchedule to stay within limits which MAY be imposed by any external system.<br><br>See: Central Smart Charging |
+|  | Actors | Charging Station, CSMS, EV, EV Driver |
+|  | Scenario description | 1. After authorization the Charging Station will set a maximum current, that an EV might draw via the Control Pilot signal. This limit is based on (default) ChargingProfiles that the Charging Station previously received from the CSMS.<br>2. The EV starts charging and a TransactionEventRequest is sent to the CSMS.<br>3. The CSMS responds with a TransactionEventResponse.<br>4. In response to a TransactionEventRequest the CSMS MAY choose to set charging limits to the transaction using a SetChargingProfileRequest.<br>5. The Charging Station responds with a SetChargingProfileResponse.<br>6. While charging is in progress the EVSE will continuously adapt the maximum current or power according to the installed ChargingProfiles. |
+|  | Alternative scenario(s) | K03 - Local Smart Charging<br>K04 - Internal Load Balancing |
+| 5 | Prerequisite(s) | The Functional Block Smart Charging is installed. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station Successfully influences the charging power or current of a specific EV, following the SetChargingProfileRequest sent by the CSMS.<br><br>Failure postcondition:<br>The Charging Station was not able to influence the charging power or current of a specific EV, following the SetChargingProfileRequest sent by the CSMS. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | The CSMS determines the constraints on ChargingSchedule per transaction.<br><br>The CSMS imposes charging limits on EVSEs. In response to a TransactionEventRequest the CSMS may choose to set charging limits to the transaction using the TxProfile. It is RECOMMENDED to check the offline flag in TransactionEventRequest prior to sending a charging profile to check if the transaction is likely to be still ongoing, the TransactionEventRequest might have been cached during an Offline period.<br>The final schedule constraints that apply to a transaction are determined by merging the profiles as described in requirement SC.01 in Chapter 4. Smart Charging Signals to a Charging Station from Multiple Actors.<br><br>It is recommended to omit the duration field of the ChargingSchedule from a TxProfile, so that it automatically lasts until the end of the transaction. If the TxProfile expires before the transaction ends, it falls back to the lowest limit of the active TxDefaultProfile and ChargingStationMaxProfile. If there are no other active profiles, it falls back to the local limit of the Charging Station.<br><br>The scenario description and sequence diagram above are not based on a specific TxStartPoint.<br>The TxStopPoint is: EVConnected<br>This use-case is also valid for other configurations, but then the transaction might start/stop at another moment, which might change the sequence in which message are send. For more details see the use case: E01 - Start Transaction options. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as EV
+    participant P3 as Charging Station
+    participant P4 as CSMS
+    Note over P1,P4: User authorization successful, plugged-in and transaction is started
+    P3->>P2: set max current(limit)
+    P3->>P3: switch power on
+    P3->>P4: TransactionEventRequest(eventType = Updated, transactionId,<br/>chargingState = Charging, ...)
+    P4-->>P3: TransactionEventResponse(...)
+    P2->>P3: start charging()
+    loop Change according to charging profile [for each interval period in charging profile]
+        Note right of P3: Charging Station implements charging<br/>profile via the Control Pilot<br/>signal whenever maximum current<br/>needs changing.
+        P3->>P3: get limit from charging profile():limit
+        P3->>P2: set max current(limit)
+        opt Change of limits by CSMS
+            P4->>P3: SetChargingProfileRequest(evseId,chargingProfile.id,[transactionId],<br/>chargingProfilePurpose: TxProfile, ChargingProfileKind, RecurrencyKind, ValidFrom,<br/>ValidTo, ChargingSchedule)
+            Note right of P4: CSMS decides to<br/>change the charging profile.
+            P3-->>P4: SetChargingProfileResponse(Accepted)
+        end
+    end
+    Note over P1,P4: Stop of user authorization successful
+    P3-->>P2: end charging()
+    P3->>P3: switch power off
+    P3->>P4: TransactionEventRequest(eventType = Updated, transactionId,<br/>triggerReason = StopAuthorized, chargingState = EVConnected, ...)
+    P4-->>P3: TransactionEventResponse(...)
+    P1-->>P3: unplug cable
+    P3->>P4: StatusNotificationRequest(Available)
+    P4-->>P3: StatusNotificationResponse()
+    P3->>P4: TransactionEventRequest(eventType = Ended, transactionId, timestamp,<br/>triggerReason = EVCommunicationLost, ...)
+    P4-->>P3: TransactionEventResponse([IdTokenInfo])
+```
+
+> *Figure 100. Sequence Diagram: Central Smart Charging*
+
+Explanation for the above figure:
+
+- After authorization the EVSE will set a maximum current to use via the Control Pilot signal. This limit is based on a
+  (default) charging profile that the EVSE had previously received from the CSMS. The EV starts charging and a
+  TransactionEventRequest is sent to the CSMS.
+
+- While charging is in progress the EVSE will continuously adapt the maximum current or power according to the charging
+  profile. Optionally, at any point in time the CSMS may send a new charging profile for the EVSE. The Charging Station
+  will then also take this new schedule into account when calculating a new composite schedule. This way the CSMS can
+  influence the charging of an ongoing transaction.
+
+###### K02 - Central Smart Charging - Requirements
+
+Table 95. K02 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| K02.FR.01 |  | The CSMS SHALL use charging profiles to stay within the limits imposed by any external system. |  |
+| K02.FR.02 | After authorization. | The EVSE will set a maximum current to use via the Control Pilot signal. | This requirement only applies to AC chargers that use 61851. The limit may be based on a (default) charging profile that the EVSE previously received from the CSMS. |
+| K02.FR.03 |  | In order to ensure that an updated ChargingProfile applies only to the current transaction, the CSMS SHALL set the chargingProfilePurpose of the ChargingProfile to TxProfile. | An updated charging profile can be sent by the CSMS by sending a ChargingProfile with the same chargingProfileId. |
+| K02.FR.04 | If a transaction-specific profile with purpose TxProfile is present. | The TxProfile SHALL overrule the default charging profile with purpose TxDefaultProfile for the duration of the current transaction only. |  |
+| K02.FR.05 | K02.FR.04<br>After the transaction is stopped | The TxProfile SHALL be deleted. |  |
+| K02.FR.06 |  | The optional ChargingSchedule field minChargingRate MAY be used by the Charging Station to optimize the power distribution between the EVSEs. | The parameter informs the Local Controller that charging below minChargingRate is inefficient, giving the possibility to select another balancing strategy. (Same as K01.FR.21) |
+| K02.FR.07 |  | The CSMS SHALL NOT set chargingProfilePurpose to ChargingStationExternalConstraints in a SetChargingProfileRequest. | This purpose is only used when an external system has set a charging limit/schedule. (Same as K01.FR.22) |
+| K02.FR.08 | K02.FR.04 AND<br>The charging schedule of TxProfile ends, before the transaction ends, because the set duration or validTo period expired | The Charging Station SHALL fall back to using the lowest limit of the active TxDefaultProfile and ChargingStationMaxProfile. If there are no other active profiles, it falls back to the local limit of the Charging Station |  |
+
+##### K03 - Local Smart Charging
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Local Smart Charging |
+| 2 | ID | K03 |
+| 3 | Objective(s) | To illustrate the process of local load-balancing by a Local Cluster. |
+| 4 | Description | This use case is an example of how local load-balancing can be performed. It does not imply that other approaches would not be correct. The process has been simplified for clarity and should not be regarded as prescriptive.<br>A Local Controller is configured with a value for maximum current for the total cluster by CSMS via a charging profile of type ChargingStationMaxProfile to the Local Controller, or an EMS may have set a ChargingStationExternalConstraints charging profile.<br>The Local Controller divides the maximum current among the active transactions. Whenever a transaction starts or finishes, the Local Controller will update the charging profiles of the remaining transactions to divide the maximum current equally.<br>For simplicity’s sake, this use case does not differentiate on departure time or state of charge of vehicles, nor does it take the actual energy consumption of vehicles into account. |
+|  | Actors | Charging Station (CS01, CS02), Local Controller (LC), CSMS |
+|  | Scenario description | Assume no transactions are active in the local cluster and the maximum current for the local cluster has been configured to be 100 A. The charging stations all have a TxDefaultProfile that allows a current of only 6 A, so that vehicles cannot immediately start charging at full power before the LC had the chance to set a charging profile.<br><br>1. A transaction starts on charging station CS01. It sends a TransactionEventRequest(Started) to LC.<br>2. LC is configured to do local load-balancing (i.e. its SmartChargingCtrlr.Enabled = true), so it registers the transaction id TX1 of the transaction that has been started on CS01, before forwarding the message on the websocket for CS01 towards CSMS.<br>3. LC sends a SetChargingProfileRequest to CS01 with chargingProfilePurpose = TxProfile, chargingProfileKind = Relative, transactionId = TX1 and a chargingSchedule with a chargingRateUnit = A that contains one chargingSchedulePeriod with a limit of 94 A, so that the entire quota is available to this transaction minus the TxDefaultProfile amount for new transactions.<br>4. Another transaction starts on charging station CS02. It sends a TransactionEventRequest(Started) to LC.<br>5. LC registers the new transaction id TX2 and forwards the message on the websocket for CS02 to CSMS.<br>6. LC divides the available quota by allowing each transaction a maximum of 47 A.<br>7. LC sends a SetChargingProfile message to CS01 that updates the existing TxProfile and sets the limit to 47 A.<br>8. LC sends new SetChargingProfile to CS02 with chargingProfilePurpose = TxProfile, chargingProfileKind = Relative, transactionId = TX2 and a chargingSchedule with a chargingRateUnit = A that contains one chargingSchedulePeriod with a limit of 47 A. 9. The transaction of CS01 finishes. It sends a TransactionEventRequest(Ended) to LC. 10. LC registers that transaction TX1 on CS01 has finished and forwards the message on the websocket for CS01 to CSMS.<br>11. LC now allows the maximum to TX2. It sends a SetChargingProfile message to CS02 that updates the existing TxProfile and sets the limit to 94 A. (Note, that the TxProfile for TX1 on CS01 has automatically ceased to exist upon termination of the transaction.) |
+| 5 | Prerequisites | The LC has been configured with a fixed maximum current level.<br>The SmartChargingCtrlr component of Local Controller has been Enabled, which will trigger the Local Controller to read and interpret TransactionEventRequest messages from connected Charging Stations. |
+| 6 | Post conditions |  |
+| 7 | Error Handling |  |
+| 8 | Remarks | As described in Part 1, a Local Controller replicates all websockets from Charging Stations in the cluster towards CSMS, and forwards messages from Charging Station to CSMS on the appropriate websocket (and vice versa). This allows the Local Controller to read messages, such as a TransactionEventRequest message, from the Charging Station.<br><br>The Local Controller for local smart charging can be implemented in different ways, for example: as a separate physical component or as part of a "master" Charging Station controlling a number of other Charging Stations. The Local Controller MAY or MAY NOT have any EVSEs of its own.<br><br>The limits on Charging Stations in a Local Smart Charging group can either be pre-configured in the Local Controller in one way or another, or they can be set by the CSMS. The Local Controller contains the logic to distribute this capacity among the connected EVSEs by adjusting their limits as needed. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station CS01
+    participant P2 as Charging Station CS02
+    participant P3 as Local Controller
+    participant P4 as CSMS
+    Note over P1,P4: TX1 stops
+    P4->>P3: CSMS sets maximum<br/>SetVariablesRequest(SmartChargingCtrlr::Enabled = true)
+    P3-->>P4: SetVariablesResponse(Accepted)
+    P4->>P3: SetChargingProfileRequest(ChargingStationMaxProfile,100 A)
+    P3-->>P4: SetChargingProfileResponse(Accepted)
+    P3->>P1: Set default profiles<br/>SetChargingProfileRequest(TxDefaultProfile, 6 A)
+    P3->>P2: SetChargingProfileRequest(TxDefaultProfile, 6 A)
+    P1-->>P3: SetChargingProfileResponse(Accepted)
+    P2-->>P3: SetChargingProfileResponse(Accepted)
+    Note over P1,P4: SetChargingProfileResponse(Accepted)
+    Note over P1: TX1 starts
+    P1->>P3: TransactionEventRequest(TX1, Started)
+    P3->>P3: register TX1
+    P3->>P4: TransactionEventRequest(TX1, Started)
+    P4-->>P3: TransactionEventResponse()
+    P3-->>P1: TransactionEventResponse()
+    P3->>P3: calculate schedule: 1 x 94
+    P3->>P1: SetChargingProfileRequest(TxProfile, TX1, 94 A)
+    P1-->>P3: SetChargingProfileResponse(Accepted)
+    Note over P2: TX2 starts
+    P2->>P3: TransactionEventRequest(TX2, Started)
+    P3->>P3: register TX2
+    P3->>P4: TransactionEventRequest(TX2, Started)
+    P4-->>P3: TransactionEventResponse()
+    P3-->>P2: TransactionEventResponse()
+    P3->>P3: calculate schedule: 2 x 47
+    P3->>P2: SetChargingProfileRequest(TxProfile, TX2, 47 A)
+    P3->>P1: SetChargingProfileRequest(TxProfile, TX1, 47 A)
+    P2-->>P3: SetChargingProfileResponse(Accepted)
+    P1-->>P3: SetChargingProfileResponse(Accepted)
+    Note over P1: TX1 stops
+    P1->>P3: TransactionEventRequest(TX1, Ended)
+    P3->>P3: deregister TX1
+    P3->>P4: TransactionEventRequest(TX1, Ended)
+    P4-->>P3: TransactionEventResponse()
+    P3-->>P1: TransactionEventResponse()
+    P3->>P3: calculate schedule: 1 x 94
+    P3->>P2: SetChargingProfileRequest(TxProfile, TX2, 94 A)
+    P2-->>P3: SetChargingProfileResponse(Accepted)
+```
+
+> *Figure 101. Local Controller performing local load-balancing*
+
+###### K03 - Local Smart Charging - Requirements
+
+Table 96. K03 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| K03.FR.01 |  | The Local Controller MAY impose charging limits on a Charging Station. |  |
+| K03.FR.02 | K03.FR.01 | These limits MAY be changed dynamically during the charging process in order to keep the power consumption of the group of Charging Stations within the group limits. |  |
+| K03.FR.03 | If at any point in time the Local Controller sends a new ChargingProfile to an EVSE | The Charging Station SHALL take this new ChargingProfile into account when calculating a new composite schedule that it will use to charge the EV. |  |
+| K03.FR.04 |  | A Transaction with a chargingPriority that is higher than other transactions SHALL be fulfilled as long as possible, even if other transactions have to be suspended. |  |
+| K03.FR.05 | If a chargingPriority is given in a TransactionEventResponse that is different from the chargingPriority in the IdTokenInfo. | The chargingPriority from the TransactionEventResponse SHALL be used for this transaction and for this transaction only. | It shall therefore not be stored e.g. in the Authorization Cache. |
+| K03.FR.06 | When no chargingPriority is known. | The Transaction or IdToken SHALL be assumed to have chargingPriority 0. |  |
+| K03.FR.07 |  | The optional ChargingSchedule field minChargingRate MAY be used by the Charging Station to optimize the power distribution between the EVSEs. | The parameter informs the Local Controller that charging below minChargingRate is inefficient, giving the possibility to select another balancing strategy. (Same as K01.FR.21) |
+| K03.FR.08 |  | The Local Controller SHALL NOT set chargingProfilePurpose to ChargingStationExternalConstraints in a SetChargingProfileRequest. | This purpose is only used when an external system has set a charging limit/schedule. (Same as K01.FR.22) |
+
+##### K04 - Internal Load Balancing
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Internal Load Balancing |
+| 2 | ID | K04 |
+| 3 | Objective(s) | To enable internal load balancing within the Charging Station and between EVSEs. |
+| 4 | Description | The Load Balancing use case is about internal load balancing within the Charging Station, where the Charging Station controls current/power per EVSE.<br><br>The Charging Station is configured with a fixed limit, e.g. the maximum current of the connection to the grid.<br><br>See K01 - Set Charging Profile |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSMS sets known physical grid connection limits by sending a ChargingProfile.<br>2. The Charging Station controls current/power per EVSE.<br>3. The EVSE sends a Control Pilot signal to the EV. |
+| 5 | Prerequisite(s) | The Functional Block Smart Charging is installed. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station Successfully balances the current/power between the different EVSEs, based on what the CSMS is sending.<br>Failure postcondition:<br>ChargingProfile is not Accepted. Charging is possible, although the Charging Station will not adhere to the ChargingProfile. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+###### K04 - Internal Load Balancing - Requirements
+
+Table 97. K04 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| K04.FR.01 |  | The Charging Station SHALL control the ChargingSchedule per EVSE. |  |
+| K04.FR.02 |  | The Charging Station SHALL be configured with a fixed limit. | e.g. the maximum current of the connection to the grid. |
+| K04.FR.03 |  | A ChargingProfile with the purpose ChargingStationMaxProfile can only be set at Charging Station EVSE with Id 0. | EVSE 0 refers to entire Charging Station. |
+| K04.FR.04 |  | The optional ChargingSchedule field minChargingRate MAY be used by the Charging Station to optimize the power distribution between the EVSEs. | The parameter informs the charging station that charging below minChargingRate is inefficient, giving the possibility to select another balancing strategy. (Same as K01.FR.21) |
+| K04.FR.05 |  | The combined energy flow of all EVSEs (and the Charging Station hardware itself) SHALL NOT be greater than the limit set by ChargingStationMaxProfile. |  |
+
+##### K05 - Remote Start Transaction with Charging Profile
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Remote Start Transaction with Charging Profile |
+| 2 | ID | K05 |
+| 3 | Objective(s) | To enable the CSMS to remotely start a transaction by directly including a ChargingProfile, in order to assure that the transaction will use the right ChargingProfile. |
+| 4 | Description | This use case covers how the CSMS can remotely start a transaction with purpose TxProfile. This assures that the right TxProfile is used. Also, when the Charging Station goes Offline after receiving RequestStartTransactionRequest.<br>This is also needed, as switching from three phase- to one phase charging is not always possible and the transaction needs to start at the right phase. |
+|  | Actors | Charging Station, CSMS, External Trigger |
+|  | Scenario description | 1. The CSMS requests a Charging Station to remotely start a transaction by sending a RequestStartTransactionRequest with a ChargingProfile with purpose TxProfile.<br>2. The Charging Station responds with a RequestStartTransactionResponse indicating that it is able to start the transaction and will use the ChargingProfile.<br>3. The Charging Station informs the CSMS that a transaction has started by sending a TransactionEventRequest (eventType = Started) message.<br>4. The transaction is started in the same way as described in E. Transaction.<br>5. The Charging Station sends a TransactionEventRequest (eventType = Updated) to inform the CSMS that it is charging.<br>6. The Charging Station continues the regular smart charging session, following the set ChargingProfiles. |
+| 5 | Prerequisite(s) | The Functional Block Smart Charging is installed. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station Successfully charges taking into account the provided ChargingProfile. Failure postcondition:<br>The transaction is not started.<br>The Charging Station Unsuccessfully charges taking into account the provided ChargingProfile. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | The scenario description and sequence diagram above are based on the Configuration Variable for start transaction being configured as follows:<br>TxStartPoint: EVConnected or PowerPathClosed<br>This use-case is also valid for other configurations, but then the transaction might start/stop at another moment, which might change the sequence in which message are send. For more details see the use case: E01 - Start Transaction options.<br><br>When a ChargingProfile with purpose TxProfile is provided as part of a RequestStartTransactionRequest, then a transactionId cannot be provided in the ChargingProfile, because it is not known at the time. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as External Trigger
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    P1->>P2: remote start()
+    P2->>P3: RequestStartTransactionRequest(idToken, chargingProfile, remoteStartId = 123)
+    P3-->>P2: RequestStartTransactionResponse(status = Accepted)
+    opt
+        P2-->>P1: notification
+    end
+    opt AuthorizeRemoteStart = true
+        P3->>P2: AuthorizeRequest(idToken)
+        P2-->>P3: AuthorizeResponse(idTokenInfo)
+    end
+    alt within ConnectionTimeOut
+        P1->>P3: Plugin cable
+        P3->>P2: StatusNotificationRequest(Occupied)
+        P2-->>P3: StatusNotificationResponse()
+        opt if cable not permanently attached
+            P3->>P3: lock connector
+        end
+        P3->>P3: Charging Station applies<br/>chargingProfile
+        P3->>P3: start energy offer
+        P3->>P2: TransactionEventRequest(eventType = Started, triggerReason = RemoteStart,<br/>chargingState = Charging, remoteStartId = 123, ...)
+        P2-->>P3: TransactionEventResponse(...)
+        Note right of P3: Continue regular smart charging session
+    end
+```
+
+> *Figure 102. Sequence Diagram: Remote Start Transaction with Charging Profile*
+
+###### K05 - Remote Start Transaction with Charging Profile - Requirements
+
+Table 98. K05 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| K05.FR.01 |  | The CSMS MAY include a ChargingProfile in a RequestStartTransactionRequest. |  |
+| K05.FR.02 | K05.FR.01 | The Purpose of the ChargingProfile SHALL always be TxProfile. |  |
+| K05.FR.03 | K05.FR.01 AND<br>NOT K05.FR.04 | The Charging Station SHALL use the given profile to calculate its composite schedule. |  |
+| K05.FR.04 | If a Charging Station without support for Smart Charging receives a RequestStartTransactionRequest with a ChargingProfile. | The Charging Station SHALL ignore the specified ChargingProfile. | The device model variable SmartChargingCtrlr.Enabled tells CSMS whether smart charging is supported. Same as F01.FR.12 |
+| K05.FR.05 | If a Charging Station with support for Smart Charging receives a RequestStartTransactionRequest with an invalid ChargingProfile. | The Charging Station SHALL respond with RequestStartTransactionResponse with status = Rejected and optionally with reasonCode = "InvalidProfile" or "InvalidSchedule". | The device model variable SmartChargingCtrlr.Enabled tells CSMS whether smart charging is supported. Same as F01.FR.26 |
+
+##### K06 - Offline Behavior Smart Charging During Transaction
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Offline Behavior Smart Charging During Transaction |
+| 2 | ID | K06 |
+| 3 | Objective(s) | To enable the Charging Station to continue to use the current ChargingProfile for the duration of the transaction while it is Offline. |
+| 4 | Description | If a Charging Station goes Offline after having received a transaction-specific ChargingProfile with purpose TxProfile, then it continues to use this profile for the duration of the transaction or until the TxProfile reaches its expiration, depending on which occurs first. |
+|  | Actors | Charging Station, CSMS, EV |
+|  | Scenario description | 1. The CSMS sends a SetChargingProfileRequest to the Charging Station with a TxProfile.<br>2. The Charging Station responds with a SetChargingProfileResponse.<br>3. While charging is in progress the EVSE will continuously adapt the maximum current or power according to the installed ChargingProfiles.<br>4. The Charging Station is Offline and operates stand-alone.<br>5. While charging is in progress the EVSE will continuously adapt the maximum current or power according to the already installed ChargingProfiles. |
+| 5 | Prerequisite(s) | A transaction is ongoing.<br>The Functional Block Smart Charging is installed. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station continues to use the charging profiles which are available.<br><br>Failure postcondition:<br>n/a |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as EV
+    participant P3 as Charging Station
+    participant P4 as CSMS
+    Note over P1,P4: User authorization successful and transaction is started
+    P4->>P3: SetChargingProfileRequest(TxProfile, evseId)
+    P3-->>P4: SetChargingProfileResponse(Accepted)
+    P3->>P3: connection loss
+    loop Change according to charging profile [for each interval period in charging profile]
+        Note over P4: Charging Station implements charging<br/>profile via the Control Pilot<br/>signal whenever maximum current<br/>needs changing.
+        P3->>P3: get limit from charging profile():limit
+        P3->>P2: set max current(limit)
+    end
+```
+
+> *Figure 103. Sequence Diagram: Offline Behavior Smart Charging*
+
+###### K06 - Offline Behavior Smart Charging During Transaction - Requirements
+
+Table 99. K06 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| K06.FR.01 | If the Charging Station goes Offline after having received a transaction-specific ChargingProfile with purpose TxProfile. | The Charging Station SHALL continue to use this profile for the duration of the transaction or until the TxProfile reaches its expiration, depending on which occurs first. |
+| K06.FR.02 | If the Charging Station goes Offline, without having any charging profiles. | The Charging Station SHALL execute the transaction as if no constraints apply. |
+
+##### K07 - Offline Behavior Smart Charging at Start of Transaction
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Offline Behavior Smart Charging at Start of Transaction |
+| 2 | ID | K07 |
+| 3 | Objective(s) | To enable the Charging Station to continue to use a ChargingProfile for a transaction which is started Offline. |
+| 4 | Description | By setting a TxDefaultProfile on a Charging Station, the CSMS can assure that any transaction, which is started while the communication with the CSMS is Offline, uses this profile. |
+|  | Actors | Charging Station, CSMS, EV, EV Driver |
+|  | Scenario description | 1. The CSMS sends a SetChargingProfileRequest to the Charging Station with a TxDefaultProfile. 2. The Charging Station responds with a SetChargingProfileResponse.<br>3. The Charging Station goes Offline and operates stand-alone.<br>4. The Charging Station allows automatic authorization of any presented IdToken by either:<br>a. The Local Authorization List; a list of identifiers that can be synchronized with the CSMS.<br>b. Authorization Cache entries; which autonomously maintains a record of previously presented identifiers that have been successfully authorized by the CSMS. (Successfully meaning: a response received on a message containing an IdToken).<br>c. Configuration Variable: OfflineTxForUnknownIdEnabled = TRUE<br>5. The transaction is started in the same way as described in E. Transactions.<br>6. While charging is in progress the EVSE will continuously adapt the maximum current or power according to the already installed ChargingProfiles. |
+| 5 | Prerequisite(s) | The Charging Station is Offline.<br>The Functional Block Smart Charging is installed.<br>The IdToken is known in the Local Authorization List, the IdToken is known in the Authorization Cache, or unknown offline authorization is enabled. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station uses the installed TxDefaultProfile which are available for the Offline started transaction.<br><br>Failure postcondition:<br>n/a |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | See section Combining Charging Profile Purposes for a description on how to combine different charging profile purposes. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV Driver
+    participant P2 as EV
+    participant P3 as Charging Station
+    participant P4 as CSMS
+    P4->>P3: SetChargingProfileRequest(TxDefaultProfile, evseId)
+    P3-->>P4: SetChargingProfileResponse(Accepted)
+    Note over P2,P4: Time period between start of transaction and setting of charging profile can be minutes, but can also be days.
+    P3->>P3: connection loss
+    P1->>P3: Present IdToken()
+    opt if supported
+        P3->>P3: check local authorization list()
+    end
+    opt if supported
+        P3->>P3: Check Authorization Cache()
+    end
+    opt
+        P3-->>P1: notification
+    end
+    alt LocalAuthorizeOffline=true & (Id in cache or (Id in local list & Valid)) or (OfflineTxForUnknownIdEnabled=true & Id not Invalid in local list)
+        P3->>P3: lock connector
+        P3->>P3: start energy offer
+        loop Change according to charging profile [for each interval period in charging profile]
+            Note over P4: Charging Station implements charging<br/>profile via the Control Pilot<br/>signal whenever maximum current<br/>needs changing.
+            P3->>P3: get limit from charging profile():limit
+            P3->>P2: set max current(limit)
+        end
+    end
+```
+
+> *Figure 104. Sequence Diagram: Offline Behavior Smart Charging*
+
+###### K07 - Offline Behavior Smart Charging at Start of Transaction - Requirements
+
+Table 100. K07 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| K07.FR.01 | If a Charging Station goes Offline before a transaction is started or before a transaction-specific ChargingProfile with purpose TxProfile was received. | The Charging Station SHALL use the charging profiles which are available. | With purpose TxDefaultProfile for the duration of the current transaction only. |
+
+##### K08 - Get Composite Schedule
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Get Composite Schedule |
+| 2 | ID | K08 |
+| 3 | Objective(s) | To request the Charging Station to report the composite charging schedule. |
+| 4 | Description | This use cases describes how the CSMS requests the Charging Station to report the Composite Charging Schedule, as calculated by the Charging Station, by sending GetCompositeScheduleRequest.<br><br>The CompositeSchedule is the result of the calculation of all active schedules and possible local limits present in the Charging Station. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSMS requests the Charging Station to report the Composite Charging Schedule by sending a GetCompositeScheduleRequest.<br>2. The Charging Station calculates the schedule.<br>3. The Charging Station responds with a GetCompositeScheduleResponse with the status and ChargingSchedule. |
+| 5 | Prerequisite(s) | The Functional Block Smart Charging is installed. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The CSMS Successfully received the composite schedule from the Charging Station.<br><br>Failure postcondition:<br>The CSMS did not receive the composite schedule from the Charging Station. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | Please note that the charging schedule sent by the Charging Station is only indicative for that point in time. This schedule might change over time due to external causes (e.g. local balancing based on grid connection capacity is active and one EVSE becomes available).<br><br>The Composite Schedule that will guide the charging level is a combination of the prevailing Charging Profiles of the different chargingProfilePurposes.<br><br>This Composite Schedule is calculated by taking the minimum value for each time interval (see: Smart Charging signals to a Charging Station from multiple actors). Time intervals do not have to be of fixed length, nor do they have to be the same for every charging profile purpose. This means that a resulting Composite Schedule MAY contain intervals of different lengths.<br><br>The reported schedule, in GetCompositeScheduleResponse, is the result of the calculation of all active schedules and possible local limits present in the Charging Station.<br>The composite schedule reports the expected power or current the Charging Station expects to consume from the grid, for the requested EVSE, during the requested time period.<br>When requested for evseid=0, the Charging Station will calculate the total expected consumption for the grid connection. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    P1->>P2: GetCompositeScheduleRequest(evseId, duration)
+    P2->>P2: calculate<br/>schedule
+    P2-->>P1: GetCompositeScheduleResponse(status, schedule)
+```
+
+> *Figure 105. Sequence Diagram: Get Composite Schedule*
+
+###### K08 - Get Composite Schedule - Requirements
+
+Table 101. K08 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| K08.FR.01 |  | The CSMS MAY request the Charging Station to report the CompositeSchedule by sending GetCompositeScheduleRequest. |
+| K08.FR.02 | Upon receipt of GetCompositeScheduleRequest. | The Charging Station SHALL calculate the scheduled time intervals, from the moment of message receipt up to the Duration (in seconds) and send them to the CSMS. |
+| K08.FR.03 | If the evseId in the GetCompositeScheduleRequest is set to '0' | The Charging Station SHALL report the total expected power or current the Charging Station expects to consume from the grid during the requested time period. |
+| K08.FR.04 |  | At any point in time, the available power or current in the CompositeSchedule, which is the result of merging the schedules of charging profiles ChargingStationMaxProfile, ChargingStationExternalConstraints and TxDefaultProfile (or TxProfile), SHALL be less than or equal to lowest value of available power or current in any of the merged schedules. |
+| K08.FR.05 | If the Charging Station is not able to report the requested schedule, for instance if the evseId is unknown | The Charging Station SHALL respond with the status Rejected. |
+| K08.FR.06 | K08.FR.02 AND<br>When there is no transaction active on an EVSE | The Charging Station SHALL calculate the CompositeSchedule as if there is a transaction ongoing on the EVSE that is using the TxDefaultProfile (if this profile purpose is set) |
+| K08.FR.07 | When receiving a GetCompositeScheduleRequest with a chargingRateUnit, which is not configured in the configuration variable ChargingScheduleChargingRat eUnit | The Charging Station SHALL respond with GetCompositeScheduleResponse with status Rejected. |
+
+##### K09 - Get Charging Profiles
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Get Charging Profile |
+| 2 | ID | K09 |
+| 3 | Objective(s) | To enable the CSMS to view the Charging Schedules/limits installed in a Charging Station, these can be installed by the CSMS or some other source. |
+| 4 | Description | With the GetChargingProfilesRequest message the CSMS can ask a Charging Station to report all, or a subset of all the install Charging Profiles from the different possible sources. This can be used for some automatic smart charging control system, or for debug purposes by a CSO. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1 The CSMS asks the Charging Station for the installed charging profiles by sending a GetChargingProfilesRequest message.<br>2 The Charging Station responds, indicating if it can report Charging Schedules by sending a GetChargingProfilesResponse message.<br>3 Charging Station sends a number of ReportChargingProfilesRequest messages to CSMS.<br>4 The CSMS acknowledges reception of the reports by sending a ReportChargingProfilesResponse to the Charging Station for every ReportChargingProfilesRequest. |
+| 5 | Prerequisites | n/a |
+| 6 | Postcondition(s) | The CSMS knows which charging profiles have been installed in the Charging Station that match the requested parameters. |
+| 7 | Error Handling | When the Charging Station has no charging profiles that match the parameters in the GetChargingProfilesRequest the Charging Station SHALL respond with: NoProfiles. |
+| 8 | Remarks | The charging profiles report can be split over multiple ReportChargingProfilesRequest messages, this can be because charging profiles for different charging sources need to be reported, or because there is just to much data for one message. To indicate that more reports will follow the flag tbc can be used. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    P1->>P2: GetChargingProfileRequest(requestId = 123, chargingProfile,...)
+    P2->>P1: GetChargingProfileResponse(status = Accepted)
+    loop while tbc = true
+        P2->>P1: ReportChargingProfilesRequest(requestId = 123, ...)
+        P1->>P2: ReportChargingProfilesResponse()
+    end
+```
+
+> *Figure 106. Sequence diagram of the use case "Get Charging Profiles"*
+
+###### K09 - Get Charging Profiles - Requirements
+
+Table 102. K09 - Requirements
+
+| ID | Precondition | Requirements | Note |
+| --- | --- | --- | --- |
+| K09.FR.01 | When requestId is set in the GetChargingProfilesRequest | The Charging Station SHALL set the requestId in every ReportChargingProfilesRequest that is sent as a result of this GetChargingProfilesRequest. |  |
+| K09.FR.02 | When the charging profiles are reported in more than one ReportChargingProfilesRequest | The Charging Station SHALL set the tbc flag to true for all ReportChargingProfilesRequest messages except the last. |  |
+| K09.FR.03 |  | The CSMS SHALL specify in chargingProfile criteria in GetChargingProfilesRequest either:<br>- a (list of) chargingProfileId(s) OR<br>- one or more of the fields stackLevel, chargingLimitSource, chargingProfilePurpose. | These fields are filter values of equal importance, but because a chargingProfileId uniquely identifies a charging profile, the other fields are not needed if chargingProfileIds are used. |
+| K09.FR.04 | If evseId is set to a value greater than 0 in the GetChargingProfilesRequest | The Charging Station SHALL report the installed charging profiles for the specified EVSE that match all fields in chargingProfile. |  |
+| K09.FR.05 | If evseId is set to 0 in GetChargingProfilesRequest | The Charging Station SHALL only report charging profiles installed on the Charging Station itself (the grid connection) that match all fields in chargingProfile. | EVSE #0 can have a ChargingStation MaxProfile, ChargingStation ExternalConstraints or a TxDefaultProfile. Note, that a TxDefaultProfile is not applied to EVSE #0 but to all individual EVSEs (see K01.FR.14). |
+| K09.FR.06 | If evseId is NOT set in the GetChargingProfilesRequest | The Charging Station SHALL report all installed charging profiles that match all fields in chargingProfile. |  |
+
+##### K10 - Clear Charging Profile
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Clear Charging Profile |
+| 2 | ID | K10 |
+| 3 | Objective(s) | To clear some or all of the charging profiles. |
+| 4 | Description | If the CSMS wishes to clear some or all of the charging profiles that were previously sent to the Charging Station, then the CSMS sends a ClearChargingProfileRequest to the Charging Station. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSMS sends a ClearChargingProfileRequest to the Charging Station.<br>2. The Charging Station responds with a ClearChargingProfileResponse specifying whether it was able to process the request in the status. |
+| 5 | Prerequisite(s) | One or more ChargingProfiles are installed. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The requested charging profiles are Successfully cleared.<br><br>Failure postcondition:<br>The requested charging profiles are not cleared, as no ChargingProfile is found. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P2->>P1: ClearChargingProfileRequest([id], [evseId], [chargingProfilePurpose], [stackLevel])
+    P1-->>P2: ClearChargingProfileResponse(status)
+```
+
+> *Figure 107. Sequence Diagram of the use case "Clear Charging Profile"*
+
+###### K10 - Clear Charging Profile - Requirements
+
+Table 103. K10 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| K10.FR.01 | If the Charging Station does not have any matching ChargingProfile. | Upon receipt of a ClearChargingProfileRequest, the Charging Station SHALL respond with the status Unknown. |  |
+| K10.FR.02 |  | The CSMS SHALL either specify a chargingProfile.id OR include one or more of the fields stackLevel, evseId and chargingProfilePurpose in the ClearChargingProfileRequest to specify which Charging Profiles need to be cleared. |  |
+| K10.FR.03 | Upon receipt of a ClearChargingProfileRequest with a specified chargingProfileId AND<br>the chargingProfilePurpose of the referenced ChargingProfile is NOT ChargingStationExternalConstraints | The Charging Station SHALL clear the Charging Profile with the matching id and respond with a ClearChargingProfileResponse message with status = Accepted. |  |
+| K10.FR.04 | NOT K10.FR.03 AND<br>NOT K10.FR.08 AND<br>Upon receipt of a ClearChargingProfileRequest, with optional values for evseId, chargingProfilePurpose, stackLevel | The Charging Station SHALL clear the ChargingProfile(s) that match (as logical AND) the values in the request, except those for that have ChargingProfile = ChargingStationExternalConstraints and respond with a ClearChargingProfileResponse message with status = Accepted. |  |
+| K10.FR.05 | After clearing one or more Charging Profiles. | The Charging Station SHALL recalculate its composite schedule and set the resulting maximum power/current values to all ongoing transactions. |  |
+| K10.FR.07 | K10.FR.05<br>AND the cleared profile has chargingProfilePurpose = TxDefaultProfile | The Charging Station SHALL continue any active transaction, that started with a TxDefaultProfile, as if it was started without a TxDefaultProfile. |  |
+| K10.FR.08 | Upon receipt of a ClearChargingProfileRequest, with optional values for evseId, chargingProfilePurpose, stackLevel AND<br>the matched ChargingProfile(s) all have ChargingProfile = ChargingStationExternalConstraints | The Charging Station SHALL respond with a ClearChargingProfileResponse message with status = Unknown. | Charging profiles for external constraints are disregarded by ClearChargingProfile message. |
+| K10.FR.09 | Upon receipt of a ClearChargingProfileRequest with a specified chargingProfileId AND<br>the chargingProfilePurpose of the referenced ChargingProfile = ChargingStationExternalConstraints | The Charging Station SHALL respond with a ClearChargingProfileResponse message with status = Unknown. | Charging profiles for external constraints are disregarded by ClearChargingProfile message. |
+
+##### 5.2. External Charging Limit based Smart Charging
+
+##### K11 - Set / Update External Charging Limit With Ongoing Transaction
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Set / Update External Charging Limit With Ongoing Transaction |
+| 2 | ID | K11 |
+| 3 | Objective(s) | To inform the CSMS of a charging schedule or charging limit imposed by an External Control System on the Charging Station with ongoing transaction(s). |
+| 4 | Description | An External Control System sends a charging limit/schedule to a Charging Station. This limit is sent to the CSMS. The External Control System can be a DSO, but also a smart meter or a home energy management system. The interface between External Control System and Charging Station is not specified. It can be any protocol that is supported by Charging Station for this purpose, even OCPP. |
+|  | Actors | External Control System, Charging Station, CSMS |
+|  | Scenario description | 1. External control system sends charging limit/schedule to Charging Station.<br>2. Optional: Charging Station calculates new charging schedule.<br>3. Charging Station adjusts the charging speed of the ongoing transaction(s).<br>4. If the charging limit changed by more than: LimitChangeSignificance, the Charging Station sends a NotifyChargingLimitRequest message to CSMS with optionally the set charging limit/schedule.<br>5. The CSMS responds with NotifyChargingLimitResponse to the Charging Station.<br>6. If the charging rate changes by more than: LimitChangeSignificance, the Charging Station sends a TransactionEventRequest message to inform the CSMS.<br>7. The CSMS responds with TransactionEventResponse to the Charging Station. |
+| 5 | Prerequisites | Charging Station is not in error state.<br>The external system can set/clear a charging limit/schedule on the Charging Station via a direct connection to the Charging Station. |
+| 6 | Postcondition(s) | The ongoing transaction will be limited by the received charging limit from the external system. The CSMS is informed of the new limit/schedule imposed by the external system. |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | The external system could, for example, use IEC 61850 [IEC61850-7-420] or OpenADR [OPENADR] to communicate the grid limit to the Charging Station, but this could be any protocol. Furthermore, an example of an external system is given, in this case a DSO that might set an external charging limit in case of grid problems, but this could be any other external system or reason to set a charging limit.<br>If the external limit is represented by an Absolute or Relative ChargingStationExternalConstraints charging profile, then every update of the external limit requires (K11.FR.06) that the existing ChargingStationExternalConstraints charging profile is replaced by a new one. This one can use the same chargingProfile.id, however. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as External Control System (e.g. smart meter)
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    loop
+        P2->>P3: TransactionEventRequest(eventType = Updated, ...)
+        P3-->>P2: TransactionEventResponse(...)
+    end
+    P1->>P2: Set grid limit
+    opt
+        P2->>P2: recalculate charging schedule
+    end
+    P2->>P2: set charging limit(minimum of all known limits)
+    opt if charging limit changed more than: LimitChangeSignificance
+        P2->>P3: NotifyChargingLimitRequest(evseId, chargingSchedule, chargingLimit)
+        P3-->>P2: NotifyChargingLimitResponse()
+    end
+    opt if charging rate changed more than: LimitChangeSignificance
+        P2->>P3: TransactionEventRequest(eventType = Updated, trigger = ChargingRateChanged, ...)
+        P3-->>P2: TransactionEventResponse(...)
+    end
+```
+
+> *Figure 108. Sequence diagram of the use case "Setting / Updating External Charging Limit with Ongoing Transaction"*
+
+###### K11 - Set / Update External Charging Limit With Ongoing Transaction - Requirements
+
+Table 104. K11 - Requirements
+
+| ID | Precondition | Requirements | Note |
+| --- | --- | --- | --- |
+| K11.FR.01 | When an external charging limit/schedule is received during an ongoing transaction | The Charging Station SHALL NOT charge the ongoing transaction faster than this given limit/schedule. |  |
+| K11.FR.02 | K11.FR.01<br>AND<br>Charging limit changed by more than: LimitChangeSignificance | The Charging Station SHALL inform the CSMS of the new charging limit/schedule imposed by the external system by sending a NotifyChargingLimitRequest. |  |
+| K11.FR.03 | K11.FR.02<br>AND EnableNotifyCharging LimitWithSchedules is true | The NotifyChargingLimitRequest SHALL contain the charging limits/schedules as set by the external system. |  |
+| K11.FR.04 | K11.FR.01<br>AND<br>Charging rate changed by more than: LimitChangeSignificance | The Charging Station SHALL send a TransactionEventRequest message to the CSMS with trigger = ChargingRateChanged |  |
+| K11.FR.05 | K11.FR.02 | The Charging Station SHALL NOT set the chargingLimitSource to CSO in the NotifyChargingLimitRequest. |  |
+| K11.FR.06 | When an external charging limit/schedule is received | The Charging Station SHALL use purpose ChargingStationExternalConstraints when reporting about this limit (i.e. in a ReportChargingProfilesRequest). | It is RECOMMENDED to use negative values for the id of a ChargingStationExternalConstraints profile, to minimize the risk of a clash with an id that CSMS might use for a (future) charging profile. |
+
+##### K12 - Set / Update External Charging Limit Without Ongoing Transaction
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Set / Update External Charging Limit Without Ongoing Transaction |
+| 2 | ID | K12 |
+| 3 | Objective(s) | To inform the CSMS of a charging schedule or charging limit imposed by an external system on the Charging Station for new transactions or on the grid connection. |
+| 4 | Description | To inform the CSMS of a charging schedule or charging limit imposed by an external system on the Charging Station for new transactions or on the grid connection. The External Control System can be a DSO, but also a smart meter or a home energy management system. The interface between External Control System and Charging Station is not specified. It can be any protocol that is supported by Charging Station for this purpose, even OCPP. |
+|  | Actors | External Control System, Charging Station, CSMS |
+|  | Scenario description | 1. External Control System sends a charging limit to Charging Station (not during a transaction). 2. Optional: Charging Station calculates new charging schedule.<br>3. Charging Station adjusts the charging speed.<br>4. If the charging limit changed by more than: LimitChangeSignificance, the Charging Station sends a NotifyChargingLimitRequest message to CSMS with optionally the set charging limit/schedule.<br>5. The CSMS responds with a NotifyChargingLimitResponse to the Charging Station. |
+| 5 | Prerequisites | Charging Station is not in error state.<br>The external system can set/clear a charging limit/schedule on the Charging Station via a direct connection to the Charging Station. |
+| 6 | Postcondition(s) | New transactions will be limited by the received charging limit from the external system.<br>The CSMS is informed of the new limit/schedule imposed by the external system. |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | The external system could, for example, use IEC 61850 [IEC61850-7-420] or OpenADR [OPENADR] to communicate the grid limit to the Charging Station, but this could be any protocol. Furthermore, an example of an external system is given, in this case a DSO that might set an external charging limit in case of grid problems, but this could be any other external system or reason to set a charging limit. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as External Control System (e.g. smart meter)
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    P1->>P2: Set grid limit
+    opt if charging limit changed more than: LimitChangeSignificance
+        P2->>P3: NotifyChargingLimitRequest(evseId, chargingLimit, chargingSchedule)
+        P3-->>P2: NotifyChargingLimitResponse()
+    end
+```
+
+> *Figure 109. Sequence diagram of the use case "Set / Update External Charging Limit Without Ongoing Transaction"*
+
+###### K12 - Set / Update External Charging Limit Without Ongoing Transaction - Requirements
+
+Table 105. K12 - Requirements
+
+| ID | Precondition | Requirements | Note |
+| --- | --- | --- | --- |
+| K12.FR.01 | When an external charging limit/schedule is received while no transactions are ongoing | The total load of all EVSEs SHALL NOT exceed this given limit. |  |
+| K12.FR.02 | K12.FR.01<br>AND<br>Charging limit changed by more than: LimitChangeSignificance | The Charging Station SHALL inform the CSMS of the new charging limit/schedule imposed by the external system by sending a NotifyChargingLimitRequest. | Same as K11.FR.02 |
+| K12.FR.03 | K12.FR.02<br>AND EnableNotifyCharging LimitWithSchedules is true | The NotifyChargingLimitRequest SHALL contain the charging limit/schedule as set by the external system. | Same as K11.FR.03 |
+| K12.FR.04 | K12.FR.02 | The Charging Station SHALL NOT set the chargingLimitSource to CSO in the NotifyChargingLimitRequest. | Same as K11.FR.05 |
+| K12.FR.05 | When an external charging limit/schedule is received | The Charging Station SHALL use purpose ChargingStationExternalConstraints when reporting about this limit (i.e. in a ReportChargingProfilesRequest). | It is RECOMMENDED to use negative values for the id of a ChargingStationExternalConstraints profile, to minimize the risk of a clash with an id that CSMS might use for a (future) charging profile.<br>Same as K11.FR.06. |
+
+##### K13 - Reset / Release External Charging Limit
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Reset / Release External Charging Limit |
+| 2 | ID | K13 |
+| 3 | Objective(s) | To release a charging limit that was previously imposed. |
+| 4 | Description | An external control system sends a signal to release a previously imposed charging limit to a Charging Station. The Charging Station notifies the CSMS about this. |
+|  | Actors | External control system, Charging Station, CSMS |
+|  | Scenario description | 1. External control system releases/removes a charging limit/schedule on the Charging Station 2. When a transaction is ongoing, the Charging Station calculates the new Charging Schedule and adjusts charging speed.<br>3. The Charging Station sends a ClearedChargingLimitRequest to notify the CSMS.<br>4. The CSMS acknowledges with a ClearedChargingLimitResponse to the Charging Station.<br>5. When the change has impact on an ongoing charging transaction and is more than: LimitChangeSignificance, the Charging Station sends a TransactionEventRequest to notify the CSMS.<br>6. The CSMS acknowledges with a TransactionEventResponse to the Charging Station. |
+| 5 | Prerequisites | Previously, a charging limit was sent to the Charging Station under consideration.<br>An external system that can set/clear a charging limit/schedule on the Charging Station. |
+| 6 | Postcondition(s) | The previously received charging limit is not limiting charging anymore. |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | The external system could, for example, IEC 61850 [IEC61850-7-420] or OpenADR [OPENADR] to release the grid limit, but this could be any protocol. Furthermore, an example of an external system is given, in this case a DSO that might set an external charging limit in case of grid problems, but this could be any other external system or reason to set a charging limit. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as External Control System (example DSO)
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    P1-->>P2: release grid limit
+    opt if transaction ongoing
+        opt
+            P2->>P2: recalculate charging schedule
+        end
+        P2->>P2: release charging limit
+    end
+    P2->>P3: ClearedChargingLimitRequest(evseId, chargingLimitSource)
+    P3-->>P2: ClearedChargingLimitResponse()
+    opt if charging rate changed more than: LimitChangeSignificance
+        P2->>P3: TransactionEventRequest(eventType = Updated, trigger = ChargingRateChanged, ...)
+        P3-->>P2: TransactionEventResponse(...)
+    end
+```
+
+> *Figure 110. Sequence diagram of the use case "Release / Reset External Charging Limit"*
+
+###### K13 - Reset / Release External Charging Limit - Requirements
+
+Table 106. K13 - Requirements
+
+| ID | Precondition | Requirements |
+| --- | --- | --- |
+| K13.FR.01 | External charging limit is released/removed | The Charging Station SHALL NOT limit charging anymore based on the previously received limit. |
+| K13.FR.02 | K13.FR.01 | The Charging Station SHALL notify the CSMS by sending a ClearedChargingLimitRequest message. |
+| K13.FR.03 | K13.FR.01 AND<br>A transaction is ongoing AND Charging rate changed by more than: LimitChangeSignificance | The Charging Station SHALL send a TransactionEventRequest message to the CSMS with trigger = ChargingRateChanged. |
+
+##### K14 - External Charging Limit with Local Controller
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Handle external charging limit with a local controller |
+| 2 | ID | K14 |
+| 3 | Objective(s) | To adjust the charging limits according to the External Control System requirements. |
+| 4 | Description | An external control system sends a charging limit to the Local Controller. The Local Controller notifies the CSMS, calculates the new charging schedules and sends a SetChargingProfileRequest messages to all Charging Stations for which the charging profile has changed. |
+|  | Actors | External control system, Local Controller, Charging Station, CSMS |
+|  | Scenario description | 1. External control system sends a charging limit/schedule to Local Controller.<br>2. Local Controller sends a NotifyChargingLimitRequest message to the CSMS.<br>3. Local Controller calculates new Charging Profiles for all connected Charging Stations.<br>4. Local Controller sends a SetChargingProfileRequest message to all Charging Stations for which the charging profile has changed.<br>5. External control releases a charging limit/schedule to Local Controller.<br>6. Local Controller sends a ClearedChargingLimitRequest message to the CSMS.<br>7. Local Controller clears Charging Profiles for all connected Charging Stations.<br>8. Local Controller sends a ClearChargingProfileRequest messages to all affected Charging Stations. |
+| 5 | Prerequisite(s) | Ongoing transaction(s).<br>An external system that can set/clear a charging limit/schedule on Local Controller via another connection than OCPP.<br>Configuration variable ExternalControlSignalsEnabled = true. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The ongoing transactions will be limited by the received charging limit from the external system. The CSMS is informed of the new limit/schedule imposed by the external system.<br><br>Failure postcondition:<br>The CSMS is not informed about the changed charging limit.<br>The External Control System is not able to change the charging limit. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as External Control System
+    participant P2 as Local Controller
+    participant P3 as Charging Stations
+    participant P4 as CSMS
+    P1->>P2: Set grid limit
+    P2->>P4: NotifyChargingLimitsRequest(chargingLimitSource, [chargingLimitGridCritical],...)
+    P4->>P2: NotifyChargingLimitsResponse()
+    Note over P2: Recalculate Charging Schedules
+    loop All affected EVSEs
+        P2->>P3: SetChargingProfileRequest(evseId, chargingProfile)
+        P3-->>P2: SetChargingProfileResponse(status)
+    end
+    P1->>P2: Release grid limit
+    P2->>P4: ClearedChargingLimitRequest(chargingLimitSource,...)
+    P4-->>P2: ClearedChargingLimitResponse()
+    loop All affected EVSE's
+        P2->>P3: ClearChargingProfileRequest(...)
+        P3-->>P2: ClearChargingProfileResponse(status)
+    end
+```
+
+> *Figure 111. Sequence Diagram: External Charging Limit with Local Controller.*
+
+###### K14 - External Charging Limit with Local Controller - Requirements
+
+Table 107. K14 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| K14.FR.01 | When an external charging limit/schedule is received | The total load of all Charging Stations SHALL NOT exceed this given limit. |
+| K14.FR.02 | K14.FR.01<br>AND<br>Charging limit changed by more than: LimitChangeSignificance | The Local Controller SHALL inform the CSMS of the new charging limit/schedule imposed by the external system by sending a NotifyChargingLimitRequest. |
+| K14.FR.03 | When an external charging limit/schedule is released | The local controller SHALL notify the CSMS by sending a ClearedChargingLimitRequest. |
+| K14.FR.04 | K14.FR.03 | The local controller SHALL clear the hard limit on Charging Stations by sending a ClearChargingProfileRequest message to the Charging Stations. |
+| K14.FR.05 | When the Local Controller receives an external charging limit/schedule | It SHALL send a SetChargingProfileRequest to all Charging Stations for which the charging profile has changed. |
+| K14.FR.06 | K14.FR.05 | The Local Controller SHALL NOT set chargingProfilePurpose to ChargingStationExternalConstraints. |
+
+##### 5.3. ISO 15118 based Smart Charging
+
+##### K15 - Charging with load leveling based on High Level Communication
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Charging with load leveling based on High Level Communication. |
+| 2 | ID | K15 |
+|  | Reference | ISO15118-1 E1 AC Charging with load leveling based on High Level Communication, and E4 DC charging with load leveling based on High Level Communication. |
+| 3 | Objective(s) | See ISO15118-1, use case Objective E1, page 29. |
+| 4 | Description | See ISO15118-1, use case Description E1, page 29. |
+|  | Actors | EV, Charging Station, CSMS. |
+|  | Combined scenario description | 1. The EV sends a ChargeParameterDiscoveryReq message to the Charging Station.<br>2. The Charging Station sends a NotifyEVChargingNeedsRequest message to the CSMS.<br>3. The CSMS sends a NotifyEVChargingNeedsResponse message to the Charging Station.<br>4. The CSMS sends a SetChargingProfileRequest message to the Charging Station.<br>5. The Charging Station sends a SetChargingProfileResponse message to the CSMS.<br>6. The Charging Station responds to the EV with a ChargeParameterDiscoveryRes message to the EV.<br>7. The EV sends a PowerDeliveryReq message to the Charging Station with ChargeProgress=Start. This marks the point in time when the EVSE provides voltage to its output power outlet and the EV can start to recharge its battery.<br>8. The contactor is closed.<br>9. The transaction is updated with a TransactionEventRequest message.<br>10. A PowerdeliveryRes message is sent to the EV.<br>11. Optionally, the Charging Station sends a NotifyEVChargingScheduleRequest message to the CSMS. |
+| 5 | Prerequisites | Both the Charging Station and the EV support ISO 15118.<br>The configured TxStartPoint needs to contain at least one of ParkingBayOccupied, EVConnected, Authorized or PowerPathClosed, such that the OCPP transaction is started before ChargeParameterDiscoverReq is sent by EV, such that CSMS can send a TxProfile charging profile. |
+| 6 | Postcondition(s) | See ISO15118-1, use case End conditions E1, page 29. |
+| 7 | Error handling | The Charging Station needs to use the information from the SetChargingProfileRequest message to create the response to the ISO 15118 ChargeParameterDiscoveryReq towards the EV. This message has a timeout of 60 seconds, which means the SetChargingProfileRequest has to be sent well within 60 seconds after receiving the NotifyEVChargingNeedsRequest. If the Charging Station does not receive the SetChargingProfileRequest in time or when the NotifyEVChargingNeedsResponse has status = Processing, then the Charging Station will return a schedule in ChargeParameterDiscoverRes that matches the capabilities of the EVSE. When CSMS sends the SetChargingProfileRequest at a later time, then this will trigger a renegotiation according to use case K16 - Renegotiation initiated by CSMS. |
+| 8 | Remark(s) | Signed SalesTariffs are currently not supported. If these are needed please use P01 - Data Transfer to the Charging Station to send these to the Charging Station. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    P2->>P3: TransactionEventRequest(eventType = Started, ...)
+    P3-->>P2: TransactionEventResponse(...)
+    P1->>P2: ChargeParameterDiscoveryReq(EnergyTransferMode, EVChargeParam)
+    P2->>P3: NotifyEVChargingNeedsRequest(evseId, chargingNeeds)
+    P3-->>P2: NotifyEVChargingNeedsResponse(Accepted)
+    loop Until SetChargingProfileRequest
+        P2-->>P1: ChargeParameterDiscoveryRes(Ongoing)
+        P1->>P2: ChargeParameterDiscoveryReq(EnergyTransferMode, EVChargeParam)
+    end
+    P3->>P2: SetChargingProfileRequest(evseId, chargingProfile)
+    P2-->>P3: SetChargingProfileResponse(Accepted)
+    P2-->>P1: ChargeParameterDiscoveryRes(Finished, SAScheduleList)
+    P1->>P2: PowerDeliveryReq(Start, ChargingProfile, EVPowerDeliveryParam)
+    P2->>P2: Contactor close
+    P2-->>P1: PowerDeliveryRes(OK)
+    opt If EV provides a charging schedule
+        P2->>P3: NotifyEVChargingScheduleRequest(...)
+        P3-->>P2: NotifyEVChargingScheduleResponse(Accepted)
+    end
+    P2->>P3: TransactionEventRequest(...)
+    P3-->>P2: TransactionEventResponse(...)
+```
+
+> *Figure 112. Sequence Diagram: Charging with load leveling based on High Level Communication*
+
+###### K15 - Charging with load leveling based on High Level Communication - Requirements
+
+Table 108. K15 - Requirements
+
+| ID | Precondition | Requirements | Note |
+| --- | --- | --- | --- |
+| K15.FR.01 | When the Charging Station receives charging needs from the EV | The Charging Station SHALL send a NotifyEVChargingNeedsRequest to the CSMS. |  |
+| K15.FR.02 | K15.FR.01 | In response to a NotifyEVChargingNeedsRequest the CSMS SHALL send a NotifyEVChargingNeedsResponse. |  |
+| K15.FR.03 | K15.FR.02 | If the CSMS is able to provide a charging schedule, it SHALL indicate this by setting the status field in the NotifyEVChargingNeedsResponse to Accepted. |  |
+| K15.FR.04 | K15.FR.02 | If the CSMS is not going to provide a charging schedule, it SHALL indicate this by setting the status field in the NotifyEVChargingNeedsResponse to Rejected. | Charging Station will use a TxDefaultProfile or provide a schedule with unlimited power. |
+| K15.FR.05 | K15.FR.02 | If the CSMS is able to provide a charging schedule; but needs processing time, it SHALL indicate this by setting the status field in the NotifyEVChargingNeedsResponse to Processing. | The Charging Station does not have to wait for the SetChargingProfileRequest. CSMS will send it later and trigger a renegotiation as per use case K16. |
+| K15.FR.06 |  | A NotifyEVChargingNeedsRequest SHALL contain either ACChargingParameters or DCChargingParameters. |  |
+| K15.FR.07 | K15.FR.03 or K15.FR.05 | The CSMS SHALL send a SetChargingProfileRequest with chargingProfilePurpose = TxProfile and a transactionId and at most three chargingSchedule and optional salesTariff elements, that each contain no more periods than specified by maxScheduleTuples in NotifyEVChargingNeedsRequest and by device model variable SmartChargingCtrlr.PeriodsPerSchedule. | The Charging Station will calculate the composite schedule(s) for the EVSE (taking into account a ChargingStationMaxProfile or ChargingStationExternalConstraints if present) and will convert that to the SAScheduleList format for ISO 15118. |
+| K15.FR.08 | K15.FR.01 | The CSMS SHOULD send a SetChargingProfileRequest to the Charging Station within 60 seconds. | This is to satisfy the ISO 15118 ChargeParameterDiscoveryReq timeout. |
+| K15.FR.09 | K15.FR.07<br>AND<br>EV returns a charging profile | Charging Station SHALL verify that provided charging profile is within boundaries of the ChargingSchedule from CSMS. | In ISO 15118 EV can sent its charging profile as part of PowerDeliveryReq. |
+| K15.FR.10 | K15.FR.09 | Charging Station SHALL send the EV charging profile in a NotifyEVChargingScheduleRequest message to CSMS. |  |
+| K15.FR.11 | K15.FR.10<br>AND<br>EV charging profile is within limits of CSMS ChargingSchedule | CSMS responds with NotifyEVChargingScheduleResponse with status Accepted to Charging Station. | Note: Already checked by Charging Station, but CSMS does its own check. |
+| K15.FR.12 | K15.FR.10<br>AND<br>EV charging profile is NOT within limits of CSMS ChargingSchedule | CSMS responds with NotifyEVChargingScheduleResponse with status Rejected to Charging Station. |  |
+| K15.FR.13 | K15.FR.12 | CSMS starts new renegotiation as per use case K16. |  |
+| K15.FR.14 | K15.FR.11 | The Charging Station SHOULD take the schedule from the NotifyEVChargingScheduleRequest into account when calculating the actual Composite schedule. |  |
+| K15.FR.15 | K15.FR.01<br>AND<br>Charging Station is offline | The Charging Station SHALL use the TxDefaultProfile (if present) and generate a charging schedule within the limits of its composite schedule. |  |
+| K15.FR.16 | K15.FR.07 | It is RECOMMENDED to configure the Charging Station, such that a TransactionEvent with idToken has been sent prior to the NotifyEVChargingNeedsRequest Message, so that CSMS can take the user into account when creating a charging schedule. |  |
+| K15.FR.17 | When Charging Station receives a SetChargingProfileRequest immediately after the transaction has started and before it has sent the NotifyEVChargingNeedsRequest to CSMS | The Charging Station SHOULD respond with SetChargingProfileResponse with status = Rejected and a statusInfo with reasonCode= InvalidMessageSeq. | CSMS sent profile too early. It does not harm if CS accepts the charging profile instead of rejecting it, as long as it sends a charging profile again when it receives the NotifyEVChargingNeedsRequest. |
+| K15.FR.18 | K15.FR.03 OR K15.FR.05 | CSMS IS RECOMMENDED to use only one chargingSchedule in a SetChargingProfileRequest. | This ensures that there is no doubt about which schedule the EV will follow, even when no NotifyEVChargingScheduleRequest is received. |
+| K15.FR.19 | K15.FR.07<br>AND<br>EV does not return a charging profile | Charging Station IS RECOMMENDED to return an EV charging profile as a chargingSchedule in a NotifyEVChargingScheduleRequest message to CSMS that matches the charging schedule that was selected by the EV (i.e. the OCPP charging schedule that is represented by the SAScheduleTupleId that EV sent in the PowerDeliveryReq.) | In ISO 15118-2 the EV charging profile and the selected schedule are returned as ChargingProfile and SAScheduleTupleId in PowerDeliveryReq. See also K15.FR.21. |
+| K15.FR.22 | When calculating CompositeSchedule(s) to create a SAScheduleList for ISO 15118-2 to send to EV AND<br>multiple ChargingProfileTypes of chargingProfilePurpose = TxProfile with different stackLevels are valid AND<br>some or all these ChargingProfileTypes have more than one chargingSchedule | Charging Station SHALL create up to three CompositeSchedules as defined in K08.FR.04, by combining the first chargingSchedule with the first chargingSchedule of other stack levels, the second with second (if existing), the third with the third (if existing), based on their order in the ChargingProfileTypes. | This is about a corner case when multiple TxProfiles with different stack levels and multiple charging schedules have been sent to the Charging Station. |
+
+##### K16 - Renegotiation initiated by CSMS
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Renegotiation initiated by CSMS. |
+| 2 | ID | K16 |
+| 3 | Objective(s) | To control the charging power or current of a Charging Station |
+| 4 | Description | The CSMS sends a SetChargingProfileRequest to the Charging Station to influence the power or current drawn by the EV. The CSMS calculates a ChargingSchedule to stay within limits which MAY be imposed by an external system.<br>Note: Description of actions between EV and Charging Station is informative only and not mandated by OCPP. |
+|  | Actors | EV, Charging Station, CSMS |
+|  | Scenario description | 1 CSMS sends a SetChargingProfileRequest to the Charging Station.<br>2 Charging Station responds with a SetChargingProfileResponse to the CSMS.<br>3 When EV sends the next CurrentDemandReq (for DC) or ChargingStatusReq (for AC), the Charging Station will respond with evseNotification = ReNegotiation.<br>4 EV sends a PowerDeliveryReq with chargeProgress = ReNegotiate to confirm this.<br>5 Charging Station responds with a PowerDeliveryRes.<br>6 EV sends a ChargeParameterDiscoveryReq.<br>7 Charging Station responds with a ChargeParameterDiscoveryRes with an SAScheduleList that contains the ChargingSchedule data from the SetChargingProfileRequest.<br>8 EV sends a PowerDeliveryReq with chargeProgress = Start (with an optional charging profile) to confirm this.<br>9 Charging Station responds with PowerDeliveryRes and, if charging was suspended at start of the renegotiation, will resume power delivery.<br>10 If EV provided a charging profile in the previous step, then Charging Station will send a NotifyEVChargingScheduleRequest to the CSMS. |
+| 5 | Prerequisites | Charging session started according to use case K15. |
+| 6 | Postcondition(s) | Charging session uses the new charging profile. |
+| 7 | Remark(s) | Signed SalesTariffs are currently not supported. If these are needed, please use P01 - Data Transfer to the Charging Station to send these to the Charging Station. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    loop Charging in progress...
+        alt if AC Charging
+            P1->>P2: ChargingStatusReq()
+            P2-->>P1: ChargingStatusRes()
+        else if DC Charging
+            P1->>P2: CurrentDemandReq()
+            P2-->>P1: CurrentDemandRes()
+        end
+        P2->>P3: TransactionEventRequest(eventType = Updated,...)
+        P3-->>P2: TransactionEventResponse(...)
+    end
+    Note over P1,P3: TransactionEventResponse(...)
+    P3->>P2: SetChargingProfileRequest(evseId, chargingProfile)
+    P2-->>P3: SetChargingProfileResponse(Accepted)
+    alt if AC Charging
+        P1->>P2: ChargingStatusReq()
+        P2-->>P1: ChargingStatusRes(ReNegotiation)
+    else if DC Charging
+        P1->>P2: CurrentDemandReq()
+        P2-->>P1: CurrentDemandRes(ReNegotiation)
+    end
+    P1->>P2: PowerDeliveryReq(ReNegotiate)
+    P2-->>P1: PowerDeliveryRes(OK)
+    Note right of P2: Power delivery may be halted
+    P1->>P2: ChargeParameterDiscoveryReq(EnergyTransferMode, EVChargeParam)
+    P2-->>P1: ChargeParameterDiscoveryRes(SAScheduleList)
+    Note right of P2: Charging Station supplies charging profile as SASchedule
+    P1->>P2: PowerDeliveryReq(Start, ChargingProfile, EVPowerDeliveryParam)
+    P2-->>P1: PowerDeliveryRes(OK)
+    Note right of P2: Power delivery continues
+    opt If EV provides a charging schedule
+        P2->>P3: NotifyEVChargingScheduleRequest(evseId, chargingSchedule)
+        P3-->>P2: NotifyEVChargingScheduleResponse(Accepted)
+    end
+```
+
+> *Figure 113. Renegotiation initiated by CSMS when using ISO 15118-2*
+
+###### K16 - Renegotiation initiated by CSMS - Requirements
+
+| ID | Precondition | Requirements | NOTE |
+| --- | --- | --- | --- |
+| K16.FR.01 | CSMS sends a new SetChargingProfileRequest | Charging Station SHALL respond with a SetChargingProfileResponse with status = Accepted. |  |
+| K16.FR.02 | When the composite schedule for the EVSE changes | Charging Station SHALL initiate schedule renegotiation with EV. | This can be caused by a Set/ClearChargingProfileRequest or a change in ChargingStationExternalConstraints/LocalGen eration charging profiles.<br>In ISO 15118 this is done by replying with EVSENotification=ReNegotiation to a CurrentDemandReq (for DC) or ChargingStatusReq (for AC) message. |
+| K16.FR.03 | K16.FR.02 | Charging Station SHALL provide the composite schedule(s) to the EV. | In ISO 15118 this is done in the ChargeParameterDiscoverRes message. |
+| K16.FR.04 | EV returns a charging profile | Charging Station SHALL verify that provided charging profile is within boundaries of the ChargingSchedule from CSMS. | In ISO 15118 EV may provide this as part of the PowerDeliveryReq message. |
+| K16.FR.05 | K16.FR.04 | Charging Station SHALL send the EV charging profile in a NotifyEVChargingScheduleRequest message to CSMS. |  |
+| K16.FR.06 | K16.FR.05<br>AND<br>EV charging profile is within limits of CSMS ChargingSchedule | CSMS responds with NotifyEVChargingScheduleResponse with status Accepted to Charging Station. | Note: Already checked by Charging Station, but CSMS does its own check. |
+| K16.FR.07 | K16.FR.05<br>AND<br>EV charging profile is NOT within limits of CSMS ChargingSchedule | CSMS responds with NotifyEVChargingScheduleResponse with status Rejected to Charging Station. |  |
+| K16.FR.08 | K16.FR.07 | CSMS starts new renegotiation as per use case K16. |  |
+| K16.FR.09 | When the Charging Station receives charging needs from the EV | The Charging Station SHOULD NOT send a NotifyEVChargingNeedsRequest to the CSMS. | CSMS initiated the renegotiation and has just sent a new charging profile, based on the initial charging needs from EV, energy already consumed by EV and whatever information has caused CSMS to update the charging profile.<br>In ISO 15118 charging needs are sent via ChargeParameterDiscoveryReq. |
+| K16.FR.10 | K16.FR.04 | The Charging Station SHOULD take the schedule from the NotifyEVChargingScheduleRequest into account when calculating the actual Composite schedule. |  |
+| K16.FR.11 | K16.FR.02<br>AND<br>current or power in new charging schedule is lower than actual current or power | The Charging Station SHALL request EV to lower current or power to a value matching the new charging schedule at the first possible opportunity. | In ISO 15118 this can be communicated in CurrentDemandRes (for DC) or ChargingStatusRes (for AC). |
+| K16.FR.12 | K16.FR.09<br>AND<br>Charging Station sends a NotifyEVChargingNeedsRequest | The CSMS SHALL send a SetChargingProfileRequest. | This situation is not desirable, because charging profile will likely be the same as in K16.FR.01, but this is added for robustness when Charging Station is not adhering to K16.FR.09. |
+| K16.FR.13 | EV does not return a charging profile | Charging Station IS RECOMMENDED to return an EV charging profile as a chargingSchedule in a NotifyEVChargingScheduleRequest message to CSMS that matches the schedule that was selected by the EV (i.e. the OCPP charging schedule that is represented by the SAScheduleTupleId that EV sent in PowerDeliveryReq). | In ISO 15118-2 the EV charging profile and the selected schedule are returned as ChargingProfile and SAScheduleTupleId in PowerDeliveryReq. |
+
+##### K17 - Renegotiation initiated by EV
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Renegotiation initiated by EV. |
+| 2 | ID | K16 |
+| 3 | Objective(s) | To let an EV request a new charging schedule. |
+| 4 | Description | The EV signals the Charging Station that it wants to renegotiate and it provides new charging needs, which the Charging Station sends to the CSMS. Based on this and other parameters, the CSMS calculates a new charging schedule and sends it via SetChargingProfileRequest to Charging Station, which communicates it to the EV.<br>Note: Description of actions between EV and Charging Station is informative only and not mandated by OCPP. |
+|  | Actors | EV, Charging Station, CSMS |
+|  | Scenario description | 1 When EV sends a ChargeParameterDiscoveryReq with with charging needs parameters, then Charging Station sends this information in a NotifyEVChargingNeedsRequest to CSMS.<br>2 CSMS responds with NotifyEVChargingNeedsResponse to Charging Station.<br>3 CSMS calculates new charging schedule, that tries to accomodate the EV charging needs and still fits within the schedule boundaries imposed by other parameters.<br>4 CSMS sends a SetChargingProfileRequest with the new schedule to the Charging Station.<br>5 Charging Station responds with SetChargingProfileResponse with status Accepted.<br>6 Charging Station sends new charging schedule to EV in a ChargeParameterDiscoveryRes message.<br>7 EV sends a PowerDeliveryReq with chargeProgress = Start (with an optional charging profile) to confirm this.<br>8 Charging Station responds with PowerDeliveryRes and, if charging was suspended at start of the renegotiation, will resume power delivery.<br>9 If EV provided a charging profile in the previous step, then Charging Station will send a NotifyEVChargingScheduleRequest to the CSMS. |
+| 5 | Prerequisites | Charging session started according to use case K15. |
+| 6 | Postcondition(s) | Charging session uses the new charging profile. |
+| 7 | Remark(s) | Signed SalesTariffs are currently not supported. If these are needed, please use P01 - Data Transfer to the Charging Station to send these to the Charging Station. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    loop Charging in progress...
+        Note over P1,P3: Power delivery continues
+        Note over P1,P3: Power delivery continues
+        P1->>P2: ChargingStatusReq()
+        P2-->>P1: ChargingStatusRes()
+        Note over P1,P3: ChargingStatusRes()
+        P1->>P2: CurrentDemandReq()
+        P2-->>P1: CurrentDemandRes()
+        P2->>P3: TransactionEventRequest(eventType = Updated,...)
+        P3-->>P2: TransactionEventResponse(...)
+    end
+    Note over P1,P3: TransactionEventResponse(...)
+    P1->>P2: PowerDeliveryReq(Renegotiate)
+    P2-->>P1: PowerDeliveryRes(OK)
+    Note right of P2: Power delivery may be halted
+    P2->>P1: ChargeParameterDiscoveryReq(EnergyTransferMode, EVChargeParam)
+    P2->>P3: NotifyEVChargingNeedsRequest(evseId, chargingNeeds)
+    P3-->>P2: NotifyEVChargingNeedsResponse(Accepted)
+    P3->>P3: calculate new profile
+    P3->>P2: SetChargingProfileRequest(evseId, chargingProfile)
+    P2-->>P3: SetChargingProfileResponse(Accepted)
+    P2-->>P1: ChargeParameterDiscoveryRes(SAScheduleList)
+    Note right of P2: Charging Station supplies charging profile as SASchedule
+    P1->>P2: PowerDeliveryReq(Start, ChargingProfile, EVPowerDeliveryParam)
+    P2-->>P1: PowerDeliveryRes(OK)
+    Note right of P2: Power delivery continues
+    opt If EV provides a charging schedule
+        P2->>P3: NotifyEVChargingScheduleRequest(evseId, chargingSchedule)
+        P3-->>P2: NotifyEVChargingScheduleResponse(Accepted)
+    end
+```
+
+> *Figure 114. Renegotiation initiated by EV when using ISO 15118-2*
+
+###### K17 - Renegotiation initiated by EV - Requirements
+
+Table 109. K17 - Requirements
+
+| ID | Precondition | Requirements | Note |
+| --- | --- | --- | --- |
+| K17.FR.01 | EV triggers a renegotiation and sends new charging needs | The Charging Station SHALL send a NotifyEVChargingNeedsRequest to the CSMS. |  |
+| K17.FR.02 | K17.FR.01 | In response to a NotifyEVChargingNeedsRequest the CSMS SHALL send a NotifyEVChargingNeedsResponse. |  |
+| K17.FR.03 | K17.FR.02 AND<br>If the CSMS is able to provide a charging schedule now | CSMS SHALL indicate this by setting the status field in the NotifyEVChargingNeedsResponse to 'Accepted'. |  |
+| K17.FR.04 | K17.FR.02 AND<br>If the CSMS is not able to provide a charging schedule now | CSMS SHALL indicate this by setting the status field in the NotifyEVChargingNeedsResponse to 'Rejected'. |  |
+| K17.FR.05 | K17.FR.02 AND<br>If the CSMS is able to provide a charging schedule, but needs processing time | CSMS SHALL indicate this by setting the status field in the NotifyEVChargingNeedsResponse to 'Processing'. |  |
+| K17.FR.06 |  | A NotifyEVChargingNeedsRequest SHALL contain either ACChargingParameters or DCChargingParameters. |  |
+| K17.FR.07 | K17.FR.03 or K17.FR.05 | The CSMS SHALL send a SetChargingProfileRequest with chargingProfilePurpose = TxProfile and at most three chargingSchedule and optional salesTariff elements, that each contain no more periods than specified by maxScheduleTuples in NotifyEVChargingNeedsRequest and by device model variable SmartChargingCtrlr.PeriodsPerSchedule. |  |
+| K17.FR.08 | K17.FR.01 | The CSMS SHOULD send a SetChargingProfileRequest to the Charging Station within 60 seconds. | This is to satisfy the ISO 15118 ChargeParameterDiscoveryReq timeout. |
+| K17.FR.09 | K17.FR.07<br>AND<br>EV returns a charging profile | Charging Station SHALL verify that provided charging profile is within boundaries of the ChargingSchedule from CSMS. | In ISO 15118 EV can sent its charging profile as part of PowerDeliveryReq. |
+| K17.FR.10 | K17.FR.09 | Charging Station SHALL send the EV charging profile in a NotifyEVChargingScheduleRequest message to CSMS. |  |
+| K17.FR.11 | K17.FR.10<br>AND<br>EV charging profile is within limits of CSMS ChargingSchedule | CSMS responds with NotifyEVChargingScheduleResponse with status Accepted to Charging Station. | Note: Already checked by Charging Station, but CSMS does its own check. |
+| K17.FR.12 | K17.FR.10<br>AND<br>EV charging profile is NOT within limits of CSMS ChargingSchedule | CSMS responds with NotifyEVChargingScheduleResponse with status Rejected to Charging Station. |  |
+| K17.FR.13 | K17.FR.12 | CSMS starts new renegotiation as per use case K16. |  |
+| K17.FR.14 | K17.FR.11 | The Charging Station SHOULD take the schedule from the NotifyEVChargingScheduleRequest into account when calculating the actual Composite schedule. |  |
+| K17.FR.15 | K17.FR.01<br>AND<br>(K17.FR.04 OR Charging Station is offline) | The Charging Station SHALL use the TxDefaultProfile (if present) and generate a charging schedule within the limits of its composite schedule. |  |
+| K17.FR.16 | K17.FR.07<br>EV does not return a charging profile | Charging Station IS RECOMMENDED to return an EV charging profile as a chargingSchedule in a NotifyEVChargingScheduleRequest message to CSMS that matches the schedule that was selected by the EV (i.e. the OCPP charging schedule that is represented by the SAScheduleTupleId that EV sent in PowerDeliveryReq). | In ISO 15118-2 the EV charging profile and the selected schedule are returned as ChargingProfile and SAScheduleTupleId in PowerDeliveryReq. |
+| K17.FR.17 | K17.FR.01 AND Charging Station is offline | Charging Station SHOULD add timestamp to the NotifyEVChargingNeedsRequest with the time when charging needs were received from EV | This will tell CSMS how old this data is, if it was not immediately sent because of an offline period. |
+
+### L. Firmware Management
+
+#### 1. Introduction
+
+This Functional Block describes the functionality that enables a CSO to update the firmware of a Charging Station.
+
+When a Charging Station needs to be updated with new firmware, the CSMS informs the Charging Station of the time at
+which the Charging Station can start downloading the new firmware. The Charging Station SHALL notify the CSMS after each
+step as it downloads and installs the new firmware.
+
+#### 2. Use cases & Requirements
+
+##### L01 - Secure Firmware Update
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Secure Firmware Update |
+| 2 | ID | L01 |
+| 3 | Objective(s) | Download and install a Secure firmware update. |
+| 4 | Description | Illustrate how a Charging Station processes a Secure firmware update. |
+|  | Actors | CSMS, Charging Station |
+|  | Scenario description | 1. The CSMS sends an UpdateFirmwareRequest message that contains the location of the firmware, the time after which it should be retrieved, and information on how many times the Charging Station should retry downloading the firmware.<br>2. The Charging Station verifies the validity of the certificate against the Manufacturer root certificate.<br>3. If the certificate is valid AND the retrieveDateTime has passed, the Charging Station starts downloading the firmware, and sends a FirmwareStatusNotificationRequest with status Downloading.<br>If the certificate is not valid or could not be verified, the Charging Station aborts the firmware update process and sends a UpdateFirmwareResponse with status InvalidCertificate and a SecurityEventNotificationRequest with the security event InvalidFirmwareSigningCertificate (See part 2 appendices for the full list of security events).<br>4. If the Firmware successfully downloaded, the Charging Station sends a FirmwareStatusNotificationRequest with status Downloaded.<br>Otherwise, it sends a FirmwareStatusNotificationRequest with status DownloadFailed.<br>5. If the verification is successful AND the installDateTime has passed, the Charging Station sends a FirmwareStatusNotificationRequest with status Installing.<br>If the verification of the firmware fails or if a signature is missing entirely, the Charging Station sends a FirmwareStatusNotificationRequest with status InvalidSignature and a SecurityEventNotificationRequest with the security event InvalidFirmwareSignature (See part 2 appendices for the full list of security events).<br>6. If the installation is successful, the Charging Station sends a FirmwareStatusNotificationRequest with status Installed.<br>Otherwise, it sends a FirmwareStatusNotificationRequest with status InstallationFailed. |
+|  | Alternative scenario(s) | L02 - Non-Secure Firmware Update |
+| 5 | Prerequisite(s) | The Charging Station Manufacturer provided a firmware update. |
+| 6 | Postcondition(s) | Successful postcondition:<br>The firmware is updated and the Charging Station is in Installed status.<br>Failure postconditions:<br>The certificate is not valid or could not be verified and the Charging Station is in InvalidCertificate status.<br>Downloading the firmware failed and the Charging Station is in DownloadFailed status.<br>The verification of the firmware’s digital signature failed and the Charging Station is in InvalidSignature status.<br>The installation of the firmware is not successful and the Charging Station is in InstallationFailed status. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | As an example in this use case the requestId = 123, but this could be any value.<br><br>Measures SHOULD be taken to secure the firmware when it is stored on a server or workstation.<br><br>The Charging Station has a required Configuration Variable that reports which file transfer protocols it supports: FileTransferProtocols<br><br>When migrating to a new version of OCPP it is RECOMMENDED to install a fallback NetworkConnectionProfile with the new configuration.<br><br>The requirements for the Firmware Signing Certificate are described in the: Certificate Properties section.<br><br>The manufacturer SHALL NOT use intermediate certificates for the firmware signing certificate in the Charging Station.<br><br>FTP needs to be able to use Passive FTP, to be able to transverse over as many different typologies as possible. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P2->>P1: UpdateFirmwareRequest(requestId = 123)
+    P1-->>P2: UpdateFirmwareResponse()
+    P1->>P1: Verify certificate
+    Note over P1: Waiting for retrieveDate...
+    P1->>P2: FirmwareStatusNotificationRequest(status = Downloading, requestId = 123)
+    P2-->>P1: FirmwareStatusNotificationResponse()
+    P1->>P1: Download firmware
+    Note over P1: Downloading firmware...
+    P1->>P2: FirmwareStatusNotificationRequest(status = Downloaded, requestId = 123)
+    P2-->>P1: FirmwareStatusNotificationResponse()
+    P1->>P1: Verify signature
+    P1->>P2: FirmwareStatusNotificationRequest(status = SignatureVerified, requestId = 123)
+    P2-->>P1: FirmwareStatusNotificationResponse()
+    Note over P1: Waiting for transactions to finish...
+    Note right of P1: It is not fixed in what order the<br/>FirmwareStatusNotificationRequests<br/>are sent and in what order rebooting<br/>takes place.
+    opt if reboot required before installing firmware
+        P1->>P2: FirmwareStatusNotificationRequest(status = InstallRebooting, requestId = 123)
+        P2-->>P1: FirmwareStatusNotificationResponse()
+        P1->>P1: Reboot
+        Note over P1: Rebooting...
+    end
+    P1->>P2: FirmwareStatusNotificationRequest(status = Installing, requestId = 123)
+    P2-->>P1: FirmwareStatusNotificationResponse()
+    P1->>P1: Install firmware
+    Note over P1: Installing...
+    opt if reboot required after installing to activate firmware
+        P1->>P2: FirmwareStatusNotificationRequest(status = InstallRebooting, requestId = 123)
+        P2-->>P1: FirmwareStatusNotificationResponse()
+        Note right of P1: Reboot
+        Note over P1: Rebooting...
+    end
+    P1->>P2: FirmwareStatusNotificationRequest(status = Installed, requestId = 123)
+    P2-->>P1: FirmwareStatusNotificationResponse()
+    opt
+        Note over P1: Rebooting...
+    end
+```
+
+> *Figure 115. Sequence diagram secure firmware upgrade (happy flow)*
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> DownloadScheduled: Retrieve date/time in future
+    Idle --> Downloading
+    DownloadScheduled --> Downloading
+    Downloading --> DownloadScheduled: Failed to download firmware, waiting for retryInterval to try again
+    Downloading --> DownloadPaused: Temporarily suspended
+    DownloadPaused --> Downloading
+    Downloading --> DownloadFailed: Firmware not downloaded
+    Downloading --> Downloaded: Downloading firmware
+    Downloaded --> InvalidSignature: Invalid firmware signature
+    Downloaded --> SignatureVerified: Valid firmware signature
+    SignatureVerified --> InstallScheduled: Installation date/time in future
+    SignatureVerified --> InstallRebooting_1: Installation requires reboot first
+    SignatureVerified --> Installing: Install immediately
+    InstallScheduled --> InstallRebooting_1
+    InstallScheduled --> Installing
+    InstallRebooting_1 --> Installing
+    Installing --> InstallVerificationFailed: Verification of the firmware failed
+    Installing --> InstallRebooting_2
+    Installing --> InstallationFailed: Installation failed
+    Installing --> Installed: Installation successful
+    InstallRebooting_2 --> InstallationFailed: Installation failed
+    InstallRebooting_2 --> Installed: Installation successful
+```
+
+> *Figure 116. Firmware status transitions*
+
+###### L01 - Secure Firmware Update - Requirements
+
+Table 110. L01 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| L01.FR.01 | Whenever the Charging Station enters a new state in the firmware update process. | The Charging Station SHALL send a FirmwareStatusNotificationRequest message to the CSMS with this new status. What reason to use is described in the description of FirmwareStatusEnumType. |  |
+| L01.FR.02 | When the Charging Station enters the Invalid Certificate state in the firmware process. | The Charging Station SHALL send a SecurityEventNotificationRequest message to the CSMS with the security event InvalidFirmwareSigningCertificate (See part 2 appendices for the full list of security events). |  |
+| L01.FR.03 | When the Charging Station enters the Invalid Signature state. | The Charging Station SHALL send a SecurityEventNotificationRequest message to the CSMS with the security event InvalidFirmwareSignature (See part 2 appendices for the full list of security events). |  |
+| L01.FR.04 | When the Charging Station has successfully downloaded the new firmware | The signature SHALL be validated, by calculating the signature over the entire firmware file using the RSA-PSS or ECSchnorr algorithm for signing, and the SHA256 algorithm for calculating hash values. |  |
+| L01.FR.05 | L01.FR.04 AND<br>( installDateTime is not set OR current time &gt;= installDateTime ) | The Charging Station SHALL install the new firmware as soon as it is able to. |  |
+| L01.FR.06 | L01.FR.05<br>AND<br>The Charging Station has ongoing transactions<br>AND<br>When it is not possible to start installation of firmware while a transaction is ongoing | The Charging Station SHALL wait until all transactions have ended, before commencing installation. |  |
+| L01.FR.07 | L01.FR.06 or L01.FR.33 AND configuration variable AllowNewSessionsPendingFirmw areUpdate is false or does not exist | The Charging Station SHALL set all EVSE that are not in use to UNAVAILABLE while the Charging Station waits for the ongoing transactions to end. Until the firmware is installed, any EVSE that becomes available SHALL be set to UNAVAILABLE. |  |
+| L01.FR.08 |  | It is RECOMMENDED that the firmware is sent encrypted to the Charging Station. This can either be done by using a secure protocol (such as HTTPS, SFTP, or FTPS) to send the firmware, or by encrypting the firmware itself before sending it. |  |
+| L01.FR.09 |  | Firmware updates SHALL be digitally protected to ensure authenticity and to provide proof of origin. | This protection is achieved by applying a digital signature over the hash value of the firmware image. Ideally, this signature is already computed by the manufacturer. This way proof of origin of the firmware image can be tracked back to the original author of the firmware. |
+| L01.FR.10 |  | Every FirmwareStatusNotificationRequest sent for a firmware update SHALL contain the same requestId as the UpdateFirmwareRequest that started this firmware update. |  |
+| L01.FR.11 |  | For security purposes the CSMS SHALL include the Firmware Signing certificate (see Keys used in OCPP) in the UpdateFirmwareRequest. |  |
+| L01.FR.12 |  | For verifying the certificate (see Certificate Hierarchy) use the rules for X.509 certificates [19]. The Charging Station MUST verify the file’s digital signature using the Firmware Signing certificate. |  |
+| L01.FR.13 | When the Charging Station does not start downloading firmware, because it is busy charging or because retrieveDateTime is in the future | The Charging Station SHALL send a FirmwareStatusNotificationRequest with status DownloadScheduled. |  |
+| L01.FR.14 | When the Charging Station enters the Download Paused state. | The Charging Station SHALL send a FirmwareStatusNotificationRequest with status DownloadPaused. | For example when the Charging Station has tasks with higher priorities. |
+| L01.FR.15 | When a Charging Station needs to reboot before installing the downloaded firmware. | The Charging Station SHALL send a FirmwareStatusNotificationRequest with status InstallRebooting, before rebooting. |  |
+| L01.FR.16 | L01.FR.04 AND<br>When installDateTime is set to a time in the future | The Charging Station SHALL send a FirmwareStatusNotificationRequest with status InstallScheduled and install the firmware at the specified installation time. |  |
+| L01.FR.20 |  | The field requestId in FirmwareStatusNotificationRequest is mandatory, unless status = Idle. |  |
+| L01.FR.21 | When the Charging Station receives an UpdateFirmwareRequest | The Charging Station SHALL validate the certificate before accepting the message. |  |
+| L01.FR.22 | L01.FR.21 AND<br>the certificate is invalid | The Charging Station SHALL respond with UpdateFirmwareResponse with status InvalidCertificate. |  |
+| L01.FR.23 | When the Charging Station needs to reboot during a firmware update AND the bootloader is unable to send OCPP messages | The Charging Station MAY omit the FirmwareStatusNotificationRequest message with status Installing. |  |
+| L01.FR.24 | When a Charging Station is installing new Firmware OR<br>is going to install new Firmware, but has received an UpdateFirmware command to install it at a later time AND<br>the Charging Station receives a new UpdateFirmwareRequest | The Charging Station SHOULD cancel the ongoing firmware update AND respond with status AcceptedCanceled. | The Charging Station SHOULD NOT first check if the new firmware file exists, this way the CSMS will be able to cancel an ongoing firmware update without starting a new one.<br>The Charging Station may send a FirmwareStatusNotificationRequest with status DownloadFailed or InstallationFailed for the firmware update that has now been canceled. |
+| L01.FR.25 | Charging Station receives a TriggerMessageRequest for FirmwareStatusNotification AND<br>last sent FirmwareStatusNotificationRequest had status = Installed | Charging Station SHALL return a FirmwareStatusNotificationRequest with status = Idle. |  |
+| L01.FR.26 | Charging Station receives a TriggerMessageRequest for FirmwareStatusNotification AND<br>last sent FirmwareStatusNotificationRequest had NOT status Installed | Charging Station SHALL return a FirmwareStatusNotificationRequest with the last sent status. |  |
+| L01.FR.27 | L01.FR.24<br>AND<br>the Charging Station is unable to cancel the firmware installation | The Charging Station MAY respond with status = Rejected. |  |
+| L01.FR.28 | When the Charging Station has successfully installed the new firmware | The Charging Station SHALL send a FirmwareStatusNotificationRequest with status Installed AND<br>The Charging Station SHOULD have activated the new firmware already or do so immediately. | Activating the new firmware MAY involve an automatic reboot, but not necessarily so. |
+| L01.FR.29 | If the verification of the new firmware (e.g. using a checksum or some other means) fails | The Charging Station SHALL send a FirmwareStatusNotificationRequest with status InstallVerificationFailed |  |
+| L01.FR.30 | When the Charging Station has failed all retry attempts to download the firmware. | The Charging Station SHALL send a FirmwareStatusNotificationRequest with status DownloadFailed. | A Charging Station MAY send a new Downloading status upon each retry attempt. |
+| L01.FR.31 | L01.FR.28 | The Charging Station SHALL send a SecurityEventNotificationRequest message with type = "FirmwareUpdated". |  |
+| L01.FR.32 | When a Charging Station has successfully installed the new firmware AND<br>the Charging Station needs to reboot before activating the new firmware | The Charging Station SHALL either: (a) send an optional FirmwareStatusNotificationRequest with status = InstallRebooting before rebooting and send a mandatory FirmwareStatusNotificationRequest with status = Installed by the newly activated firmware, or<br>(b) only send a FirmwareStatusNotificationRequest with status set to Installed without reporting the reboot and activation of the new firmware. | Option (a) is preferred, because it notifies CSMS of an upcoming reboot of the Charging Station, and the final status = Installed is sent by the new firmware image, so that CSMS can be sure that the new firmware is active. This is not guaranteed by option (b) when rebooting of the new firmware should fail. |
+| L01.FR.33 | L01.FR.05<br>AND<br>The Charging Station has ongoing transactions<br>AND<br>a reboot is needed to activate the installed firmware | The Charging Station SHALL wait until all transactions have ended, before activating the installed firmware. | E.g. in case of A/B firmware updates. |
+| L01.FR.34 | L01.FR.04 AND<br>installDateTime is not set AND Charging Station is waiting for a transaction to finish | The Charging Station MAY send a FirmwareStatusNotificationRequest with status InstallScheduled. | The case where installDateTime is set is covered by L01.FR.16. |
+
+> **Errata 2026-09, item 2.16: Page 293 - (2026-04) - L01.FR.04 - removed ECSchnorr algorithm option and clarify the
+> signature verification the Charging Station must do**
+>
+> |  | ID. | Precondition | Requirements | Note |
+> | --- | --- | --- | --- | --- |
+> | Old | L01.FR.04 | When the Charging Station has successfully downloaded the new firmware | The signature SHALL be validated, by calculating the signature over the entire firmware file using the RSA-PSS or ECSchnorr algorithm for signing, and the SHA256 algorithm for calculating hash values. |  |
+> | New | L01.FR.04 | When the Charging Station has successfully downloaded the new firmware | The charging station SHALL verify the signature from the UpdateFirmwareRequest with the hash over the entire received firmware file computed using the signature hash algorithm. | The RSA-PSS or ECDSA algorithm is used for signing. Please refer to section [certificate_properties] for more details about signature algorithms and computing hash values. |
+
+##### L02 - Non-Secure Firmware Update
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Non-Secure Firmware Update |
+| 2 | ID | L02 |
+| 3 | Objective(s) | Download and install a Non-Secure firmware update. |
+| 4 | Description | Illustrate how a Charging Station processes a Non-Secure firmware update. |
+|  | Actors | CSMS, Charging Station |
+|  | Scenario description | 1. The CSMS sends an UpdateFirmwareRequest message that contains the location of the firmware, the time after which it should be retrieved, and information on how many times the Charging Station should retry downloading the firmware.<br>2. The Charging station responds with an UpdateFirmwareResponse.<br>3. The Charging station sends a FirmwareStatusNotificationRequest with status Downloading.<br>4. The CSMS responds with a FirmwareStatusNotificationResponse.<br>5. The Charging station sends a FirmwareStatusNotificationRequest with status Downloaded.<br>6. The CSMS responds with a FirmwareStatusNotificationResponse.<br>7. The Charging station sends a FirmwareStatusNotificationRequest with status Installing.<br>8. The CSMS responds with a FirmwareStatusNotificationResponse.<br>9. The Charging station sends a FirmwareStatusNotificationRequest with status Installed.<br>10. The CSMS responds with a FirmwareStatusNotificationResponse. |
+|  | Alternative scenario(s) | L01 - Secure Firmware Update |
+| 5 | Prerequisite(s) | The Charging Station Manufacturer provided a firmware update. |
+| 6 | Postcondition(s) | Successful postcondition:<br>Firmware update was successfully installed.<br>Failure postcondition:<br>Firmware update failed. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | Measures SHOULD be taken to secure the firmware when it is stored on a server or workstation.<br><br>When migrating to a new version of OCPP it is RECOMMENDED to install a fallback NetworkConnectionProfile with the new configuration.<br><br>FTP needs to be able to use Passive FTP, to be able to transverse over as many different typologies as possible. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P2->>P1: UpdateFirmwareRequest()
+    P1-->>P2: UpdateFirmwareResponse()
+    P1->>P2: FirmwareStatusNotificationRequest(Status = Downloading)
+    P2-->>P1: FirmwareStatusNotificationResponse()
+    P1->>P1: Download firmware
+    Note over P1: Downloading firmware...
+    P1->>P2: FirmwareStatusNotificationRequest(Status = Downloaded)
+    P2-->>P1: FirmwareStatusNotificationResponse()
+    Note over P1: Waiting for transactions to finish...
+    Note right of P1: It is not fixed in what order the<br/>FirmwareStatusNotificationRequests<br/>are sent and in what order rebooting<br/>takes place.
+    opt if reboot required before installing firmware
+        P1->>P2: FirmwareStatusNotificationRequest(InstallRebooting)
+        P2-->>P1: FirmwareStatusNotificationResponse()
+        P1->>P1: Reboot
+        Note over P1: Rebooting...
+    end
+    P1->>P2: FirmwareStatusNotificationRequest(Status = Installing)
+    P2-->>P1: FirmwareStatusNotificationResponse()
+    P1->>P1: Install firmware
+    Note over P1: Installing...
+    opt if reboot required after installing to activate firmware
+        P1->>P2: FirmwareStatusNotificationRequest(InstallRebooting)
+        P2-->>P1: FirmwareStatusNotificationResponse()
+        Note right of P1: Reboot
+        Note over P1: Rebooting...
+    end
+    P1->>P2: FirmwareStatusNotificationRequest(Installed)
+    P2-->>P1: FirmwareStatusNotificationResponse()
+    opt
+        Note over P1: Rebooting...
+    end
+```
+
+> *Figure 117. Sequence diagram Non-Secure firmware upgrade*
+
+###### L02 - Non-Secure Firmware Update - Requirements
+
+Table 111. L02 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| L02.FR.01 | Whenever the Charging Station enters a new status in the firmware update process. | The Charging Station SHALL send a FirmwareStatusNotificationRequest message to the CSMS with this new status. | Same as L01.FR.01 |
+| L02.FR.02 | When the Charging Station has successfully downloaded the new firmware AND<br>( installDateTime is not set OR current time &gt;= installDateTime ) | The Charging Station SHALL install the new firmware as soon as it is able to. | Same as L01.FR.04 and L01.FR.05 |
+| L02.FR.03 | L02.FR.02<br>AND<br>The Charging Station has ongoing transactions<br>AND<br>When it is not possible to start installation of firmware while a transaction is ongoing | The Charging Station SHALL wait until all transactions have ended, before commencing installation. | Same as L01.FR.06 |
+| L02.FR.04 | L02.FR.03 or L02.FR.22 AND configuration variable AllowNewSessionsPendingFirmw areUpdate is false or does not exist | The Charging Station SHALL set all EVSE that are not in use to UNAVAILABLE while the Charging Station waits for the ongoing transactions to end. Until the firmware is installed, any EVSE that becomes available SHALL be set to UNAVAILABLE. | Same as L01.FR.07 |
+| L02.FR.05 |  | It is RECOMMENDED that the firmware is sent encrypted to the Charging Station. This can either be done by using a secure protocol (such as HTTPS, SFTP, or FTPS) to send the firmware, or by encrypting the firmware itself before sending it. | Same as L01.FR.08 |
+| L02.FR.06 |  | Every FirmwareStatusNotificationRequest sent for a firmware update SHALL contain the same requestId as the UpdateFirmwareRequest that started this firmware update. | Same as L01.FR.10 |
+| L02.FR.07 | When the Charging Station does not start downloading firmware, because it is busy charging or because retrieveDateTime is in the future | The Charging Station SHALL send a FirmwareStatusNotificationRequest with status DownloadScheduled. | Same as L01.FR.13 |
+| L02.FR.08 | When the Charging Station enters the Download Paused state. | The Charging Station SHALL send a FirmwareStatusNotificationRequest with status DownloadPaused. | For example when the Charging Station has tasks with higher priorities. Same as L01.FR.14 |
+| L02.FR.09 | When a Charging Station needs to reboot before installing the downloaded firmware. | The Charging Station SHALL send a FirmwareStatusNotificationRequest with status InstallRebooting, before rebooting. | Same as L01.FR.15 |
+| L02.FR.10 | When the Charging Station has successfully downloaded the new firmware AND<br>installDateTime is set to time in the future | The Charging Station SHALL send a FirmwareStatusNotificationRequest with status InstallScheduled and install the firmware at the specified installation time. | Same as L01.FR.04 and L01.FR.16 |
+| L02.FR.14 |  | The field requestId in FirmwareStatusNotificationRequest is mandatory, unless status = Idle. | Same as L01.FR.20 |
+| L02.FR.15 | When a Charging Station is installing new Firmware OR<br>is going to install new Firmware, but has received an UpdateFirmware command to install it at a later time AND<br>the Charging Station receives a new UpdateFirmwareRequest | The Charging Station SHOULD cancel the ongoing firmware update AND respond with status AcceptedCanceled. | The Charging Station SHOULD NOT first check if the new firmware file exists, this way the CSMS will be able to cancel an ongoing firmware update without starting a new one. Same as L01.FR.24 |
+| L02.FR.16 | Charging Station receives a TriggerMessageRequest for FirmwareStatusNotification AND<br>last sent FirmwareStatusNotificationRequest had status = Installed | Charging Station SHALL return a FirmwareStatusNotificationRequest with status = Idle. | Same as L01.FR.25 |
+| L02.FR.17 | Charging Station receives a TriggerMessageRequest for FirmwareStatusNotification AND<br>last sent FirmwareStatusNotificationRequest had NOT status Installed | Charging Station SHALL return a FirmwareStatusNotificationRequest with the last sent status. | Same as L01.FR.26 |
+| L02.FR.18 | L02.FR.15<br>AND<br>the Charging Station is unable to cancel the firmware installation | The Charging Station MAY respond with status = Rejected. | Same as L01.FR.27 |
+| L02.FR.19 | When the Charging Station has failed all retry attempts to download the firmware. | The Charging Station SHALL send a FirmwareStatusNotificationRequest with status DownloadFailed. | A Charging Station MAY send a new Downloading status upon each retry attempt. Same as L01.FR.30 |
+| L02.FR.20 | When the Charging Station has successfully installed and activated the new firmware | The Charging Station SHALL send a FirmwareStatusNotificationRequest with status Installed. | Activation of the new firmware may involve a reboot. |
+| L02.FR.21 | When the Charging Station has successfully installed the new firmware AND<br>the Charging Station needs to reboot before activating the new firmware | The Charging Station SHALL either: (a) send an optional FirmwareStatusNotificationRequest with status = InstallRebooting before rebooting and send a mandatory FirmwareStatusNotificationRequest with status = Installed by the newly activated firmware, or<br>(b) only send a FirmwareStatusNotificationRequest with status set to Installed without reporting the reboot and activation of the new firmware. | Option (a) is preferred, because it notifies CSMS of an upcoming reboot of the Charging Station, and the final status = Installed is sent by the new firmware image, so that CSMS can be sure that the new firmware is active. This is not guaranteed by option (b) when rebooting of the new firmware should fail. |
+| L02.FR.22 | L02.FR.02<br>AND<br>The Charging Station has ongoing transactions<br>AND<br>a reboot is needed to activate the installed firmware | The Charging Station SHALL wait until all transactions have ended, before activating the installed firmware. | E.g. in case of A/B firmware updates. |
+| L02.FR.23 | When the Charging Station has successfully downloaded the firmware AND<br>installDateTime is not set AND Charging Station is waiting for a transaction to finish | The Charging Station MAY send a FirmwareStatusNotificationRequest with status InstallScheduled. | The case where installDateTime is set is covered by L02.FR.10. |
+
+##### L03 - Publish Firmware file on Local Controller
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Publish Firmware file on Local Controller. |
+| 2 | ID | L03 |
+| 3 | Objective(s) | To allow Charging Stations to download a firmware update directly from the Local Controller. |
+| 4 | Description | The Local Controller downloads and publishes a firmware update at the specified URL. This allows the CSMS to send UpdateFirmwareRequests with the URI pointing to the Local Controller, to any Charging Station connected to the Local Controller. This allows the site to save bandwidth and data on the WAN interface. |
+|  | Actors | Local Controller, CSMS |
+|  | Scenario description | 1. The CSMS sends a PublishFirmwareRequest to instruct the Local Controller to download and publish the firmware, including an MD5 checksum of the firmware file.<br>2. Upon receipt of PublishFirmwareRequest, the Local Controller responds with PublishFirmwareResponse.<br>3. The Local Controller starts downloading the firmware.<br>4. The Local Controller verifies the MD5 checksum.<br>5. The Local Controller publishes the firmware file at the URI(s) stated in PublishFirmwareStatusNotificationRequest.<br>6. The CSMS instructs Charging Stations to update their firmware, as described in Use Case L01 - Secure Firmware Update |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | Successful postcondition:<br>The firmware is successfully published by the Local Controller.<br><br>Failure postcondition:<br>The Local Controller could not download the firmware file, and has sent the DownloadFailed status.<br>The Local Controller could not verify the MD5 checksum, and has sent the InvalidChecksum status.<br>The Local Controller could not publish the firmware file, and has sent the PublishFailed status. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | For information about MD5 checksum see RFC-1321 [RFC1321]. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Local Controller
+    participant P2 as CSMS
+    P2->>P1: PublishFirmwareRequest()
+    P1->>P2: PublishFirmwareResponse()
+    P1->>P2: PublishFirmwareStatusNotificationRequest(status = Downloading)
+    P2->>P1: PublishFirmwareStatusNotificationResponse()
+    P1->>P1: Download firmware
+    Note over P1: Downloading firmware
+    P1->>P2: PublishFirmwareStatusNotificationRequest(status = Downloaded)
+    P2->>P1: PublishFirmwareStatusNotificationResponse()
+    P1->>P1: Verify checksum
+    Note over P1: Verify MD5 checksum
+    P1->>P2: PublishFirmwareStatusNotificationRequest(status = ChecksumVerified)
+    P2->>P1: PublishFirmwareStatusNotificationResponse()
+    Note over P1: Publish FW on publish URL
+    P1->>P2: FirmwareStatusNotificationRequest(status = Published, location)
+    P2->>P1: FirmwareStatusNotificationResponse()
+```
+
+> *Figure 118. Sequence Diagram: showing publishing of firmware (happy flow)*
+
+###### L03 - Publish Firmware file on Local Controller - Requirements
+
+Table 112. L03 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| L03.FR.01 |  | Whenever the Local Controller enters a new status in the publishing process, it SHALL send a PublishFirmwareStatusNotificationRequest message to the CSMS. |
+| L03.FR.02 |  | The MD5 checksum SHALL be calculated over the entire firmware file. |
+| L03.FR.03 |  | The Local Controller SHALL publish the firmware file using all its supported protocols (e.g. HTTP, HTTPS, and FTP) |
+| L03.FR.04 |  | The Local Controller SHALL set URI’s for all supported protocols (e.g. HTTP, HTTPS, and FTP) in the location field of the PublishFirmwareStatusNotificationRequest message with status Published. |
+| L03.FR.05 | Upon receipt of a PublishFirmwareRequest message. | The Local Controller SHALL respond with a PublishFirmwareResponse message, indicating whether it has accepted the request. |
+| L03.FR.06 | If the Local Controller cannot download the firmware file. | The Local Controller SHALL send a PublishFirmwareStatusNotificationRequest with status DownloadFailed. |
+| L03.FR.07 | If the Local Controller cannot verify the MD5 checksum. | The Local Controller SHALL send a PublishFirmwareStatusNotificationRequest with status InvalidChecksum. |
+| L03.FR.08 | If the Local Controller cannot publish the firmware file. | The Local Controller SHALL send a PublishFirmwareStatusNotificationRequest with status PublishFailed. |
+| L03.FR.09 | After successfully publishing the firmware file. | The Local Controller SHALL send a PublishFirmwareStatusNotificationRequest with status Published. |
+| L03.FR.10 | Charging Station receives a TriggerMessageRequest for PublishFirmwareStatusNotification<br>AND<br>last sent PublishFirmwareStatusNotificationRequest had status = Published | Charging Station SHALL return a PublishFirmwareStatusNotificationRequest with status = Idle. |
+| L03.FR.11 | Charging Station receives a TriggerMessageRequest for PublishFirmwareStatusNotification<br>AND<br>last sent PublishFirmwareStatusNotificationRequest had NOT status Published | Charging Station SHALL return a PublishFirmwareStatusNotificationRequest with the last sent status. |
+
+##### L04 - Unpublish Firmware file on Local Controller
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Unpublish Firmware file on Local Controller. |
+| 2 | ID | L04 |
+| 3 | Objective(s) | Stop the Local Controller from publishing a firmware update to Charging Stations. |
+| 4 | Description | Stop serving a firmware update to connected Charging Stations. |
+|  | Actors | Local Controller, CSMS |
+|  | Scenario description | 1. The CSMS sends an UnpublishFirmwareRequest to instruct the local controller to unpublish the firmware.<br>2. The Local Controller unpublishes the firmware.<br>3. The local Controller responds with an UnpublishFirmwareResponse. |
+| 5 | Prerequisite(s) | A firmware successfully published by the Local Controller. |
+| 6 | Postcondition(s) | Successful postcondition:<br>Firmware file no longer published.<br>Failure postcondition:<br>n/a |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | The CSMS uses a MD5 checksum over the entire firmware file as a unique identifier to indicate which firmware file needs to be unpublished. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Local Controller
+    participant P2 as CSMS
+    P1->>P2: UnpublishFirmwareRequest()
+    P1->>P2: UnpublishFirmwareResponse()
+```
+
+> *Figure 119. Sequence Diagram: Unpublishing a firmware file*
+
+###### L04 - Unpublish Firmware file on Local Controller - Requirements
+
+Table 113. L04 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| L04.FR.01 | If the Local Controller receives an UnpublishFirmwareRequest message AND<br>There is no ongoing download. | The firmware file SHALL be unpublished. |
+| L04.FR.02 | After successfully unpublishing the firmware file. | The local controller SHALL send an UnpublishFirmwareResponse message with status Unpublished. |
+| L04.FR.03 | If the Local Controller receives an UnpublishFirmwareRequest message AND<br>There is no published file. | The Local Controller SHALL send an UnpublishFirmwareResponse message with status NoFirmware. |
+| L04.FR.04 | If the Local Controller receives an UnpublishFirmwareRequest message AND<br>If a Charging Station is downloading the firmware file. | The Local Controller SHALL respond with the Downloading status AND not unpublish the firmware file. |
+
+### M. Certificate Management
+
+#### 1. Introduction
+
+The work on the ISO 15118 document series started in 2009 with the goal of defining a high-level communication interface
+that would work in conjunction with the IEC 61851 document series. The major purpose of ISO 15118 is to establish a more
+advanced and autonomously working charge control mechanism between EVs and charging infrastructures. The ISO 15118
+standard has been widely adopted, with several parts already published and implemented, including e.g. ISO 15118-1 and
+ISO 15118-2.
+
+The ISO 15118-2 standard is of interest to the Open Charge Alliance, as it provides the exchange of charging schedules
+and enables to control the amount of power that an EV may draw from a Charging Station, in which some form of vehicle to
+grid communication is necessary. Especially the second part, which specifies the messages to be exchanged between the
+communication partners (Application Layer), the associated data and data types (Presentation Layer) via TCP/IP based
+Transport and Network Layer, is important to acknowledge in this specification. The authorization for charging is
+provided either by External Identification Means (EIM), such as an RFID card, or by the Plug and Charge (PnC) mechanism
+using a contract certificate stored in the EV, handled by the certificate handling process in use case elements "C",
+eliminating the need of other authorization means.
+
+This Functional Block has been designed to meet a number of alignment objectives:
+
+- To allow the communication between an EV (BEV or a PHEV) and an EVSE.
+
+- To allow the support of certificate-based authentication and authorization at the Charging Station, i.e. plug and
+  charge.
+
+For illustration purposes: the figure below shows a complete sequence with authorization and scheduling.
+
+> **NOTE**: To the below for AC charging, although the certificate handling (which is the focus in this section) does
+> not differ<br>in AC or DC.
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    Note over P2: Starting using Plug-and-Charge.<br/>TxStartPoint = Authorized, TxStopPoint = EVConnected
+    Note right of P1: User connects cable
+    Note over P1,P3: User connects cable
+    P1->>P2: SessionSetupReq()
+    P2-->>P1: SessionSetupRes()
+    P1->>P2: ServiceDiscoveryReq()
+    P2-->>P1: ServiceDiscoveryRes()
+    P1->>P2: PaymentServiceSelectionReq()
+    P2-->>P1: PaymentServiceSelectionRes()
+    opt 15118 Certificate Installation or Update
+        P1->>P2: CertificateInstallReq()
+        P2->>P3: Get15118EVCertificateRequest(15118SchemaVersion, install,exiRequest)
+        P3-->>P2: Get15118EVCertificateResponse(status, exiResponse)
+        P2-->>P1: CertificateInstallRes()
+    end
+    P1->>P2: PaymentDetailsReq()
+    P2->>P3: AuthorizeRequest(idToken, iso15118CertificateHashData)
+    P3-->>P2: AuthorizeResponse(idTokenInfo, certificateStatus)
+    P2-->>P1: PaymentDetailsRes()
+    P1->>P2: AuthorizationReq()
+    P2-->>P1: AuthorizationRes(EVSEProcessing, ResponseCode)
+    P2->>P3: TransactionEventRequest(eventType = Started,<br/>triggerReason = Authorized, chargingState = EVConnected, ...)
+    P3-->>P2: TransactionEventResponse(...)
+    Note over P1,P3: TransactionEventResponse(...)
+    P1->>P2: ChargeParameterDiscoveryReq()
+    P2->>P3: NotifyEVChargingNeedsRequest(chargingNeeds, evseId, ...)
+    P3-->>P2: NotifyEVChargingNeedsResponse(Accepted)
+    P3->>P2: SetChargingProfileRequest(evseId, chargingProfile)
+    P2-->>P3: SetChargingProfileResponse(Accepted)
+    P2-->>P1: ChargeParameterDiscoveryRes(SAScheduleList)
+    P1->>P2: PowerDeliveryReq(ChargeProgress=Start,ChargingProfile)
+    P2->>P2: Contactor Close
+    P2-->>P1: PowerDeliveryRes()
+    P2->>P3: TransactionEventRequest(eventType = Updated,<br/>triggerReason = ChargingStateChanged, chargingState = Charging, ...)
+    P3-->>P2: TransactionEventResponse(...)
+    P2->>P3: NotifyEVChargingScheduleRequest(timeBase, evseId,<br/>chargingSchedule)
+    P3-->>P2: NotifyEVChargingScheduleResponse(status)
+    Note right of P1: EV is charging...
+    loop while charging
+        P1->>P2: ChargingStatusReq()
+        P2-->>P1: ChargingStatusRes()
+    end
+    Note right of P1: User terminates charging
+    Note over P1,P3: User terminates charging
+    P1->>P2: PowerDeliveryReq(ChargeProgress=Stop)
+    P2->>P2: Contactor Open
+    P2-->>P1: PowerDeliveryRes()
+    P1->>P2: SessionStopReq(ChargingSession=Terminate)
+    P2-->>P1: SessionStopRes()
+    P2->>P3: TransactionEventRequest(eventType = Updated,<br/>triggerReason = ChargingStateChanged, chargingState = EVConnected, ...)
+    P3-->>P2: TransactionEventResponse(...)
+    Note right of P1: User disconnects cable
+    P2->>P3: TransactionEventRequest(eventType = Ended,<br/>triggerReason = EVCommunicationLost, chargingState = Idle, ...)
+    P3-->>P2: TransactionEventResponse(...)
+```
+
+> *Figure 120. Sequence with Authorization and Scheduling with ISO 15118-2*
+
+<!-- -->
+
+> **NOTE**: The time-out on the ChargeParameterDiscoveryReq is 2 seconds, but this can be prolonged up to 60 seconds to
+> wait for charging profile (SAScheduleList) to be provided by the CSMS. See ISO 15118-2 [ISO15118-2].
+
+<!-- -->
+
+> **NOTE**: Please note that it is highly RECOMMENDED to use one of the TLS based security profiles from functional
+> block<br>A, not doing this might "break" the ISO 15118 security.
+
+In order to control the amount of power that an EV may draw from a Charging Station, some form of vehicle to grid
+communication is necessary. OCPP has been designed to support the ISO 15118 standard for communication between the EV
+and Charging Station (EVSE). However, it is anticipated that for the coming years, the majority of EVs will only support
+the control pilot PWM signal IEC61851, so care has been taken to support smart charging with this as well.
+
+> **NOTE**: A mapping of the ISO 15118 and OCPP terminology is provided in ISO 15118 and OCPP terminology mapping and
+> abbreviations used in ISO 15118 are listed in ISO 15118 Abbreviations.
+
+#### 2. ISO 15118 Certificates
+
+##### 2.1. ISO 15118 Certificate structure
+
+The ISO 15118 standard provides a Plug & Charge mechanism. This is an identification and authorization mode where the
+customer just has to plug his electric vehicle into the EVSE and all aspects of authentication, authorization, load
+control and billing are automatically taken care of without the need for further user interaction. This is facilitated
+by the application of digital signatures and exchange of X.509 certificates bound to a Public Key Infrastructures (PKI)
+model.
+
+The PKI structure defined by ISO 15118 is shown in the figure below. In general, four PKIs need to be in place.
+
+- PKI for the Charging Station Operator (CSO)
+- PKI for the Certificate Provisioning Service (CPS)
+- PKI for the Mobility Operator (MO)
+- PKI for the car manufacturer (OEM)
+
+The trust anchor (root CA) for the CSO and CPS is the so-called V2G Root CA. On the other hand, it is up to the
+respective OEM and MO to operate a Root CA of their own or derive their certificates from a V2G Root CA (indicated by
+the dotted lines between V2G Root and MO Sub-CA 1 and OEM Sub-CA 1, respectively).
+
+```mermaid
+flowchart TB
+    V2G["V2G Root"]
+    OEMR["OEM Root CA"]
+    MOR["MO Root CA"]
+    PS1["Prov Sub-CA 1"]
+    OS1["OCSP Signer<br/>Certificate"]
+    CS1["CSO Sub-CA 1"]
+    OE1["OEM Sub-CA 1"]
+    MO1["MO Sub-CA 1"]
+    PS2["Prov Sub-CA 2"]
+    OS2["OCSP Signer<br/>Certificate"]
+    CS2["CSO Sub-CA 2"]
+    OE2["OEM Sub-CA 2"]
+    MO2["MO Sub-CA 2"]
+    subgraph PROV["Provisioning<br/>Service"]
+        LP["Leaf Prov<br/>Certificate"]
+    end
+    subgraph EVSE
+        EL["EVSE Leaf<br/>Certificate"]
+    end
+    subgraph Vehicle
+        OP["OEM Prov<br/>Certificate"]
+        CC["Contract<br/>Certificate"]
+    end
+    ST["SalesTariff"]
+    V2G --> PS1
+    V2G --> CS1
+    V2G -.-> OE1
+    V2G -.-> MO1
+    OEMR --> OE1
+    MOR --> MO1
+    OS1 -- "Signs<br/>OCSP<br/>Response" --> CS1
+    CS1 --> OS2
+    PS1 --> PS2
+    CS1 --> CS2
+    OE1 --> OE2
+    MO1 --> MO2
+    OS2 -- "Signs<br/>OCSP<br/>Response" --> CS2
+    PS2 --> LP
+    CS2 --> EL
+    OE2 --> OP
+    MO2 --> CC
+    MO2 -- "Signs" --> ST
+```
+
+> *Figure 121. PKIs applied for Plug & Charge identification mode*
+
+If only one Sub-CA layer is used, i.e. a Sub-CA signed by a Root CA directly signs leaf certificates, the profile of
+Sub-CA 2 shall apply for that Sub-CA (Source: ISO15118-2)
+
+OCPP needs to make sure that the necessary information can be exchanged between the EV, the Charging Station and a
+backend IT infrastructure to facilitate the contract provisioning. Contract provisioning is a process defined within ISO
+15118 that describes how an EV can retrieve a valid contract certificate during a communication session in order to
+authenticate and authorize itself for the charging process.
+
+Given the PKI structure in the figure above, OCPP must provide messages which are able to transmit the following
+certificates:
+
+- CPS certificate chain<br>Comprised of Prov Sub-CA 1, Prov Sub-CA 2 and leaf provisioning certificate. Sent with the
+  CertificateInstallationRes and CertificateUpdateRes message.
+
+- MO certificate chain<br>Comprised of MO Sub-CA 1, MO Sub-CA 2 and contract certificate. Sent with the messages
+  CertificateInstallationRes, CertificateUpdateReq, and CertificateUpdateRes.
+
+- OEM provisioning certificate<br>Sent with the CertificateInstallationReq message.
+
+Furthermore, some ISO 15118 messages require a digital XML-based signature. This signature needs to be validated by the
+receiving party by using the corresponding certificate chain, verifying the chain all the way up to the respective trust
+anchor (V2G root, MO root or OEM root). Table 13 on page 45 of ISO15118-2 provides an overview of applied XML-based
+signatures in ISO 15118. As you can see in there, the Charging Station (EVSE is part of a Charging Station) needs to
+verify the signature of the following messages.
+
+- AuthorizationReq<br>Certificate chain needed to verify signature is provided with PaymentDetailsReq.
+
+- MeteringReceiptReq<br>Certificate chain needed to verify signature is provided with PaymentDetailsReq.
+
+- CertificateUpdateReq<br>Certificate chain needed to verify signature is provided with this message.
+
+- CertificateInstallationReq<br>Certificate chain needed to verify signature is provided with with this message.
+
+The signature verification as well as the check of the validity of each certificate provided by the EV can be done
+offline. These three messages are signed with the private key belonging to the public key of the contract certificate
+that is installed in the EV. The CSO needs to make sure that the corresponding MO root CA certificate (MO trust anchor)
+is installed on the Charging Station to enable signature verification offline (the chain of contract certificates and
+sub-CA certificates is already fulfilled by the EV in the PaymentDetailsReq message so only the MO root CA is required).
+
+The PaymentDetailsReq message is sent before the AuthorizationReq and MeteringReceiptReq message. Therefore, the
+Charging Station must temporarily save the certificate chain provided with the PaymentDetailsReq message as long as the
+current transaction is active in order to be able to verify the signature created by the EV. After the transaction has
+been terminated, the temporarily saved certificate chain must be deleted on the Charging Station side.<br>Please note
+that the Charging Station only needs to check the contract certificate upon the receipt of the PaymentDetailsReq message
+from the EV which delivers the ContractSignatureCertChain, containing the contract certificate and possible sub-CA
+certificates, excluding the root CA certificate. However, it does not need to check the contract certificate upon
+installation or update of the contract certificate, upon delivery to the EV.
+
+On the contrary, the signature provided with the CertificateInstallationReq needs to be verified by a so-called
+secondary actor, a market stakeholder communicating with the CSO backend. This means that OCPP needs to provide means
+for transmitting the complete CertificateInstallationReq message.
+
+The CertificateUpdateRes and CertificateInstallationRes need to be sent from the CSO backend to the charging station as
+Base64 encoded binary data. The Charging Station removes the Base64 encoding and sends it to the EV as a binary EXI
+message.
+
+Finally, the Charging Station certificate (labelled as EVSE Leaf Certificate in figure 1) together with its private key
+is used to establish a secure connection between EV and EVSE via TLS. According to ISO 15118, this certificate should be
+valid for only 2 to 3 months. To install or update the Charging Station certificate, please refer to Certificate
+installation Charging Station.
+
+While the Charging Station can verify the signature and validity period of each certificate in the MO contract
+certificate chain offline, there are two things which the Charging Station cannot verify offline:
+
+1. The authorization status of the EMAID<br>The EMAID is a unique identifier issued by the MO together with the contract
+   certificate. Therefore, only the MO can provide information on whether the user is authorized for charging based on
+   this EMAID or not. The Charging Station needs to forward the EMAID to the CSO after having checked that the signature
+   of each certificate in the contract certificate chain is valid. This order of steps is necessary because the contract
+   certificate protects the EMAID against manipulation by means of the digital signature of its issuer. The Charging
+   Station could also work with a white list of EMAIDs cached locally. However, white lists need to be frequently
+   updated to ensure that the authorization information used is not outdated.
+
+2. The revocation status of each certificate<br>Reasons for revoking a certificate are e.g. that the private key
+   belonging to the public key of a certificate has been corrupted or that the algorithm used to create a signature is
+   not considered to be secure anymore. Revocation status is checked using an OCSP responder whose address is given as
+   an attribute value of an X.509 certificate.
+
+##### 2.2. Using ISO 15118 Certificates in OCPP
+
+From an OCPP perspective, based on the above paragraph, the Charging Station needs to have one or more of each of the
+following certificate types:
+
+| Type | Description |
+| --- | --- |
+| V2GChargingStation Certificate | Certificate of the Charging Station. In 15118 this is called the SECC Certificate (or EVSE Leaf Certificate). This certificate is used during the set-up of the TLS connection between the Charging Station and the EV. |
+| V2GRootCertificate | Certificate of the ISO15118 V2G Root. The V2G Charging Station Certificate MUST BE derived from this root. |
+| MORootCertificate | Certificate from an eMobility Service provider. To support PnC charging with contracts from service providers that not derived their certificates from the V2G root. |
+
+> **NOTE**: The V2G Charging Station Certificate might be the same as the certificate used for securing the connection
+> between the Charging Station and the CSMS. For this to work, this certificate MUST BE to be derived from a V2G Root.
+
+A Contract Certificate can be derived from a V2G root, or an eMobility root. This means the Charging Station needs to be
+in possession of the corresponding root certificate to be able to authenticate the driver by means of the Contract
+Certificate and the associated certificate chain.
+
+> **NOTE**: When a Charging Station is online this does not have to be the case, because it can send an AuthorizeRequest
+> message with the Contract Certificate to be validated by the CSMS.
+
+The V2G Charging Station Certificate needs to be derived from a V2G root. If this root is not known by the EV, no
+connection via 15118 is possible, so charging controlled by 15118 is NOT possible. In the event a Charging Station needs
+to support more than one V2G root, multiple V2G Charging Station Certificates are needed.
+
+##### 2.3. 15118 communication set-up
+
+At the beginning of a 15118 communication session the EV will initiate a TLS Connection. In this request, the car
+presents its known V2G root certificates.
+
+During the TLS handshake, the EVCC can request the OCSP status of the Charging Station and intermediate certificates
+using OCSP stapling as defined in IETF RFC 6961. The Charging Station can retrieve this information by sending a
+GetCertificateStatusRequest to the CSMS, see use case M06 - Get Charging Station Certificate status.
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    opt for caching
+        P2->>P3: GetCertificateStatusRequest(ocspRequestData)
+        P3-->>P2: GetCertificateStatusResponse(status, ocspResult)
+    end
+    Note over P1: The TLS Start will include a list of all known<br/>V2G Root Certificates by the EV
+    P2->>P1: startTLS(ListOfRootCertificates)
+    Note over P1,P2: The TLS response will include OCSP revocation status information on the CSO Sub-CA certificates.
+    P2->>P1: StartTLSresponse()
+    Note over P1: For readability reasons, some intermediate messages<br/>are not displayed here.
+    Note over P1: The EV sends its Contact Certificate and MO Sub-CA<br/>certificates to the Charging Station.
+```
+
+> *Figure 122. Communication set-up*
+
+##### 2.4. Certificate - Use Case mapping
+
+The following table contains the use cases that can be used to manage the certificates needed for ISO 15118 charging
+from OCPP:
+
+Table 114. Certificates relevant for 15118
+
+| Certificate | Used for | Use Case | Remark |
+| --- | --- | --- | --- |
+| ChargingStationCertificate | Charging Station - CSMS connection | A02 and A03 | Used for OCPP security in general.<br>Certificate chain must also be available and can be retrieved by the Charging Station when installing the certificate. |
+| CPS Certificate Chain | Plug & Charge authentication | M03, M04 and M05 |  |
+| EVContractCertificate | Plug & Charge authentication | M01 and M02 | Shorter life time certificate (for plug & charge) |
+| MORootCertificate | Plug & Charge authentication | M03, M04 and M05 |  |
+| MO Certificate Chain | Plug & Charge authentication | N.a. | It is only necessary to install MO root certificate for Plug & Charge authentication, other intermediate certificates are offered by the EV |
+| OEMProvisioningCerti ficate | Installing Certificates in the EV | M01 and M02 | Long life time installed in EV by OEM |
+| V2GChargingStationC ertificate | EV - Charging Station TLS connection | A02 and A03 | Certificate chain must also be available and can be retrieved by the Charging Station when installing the certificate. |
+| V2GRootCertificate | EV - Charging Station TLS connection | M03, M04 and M05 | It is only necessary to install a V2G root certificate for Plug & Charge authentication. |
+| V2GIntermediateCertif icate | Plug & Charge authentication | A02, A03, M03 and M04 | Intermediate certificates between the V2GChargingStationCertificate and V2GRootCertificate. May be used during TLS setup between EV and Charging Station. |
+
+#### 3. Use cases from ISO 15118 relevant for OCPP
+
+See ISO15118-1 page 17 for a list of all elementary use cases. The bold indicated use case component are identified as
+of influence of the OCPP communication following ISO15118-1.
+
+Table 115. 15118 use cases relevant for OCPP (Source original table: ISO15118-1)
+
+| No. | Use case element name / grouping |
+| --- | --- |
+| A1 | Begin of charging process with forced High Level Communication |
+| A2 | Begin of charging process with concurrent IEC61851-1 and High Level Communication |
+| B1 | EV/Charging Station communication setup |
+| C1 | Certificate update |
+| C2 | Certificate installation |
+| D1 | Authorization using Contract Certificates performed at the EVSE |
+| D2 | Authorization using Contract Certificates performed with help of SA |
+| D3 | Authorization at EVSE using external credentials performed at the EVSE |
+| D4 | Authorization at EVSE using external credentials performed with help of SA |
+| E1 | AC charging with load leveling based on High Level Communication |
+| E2 | Optimized charging with scheduling to Secondary Actor |
+| E3 | Optimized charging with scheduling at EV |
+| E4 | DC charging with load leveling based on High Level Communication |
+| E5 | Resume to Authorized Charge Schedule |
+| F0 | Charging loop |
+| F1 | Charging loop with metering information exchange |
+| F2 | Charging loop with interrupt from the Charging Station |
+| F3 | Charging loop with interrupt from the EV or user |
+| F4 | Reactive power compensation |
+| F5 | Vehicle to grid support |
+| G1 | Value added services |
+| G2 | Charging details |
+| H1 | End of charging process |
+
+> **NOTE**: Not all 15118 related OCPP use cases are described in this functional block. This functional block describes
+> installing and updating certificates in the EV and CA certificate handling (also for non 15118 related purposes).
+> Please refer to ISO 15118 Authorization for the authorization related use cases. The Smart Charging related use cases
+> are described in the section 5.3. ISO 15118 based Smart Charging.
+
+#### 4. Use cases & Requirements
+
+##### M01 - Certificate installation EV
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Certificate Installation |
+| 2 | ID | M01 |
+|  | Reference | ISO15118-1 C2 |
+| 3 | Objective(s) | To install a new certificate from the CSMS in the EV. |
+| 4 | Description | The EV initiates installing a new certificate. The Charging Station forwards the request for a new certificate to the CSMS.<br>See also ISO15118-1, use case Description C2, page 22. |
+|  | Actors | EV, Charging Station, CSMS |
+|  | Scenario description | 15118:<br>See ISO15118-1, use case Description C2, Scenario Description, first 3 bullets, page 22.<br>OCPP:<br>- The Charging Station sends Get15118EVCertificateRequest message with action = Install to the CSMS.<br>- The CSMS responds with Get15118EVCertificateResponse to the Charging Station. |
+|  | Alternative scenario(s) | n/a |
+| 5 | Prerequisites | - Communication between EV and EVSE SHALL be established successfully.<br>- Online connection between Charging Station and CSMS SHALL be possible.<br>- CSMS should be able to communicate with a third party that can process the CertificateInstallationRequest, for example a contract certificate pool. |
+| 6 | Postcondition(s) | See ISO15118-1, use case End conditions C2, page 23. |
+| 7 | Error handling | In case the CSMS is not able to respond within the specified time, the Charging Station SHALL indicate failure to the EV. |
+| 8 | Remark(s) | The message timeout in ISO15118-2 for CertificateInstallationReq is 5 seconds.<br>There may be alternative communication paths for doing a certificate installation. However, these are outside the scope of this standard. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    participant P3 as EV
+    P3->>P2: CertificateInstallationReq()
+    P2->>P1: Get15118EVCertificateRequest(15118SchemaVersion, install, exiRequest)
+    P1-->>P2: Get15118EVCertificateResponse(status, exiResponse)
+    P2-->>P3: CertificateInstallationRes()
+```
+
+> *Figure 123. Certificate installation with ISO 15118-2*
+
+Source: ISO15118-1
+
+###### M01 - Certificate installation - Requirements
+
+Table 116. M01 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| M01.FR.01 | Upon receiving an ISO 15118 CertificateInstallationReq | The Charging Station SHALL forward the request to the CSMS using the Get15118EVCertificateRequest message with action = Install. | The CSMS is responsible for forwarding it to the secondary actor which will process the CertificateUpdateRequest. This could be a contract certificate pool as outlined in application guide VDE-AR- 2802-100-1. |
+
+##### M02 - Certificate Update EV
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Certificate Update |
+| 2 | ID | M02 |
+|  | Reference | ISO15118-1 C1 |
+| 3 | Objective(s) | See ISO15118-1, use case Objective C1, page 20. |
+| 4 | Description | See ISO15118-1, use case Description C1, page 21 up to and including the third "NOTE". |
+|  | Actors | EV, Charging Station |
+|  | Scenario description | 15118:<br>See ISO15118-1, use case Objective C1, Scenario Description, first 3 bullets, page 21.<br><br>OCPP:<br>- The Charging Station sends a Get15118EVCertificateRequest message with action = Update to the CSMS.<br>- The CSMS responds with Get15118EVCertificateResponse to the Charging Station.<br><br>15118:<br>See ISO15118-1, use case Description C1, Scenario Description, last 2 bullets, page 21. |
+| 5 | Prerequisites | - Communication between EV and EVSE SHALL be established successfully.<br>- Online connection between Charging Station and CSMS SHALL be possible.<br>- CSMS should be able to communicate with a third party that can process the CertificateInstallationRequest, for example a contract certificate pool. |
+| 6 | Postcondition(s) | See ISO15118-1, use case Objective C1 and C2, page 20/22. |
+| 7 | Error handling | In case the CSMS is not able to respond within the specified time, the Charging Station SHALL indicate failure to the EV. |
+| 8 | Remark(s) | See ISO15118-1, use case Requirements C1, trigger , page 21.<br><br>The message timeout in ISO15118-2 for CertificateUpdateReq is 5 seconds. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as EV
+    participant P2 as Charging Station
+    participant P3 as CSMS
+    P1->>P2: CertificateUpdateReq()
+    P2->>P3: Get15118EVCertificateRequest(15118SchemaVersion, update, exiRequest)
+    P3-->>P2: Get15118EVCertificateResponse(status, exiResponse)
+    P2-->>P1: CertificateUpdateRes()
+```
+
+> *Figure 124. Certificate Update*
+
+Source: ISO15118-1
+
+###### M02 - Certificate Update - Requirements
+
+Table 117. M02 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| M02.FR.01 |  | Upon receiving a CertificateUpdateReq the Charging Station SHALL forward the request to the CSMS using the Get15118EVCertificateRequest message with action = Update. | The CSMS is responsible for forwarding it to the secondary actor which will process the CertificateUpdateRequest. This could be a contract certificate pool as outlined in application guide VDE-AR-E 2802-100-1. |
+
+##### M03 - Retrieve list of available certificates from a Charging Station
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Retrieve list of available certificates from a Charging Station |
+| 2 | ID | M03 |
+| 3 | Objective(s) | To enable the CSMS to retrieve a list of available certificates from a Charging Station. |
+| 4 | Description | To facilitate the management of the Charging Station’s installed certificates, a method of retrieving the installed certificates is provided. The CSMS requests the Charging Station to send a list of installed certificates |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSMS requests the Charging Station to send a list of installed certificates by sending a GetInstalledCertificateIdsRequest<br>2. The Charging Station responds with a GetInstalledCertificateIdsResponse |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | The CSMS received a list of installed certificates |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | For installing the (V2G) Charging Station Certificate, see use cases A02 - Update Charging Station Certificate by request of CSMS and A03 - Update Charging Station Certificate initiated by the Charging Station. The V2G certificate chain SHOULD NOT include the V2GRootCertificate. This SHOULD be installed using Use case M05 - Install CA certificate in a Charging Station. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    P1->>P2: GetInstalledCertificateIdsRequest(certificateType)
+    P2->>P2: Compute hashes and list matching certificates
+    P2-->>P1: GetInstalledCertificateIdsResponse(status, certificateHashData)
+```
+
+> *Figure 125. Retrieve list of available certificates from a Charging Station*
+
+###### M03 - Retrieve list of available certificates from a Charging Station - Requirements
+
+Table 118. M03 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| M03.FR.01 | After receiving a GetInstalledCertificateIdsRequest | The Charging Station SHALL respond with a GetInstalledCertificateIdsResponse. |
+| M03.FR.02 | M03.FR.01 AND<br>No certificate matching certificateType was found | The Charging Station SHALL indicate this by setting status in the GetInstalledCertificateIdsResponse to NotFound. |
+| M03.FR.03 | M03.FR.01 AND<br>A certificate matching certificateType was found | The Charging Station SHALL indicate this by setting status in the GetInstalledCertificateIdsResponse to Accepted. |
+| M03.FR.04 | M03.FR.03 | The Charging Station SHALL include the hash data for each matching installed certificate in the GetInstalledCertificateIdsResponse. |
+| M03.FR.05 | When the Charging Station receives a GetInstalledCertificateIdsRequest with certificateType V2GCertificateChain | The Charging Station SHALL include the hash data for each installed certificate belonging to a V2G certificate chain. Sub CA certificates SHALL be placed as a childCertificate under the V2G Charging Station certificate. |
+
+##### M04 - Delete a specific certificate from a Charging Station
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Delete a specific certificate from a Charging Station |
+| 2 | ID | M04 |
+| 3 | Objective(s) | To enable the CSMS to request the Charging Station to delete an installed certificate. |
+| 4 | Description | To facilitate the management of the Charging Station’s installed certificates, a method of deleting an installed certificate is provided. The CSMS requests the Charging Station to delete a specific certificate. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSMS requests the Charging Station to delete an installed certificate by sending a DeleteCertificateRequest.<br>2. The Charging Station responds with a DeleteCertificateResponse. |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | The requested certificate was deleted from the Charging Station. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | For installing the (V2G) Charging Station Certificate, see use cases A02 - Update Charging Station Certificate by request of CSMS and A03 - Update Charging Station Certificate initiated by the Charging Station. The V2G certificate chain SHOULD NOT include the V2GRootCertificate. This SHOULD be installed using Use case M05 - Install CA certificate in a Charging Station.<br><br>It is possible to delete the last (every) installed CSMSRootCertificates. When all CSMSRootCertificates are deleted, the Charging Station cannot validate CSMS Certificates, so it will not be able to connect to a CSMS. Before a CSMS would ever send a DeleteCertificateRequest that would delete the last/all CSMSRootCertificates the CSMS is ADVISED to make very sure that this is what is really wanted.<br><br>It is possible to delete the last (every) installed ManufacturerRootCertificates, when all ManufacturerRootCertificates are deleted, no "Signed Firmware" can be installed in the Charging Station. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    P1->>P2: DeleteCertificateRequest(certificateHashData)
+    P2-->>P1: DeleteCertificateResponse(status)
+```
+
+> *Figure 126. Delete Installed Certificate*
+
+###### M04 - Delete a specific certificate from a Charging Station - Requirements
+
+Table 119. M04 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| M04.FR.01 | After receiving a DeleteCertificateRequest | The Charging Station SHALL respond with a DeleteCertificateResponse. |  |
+| M04.FR.02 | M04.FR.01 AND The requested certificate was found | The Charging Station SHALL attempt to delete it, and indicate success by setting status to Accepted in the DeleteCertificateResponse. |  |
+| M04.FR.03 | M04.FR.01 AND (The deletion fails OR<br>the Charging Station rejects the request to delete the specified certificate.) | The Charging Station SHALL indicate failure by setting status to Failed in the DeleteCertificateResponse. | A Charging Station may reject the request to prevent the deletion of a certificate, if it is the last one from its certificate type. |
+| M04.FR.04 | M04.FR.01 AND<br>The requested certificate was not found | The Charging Station SHALL indicate failure by setting status to NotFound in the DeleteCertificateResponse. |  |
+| M04.FR.06 | M04.FR.01 AND<br>When certificateHashData refers to the Charging Station Certificate (see use case A) | Charging Station SHALL respond with DeleteCertificateReponse with status = Failed. | Deletion of the Charging Station Certificate is not allowed via DeleteCertificateRequest. |
+| M04.FR.07 | When deleting a certificate | The CSMS SHALL use the same hashAlgorithm as the Charging Station uses to report the certificateHashData for the certificate in the GetInstalledCertificateIdsResponse. | This ensures CSMS uses a hashAlgorithm that is supported by the Charging Station. |
+| M04.FR.08 | M04.FR.02 AND<br>Certificate to delete is a sub-CA or root certificate | Charging Station MAY also delete all child certificates. | Else these child certificates remain as unusable orhan certificates that can no longer be deleted. |
+
+##### M05 - Install CA certificate in a Charging Station
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Install CA certificate in a Charging Station |
+| 2 | ID | M05 |
+| 3 | Objective(s) | To facilitate the management of the Charging Station’s installed certificates, a method to install a new CA certificate. |
+| 4 | Description | The CSMS requests the Charging Station to install a new CSMS root certificate, an eMobility Operator root certificate, Manufacturer root certificate, or a V2G root certificate. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSMS requests the Charging Station to install a new certificate by sending an InstallCertificateRequest.<br>2. The Charging Station responds with an InstallCertificateResponse. |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | The new certificate was installed in the Charging Station trust store. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | Even though the messages CertificateSignedRequest (see use cases A02 - Update Charging Station Certificate by request of CSMS and A03 - Update Charging Station Certificate initiated by the Charging Station) and InstallCertificateRequest (use case M05) are both used to send certificates, their purposes are different. CertificateSignedRequest is used to return the the Charging Stations own public certificate and V2G certificate(s) signed by a Certificate Authority. InstallCertificateRequest is used to install Root certificates.<br><br>For installing the (V2G) Charging Station Certificate, see use cases A02 - Update Charging Station Certificate by request of CSMS and A03 - Update Charging Station Certificate initiated by the Charging Station. The V2G certificate chain SHOULD NOT include the V2GRootCertificate. This SHOULD be installed using this use case.<br><br>It is allowed to have multiple certificates of the same type installed. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    P1->>P2: InstallCertificateRequest(certificateType, certificate)
+    P2-->>P1: InstallCertificateResponse(installCertificateStatus)
+```
+
+> *Figure 127. Install CA certificate in a Charging Station*
+
+###### M05 - Install CA certificate in a Charging Station - Requirements
+
+Table 120. M05 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| M05.FR.01 | After receiving an InstallCertificateRequest | The Charging Station SHALL attempt to install the certificate and respond with an InstallCertificateResponse. |
+| M05.FR.02 | M05.FR.01 AND<br>The installation was successful | The Charging Station SHALL indicate success by setting status to Accepted in the InstallCertificateResponse. |
+| M05.FR.03 | M05.FR.01 AND<br>The installation failed | The Charging Station SHALL indicate failure by setting status to Failed in the InstallCertificateResponse. |
+| M05.FR.06 | When a new certificate gets installed AND<br>the CertificateEntries.maxLimit is going to be exceeded | The Charging Station SHALL respond with status = Rejected. |
+| M05.FR.07 | M05.FR.01 AND<br>The certificate is invalid. | The Charging Station SHALL indicate rejection by setting status to Rejected in the InstallCertificateResponse. |
+| M05.FR.09 | When AdditionalRootCertificateCheck is true | Only one certificate (plus a temporarily fallback certificate) of certificateType CSMSRootCertificate is allowed to be installed at a time. |
+| M05.FR.10 | When AdditionalRootCertificateCheck is true AND<br>installing a new certificate of certificateType CSMSRootCertificate | The new CSMS Root certificate SHALL replace the old CSMS Root certificate AND the new Root Certificate MUST be signed by the old Root Certificate it is replacing |
+| M05.FR.11 | M05.FR.10 AND<br>the new CSMS Root certificate is NOT signed by the old CSMS Root certificate | The Charging Station SHALL NOT install the new CSMS Root Certificate and respond with status = Rejected. |
+| M05.FR.12 | M05.FR.10 AND<br>the new CSMS Root certificate is signed by the old CSMS Root certificate | The Charging Station SHALL install the new CSMS Root Certificate AND temporarily keep the old CSMS Root certificate as a fallback certificate AND respond with status = Accepted |
+| M05.FR.13 | M05.FR.12 AND<br>the Charging Station successfully connected to the CSMS using the new CSMS Root certificate | The Charging Station SHALL remove the old CSMS Root (fallback) certificate. |
+| M05.FR.14 | M05.FR.12 AND<br>The Charging Station is attempting to reconnect to the CSMS (NOT migrating to another CSMS with Use Case B10 - Migrate to new CSMS), but determines that the server certificate provided by the CSMS is invalid when using the new CSMS Root certificate to verify it | The Charging Station SHALL try to use the old CSMS Root (fallback) certificate to verify the server certificate. |
+| M05.FR.15 | M05.FR.12 AND<br>When the Charging Station is migrating to another CSMS with Use Case B10 - Migrate to new CSMS, but determines that the server certificate provided by the CSMS is invalid when using the new CSMS Root certificate to verify it | The Charging Station SHALL use the NetworkProfileConnectionAttempts mechanism as described at Use Case B10 - Migrate to new CSMS . |
+| M05.FR.16 | M05.FR.15 AND<br>If after the number of attempts the connection fails AND<br>If it goes back to the old NetworkConnectionProfile<br>(See B10.FR.03) | The Charging Station SHALL use the old CSMS Root (fallback) certificate to verify the server certificate. |
+| M05.FR.17 | NOT M05.FR.10 AND<br>After receiving an InstallCertificateRequest for a certificate that is already present in the certificate trust store of the Charging Station | The Charging Station SHALL replace the certificate and respond with InstallCertificateResponse with status = Accepted. |
+
+##### M06 - Get V2G Charging Station Certificate status
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Get V2G Charging Station Certificate status |
+| 2 | ID | M06 |
+| 3 | Objective(s) | To enable a Charging Station to cache the OCSP certificate status needed for the TLS handshake between EV and Charging Station. |
+| 4 | Description | When the cable gets plugged in and an ISO 15118 supported EV gets connected to the Charging Station, the EV requests the Charging Station to prove the validity of the (SubCA) certificates by an OCSPResponse. A request needs to be sent per SubCA. Because the timeout constraint in ISO 15118 is too strict to make the call to an external server, OCPP requires to cache the OCSP certificate status of the certificates beforehand. The Charging Station needs to refresh the cached OCSP data once a week.. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The Charging Station requests the CSMS to provide OCSP certificate status by sending a GetCertificateStatusRequest.<br>2. The CSMS responds with a GetCertificateStatusResponse. |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | Successful postcondition:<br>The Charging Station received the OCSP certificate status for the requested certificate<br>Failure postcondition:<br>The retrieval of the OCSP certificate status by the CSMS failed |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | The status indicator in the GetCertificateStatusResponse indicates whether or not the CSMS was successful in retrieving the certificate status. it does NOT indicate the validity of the certificate.<br><br>For installing the (V2G) Charging Station Certificate, see use cases A02 - Update Charging Station Certificate by request of CSMS and A03 - Update Charging Station Certificate initiated by the Charging Station. The V2G certificate chain SHOULD NOT include the V2GRootCertificate. This SHOULD be installed using Use case M05 - Install CA certificate in a Charging Station.<br><br>OCPP allows for only one certificate per GetCertificateStatusRequest. Because when multiple answers on a GetCertificateStatusRequest are to be expected, it makes handling the request and status more complex. So a GetCertificateStatusRequest needs to be sent per SubCA.<br><br>responderURL is required in OCPP, while it is optional in ISO 15118. Without a responderURL in a certificate it cannot work, so a responderURL is required for any certificate for which a GetCertificateStatusRequest can be expected. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P1->>P2: GetCertificateStatusRequest(ocpsRequestData)
+    P2->>P2: Retrieve OCSP certificate status
+    P2-->>P1: GetCertificateStatusResponse(status, ocspResult)
+    P1->>P1: Cache retrieved information
+```
+
+> *Figure 128. Get V2G Charging Station Certificate status*
+
+###### M06 - Get V2G Charging Station Certificate status - Requirements
+
+Table 121. M06 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| M06.FR.01 | After receiving a GetCertificateStatusRequest | The CSMS SHALL respond with a GetCertificateStatusResponse. |
+| M06.FR.02 | M06.FR.01<br>AND<br>The CSMS was successful in retrieving the OCSP certificate status | The CSMS SHALL indicate success by setting status to Accepted in the GetCertificateStatusResponse. |
+| M06.FR.03 | M06.FR.02 | The CSMS SHALL include the OCSP response data in the OCSPResult field in the GetCertificateStatusResponse. |
+| M06.FR.04 | M06.FR.01<br>AND<br>The CSMS was not successful in retrieving the OCSP certificate status | The CSMS SHALL indicate it was not successful by setting status to Failed in the GetCertificateStatusResponse. |
+| M06.FR.06 |  | The Charging Station SHALL request and cache the OCSP status for its V2G certificates. |
+| M06.FR.07 |  | After the Charging Station Certificate has been updated, The Charging Station SHALL refresh the cached OCSP data by sending a GetCertificateStatusRequest for the new certificate, and also for the intermediate certificates. |
+| M06.FR.08 |  | The CSMS SHALL format the response data according to OCSPResponse as defined in IETF RFC 6960, formatted according to ASN.1 [X.680]. |
+| M06.FR.09 |  | The OCSPResponse data SHALL be DER encoded. |
+| M06.FR.10 |  | The Charging Station SHALL refresh the cached OCSP data at least once a week. |
+
+### N. Diagnostics
+
+#### 1. Introduction
+
+This Functional Block describes the diagnostics functionality of OCPP. This functionality enables remote diagnostics of
+problems with a Charging Station. A Charging Station can be requested to upload a file with diagnostics information
+(optionally limited to a specified interval).
+
+#### 2. Use cases & Requirements
+
+##### 2.1. Logging
+
+##### N01 - Retrieve Log Information
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Retrieve Log |
+| 2 | ID | N01 |
+| 3 | Objective(s) | To enable the CSMS retrieving of log information from a Charging Station. |
+| 4 | Description | This use case covers the functionality of getting log information from a Charging Station. The CSMS can request a Charging Station to upload a file with log information to a given location (URL). The format of this log file is not prescribed. The Charging Station uploads a log file and gives information about the status of the upload by sending status notifications to the CSMS. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSMS sends a GetLogRequest to the Charging Station.<br>2. The Charging Station responds with a GetLogResponse.<br>3. The Charging Station sends a LogStatusNotificationRequest with the status Uploading<br>4. The CSMS responds with a LogStatusNotificationResponse acknowledging the status update request.<br>5. Uploading of the diagnostics files.<br>6. The Charging Station sends LogStatusNotificationRequest with the status Uploaded.<br>7. The CSMS responds with LogStatusNotificationResponse, acknowledging the status update request. |
+| 5 | Prerequisite(s) | - Diagnostics information is available for upload.<br>- URL to upload file to is reachable and exists. |
+| 6 | Postcondition(s) | Successful postcondition:<br>Log file successfully uploaded.<br><br>Failure postcondition:<br>Log file not successfully uploaded and failed. |
+| 7 | Error handling | When the upload fails and the transfer protocol supports "resume" the Charging Station is RECOMMENDED to try to resume before aborting the upload. |
+| 8 | Remark(s) | As an example in this use case the requestId = 123, but this could be any value.<br><br>When a Charging Station is requested to upload a log file, the CSMS supplies in the request an URL where the Charging Station SHALL upload the file. The URL also contains the protocol which must be used to upload the file.<br><br>The FTP URL is of format: ftp://User:password@host:port/path in which the parts User: password@, :password or :port may be excluded.<br><br>The Charging Station has a required Configuration Variable that reports which file transfer protocols it supports: FileTransferProtocols<br><br>The format of the log file is not prescribed.<br><br>FTP needs to be able to use Passive FTP, to be able to transverse over as much different typologies as possible. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P2->>P1: GetLogRequest(logType)
+    P1-->>P2: GetLogResponse(fileName)
+    Note over P1: Uploading log file...
+    P1->>P2: LogStatusNotificationRequest(status = Uploading, requestId = 123)
+    P2-->>P1: LogStatusNotificationResponse()
+    Note over P1: Uploaded log file...
+    P1->>P2: LogStatusNotificationRequest(status = Uploaded, requestId = 123)
+    P2-->>P1: LogStatusNotificationResponse()
+```
+
+> *Figure 129. Sequence Diagram: Get Diagnostics*
+
+###### N01 - Retrieve Log Information - Requirements
+
+Table 122. N01 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| N01.FR.01 | Upon receipt of a GetLogRequest AND if the requested log information is available | The Charging Station SHALL respond with a GetLogResponse stating the name of the file and status Accepted. |  |
+| N01.FR.02 | N01.FR.01 | The Charging Station SHALL start uploading a single log file to the specified location |  |
+| N01.FR.03 | N01.FR.02<br>AND<br>The GetLogRequest contained logType SecurityLog | The Charging Station SHALL upload its security log |  |
+| N01.FR.04 | N01.FR.02<br>AND<br>The GetLogRequest contained logType DiagnosticsLog | The Charging Station SHALL upload its diagnostics. |  |
+| N01.FR.05 | Upon receipt of a GetLogRequest AND if the requested log information is NOT available | The Charging Station SHALL respond with a GetLogResponse WITH status Rejected. |  |
+| N01.FR.07 |  | Every LogStatusNotificationRequest sent for a log upload SHALL contain the same requestId as the GetLogRequest that started this log upload. |  |
+| N01.FR.08 | When uploading a log document is started | The Charging Station SHALL send a LogStatusNotificationRequest with status Uploading. |  |
+| N01.FR.09 | When a log document is uploaded successfully | The Charging Station SHALL send a LogStatusNotificationRequest with status Uploaded. |  |
+| N01.FR.10 | When uploading a log document failed | The Charging Station SHALL send a LogStatusNotificationRequest with status UploadFailure, BadMessage, PermissionDenied OR NotSupportedOperation. | It is RECOMMENDED to send the status only after all retry attempts have failed.<br>A Charging Station MAY send a new Uploading status upon each retry attempt. |
+| N01.FR.12 | When a Charging Station is assembling or uploading the log file AND<br>the Charging Station receives a new GetLogRequest | The Charging Station SHOULD cancel the ongoing log file upload AND respond with GetLogResponse with status AcceptedCanceled. |  |
+| N01.FR.13 |  | The field requestId in LogStatusNotificationRequest is mandatory, unless the message was triggered by a TriggerMessageRequest AND there is no log upload ongoing. |  |
+| N01.FR.14 |  | It is RECOMMENDED that Charging Station and CSMS support at least HTTP(s) as transport mechanism for the log file upload | HTTP transport is most likely to be supported, since it is also used for OCPP messaging. |
+| N01.FR.15 |  | Charging Station SHALL at least support the CSMS trust chain for secure transports |  |
+| N01.FR.16 |  | It is RECOMMENDED that Charging Station supports the usual CAs provided by the operating system | The log file storage of CSMS may be a cloud service operated separately from the CSMS itself and not part of the CSMS trustchain. |
+| N01.FR.17 | When CSMS requires basic authorization for the upload | CSMS is RECOMMENDED to require a different basic authorization password for the upload, then the one used for OCPP connectivity. | This is to avoid leaking the OCPP password to 3rd parties if the log file storage is a different system.<br>Basic authorization can be added to the URL as follows: <http://username:password@csms.org/logs> |
+| N01.FR.18 |  | Is is RECOMMENDED that CSMS accepts both PUT and POST requests for uploads from Charging Station. |  |
+| N01.FR.19 | When Charging Station uses a HTTP(s) POST request to upload the log file | Charging Station SHALL provide at least the following attributes: Content-Type: (e.g. application/octet-stream) and Content-Disposition: with a specification of the filename. | For example: Content-Type: application/octet-stream Content-Disposition: form-data; name="uploadedfile"; filename="logfile_202104 20.zip" |
+| N01.FR.20 | N01.FR.12 AND<br>Charging Station cancels the log file upload | The Charging Station SHALL send a LogStatusNotificationRequest with status = AcceptedCanceled. | N01.FR.12 is a "SHOULD" requirement. Only send status notification when requirement is executed. |
+| N01.FR.21 | N01.FR.18 AND<br>the GetLogRequest log.remoteLocation string ends with a slash character ("/") | The Charging Station SHALL append the filename that it returned in the GetLogResponse filename field to this string. |  |
+| N01.FR.22 | N01.FR.18 AND<br>the file to upload exceeds the threshold of 1MB (1024 * 1024 bytes) | The Charging Station MAY include the "Expect: 100- continue" header in the HTTP PUT request. | This gives the server a chance to deny the request before a lot of data is sent. |
+| N01.FR.23 | N01.FR.18 | The Charging Station MAY implement a mechanism to resume HTTP uploads, if it can identify whether the upload server supports the same mechanism. | At the time of this writing, no official HTTP resume mechanism existed, only vendor-specific solutions and an IETF draft, which were not aligned. |
+
+##### 2.2. Configure Monitoring
+
+> **NOTE**: For managing the monitoring of a Charging Station a basic understanding of Device Model concepts is
+> essential. These concepts are explained in "OCPP 2.0.1: Part 1 - Architecture & Topology", chapter 4.
+
+##### N02 - Get Monitoring report
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Get Monitoring Report |
+| 2 | ID | N02 |
+| 3 | Objective(s) | To give the CSMS the ability to retrieve a report about configured monitoring settings per component and variable. |
+| 4 | Description | This use case describes how the CSMS requests the Charging Station to send a report about configured monitoring settings per component and variable. Optionally, this list can be filtered on monitoringCriteria and componentVariables. |
+|  | Actors | Charging Station, CSMS, CSO |
+|  | Scenario description | 1. The CSO triggers the CSMS to request a monitoring report from a Charging Station.<br>2. The CSMS sends a GetMonitoringReportRequest to the Charging Station.<br>3. The Charging Station responds with a GetMonitoringReportResponse.<br>4. The Charging Station sends a NotifyMonitoringReportRequest to the CSMS.<br>5. The CSMS responds with a NotifyMonitoringReportResponse.<br>6. Steps #4 and #5 are repeated until all data of the monitoring report has been sent. |
+| 5 | Prerequisite(s) | Charging Station supports Monitoring |
+| 6 | Postcondition(s) | The CSMS received a report about the configured monitoring settings. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSO
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    P1->>P2: request for a monitoring report
+    P2->>P3: GetMonitoringReportRequest(requestId, monitoringCriteria, componentVariables)
+    P3-->>P2: GetMonitoringReportResponse(status)
+    loop for each report part
+        P3->>P2: NotifyMonitoringReportRequest(generatedAt, requestId, tbc, reports)
+        P2-->>P3: NotifyMonitoringReportResponse()
+    end
+```
+
+> *Figure 130. Sequence Diagram: Get Monitoring Report*
+
+###### N02 - Get Monitoring Report - Requirements
+
+Table 123. N02 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| N02.FR.01 | NOT N02.FR.10 AND<br>When the Charging Station receives a GetMonitoringReportRequest for supported monitoringCriteria OR without monitoringCriteria | The Charging Station SHALL send a getMonitoringReportResponse with Accepted. |
+| N02.FR.02 | When the Charging Station receives a GetMonitoringReportRequest for not supported monitoringCriteria | The Charging Station SHALL send a getMonitoringReportResponse with NotSupported. |
+| N02.FR.03 | N02.FR.01 | The Charging Station SHALL send the requested information via one or more notifyMonitoringReportRequest messages to the CSMS. |
+| N02.FR.04 | N02.FR.01 AND<br>The GetMonitoringReportRequest contained a requestId | Every notifyMonitoringReportRequest sent for this GetMonitoringReportRequest SHALL contain the same requestId. |
+| N02.FR.05 | N02.FR.01 AND<br>monitoringCriteria and componentVariables are NOT both absent. | The set of monitors reported in one or more notifyMonitoringReportRequest messages is limited to the set defined by monitoringCriteria and componentVariables. |
+| N02.FR.06 | N02.FR.01 AND<br>monitoringCriteria is NOT absent AND componentVariables is absent. | The set of monitors reported in one or more notifyMonitoringReportRequest messages is limited to the set defined by monitoringCriteria. |
+| N02.FR.07 |  | The maximum number of componentVariables in one GetMonitoringReportRequest message is given by the ItemsPerMessageGetReport Configuration Variable |
+| N02.FR.08 | N02.FR.01 AND<br>monitoringCriteria is absent AND componentVariables is NOT absent. | The set of monitors reported in one or more notifyMonitoringReportRequest messages is limited to the set defined by componentVariables. |
+| N02.FR.09 |  | The sequence number contained in the seqNo field of the NotifyMonitoringReportRequest is incremental per report. So the NotifyMonitoringReportRequest message which contains the first report part, SHALL have a seqNo with value 0. |
+| N02.FR.10 | When the Charging Station receives a GetMonitoringReportRequest with a combination of criteria which results in an empty result set. | The Charging Station SHALL respond with a GetMonitoringReportResponse(status=EmptyResultSet). |
+| N02.FR.11 | N02.FR.01 AND<br>monitoringCriteria is absent AND componentVariables is absent. | The set of all existing monitors is reported in one or more notifyMonitoringReportRequest messages. |
+| N02.FR.12 | If monitoringCriteria contains ThresholdMonitoring | All monitors with type = UpperThreshold or type = LowerThreshold are reported. |
+| N02.FR.13 | If monitoringCriteria contains DeltaMonitoring | All monitors with type = Delta, TargetDelta and TargetDeltaRelative are reported. |
+| N02.FR.14 | If monitoringCriteria contains PeriodicMonitoring | All monitors with type = Periodic or type = PeriodicClockAligned are reported. |
+| N02.FR.16 | When Charging Station receives a GetMonitoringReportRequest with componentVariable elements in which variable is missing | The Charging Station SHALL report for every variable of the component in componentVariable. |
+| N02.FR.17 | When Charging Station receives a GetMonitoringReportRequest with componentVariable elements in which variable is present, but instance is missing | The Charging Station SHALL report for every instance of the variable of the component in componentVariable. |
+| N02.FR.18 | N02.FR.11 AND<br>When Charging Station receives a GetMonitoringReportRequest with a component in a componentVariable element that has a component.evse.id, but component.evse.connector is missing | The Charging Station SHALL report the component(s) with this component.name, component.instance and component.evse.id for every component.evse.connector, whilst taking into account N02.FR.20. |
+| N02.FR.19 | N02.FR.11 AND<br>When Charging Station receives a GetMonitoringReportRequest with a component in a componentVariable element that has no component.evse.id | The Charging Station SHALL report the component(s) with this component.name, component.instance for every component.evse field (including top level component without component.evse), whilst taking into account N02.FR.20. |
+| N02.FR.20 | N02.FR.11 AND<br>When Charging Station receives a GetMonitoringReportRequest with a component in a componentVariable element that has a value for component.instance | The Charging Station SHALL report the component(s) with this component.name for every component.instance field, whilst taking into account N02.FR.18, N02.FR.19. |
+| N02.FR.21 | N02.FR.11 AND<br>When Charging Station receives a GetMonitoringReportRequest with a component in a componentVariable element that has no component.instance field | The Charging Station SHALL report the component(s) with this component.name for every component.instance field or the component(s) without component.instance field, whichever is the case, whilst taking into account N02.FR.18, N02.FR.19. |
+
+##### N03 - Set Monitoring Base
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Set Monitoring Base |
+| 2 | ID | N03 |
+| 3 | Objective(s) | To give the CSMS the ability to request the Charging Station to activate a set of preconfigured monitoring settings, as denoted by the value of MonitoringBase. |
+| 4 | Description | This use case describes how the CSMS requests the Charging Station to activate a set of preconfigured monitoring settings, as denoted by the value of MonitoringBase. It is up to the manufacturer of the Charging Station to define which monitoring settings are activated by All, FactoryDefault and HardWiredOnly. |
+|  | Actors | Charging Station, CSMS, CSO |
+|  | Scenario description | 1. The CSO triggers the CSMS to request a Charging Station to set a monitoring base.<br>2. The CSMS sends a SetMonitoringBaseRequest to the Charging Station.<br>3. The Charging Station responds with a SetMonitoringBaseResponse. |
+| 5 | Prerequisite(s) | Charging Station supports Monitoring |
+| 6 | Postcondition(s) | The Charging Station activated the set of monitoring settings, as denoted by the value of MonitoringBase. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | Upon receipt of a SetMonitoringBaseRequest for:<br><br>• monitoringBase = HardWiredOnly: the Charging Station will deactivate all pre-configured monitors and remove any previously configured custom monitors. Only the HardWiredMonitor monitors remain.<br>• monitoringBase = FactoryDefault: the Charging Station will (re)activate all PreconfiguredMonitor monitors and remove all custom monitors.<br>• monitoringBase = All: the Charging Station will activate all pre-configured monitors and leave previously configured CustomMonitor monitors intact. This includes the custom monitors that were created when changing an existing pre-configured monitor. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSO
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    P1->>P2: request to set a monitoring base
+    P2->>P3: SetMonitoringBaseRequest(monitoringBase)
+    P3-->>P2: SetMonitoringBaseResponse(status)
+```
+
+> *Figure 131. Sequence Diagram: Set Monitoring Base*
+
+###### N03 - Set Monitoring Base - Requirements
+
+Table 124. N03 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| N03.FR.01 | When the Charging Station accepts a setMonitoringBaseRequest | Then the Charging Station SHALL send a setMonitoringBaseResponse with Accepted. |
+| N03.FR.02 | When the Charging Station receives a setMonitoringBaseRequest for a not supported monitoringBase | Then the Charging Station SHALL send a setMonitoringBaseResponse with NotSupported. |
+| N03.FR.03 | N03.FR.01 AND<br>When the Charging Station received a setMonitoringBaseRequest with monitoringBase All | Then the Charging Station SHALL activate all preconfigured monitoring whilst leaving all installed custom monitors (including changed preconfigured monitors) intact. |
+| N03.FR.04 | N03.FR.01 AND<br>When the Charging Station received a setMonitoringBaseRequest with monitoringBase FactoryDefault | Then the Charging Station SHALL delete all custom monitors (including overruled pre-configured monitors) and activate the pre-configured monitors of the Charging Station. |
+| N03.FR.05 | N03.FR.01 AND<br>When the Charging Station received a setMonitoringBaseRequest with monitoringBase HardWiredOnly | Then the Charging Station SHALL clear all custom and disable all pre-configured monitors. Only hard-wired monitors remain active. |
+
+##### N04 - Set Variable Monitoring
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Set Variable Monitoring |
+| 2 | ID | N04 |
+| 3 | Objective(s) | To give the CSMS the ability to request the Charging Station to set monitoring triggers on Variables. |
+| 4 | Description | This use case describes how the CSMS requests the Charging Station to set monitoring triggers on Variables. Multiple triggers can be set for upper or lower thresholds, delta changes or periodic reporting. |
+|  | Actors | Charging Station, CSMS, CSO |
+|  | Scenario description | 1. The CSO triggers the CSMS to request a Charging Station to set a variable monitoring setting. 2. The CSMS sends a SetVariableMonitoringRequest to the Charging Station.<br>3. The Charging Station responds with a SetVariableMonitoringResponse. |
+| 5 | Prerequisite(s) | Charging Station supports Monitoring<br>The specific Variable supports Monitoring |
+| 6 | Postcondition(s) | The Charging Station activated the set of monitoring triggers on the Variables. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | All variableMonitoring settings are persistent across reboot.<br>A variableMonitoring setting is persistent after a firmware update, if the monitored variable still exists and it is still monitor-able. Otherwise the variableMonitoring setting is removed. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSO
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    P1->>P2: request to set a monitoring setting for a variable
+    P2->>P3: SetVariableMonitoringRequest(MonitoringData)
+    P3-->>P2: SetVariableMonitoringResponse(setMonitoringResult)
+```
+
+> *Figure 132. Sequence Diagram: Set Variable Monitoring*
+
+###### N04 - Set Variable Monitoring - Requirements
+
+Table 125. N04 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| N04.FR.01 | When the Charging Station receives a SetVariableMonitoringRequest with an X number of SetMonitoringData elements | The Charging Station SHALL respond with an SetVariableMonitoringResponse with an equal (X) number of SetMonitoringResult elements, one for every SetMonitoringData element in the SetVariableMonitoringRequest. |  |
+| N04.FR.02 | N04.FR.01 | Every SetMonitoringResult element in the SetVariableMonitoringResponse SHALL contain the same component and variable combination as one of the SetVariableMonitoringRequest elements in the SetVariableMonitoringRequest. |  |
+| N04.FR.03 | When the Charging Station receives a SetVariableMonitoringRequest with an unknown Component in SetMonitoringData | The Charging Station SHALL set the attributeStatus field in the corresponding SetMonitoringResult to: UnknownComponent. |  |
+| N04.FR.04 | When the Charging Station receives a SetVariableMonitoringRequest with a Variable that is unknown for the given Component in SetMonitoringData | The Charging Station SHALL set the attributeStatus field in the corresponding SetMonitoringResult to: UnknownVariable. |  |
+| N04.FR.05 | When the Charging Station receives a SetVariableMonitoringRequest with an MonitorType which is not supported by the specific Variable | The Charging Station SHALL set the attributeStatus field in the corresponding SetMonitoringResult to: UnsupportedMonitorType. |  |
+| N04.FR.06 | When the Charging Station receives a SetVariableMonitoringRequest with<br>( monitor type = UpperThreshold AND<br>value &lt; minLimit OR<br>value &gt; maxLimit ) OR<br>( monitor type = LowerThreshold AND<br>value &lt; minLimit OR<br>value &gt; maxLimit ) | The Charging Station SHALL set the attributeStatus field in the corresponding SetMonitoringResult to: Rejected. | minLimit and maxLimit refer to the VariableCharacteristicsType for the VariableType. Be aware that setting a UpperThreshold to the maxLimit or setting a LowerThreshold to the minLimit will result in a monitor that will never trigger.<br>More information on the reason of rejection can be provided in the optional statusInfo element. |
+| N04.FR.07 | When the Charging Station receives a SetVariableMonitoringRequest for a monitor that conflicts with safety requirements. | The Charging Station MAY set the attributeStatus field in the corresponding SetMonitoringResult to: &lt; Rejected. | e.g. when the requested monitoring overrides factory set security monitoring. |
+| N04.FR.08 | When the Charging Station was able to set the given value in the SetMonitoringData | The Charging Station SHALL set the attributeStatus field in the corresponding SetMonitoringResult to: Accepted. | Please refer to use case N07 - Alert Event on how to handle the different monitor types . |
+| N04.FR.09 |  | The maximum size and number of items of monitoringData in one SetVariableMonitoringRequest message is determined by the ItemsPerMessageSetVariableMonitoring and BytesPerMessageSetVariableMonitoring Configuration Variables. |  |
+| N04.FR.10 | When the Charging Station receives a SetVariableMonitoringRequest for a component/variable combination for which a monitor with the same type and severity already exists with a different id. | The Charging Station SHALL set the attributeStatus field in the corresponding SetMonitoringResult to: Duplicate. | There cannot be two monitors of the same type with the same severity on the same variable. E.g. when a component/variable has a monitor with an UpperThreshold at value "67" and severity "4-Error", then there cannot be another UpperThreshold at value "78" with same severity "4-Error" defined. |
+| N04.FR.11 | When the Charging Station receives a SetVariableMonitoringRequest without an Id AND<br>N04.FR.08 | The Charging Station will generate an Id and return it in the SetVariableMonitoringResponse. |  |
+| N04.FR.12 | When the Charging Station receives a SetVariableMonitoringRequest with an Id AND<br>A monitor exists matching the given Id AND<br>The given Component/Variable combination corresponds with the existing VariableMonitor. | The Charging Station SHALL replace the monitor. |  |
+| N04.FR.13 | When the Charging Station receives a SetVariableMonitoringRequest with an Id AND<br>No monitor exists matching the given Id. | The Charging Station SHALL set the attributeStatus field in the corresponding SetMonitoringResult to: Rejected. |  |
+| N04.FR.14 | When the Charging Station receives a SetVariableMonitoringRequest with type Delta and value contains a negative value. | The Charging Station SHALL set the attributeStatus field in the corresponding SetMonitoringResult to: Rejected. | More information can be provided in the optional statusInfo element. |
+| N04.FR.15 | N04.FR.12 AND<br>The replaced VariableMonitor belonged to the 'PreconfiguredMonitors'. | The new VariableMonitor shall be classified as a 'CustomMonitor', until reset by a SetMonitoringBaseRequest. |  |
+| N04.FR.16 | When the Charging Station receives a SetVariableMonitoringRequest with an Id AND<br>a monitor exists matching the given Id AND<br>the given Component/Variable combination does NOT correspond with the existing VariableMonitor. | The Charging Station SHALL respond with Rejected AND NOT replace the VariableMonitor. | It is not allowed to change Variable or Component of a monitor. |
+| N04.FR.17 | When the CSMS sends a SetVariableMonitoringRequest with type Delta for a Variable that is NOT of a numeric type | It is RECOMMENDED to use a value of 1. | value is irrelevant for non-numeric types (e.g. any type except decimal or integer), since the monitor is triggered by every change of the Variable. |
+| N04.FR.18 | N04.FR.12 AND<br>The id in the SetVariableMonitoringRequest refers to a HardWiredMonitor | The Charging Station SHALL respond with Rejected AND NOT replace the VariableMonitor. | It is not possible to change a hardwired monitor. |
+| N04.FR.19 | The Charging Station has rebooted | The CSMS IS RECOMMENDED to send a GetMonitoringReportRequest message to get a new list of monitors. | Custom monitors are persistent after reboot or firmware update, but IDs may have changed. |
+| N04.FR.20 | When the Charging Station receives a SetVariableMonitoringRequest with type Delta and the value is zero. | The Charging Station SHOULD set the attributeStatus field in the corresponding SetMonitoringResult to: Rejected. | N04.FR.14 describes rejecting the negative value. This requirement allows the Charging Station to also reject the value zero. |
+
+##### N05 - Set Monitoring Level
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Set Monitoring Level |
+| 2 | ID | N05 |
+| 3 | Objective(s) | To give the CSMS the ability to request the Charging Station to restrict the reporting of monitoring events by NotifyEventRequest to only those monitors with a severity number lower than or equal to a certain severity. |
+| 4 | Description | It may be desirable to restrict the reporting of monitoring events, to only those monitors with a severity number lower than or equal to a certain severity. For example when the data-traffic between Charging Station and CSMS needs to limited for some reason. The CSMS can control which events it will to be notified of by the Charging Station with the SetMonitoringLevelRequest message. |
+|  | Actors | Charging Station, CSMS, CSO |
+|  | Scenario description | 1. The CSO triggers the CSMS to request a Charging Station to restrict the reporting of monitoring events, by setting a severity level limit.<br>2. The CSMS sends a SetMonitoringLevelRequest to the Charging Station.<br>3. The Charging Station responds with a SetMonitoringLevelResponse. |
+| 5 | Prerequisite(s) | Charging Station supports Monitoring |
+| 6 | Postcondition(s) | The Charging Station restricted the reporting of monitoring events by NotifyEventRequest to only those wanted by the user. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSO
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    P1->>P2: request to set a monitoring severity level
+    P2->>P3: SetMonitoringLevelRequest(severity)
+    P3-->>P2: SetMonitoringLevelResponse(status)
+```
+
+> *Figure 133. Sequence Diagram: Set Monitoring Level*
+
+###### N05 - Set Monitoring Level - Requirements
+
+Table 126. N05 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| N05.FR.01 | When the Charging Station accepts a setMonitoringLevelRequest | The Charging Station SHALL send a setMonitoringLevelResponse with Accepted. |
+| N05.FR.02 | When the Charging Station receives a setMonitoringLevelRequest for a severity that is out of range | The Charging Station SHALL send a setMonitoringLevelResponse with Rejected . |
+| N05.FR.03 | N05.FR.01 | The Charging Station SHALL restrict the reporting of monitoring events by NotifyEventRequest to only those monitors with a severity number lower than or equal to the given severity. |
+
+##### N06 - Clear / Remove Monitoring
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Clear / Remove Monitoring |
+| 2 | ID | N06 |
+| 3 | Objective(s) | To give the CSMS the ability to clear / remove monitoring settings. |
+| 4 | Description | A monitoring setting can be cleared (removed) by sending a ClearVariableMonitoringRequest with the id of the monitoring setting. |
+|  | Actors | Charging Station, CSMS, CSO |
+|  | Scenario description | 1. The CSO triggers the CSMS to request clearing/removing one or more variables in a Charging Station.<br>2. The CSMS sends a ClearVariableMonitoringRequest to the Charging Station.<br>3. The Charging Station responds with a ClearVariableMonitoringResponse. |
+| 5 | Prerequisite(s) | Charging Station supports Monitoring |
+| 6 | Postcondition(s) | The Charging Station cleared / removed the requested monitoring settings. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSO
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    P1->>P2: request to clear/remove a variable monitoring
+    P2->>P3: ClearVariableMonitoringRequest(id)
+    P3-->>P2: ClearVariableMonitoringResponse(status)
+```
+
+> *Figure 134. Sequence Diagram: Clear / Remove Monitoring*
+
+###### N06 - Clear / Remove Monitoring - Requirements
+
+Table 127. N06 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| N06.FR.01 | When the Charging Station accepts a ClearVariableMonitoringRequest | The Charging Station SHALL send a ClearVariableMonitoringResponse with Accepted. |
+| N06.FR.02 | When the Charging Station receives a ClearVariableMonitoringRequest with a non- existing id | The Charging Station SHALL send a ClearVariableMonitoringResponse with NotFound. |
+| N06.FR.03 | When the Charging Station receives a ClearVariableMonitoringRequest for an id referring to a monitor that cannot be cleared (for example because it is hardcoded). | The Charging Station SHALL send a ClearVariableMonitoringResponse with Rejected. |
+| N06.FR.04 |  | The CSMS SHALL NOT put more id elements in a ClearVariableMonitoringRequest than reported by the Charging Station via: ItemsPerMessageClearVariableMonitoring and BytesPerMessageClearVariableMonitoring. |
+| N06.FR.05 |  | For every id in a ClearVariableMonitoringRequest the Charging Station SHALL add a clearMonitoringResult element to the ClearVariableMonitoringResponse sent to the CSMS. |
+| N06.FR.06 | Charging Station receives a ClearVariableMonitoringRequest with more id elements than allowed by ItemsPerMessageClearVariableMonitoring | The Charging Station MAY respond with a CALLERROR(OccurenceConstraintViolation) |
+| N06.FR.07 | Charging Station receives a ClearVariableMonitoringRequest with a length of more bytes than allowed by BytesPerMessageClearVariableMonitoring | The Charging Station MAY respond with a CALLERROR(FormatViolation) |
+
+##### 2.3. Monitoring Events
+
+##### N07 - Alert Event
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Alert Event |
+| 2 | ID | N07 |
+| 3 | Objective(s) | To give the Charging Station the ability to notify the CSMS about monitoring events. |
+| 4 | Description | NotifyEventRequest reports every Component/Variable for which a VariableMonitoring setting was triggered. Only the VariableMonitoring settings that are responsible for triggering an event are included. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. If a threshold or a delta value has exceeded, the Charging Station sends a NotifyEventRequest to the CSMS.<br>2. The CSMS responds with a NotifyEventResponse. |
+| 5 | Prerequisite(s) | The Charging Station has active monitoring settings.<br>The monitoring setting(s) might have been configured explicitly via a SetVariableMonitoring message or it might be "hard-wired" in the Charging Station’s firmware. |
+| 6 | Postcondition(s) | The Charging Station notified the CSMS about the monitoring events. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | Requirement N07.FR.04 states that events with a severity equal or less than OfflineMonitoringEventQueuingSeverity shall be queued while the charging station is offline, and delivered once online. This implies that events with a severity greater than OfflineMonitoringEventQueuingSeverity will not be sent to CSMS. The result is, that the logical chain of events may be broken when the charging station is back online.<br><br>For example, a monitoring event for a variable exceeding a threshold occurred while offline and was not sent. Once back online, at some point in time the monitoring event is reported with the variable cleared set to true, but CSMS did not even know that the threshold had been exceeded. CSMS will have to be able to deal with that.<br><br>This problem can be prevented, while still adhering to the specification, by not simply discarding these monitoring events, but by delaying the evaluation of those monitors that exceed OfflineMonitoringEventQueuingSeverity, until the charging station comes back online. The result is, that when the charging station is back online, CSMS will get the monitoring events that apply to the current situation, and it is fully up-to-date regarding the monitors. Only those monitoring events that were triggered & cleared during the offline period will remain invisible to CSMS. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    alt If a threshold or a delta value of a monitoring setting has been reached
+        loop For each report part
+            P1->>P2: NotifyEventRequest(generatedAt, tbc, seqNo, eventData)
+            P2-->>P1: NotifyEventResponse()
+        end
+    end
+```
+
+> *Figure 135. Sequence Diagram: Alert Event*
+
+###### N07 - Alert Event - Requirements
+
+Table 128. N07 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| N07.FR.02 | When a monitored value returns to within the set UpperThreshold or LowerThreshold | The Charging Station SHALL send a NotifyEventRequest with an eventData with the attribute cleared is true. |  |
+| N07.FR.03 | When the CSMS receives an NotifyEventRequest | The CSMS SHALL respond with an empty NotifyEventResponse. |  |
+| N07.FR.04 | When a monitor is triggered AND<br>The severity number of the monitor is equal to or lower than the severity number set in the Configuration Variable OfflineMonitoringEventQueuingSeverity<br>AND<br>The Charging Station is offline | The Charging Station SHALL queue this NotifyEventRequest and deliver it when it is back online. |  |
+| N07.FR.05 | When a monitor is triggered AND another event caused this event | The Charging Station MAY include the eventId of the other event in the cause field of the eventData element in the NotifyEventRequest message. |  |
+| N07.FR.06 | When a monitor is triggered | An eventData element in a NotifyEventRequest SHALL contain the Component, Variable and variableMonitoringId that caused the event. |  |
+| N07.FR.07 | When a monitor is triggered | The Charging Station SHALL set the seqNo of the first NotifyEventRequest sent for this event to 0. |  |
+| N07.FR.10 | When a monitor is triggered AND<br>A variableMonitoring setting has been set on a write-only variable. | The actualField of the NotifyEventRequest SHALL be empty. |  |
+| N07.FR.11 | When modifying a set UpperThreshold or LowerThreshold VariableMonitor. | The Charging Station SHALL check if the new threshold clears the old threshold OR if the new threshold is exceeded by the monitored value. |  |
+| N07.FR.12 | When removing a set UpperThreshold or LowerThreshold VariableMonitor AND<br>the threshold was exceeded. | The Charging Station SHALL NOT send a NotifyEventRequest with an eventData with the attribute cleared is true. |  |
+| N07.FR.13 |  | A VariableMonitoring needs to be stored persistently across reboots. |  |
+| N07.FR.14 | When a variableMonitoring setting of type UpperThreshold or LowerThreshold has been triggered AND after a reboot occurred the monitored value returned within the configured threshold. | The Charging Station SHALL send a NotifyEventRequest with an eventData with the attribute cleared is true. |  |
+| N07.FR.15 | When a monitor is triggered AND<br>The severity of the monitor is greater than the monitoring severity level set in a SetMonitoringLevelRequest by the CSMS (see use case N05 - Set Monitoring Level) | The Charging Station SHALL NOT send a NotifyEventRequest for the triggered monitor. |  |
+| N07.FR.16 | When there is a monitor with type UpperThreshold on a Component/Variable combination AND<br>the Actual value (attributeType Actual) of the Variable exceeds value | The Charging Station SHALL send a NotifyEventRequest with trigger Alerting for the triggered monitor. | Notification is sent when exceeding the threshold, not on the threshold. |
+| N07.FR.17 | When there is a monitor with type LowerThreshold on a Component/Variable combination AND<br>the Actual value (attributeType Actual) of the Variable drops below value | The Charging Station SHALL send a NotifyEventRequest with trigger Alerting for the triggered monitor. | Notification is sent when dropping below the threshold, not on the threshold. |
+| N07.FR.18 | When there is a monitor with type Delta on a Component/Variable combination AND<br>the Variable is of a numeric type AND the Actual value (attributeType Actual) of the Variable has changed more than plus or minus value since the time that this monitor was set or since the last time this event notice was sent, whichever was last, | The Charging Station SHALL send a NotifyEventRequest with trigger Delta for the triggered monitor. |  |
+| N07.FR.19 | When there is a monitor with type Delta on a Component/Variable combination AND<br>the Variable is NOT of a numeric type AND<br>the Actual value ( attributeType`Actual`) of the Variable has changed since the time that this monitor was set or since the last time this event notice was sent, whichever was last, (Note: For variables that are not numeric, like boolean, string or enumerations, a monitor of type Delta will trigger an event notice whenever the variable changes, regardless of the value of value) | The Charging Station SHALL send a NotifyEventRequest with trigger Delta for the triggered monitor. |  |
+
+##### N08 - Periodic Event
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Periodic Event |
+| 2 | ID | N08 |
+| 3 | Objective(s) | To give the Charging Station the ability to notify the CSMS periodically about monitoring events. |
+| 4 | Description | NotifyEventRequest reports every Component/Variable for which a VariableMonitoring setting was triggered. Only the VariableMonitoring settings that are responsible for triggering an event are included. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. If a periodic value has exceeded, the Charging Station sends a NotifyEventRequest with trigger periodic to the CSMS.<br>2. The CSMS responds with a NotifyEventResponse. |
+| 5 | Prerequisite(s) | The Charging Station has active monitoring settings.<br>The monitoring setting(s) might have been configured explicitly via a SetVariableMonitoring message or it might be "hard-wired" in the Charging Station’s firmware. |
+| 6 | Postcondition(s) | The Charging Station notified the CSMS about the monitoring events. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    loop Each time the periodic value of a monitoring setting has been reached
+        loop For each report part
+            P1->>P2: NotifyEventRequest(generatedAt, tbc, seqNo, eventData)
+            P2-->>P1: NotifyEventResponse()
+        end
+    end
+```
+
+> *Figure 136. Sequence Diagram: Periodic Event*
+
+###### N08 - Periodic Event - Requirements
+
+Table 129. N08 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| N08.FR.02 | When the CSMS receives an NotifyEventRequest | The CSMS SHALL respond with an empty NotifyEventResponse. |
+| N08.FR.03 | N08.FR.06 OR N08.FR.07<br>AND<br>The severity number of the monitor is equal to or lower than the severity number set in the Configuration Variable OfflineMonitoringEventQueueingSever ity<br>AND<br>The Charging Station is offline | The Charging Station SHALL queue this NotifyEventRequest and deliver it when it is back online. |
+| N08.FR.04 | N08.FR.06 OR N08.FR.07 AND<br>This NotifyEventRequest is the first or only report part. | The Charging Station SHALL set seqNo to 0. |
+| N08.FR.05 | N08.FR.06 OR N08.FR.07 AND<br>When the variableMonitoring setting which triggered the event is either of type Periodic or PeriodicClockAligned | The Charging Station SHALL set trigger to Periodic. |
+| N08.FR.06 | When there is a monitor with type Periodic on a Component/Variable combination AND<br>the number of seconds specified in value have passed (starting from the time that this monitor was set or triggered) | The Charging Station SHALL send a NotifyEventRequest with trigger Periodic for the triggered monitor. |
+| N08.FR.07 | When there is a monitor with type PeriodicClockAligned on a Component/Variable combination AND<br>the number of seconds specified by value, starting from the nearest clock-aligned interval after this monitor was set, have passed (For example, a value of 900 will trigger event notices at 0, 15, 30 and 45 minutes after the hour, every hour) | The Charging Station SHALL send a NotifyEventRequest with trigger Periodic for the triggered monitor. |
+
+##### 2.4. Customer Information
+
+##### N09 - Get Customer Information
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Get Customer Information |
+| 2 | ID | N09 |
+| 3 | Objective(s) | To enable the CSMS to retrieve raw customer information from a Charging Station. |
+| 4 | Description | The CSMS sends a message to the Charging Station to retrieve raw customer information, for example to be compliant with local privacy laws. The Charging Station notifies the CSMS by sending one or more reports. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSMS sends a CustomerInformationRequest with the report flag set to true to the Charging Station with a reference to a customer (idToken, customerCertificate or customerIdentifier).<br>2. The Charging Station responds with CustomerInformationResponse, indicating whether it will send it or not.<br>3. The Charging Station sends one or more NotifyCustomerInformationRequest messages to the CSMS.<br>4. The CSMS responds with one or more NotifyCustomerInformationResponse messages to the Charging Station. |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | The CSMS has Successfully received a CustomerInformationResponse message with status Accepted AND has Successfully received the requested data. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | The fact that customerCertificate can be supplied to CustomerInformationRequest does not imply that there is a requirement to store plug-and-charge contract certificates on a charging station. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    P1->>P2: CustomerInformationRequest(report = true, clear = false)
+    P2-->>P1: CustomerInformationResponse()
+    loop for each report part
+        P2->>P1: NotifyCustomerInformationRequest()
+        P1-->>P2: NotifyCustomerInformationResponse()
+    end
+```
+
+> *Figure 137. Sequence Diagram: Get Customer Information*
+
+###### N09 - Get Customer Information - Requirements
+
+Table 130. N09 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| N09.FR.01 | When the CSMS wants to retrieve CustomerInformation from the Charging Station. | The report flag in the CustomerInformationRequest SHALL be set to true. |  |
+| N09.FR.02 | When the Charging Station receives a CustomerInformationRequest AND<br>it is in a state where it can process this request. | the Charging Station SHALL respond with a CustomerInformationResponse message with status Accepted . |  |
+| N09.FR.03 | When the Charging Station is in a state where it cannot process this request. | On receipt of the CustomerInformationRequest the Charging Station SHALL respond with a CustomerInformationResponse with status Rejected . |  |
+| N09.FR.04 |  | The CSMS SHALL include a reference to a customer by including either an idToken, customerCertificate or customerIdentifier in the CustomerInformationRequest. |  |
+| N09.FR.05 | N09.FR.02 AND<br>the Charging Station has information stored about the customer referred to by the customer identifier | The Charging Station SHALL send the requested information via one or more NotifyCustomerInformationRequest messages to the CSMS. |  |
+| N09.FR.06 | N09.FR.02 AND<br>the Charging Station has no information stored about the customer referred to by the customer identifier. | The Charging Station SHALL send one NotifyCustomerInformationRequest message to the CSMS with the data field set to an empty string. |  |
+| N09.FR.07 | When receiving a CustomerInformationRequest with both the report flag as well as the clear flag are set to false | It is RECOMMENDED to respond with status a CustomerInformationResponse message with status Rejected . |  |
+| N09.FR.08 | When requesting user information according to the customerCertificate | The CSMS SHALL use the hashAlgorithm, which was used to install the certificate. | When a new firmware is installed it is RECOMMENDED that the CSMS requests the certificate first using GetInstalledCertificateIds Request to be sure of the used hashAlgorithm. |
+| N09.FR.09 | When CustomerInformationRequest contains none of idToken, customerCertificate or customerIdentifier OR CustomerInformationRequest contains more than one of idToken, customerCertificate or customerIdentifier | Charging Station SHALL respond with status = Invalid | Only one value for either idToken, customerCertificate or customerIdentifier may be provided.<br>Charging Station counterpart requirement of N09.FR.04. |
+
+##### N10 - Clear Customer Information
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Clear Customer Information |
+| 2 | ID | N10 |
+| 3 | Objective(s) | To enable the CSMS to clear (and retrieve) raw customer information from a Charging Station. |
+| 4 | Description | The CSMS sends a message to the Charging Station to clear (and retrieve) raw customer information, for example to be compliant with local privacy laws. The Charging Station notifies the CSMS by sending one or more reports. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSMS sends CustomerInformationRequest with the clear flag set to true to the Charging Station with a reference to a customer (idToken, customerCertificate or customerIdentifier).<br>2. The Charging Station responds with CustomerInformationResponse, indicating whether it will send it or not.<br>3. If the report flag is set to true, the Charging Station sends one or more NotifyCustomerInformationRequest messages to the CSMS.<br>4. The CSMS responds with one or more NotifyCustomerInformationResponse messages to the Charging Station. |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | The CSMS has Successfully received a CustomerInformationResponse message with status Accepted, the Charging Station has removed the customer information as requested and (if report flag was set to true) the CSMS has Successfully received the removed data. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    P1->>P2: CustomerInformationRequest(report, clear = true)
+    P2-->>P1: CustomerInformationResponse()
+    opt if report = true
+        loop for each report part
+            P2->>P1: NotifyCustomerInformationRequest()
+            P1-->>P2: NotifyCustomerInformationResponse()
+        end
+    end
+    P2->>P2: clear customer information
+```
+
+> *Figure 138. Sequence Diagram: Clear Customer Information*
+
+###### N10 - Clear Customer Information - Requirements
+
+Table 131. N10 - Requirements
+
+| ID | Precondition | Requirement definition | Note |
+| --- | --- | --- | --- |
+| N10.FR.01 | When the Charging Station receives a CustomerInformationRequest AND<br>it is in a state where it can process this request. | the Charging Station SHALL respond with a CustomerInformationResponse message with status Accepted . |  |
+| N10.FR.02 | When the Customer referred to by the customer identifier is present in the Local Authorization List of a Charging Station | The CSMS SHALL update the Local Authorization List using the SendLocalListRequest (see D01 - Send Local Authorization List). | To prevent problems with Local Authorization List versions. |
+| N10.FR.03 | N10.FR.01 AND<br>receiving a CustomerInformationRequest with the clear flag set to true and the report flag set to true AND<br>the Charging Station has information stored about the customer referred to by the customer identifier. | The Charging Station SHALL remove all customer related data for the Customer referred to by the customer identifier from the Charging Station, except from the LocalList AND the Charging Station SHALL send the cleared information via one or more NotifyCustomerInformationRequest messages to the CSMS. | To prevent problems with LocalList versions only the CSMS can change the contents of the LocalList. |
+| N10.FR.04 | N10.FR.01 AND<br>receiving a CustomerInformationRequest with the clear flag set to true and the report flag set to true AND<br>the Charging Station has no information stored about the customer referred to by the customer identifier. | The Charging Station SHALL send one NotifyCustomerInformationRequest message to the CSMS indicating that no data was found. |  |
+| N10.FR.05 | When the Charging Station receives a CustomerInformationRequest and is in a state where it cannot process this request. | The Charging Station SHALL respond with a CustomerInformationResponse with status Rejected |  |
+| N10.FR.06 | N10.FR.01 AND<br>receiving a CustomerInformationRequest with the clear flag set to true, the report flag set to false | The Charging Station SHALL remove all customer related data for the Customer referred to by the customer identifier from the Charging Station, except from the LocalList AND the Charging Station SHALL send one NotifyCustomerInformationRequest message to the CSMS indicating that the data was cleared. | To prevent problems with LocalList versions only the CSMS can change the contents of the LocalList. |
+| N10.FR.07 | When receiving a CustomerInformationRequest with both the report flag as well as the clear flag are set to false | It is RECOMMENDED to respond with a CustomerInformationResponse message with status Rejected . |  |
+| N10.FR.08 |  | The CSMS SHALL include a reference to a customer by including either an idToken, customerCertificate or customerIdentifier in the CustomerInformationRequest. |  |
+| N10.FR.09 | When clearing user information according to the customerCertificate | The CSMS SHALL use the hashAlgorithm, which was used to install the certificate. | When a new firmware is installed it is RECOMMENDED that the CSMS requests the certificate first using GetInstalledCertificateIds Request to be sure of the used hashAlgorithm. |
+
+### O. Display Message
+
+#### 1. Introduction
+
+With the DisplayMessage feature, OCPP enables a CSO to display a message or a cycle of messages on a Charging Station,
+that is not part of the firmware of the Charging Station. The CSO gets control over these messages: the CSO can set,
+retrieve (get), replace and clear messages.
+
+Every message can be configured in different languages and different message formats. See
+DisplayMessageSupportedFormats. So the Charging Station can select the correct format/language when it needs to display
+a message to a user. Every message the CSO sends to the Charging Station has some parameters to control when and how a
+message is shown: priority, state, start/end time etc. See DisplayMessageSupportedPriorities.
+
+> **NOTE**: It is not possible to retrieve/modify messages not configured via SetDisplayMessageRequest. (In other words:
+> Message coded in the firmware of a Charging Station cannot be modified.)
+
+#### 2. Use cases & Requirements
+
+##### O01 - Set DisplayMessage
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Set DisplayMessage |
+| 2 | ID | O01 |
+| 3 | Objective(s) | To enable a CSO to display additional messages on a Charging Station that are not part of the firmware. |
+| 4 | Description | This use case describes how a CSO can set a message to be displayed on a Charging Station. Depending on the given parameters the message shall be displayed a certain way and at a certain moment on the Charging Station. |
+|  | Actors | CSO, CSMS, Charging Station |
+|  | Scenario description | 1. The CSO configures the CSMS to send a request to set a new message.<br>2. The CSMS sends a SetDisplayMessageRequest message to the Charging Station.<br>3. The Charging Station accepts the request by sending a SetDisplayMessageResponse message to the CSMS.<br>4. The Charging Station shows the new message on the display at the configured moment. |
+|  | Alternative scenario(s) | O02 - Set DisplayMessage for Transaction<br>O06 - Replace DisplayMessage |
+| 5 | Prerequisites | No messages configured with the same IDs. |
+| 6 | Postcondition(s) | The new message will be displayed on the Charging Station (time, duration and position depending on configuration) |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | The maximum number of messages that can be stored in a Charging Station can be read by the CSMS in the Configuration Variable:NumberOfDisplayMessages.maxLimit. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSO
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    P1->>P2: Set new messages()
+    P2->>P3: SetDisplayMessagesRequest(...)
+    P3->>P2: SetDisplayMessagesResponse(Accepted)
+    opt
+        P2->>P1: notification
+    end
+```
+
+> *Figure 139. Set DisplayMessage sequence diagram*
+
+###### O01 - Set DisplayMessage - Requirements
+
+Table 132. O01 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| O01.FR.01 | When the Charging Station receives a MessageInfoType object via a SetDisplayMessageRequest and the priority of the message is not supported by the Charging Station | The Charging Station SHALL send a SetDisplayMessageResponse with status: NotSupportedPriority.<br>(See configuration variable DisplayMessageSupportedPriorities for supported priorities). |
+| O01.FR.02 | When the Charging Station receives a MessageInfoType object via a SetDisplayMessageRequest and the state of the message is not supported by the Charging Station | The Charging Station SHALL send a SetDisplayMessageResponse with status: NotSupportedState.<br>(See configuration variable DisplayMessageSupportedStates for supported states). |
+| O01.FR.03 | When the Charging Station receives a MessageInfoType object via a SetDisplayMessageRequest and the format of the message is not supported by the Charging Station | The Charging Station SHALL send a SetDisplayMessageResponse with status: NotSupportedMessageFormat.<br>(See configuration variable DisplayMessageSupportedFormats for supported formats). |
+| O01.FR.04 |  | When a CSMS sends a message to a Charging Station that does not belong to a transaction, the field: transactionId in the message field SHALL be omitted. |
+| O01.FR.05 |  | The CSMS MAY include a startTime and endTime when setting a message. |
+| O01.FR.06 | O01.FR.05 | The Charging Station SHALL NOT display the DisplayMessage message before the startTime. |
+| O01.FR.07 | O01.FR.05 | The Charging Station SHALL remove a DisplayMessage message after the endTime. |
+| O01.FR.08 | When the Charging Station knows the language preferences of the EV Driver | The Charging Station SHALL display the DisplayMessage message in the preferred language, if available. |
+| O01.FR.09 | O01.FR.08 | When no matching language is available, it is RECOMMENDED to show a DisplayMessage message in English as fall-back, if available. |
+| O01.FR.10 |  | The Charging Station SHALL store the messages in persistent storage, so they survive a power cycle/reboot of the Charging Station. |
+| O01.FR.11 | When the Charging Station receives a SetDisplayMessageRequest and the total number of messages after having handled this request will exceed NumberOfDisplayMessages.maxLimit. | The Charging Station SHALL respond with status: Rejected. |
+| O01.FR.12 | When the Charging Station receives a SetDisplayMessageRequest and the priority of the message is NormalCycle | The Charging Station SHALL show this message at the configured moment in the normal cycle of messages. |
+| O01.FR.13 | When the Charging Station receives a SetDisplayMessageRequest and the priority of the message is InFront | The Charging Station SHALL show this message at the configured moment, regardless of the normal cycle of messages. |
+| O01.FR.14 | When multiple messages with priority InFront are configured to be shown at the same time | The Charging Station SHALL cycle these messages. |
+| O01.FR.15 | When the Charging Station receives a SetDisplayMessageRequest and the priority of the message is AlwaysFront | The Charging Station SHALL show this message at the configured moment, regardless of other installed messages. Hence, it shall not cycle it with other messages and the Charging Station’s own messages shall not override this message. |
+| O01.FR.16 | O01.FR.15 AND<br>Another message with priority AlwaysFront is already set | The Charging Station SHALL replace the old message with the newly set message. |
+| O01.FR.17 |  | Language SHALL be specified as RFC-5646 tags, see: [RFC5646], example: US English is: "en-US" |
+|  | Multiple Dis | play support |
+| O01.FR.20 | When Charging Station has multiple displays AND<br>Charging Station receives a SetDisplayMessageRequest without a display element in its MessageInfoType | Charging Station SHOULD use the message for the main display(s) |
+| O01.FR.21 | When receiving a GetBaseReportRequest AND Charging Station has one or more displays | Charging Station SHOULD include in the report a Display component for every display it contains. |
+| O01.FR.22 | When Charging Station receives a SetDisplayMessageRequest with Display element referencing an unknown Display in its MessageInfoType | Charging Station SHOULD respond with a SetDisplayMessageResponse with status = Rejected. |
+| O01.FR.23 | When Charging Station receives a SetDisplayMessageRequest with Display element referencing a known Display in its MessageInfoType | Charging Station SHOULD use the message only for the specified display. |
+
+##### O02 - Set DisplayMessage for Transaction
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Set DisplayMessage for Transaction |
+| 2 | ID | O02 |
+|  | Parent use case | O01 - Set DisplayMessage |
+| 3 | Objective(s) | To enable a CSO to display messages during an ongoing transaction on a Charging Station that are not build in to the firmware. |
+| 4 | Description | This use case describes how a CSO can set a message to be displayed on a Charging Station for a specific transaction. Depending on the given parameters the message shall be displayed a certain way on the Charging Station. |
+|  | Actors | CSO, CSMS, Charging Station |
+|  | Scenario description | 1. The CSO configures the CSMS to send a request to show a new message during a given transaction.<br>2. The CSMS sends a SetDisplayMessageRequest message with the transactionId to the Charging Station.<br>3. The Charging Station accepts the request by sending a SetDisplayMessageResponse message to the CSMS.<br>4. The Charging Station shows the new message on the display while the transaction is ongoing. |
+|  | Alternative scenario(s) | O01 - Set MessageMessage<br>O06 - Replace MessageMessage |
+| 5 | Prerequisites | No messages configured with the same IDs. |
+| 6 | Postcondition(s) | The new message will be displayed on the Charging Station while the transaction is ongoing (time, duration and position depend on configuration) |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | The maximum number of messages that can be stored in a Charging Station can be read by the CSMS in the Configuration Variable:NumberOfDisplayMessages.maxLimit. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSO
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    Note over P3: A transaction with<br/>id=123 is ongoing
+    P1->>P2: Set new messages(transactionId=123)
+    P2->>P3: SetDisplayMessagesRequest(transactionId=123,...)
+    P3->>P2: SetDisplayMessagesResponse(Accepted)
+    opt
+        P2->>P1: notification
+    end
+    Note over P3: At configured moment
+    P3->>P3: Display Message
+    Note over P3: Transaction with<br/>id=123 ends
+    P3->>P3: Remove Message
+```
+
+> *Figure 140. Set DisplayMessage for transaction sequence diagram*
+
+###### O02 - Set DisplayMessage for Transaction - Requirements
+
+Table 133. O02 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| O02.FR.01 | When the Charging Station receives a Message object via a SetDisplayMessageRequest and the transactionId of the message is not known by the Charging Station | The Charging Station SHALL send a SetDisplayMessageResponse with status: UnknownTransaction. |
+| O02.FR.02 | When the transaction with the given transactionId ends | The Charging Station SHALL remove the message from the list of messages. |
+| O02.FR.03 | When the Charging Station receives a MessageInfo object via a SetDisplayMessageRequest and the priority of the message is not supported by the Charging Station | The Charging Station SHALL send a SetDisplayMessageResponse with status: NotSupportedPriority. |
+| O02.FR.04 | When the Charging Station receives a MessageInfo object via a SetDisplayMessageRequest and the state of the message is not supported by the Charging Station | The Charging Station SHALL send a SetDisplayMessageResponse with status: NotSupportedState. |
+| O02.FR.05 | When the Charging Station receives a MessageInfo object via a SetDisplayMessageRequest and the format of the message is not supported by the Charging Station | The Charging Station SHALL send a SetDisplayMessageResponse with status: NotSupportedMessageFormat. |
+| O02.FR.06 |  | The Charging Station SHALL NOT display the DisplayMessage message before the startTime. |
+| O02.FR.07 |  | The Charging Station SHALL remove a DisplayMessage message after the endTime. |
+| O02.FR.08 | When the Charging Station knows the language preferences of the EV Driver | The Charging Station SHALL display the DisplayMessage message in the preferred language, if available. |
+| O02.FR.09 | O02.FR.08 | When no matching language is available, it is RECOMMENDED to show a DisplayMessage message in English as fall-back, if available. |
+| O02.FR.10 |  | The Charging Station SHALL store the messages in persistent storage, so they survive a power cycle/reboot of the Charging Station. |
+| O02.FR.11 | When the Charging Station receives a SetDisplayMessageRequest and the total number of messages after having handled this request will exceed NumberOfDisplayMessages.maxLimit. | The Charging Station SHALL respond with status: Rejected. |
+| O02.FR.12 |  | Language SHALL be specified as RFC-5646 tags, see: [RFC5646], example: US English is: "en-US" |
+| O02.FR.14 | When the Charging Station receives a SetDisplayMessageRequest and the priority of the message is NormalCycle | The Charging Station SHALL show this message in the normal cycle of messages. |
+| O02.FR.15 | When the Charging Station receives a SetDisplayMessageRequest and the priority of the message is InFront | The Charging Station SHALL show this message at the configured moment, regardless of the normal cycle of messages. |
+| O02.FR.16 | When multiple messages with priority InFront are configured to be shown at the same time | The Charging Station SHALL cycle these messages. |
+| O02.FR.17 | When the Charging Station receives a SetDisplayMessageRequest and the priority of the message is AlwaysFront | The Charging Station SHALL show this message at the configured moment, regardless of other installed messaged. Hence, it shall not cycle it with other messages and the Charging Station’s own message shall not override this message. |
+| O02.FR.18 | O02.FR.17 AND<br>Another message with priority AlwaysFront is already set | The Charging Station SHALL replace the old message with the newly set message. |
+
+##### O03 - Get All DisplayMessages
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Get All DisplayMessages |
+| 2 | ID | O03 |
+| 3 | Objective(s) | Enable a CSO to retrieve all messages currently configured in a Charging Station. |
+| 4 | Description | This use case describes how a CSO can request all the installed DisplayMessages configured via OCPP in a Charging Station.<br>The Charging Station can remove messages when they are out-dated, or transactions have ended. It can be very useful for a CSO to be able to view to current list of messages, so the CSO knows which messages are (still) configured. |
+|  | Actors | CSO, CSMS, Charging Station |
+|  | Scenario description | 1. The CSO asks the CSMS to retrieve all messages.<br>2. The CSMS sends a GetDisplayMessagesRequest message to the Charging Station.<br>3. The Charging Station responds with a GetDisplayMessagesResponse Accepted, indicating it has configured messages and will send them.<br>4. The Charging Station sends one or more NotifyDisplayMessagesRequest messages to the CSMS (depending on the amount of messages to be sent).<br>5. The CSMS responds to every notify with a NotifyDisplayMessagesResponse message. |
+| 5 | Prerequisites | There is at least one message configured in the Charging Station |
+| 6 | Postcondition(s) | n/a |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | Only messages configured via OCPP can be retrieved via a GetDisplayMessagesRequest. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSO
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    P1->>P2: Get all messages
+    P2->>P3: GetDisplayMessagesRequest(requestId)
+    P3-->>P2: GetDisplayMessagesResponse(Accepted)
+    loop for each DisplayMessages part
+        P3->>P2: NotifyDisplayMessagesRequest(requestId, messageInfo, tbc)
+        P2-->>P3: NotifyDisplayMessagesResponse()
+    end
+    opt
+        P2->>P1: notification
+    end
+```
+
+> *Figure 141. Get All DisplayMessages sequence diagram*
+
+###### O03 - Get All DisplayMessages - Requirements
+
+Table 134. O03 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| O03.FR.01 | When all fields except requestId in a GetDisplayMessagesRequest are omitted AND at least one display message is configured. | The Charging Station SHALL respond with Accepted. |
+| O03.FR.02 | O03.FR.01 | The Charging Station SHALL send all configured DisplayMessages via NotifyDisplayMessagesRequest. |
+| O03.FR.03 | O03.FR.02<br>AND<br>There are more DisplayMessages than the Charging Station can send in 1 NotifyDisplayMessagesRequest | The Charging Station SHALL split the DisplayMessages over multiple NotifyDisplayMessagesRequest messages. |
+| O03.FR.04 | O03.FR.03 | The Charging Station SHALL set the tbc field is true in every NotifyDisplayMessagesRequest messages, except the last. |
+| O03.FR.05 | O03.FR.04 | The Charging Station SHALL set the requestId field to the same value as the requestId in the GetDisplayMessagesRequest. |
+| O03.FR.06 | When NO DisplayMessages are configured | The Charging Station SHALL respond with Unknown. |
+
+##### O04 - Get Specific DisplayMessages
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Get Specific DisplayMessages |
+| 2 | ID | O04 |
+| 3 | Objective(s) | Enable a CSO to retrieve one or more specific DisplayMessages, currently configured in a Charging Station. |
+| 4 | Description | This use case describes how a CSO can request/query for (specific) DisplayMessage, configured via OCPP in a Charging Station. The Charging Station can remove messages when they are out-dated, or transactions have ended. It can be very useful for a CSO to be able query the Charging Station for installed DisplayMessages, so the CSO known which messages are (still) configured. |
+|  | Actors | CSO, CSMS, Charging Station |
+|  | Scenario description | 1. The CSO asks the CSMS to query for DisplayMessages.<br>2. The CSMS sends a GetDisplayMessagesRequest message with the query parameters to the Charging Station.<br>3. When the Charging Station has DisplayMessages that match the requested parameters, it responds with GetDisplayMessagesResponse Accepted.<br>4. The Charging Station sends one or more NotifyDisplayMessagesRequest message to the CSMS (depending on the amount of messages to be send).<br>5. The CSMS response every notify with a NotifyDisplayMessagesResponse message. |
+| 5 | Prerequisites | There is a message with the given id configured in the Charging Station |
+| 6 | Postcondition(s) | n/a |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | Only message configured via OCPP can be retrieved via GetDisplayMessagesRequest. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSO
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    P1->>P2: Query Messages()
+    P2->>P3: GetDisplayMessagesRequest( NOT EMPTY )
+    P3-->>P2: GetDisplayMessagesResponse(Accepted)
+    loop for each DisplayMessages part matching the query
+        P3->>P2: NotifyDisplayMessagesRequest(requestId, messageInfo, tbc)
+        P2-->>P3: NotifyDisplayMessagesResponse()
+    end
+    opt
+        P2->>P1: notification
+    end
+```
+
+> *Figure 142. Get a specific DisplayMessages sequence diagram*
+
+###### O04 - Get Specific DisplayMessage - Requirements
+
+Table 135. O04 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| O04.FR.01 | When one or more of the fields in a GetDisplayMessagesRequest are used<br>AND<br>The Charging Station has DisplayMessages configured that match the parameters in the request | The Charging Station SHALL respond with Accepted. |
+| O04.FR.02 | When one or more of the fields in a GetDisplayMessagesRequest are used<br>AND<br>The Charging Station has NO DisplayMessages configured that match the parameters in the request | The Charging Station SHALL respond with Unknown. |
+|  |  |  |
+| O04.FR.03 | O04.FR.01 | The Charging Station SHALL send all configured DisplayMessages via NotifyDisplayMessagesRequest. |
+| O04.FR.04 | O04.FR.03<br>AND<br>There are more DisplayMessages than the Charging Station can send in 1 NotifyDisplayMessagesRequest | The Charging Station SHALL split the DisplayMessages over multiple NotifyDisplayMessagesRequest messages. |
+| O04.FR.05 | O04.FR.04 | The Charging Station SHALL set the tbc field is true in every NotifyDisplayMessagesRequest messages, except the last. |
+| O04.FR.06 | O04.FR.05 | The Charging Station SHALL set the requestId field to the same value as the requestId in the GetDisplayMessagesRequest. |
+| O04.FR.07 | When NO DisplayMessages are configured | The Charging Station SHALL respond with Unknown. |
+
+##### O05 - Clear a DisplayMessage
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Clear a DisplayMessage |
+| 2 | ID | O05 |
+| 3 | Objective(s) | Enable a CSO to remove a specific message, currently configured in a Charging Station. |
+| 4 | Description | This use case describes how a CSO can remove a specific message, configured via OCPP in a Charging Station. |
+|  | Actors | CSO, CSMS, Charging Station |
+|  | Scenario description | 1. The CSO asks the CSMS to remove a specific message.<br>2. The CSMS sends a ClearDisplayMessageRequest message with the id of the specific message to the Charging Station.<br>3. The Charging Station removes the message.<br>4. The Charging Station response by sending a ClearDisplayMessageResponse message to the CSMS. |
+| 5 | Prerequisites | There is a message with the given id configured in the Charging Station |
+| 6 | Postcondition(s) | The message with the given id is removed from the Charging Station |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | Only messages configured via OCPP can be cleared/removed via ClearDisplayMessageRequest |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSO
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    P1->>P2: Clear Message(id=12)
+    P2->>P3: ClearDisplayMessageRequest(id=12)
+    P3->>P3: Remove<br/>Message(id=12)
+    P3-->>P2: ClearDisplayMessageResponse(Accepted)
+    opt
+        P2->>P1: notification
+    end
+```
+
+> *Figure 143. Clear a DisplayMessage sequence diagram*
+
+###### O05 - Clear a DisplayMessage - Requirements
+
+Table 136. O05 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| O05.FR.01 | When a Charging Station receives a ClearDisplayMessageRequest AND there is a message configured in the Charging Station with that id | The Charging Station SHALL respond with a ClearDisplayMessageResponse message with status: Accepted. |
+| O05.FR.02 | When a Charging Station receives a ClearDisplayMessageRequest AND there is no message configured in the Charging Station with the given id | The Charging Station SHALL respond with a ClearDisplayMessageResponse message with status: Unknown. |
+
+##### O06 - Replace DisplayMessage
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Replace DisplayMessage |
+| 2 | ID | O06 |
+| 3 | Objective(s) | Enable a CSO to replace DisplayMessages, already configured on a Charging Station. |
+| 4 | Description | This use case describes how a CSO can replace a DisplayMessage that is previously configured in a Charging Station. Replace the message content, but also all the given parameters with the new one. |
+|  | Actors | CSO, CSMS, Charging Station |
+|  | Scenario description | 1. The CSO asks the CSMS to replace an existing DisplayMessage.<br>2. The CSMS sends a SetDisplayMessageRequest message to the Charging Station with the a DisplayMessage with the same ID as already configured in the Charging Station.<br>3. The Charging Station accepts the request by sending a SetDisplayMessageResponse message to the CSMS.<br>4. The Charging Station shows the updated/replaced message on the display at the configured moment. |
+|  | Alternative scenario(s) | O01 - Set DisplayMessage and<br>O02 - Set DisplayMessage for Transaction |
+| 5 | Prerequisites | There is a message with the same id configured in the Charging Station |
+| 6 | Postcondition(s) | The DisplayMessage is replaced by the one provided with the same ID. |
+| 7 | Error Handling | n/a |
+| 8 | Remarks | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSO
+    participant P2 as CSMS
+    participant P3 as Charging Station
+    Note over P3: A message with<br/>id=15 is configured
+    P1->>P2: Replace Messages(id = 15)
+    P2->>P3: SetDisplayMessagesRequest(id = 15,...)
+    P3->>P2: SetDisplayMessagesResponse(Accepted)
+    opt
+        P2-->>P1: notification
+    end
+```
+
+> *Figure 144. Replace DisplayMessage sequence diagram*
+
+###### O06 - Replace DisplayMessage - Requirements
+
+Table 137. O06 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| O06.FR.01 | When a Charging Station receives a SetDisplayMessageRequest AND there is a message configured in the Charging Station with the same id | The Charging Station SHALL replace the existing message with the new message (including all the new parameters) AND respond with a SetDisplayMessageResponse message with status: Accepted for this message. |
+
+### P. DataTransfer
+
+#### 1. Introduction
+
+This Functional Block describes the functionality that enables parties to extend existing commands with custom
+attributes or add new custom commands to OCPP
+
+OCPP offers two mechanisms to create vendor-specific custom extension.
+
+1. The DataTransferRequest message allows for the exchange of data or messages not standardized in OCPP. As such, it
+   offers a framework within OCPP for experimental functionality that may find its way into future OCPP versions.
+   Experimenting can be done without creating new (possibly incompatible) OCPP dialects. Secondly, it offers a
+   possibility to implement additional functionality agreed upon between specific CSMS and Charging Station vendors.
+
+2. A CustomData element exists as an optional element in the JSON schemas of all types. CustomData is the only class in
+   the JSON schema files that allows additional properties. It can thus be used to add additional custom attributes to
+   any type. The CustomData has been deliberately left out of the specification document, because it would introduce a
+   lot of clutter and it is not meant to be used in standard implementations. See also [OCPP2.0.1-PART4].
+
+The DataTransferRequest/Response contains a field without a length or type specification. It can be convenient to use
+this field as structured JSON content.
+
+Example of embedded JSON
+
+[2,<br>"&lt;unique msg id&gt;",<br>"DataTransfer",<br>{<br>"vendorId": "com.mycompany.ice",<br>"messageId":
+"iceParkedAtCs"<br>"data": { "start_time": "2020-04-01T11:01:02" }<br>}<br>]
+
+Please use with extreme caution and only for optional functionality, since it will impact your compatibility with other
+systems that do not make use of this option. We recommend mentioning the usage explicitly in IMPORTANT<br>your
+documentation and/or communication. Please consider consulting the Open Charge Alliance before turning to this option to
+add functionality.
+
+#### 2. Use cases & Requirements
+
+##### P01 - Data Transfer to the Charging Station
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Data Transfer to the Charging Station |
+| 2 | ID | P01 |
+| 3 | Objective(s) | To send information from the CSMS to the Charging Station for a function that is not supported by OCPP. |
+| 4 | Description | This use case covers the functionality of sending a DataTransfer message to the Charging Station from the CSMS. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The CSMS sends information to a Charging Station for a function not supported by OCPP with DataTransferRequest.<br>2. The Charging Station responds to the CSMS with DataTransferResponse. |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | Successful postcondition:<br>DataTransferRequest is received Successfully and Accepted<br><br>Failure postcondition:<br>Message has been Accepted but the contained request is Rejected.<br>In all other cases the usage of status Accepted or Rejected and the data element is part of the vendor-specific agreement between the parties involved. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | Data Transfer is used if information for a function is not supported by OCPP.<br><br>The length of data in both the request and response message is undefined and it is RECOMMENDED that this is agreed upon by all parties involved. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CSMS
+    participant P2 as Charging Station
+    P1->>P2: DataTransferRequest(vendorId, [messageId], [data])
+    P2-->>P1: DataTransferResponse(status, [data])
+```
+
+> *Figure 145. Sequence Diagram: Data Transfer to the Charging Station*
+
+###### P01 - Data Transfer to the Charging Station - Requirements
+
+Table 138. P01 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| P01.FR.01 |  | The CSMS SHALL only use DataTransferRequest for a function which is not supported by OCPP. |
+| P01.FR.02 |  | The vendorId SHOULD be a value from the reversed DNS namespace, where the top tiers of the name, when reversed, should correspond to the publicly registered primary DNS name of the Vendor organization. |
+| P01.FR.03 |  | The messageId in the request message MAY be used to indicate a specific message or implementation. |
+| P01.FR.04 |  | The length of data in both the request and response message is undefined and it is RECOMMENDED that this is agreed upon by all parties involved. |
+| P01.FR.05 | If the recipient of the request has no implementation for the specific vendorId. | The recipient SHALL return a status UnknownVendor. |
+| P01.FR.06 | Upon receipt of DataTransferRequest and in case of a messageId mismatch (if used). | The recipient SHALL return status UnknownMessageId. |
+| P01.FR.07 |  | The usage of status Accepted or Rejected and the data element SHALL be part of the vendor-specific agreement between the parties involved. |
+
+##### P02 - Data Transfer to the CSMS
+
+| No. | Type | Description |
+| --- | --- | --- |
+| 1 | Name | Data Transfer to the CSMS |
+| 2 | ID | P02 |
+| 3 | Objective(s) | To send information from the Charging Station to the CSMS for a function which is not supported by OCPP. |
+| 4 | Description | This use case covers the functionality of sending a DataTransfer message to the CSMS from the Charging Station. |
+|  | Actors | Charging Station, CSMS |
+|  | Scenario description | 1. The Charging Station sends information to the CSMS for a function not supported by OCPP with DataTransferRequest.<br>2. The CSMS responds to the Charging Station with DataTransferResponse. |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | Successful postcondition:<br>DataTransferRequest is received Successfully and Accepted<br><br>Failure postcondition:<br>Message has been accepted but the contained request is Rejected.<br><br>In all other cases the usage of status Accepted or Rejected and the data element is part of the vendor-specific agreement between the parties involved. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | Data Transfer is used if information for a function is not supported by OCPP.<br><br>The length of data in both the request and response message is undefined and should be agreed upon by all parties involved. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charging Station
+    participant P2 as CSMS
+    P1->>P2: DataTransferRequest(vendorId, [messageId], [data])
+    P2-->>P1: DataTransferResponse(status, [data])
+```
+
+> *Figure 146. Sequence Diagram: Data Transfer to the CSMS*
+
+###### P02 - Data Transfer to the CSMS - Requirements
+
+Table 139. P02 - Requirements
+
+| ID | Precondition | Requirement definition |
+| --- | --- | --- |
+| P02.FR.01 |  | The vendorId in the request message SHOULD be known to the Charging Station and uniquely identify the vendor-specific implementation. |
+| P02.FR.02 |  | The Charging Station SHALL only use DataTransferRequest for a function which is not supported by OCPP. (Same as P01.FR.01) |
+| P02.FR.03 |  | The VendorId SHOULD be a value from the reversed DNS namespace, where the top tiers of the name, when reversed, should correspond to the publicly registered primary DNS name of the Vendor organization. (Same as P01.FR.02) |
+| P02.FR.04 |  | The messageId in the request message MAY be used to indicate a specific message or implementation. (Same as P01.FR.03) |
+| P02.FR.05 |  | The length of data in both the request and response message is undefined and it is RECOMMENDED that this is agreed upon by all parties involved. (Same as P01.FR.04) |
+| P02.FR.06 | If the recipient of the request has no implementation for the specific vendorId. | The recipient SHALL return a status UnknownVendor. |
+| P02.FR.07 | Upon receipt of DataTransferRequest and in case of a messageId mismatch (if used). | The recipient SHALL return status UnknownMessageId. |
+| P02.FR.08 |  | The usage of status Accepted or Rejected and the data element SHALL be part of the vendor-specific agreement between the parties involved. (Same as P01.FR.07) |
 
 ### Messages, Datatypes & Enumerations
 
