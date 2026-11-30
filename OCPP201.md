@@ -1,10 +1,79 @@
 # Open Charge Point Protocol 2.0.1
 
 - [Open Charge Point Protocol 2.0.1](#open-charge-point-protocol-201)
-  - [Part 2 - Specification](#part-2---specification)
+  - [Part 0 - Introduction](#part-0---introduction)
     - [Disclaimer](#disclaimer)
+    - [Version History](#version-history)
+    - [1. Introduction](#1-introduction)
+      - [1.1. OCPP version 2.0.1](#11-ocpp-version-201)
+      - [1.2. Terms and abbreviations](#12-terms-and-abbreviations)
+        - [1.2.1. Terms](#121-terms)
+        - [1.2.2. Abbreviations](#122-abbreviations)
+      - [1.3. References](#13-references)
+    - [2. New functionalities in OCPP2.0.1](#2-new-functionalities-in-ocpp201)
+      - [2.1. Device Management](#21-device-management)
+      - [2.2. Improvements for better handling of large amounts of transactions](#22-improvements-for-better-handling-of-large-amounts-of-transactions)
+        - [2.2.1. One message for all transaction related functionalities](#221-one-message-for-all-transaction-related-functionalities)
+        - [2.2.2. Data reduction](#222-data-reduction)
+      - [2.3. Improvements regarding cyber security](#23-improvements-regarding-cyber-security)
+      - [2.4. Extended Smart Charging](#24-extended-smart-charging)
+      - [2.5. Support for ISO 15118](#25-support-for-iso-15118)
+      - [2.6. Improvements for customer experience](#26-improvements-for-customer-experience)
+        - [2.6.1. More authorization options](#261-more-authorization-options)
+        - [2.6.2. Display Messages](#262-display-messages)
+        - [2.6.3. EV Driver preferred languages](#263-ev-driver-preferred-languages)
+        - [2.6.4. Tariff and Costs](#264-tariff-and-costs)
+      - [2.7. Transport Protocols: OCPP-J Improvements](#27-transport-protocols-ocpp-j-improvements)
+        - [2.7.1. Simple Message routing](#271-simple-message-routing)
+        - [2.7.2. No SOAP Support](#272-no-soap-support)
+      - [2.8. Minor changes/extensions](#28-minor-changesextensions)
+        - [2.8.1. Renamed messages](#281-renamed-messages)
+        - [2.8.2. TransactionId Identification & Message Sequencing](#282-transactionid-identification--message-sequencing)
+        - [2.8.3. Extended enumerations](#283-extended-enumerations)
+        - [2.8.4. Offline Transaction Event Indication](#284-offline-transaction-event-indication)
+        - [2.8.5. Personal message](#285-personal-message)
+    - [3. OCPP 2.0.1 Documentation Structure](#3-ocpp-201-documentation-structure)
+      - [3.1. Overview of Specification Parts](#31-overview-of-specification-parts)
+      - [3.2. Functional Blocks](#32-functional-blocks)
+      - [3.3. All Functional Blocks and use cases](#33-all-functional-blocks-and-use-cases)
+    - [4. Basic implementation of OCPP 2.0.1](#4-basic-implementation-of-ocpp-201)
+  - [Part 1 - Architecture & Topology](#part-1---architecture--topology)
+    - [Disclaimer](#disclaimer-1)
+    - [Version History](#version-history-1)
+    - [1. Introduction](#1-introduction-1)
+      - [1.1. Goal of this document](#11-goal-of-this-document)
+      - [1.2. Terms and abbreviations](#12-terms-and-abbreviations-1)
+        - [1.2.1. Terms](#121-terms-1)
+        - [1.2.2. Abbreviations](#122-abbreviations-1)
+    - [2. 3-tier model](#2-3-tier-model)
+    - [3. Information Model](#3-information-model)
+    - [4. Device Model: Addressing Components and Variables](#4-device-model-addressing-components-and-variables)
+      - [4.1. Components](#41-components)
+      - [4.2. Variables](#42-variables)
+      - [4.3. Characteristics and Attributes](#43-characteristics-and-attributes)
+      - [4.4. Monitoring](#44-monitoring)
+      - [4.5. Standardized lists of Components and Variables](#45-standardized-lists-of-components-and-variables)
+      - [4.6. Minimum Device Model](#46-minimum-device-model)
+    - [5. Information Model vs. Device Model](#5-information-model-vs-device-model)
+    - [6. Using OCPP for other purposes than EV charging](#6-using-ocpp-for-other-purposes-than-ev-charging)
+    - [7. Numbering](#7-numbering)
+      - [7.1. EVSE numbering](#71-evse-numbering)
+      - [7.2. Connector numbering](#72-connector-numbering)
+      - [7.3. Transaction IDs](#73-transaction-ids)
+    - [8. Topologies supported by OCPP](#8-topologies-supported-by-ocpp)
+      - [8.1. Charging Station(s) directly connected to CSMS](#81-charging-stations-directly-connected-to-csms)
+      - [8.2. Multiple Charging Stations connected to CSMS via Local Proxy](#82-multiple-charging-stations-connected-to-csms-via-local-proxy)
+      - [8.3. Multiple Charging Stations connected to CSMS via Local Controller](#83-multiple-charging-stations-connected-to-csms-via-local-controller)
+      - [8.4. Non-OCPP Charging Stations connected to CSMS via OCPP Local Controller](#84-non-ocpp-charging-stations-connected-to-csms-via-ocpp-local-controller)
+      - [8.5. DSO control signals to CSMS](#85-dso-control-signals-to-csms)
+      - [8.6. Parallel control by CSMS and EMS](#86-parallel-control-by-csms-and-ems)
+    - [9. Part 1 Appendix: OCPP Information Model](#9-part-1-appendix-ocpp-information-model)
+      - [9.1. Explanation of UML representation and message generation](#91-explanation-of-uml-representation-and-message-generation)
+      - [9.2. Visual Representation of OCPP Information Model](#92-visual-representation-of-ocpp-information-model)
+  - [Part 2 - Specification](#part-2---specification)
+    - [Disclaimer](#disclaimer-2)
     - [Generic](#generic)
-      - [Version History](#version-history)
+      - [Version History](#version-history-2)
       - [1. Scope](#1-scope)
         - [1.1. OCPP 2.0.1](#11-ocpp-201)
         - [1.2. OCPP 2.0.1 Edition 4](#12-ocpp-201-edition-4)
@@ -35,7 +104,7 @@
         - [A04 - Security Event Notification](#a04---security-event-notification)
         - [A05 - Upgrade Charging Station Security Profile](#a05---upgrade-charging-station-security-profile)
     - [B. Provisioning](#b-provisioning)
-      - [1. Introduction](#1-introduction)
+      - [1. Introduction](#1-introduction-2)
         - [1.1. Transactions before being accepted by a CSMS](#11-transactions-before-being-accepted-by-a-csms)
       - [2. Use cases & Requirements](#2-use-cases--requirements-1)
         - [2.1. Booting a Charging Station](#21-booting-a-charging-station)
@@ -54,7 +123,7 @@
         - [B11 - Reset - Without Ongoing Transaction](#b11---reset---without-ongoing-transaction)
         - [B12 - Reset - With Ongoing Transaction](#b12---reset---with-ongoing-transaction)
     - [C. Authorization](#c-authorization)
-      - [1. Introduction](#1-introduction-1)
+      - [1. Introduction](#1-introduction-3)
         - [1.1. ID Tokens](#11-id-tokens)
         - [1.2. Group ID Tokens](#12-group-id-tokens)
         - [1.3. Authorization Cache](#13-authorization-cache)
@@ -86,12 +155,12 @@
         - [2.7. Master Pass](#27-master-pass)
         - [C16 - Stop Transaction with a Master Pass](#c16---stop-transaction-with-a-master-pass)
     - [D. Local Authorization List Management](#d-local-authorization-list-management)
-      - [1. Introduction](#1-introduction-2)
+      - [1. Introduction](#1-introduction-4)
       - [2. Use cases & Requirements](#2-use-cases--requirements-3)
         - [D01 - Send Local Authorization List](#d01---send-local-authorization-list)
         - [D02 - Get Local List Version](#d02---get-local-list-version)
     - [E. Transactions](#e-transactions)
-      - [1. Introduction](#1-introduction-3)
+      - [1. Introduction](#1-introduction-5)
         - [1.1. Flexible transaction start/stop](#11-flexible-transaction-startstop)
         - [1.2. TransactionId generation](#12-transactionid-generation)
         - [1.3. Delivering transaction-related messages](#13-delivering-transaction-related-messages)
@@ -128,7 +197,7 @@
         - [.2. Remote Trigger](#2-remote-trigger)
         - [F06 - Trigger Message](#f06---trigger-message)
     - [G. Availability](#g-availability)
-      - [1. Introduction](#1-introduction-4)
+      - [1. Introduction](#1-introduction-6)
       - [2. Use cases & Requirements](#2-use-cases--requirements-5)
         - [G01 - Status Notification](#g01---status-notification)
         - [G02 - Heartbeat](#g02---heartbeat)
@@ -136,14 +205,14 @@
         - [G04 - Change Availability Charging Station](#g04---change-availability-charging-station)
         - [G05 - Lock Failure](#g05---lock-failure)
     - [H. Reservation](#h-reservation)
-      - [1. Introduction](#1-introduction-5)
+      - [1. Introduction](#1-introduction-7)
       - [2. Use cases & Requirements](#2-use-cases--requirements-6)
         - [H01 - Reservation](#h01---reservation)
         - [H02 - Cancel Reservation](#h02---cancel-reservation)
         - [H03 - Use a reserved EVSE](#h03---use-a-reserved-evse)
         - [H04 - Reservation Ended, not used](#h04---reservation-ended-not-used)
     - [I. Tariff And Cost](#i-tariff-and-cost)
-      - [1. Introduction](#1-introduction-6)
+      - [1. Introduction](#1-introduction-8)
         - [1.1. Why no structured tariff information?](#11-why-no-structured-tariff-information)
       - [2. Use cases & Requirements](#2-use-cases--requirements-7)
         - [I01 - Show EV Driver-specific Tariff Information](#i01---show-ev-driver-specific-tariff-information)
@@ -153,7 +222,7 @@
         - [I05 - Show Fallback Total Cost Message](#i05---show-fallback-total-cost-message)
         - [I06 - Update Tariff Information During Transaction](#i06---update-tariff-information-during-transaction)
     - [J. Meter Values](#j-meter-values)
-      - [1. Introduction](#1-introduction-7)
+      - [1. Introduction](#1-introduction-9)
       - [2. Configuration](#2-configuration)
         - [2.1. Transaction Meter Values](#21-transaction-meter-values)
         - [2.2. Clock-Aligned Meter Values](#22-clock-aligned-meter-values)
@@ -167,7 +236,7 @@
         - [3.2. ISO 15118 MeterValue signing](#32-iso-15118-metervalue-signing)
         - [J03 - Charging Loop with metering information exchange](#j03---charging-loop-with-metering-information-exchange)
     - [K. Smart Charging](#k-smart-charging)
-      - [1. Introduction](#1-introduction-8)
+      - [1. Introduction](#1-introduction-10)
       - [2. Types of Smart Charging](#2-types-of-smart-charging)
         - [2.1. Internal Load Balancing](#21-internal-load-balancing)
         - [2.2. Central Smart Charging](#22-central-smart-charging)
@@ -204,14 +273,14 @@
         - [K16 - Renegotiation initiated by CSMS](#k16---renegotiation-initiated-by-csms)
         - [K17 - Renegotiation initiated by EV](#k17---renegotiation-initiated-by-ev)
     - [L. Firmware Management](#l-firmware-management)
-      - [1. Introduction](#1-introduction-9)
+      - [1. Introduction](#1-introduction-11)
       - [2. Use cases & Requirements](#2-use-cases--requirements-8)
         - [L01 - Secure Firmware Update](#l01---secure-firmware-update)
         - [L02 - Non-Secure Firmware Update](#l02---non-secure-firmware-update)
         - [L03 - Publish Firmware file on Local Controller](#l03---publish-firmware-file-on-local-controller)
         - [L04 - Unpublish Firmware file on Local Controller](#l04---unpublish-firmware-file-on-local-controller)
     - [M. Certificate Management](#m-certificate-management)
-      - [1. Introduction](#1-introduction-10)
+      - [1. Introduction](#1-introduction-12)
       - [2. ISO 15118 Certificates](#2-iso-15118-certificates)
         - [2.1. ISO 15118 Certificate structure](#21-iso-15118-certificate-structure)
         - [2.2. Using ISO 15118 Certificates in OCPP](#22-using-iso-15118-certificates-in-ocpp)
@@ -226,7 +295,7 @@
         - [M05 - Install CA certificate in a Charging Station](#m05---install-ca-certificate-in-a-charging-station)
         - [M06 - Get V2G Charging Station Certificate status](#m06---get-v2g-charging-station-certificate-status)
     - [N. Diagnostics](#n-diagnostics)
-      - [1. Introduction](#1-introduction-11)
+      - [1. Introduction](#1-introduction-13)
       - [2. Use cases & Requirements](#2-use-cases--requirements-9)
         - [2.1. Logging](#21-logging)
         - [N01 - Retrieve Log Information](#n01---retrieve-log-information)
@@ -243,7 +312,7 @@
         - [N09 - Get Customer Information](#n09---get-customer-information)
         - [N10 - Clear Customer Information](#n10---clear-customer-information)
     - [O. Display Message](#o-display-message)
-      - [1. Introduction](#1-introduction-12)
+      - [1. Introduction](#1-introduction-14)
       - [2. Use cases & Requirements](#2-use-cases--requirements-10)
         - [O01 - Set DisplayMessage](#o01---set-displaymessage)
         - [O02 - Set DisplayMessage for Transaction](#o02---set-displaymessage-for-transaction)
@@ -252,7 +321,7 @@
         - [O05 - Clear a DisplayMessage](#o05---clear-a-displaymessage)
         - [O06 - Replace DisplayMessage](#o06---replace-displaymessage)
     - [P. DataTransfer](#p-datatransfer)
-      - [1. Introduction](#1-introduction-13)
+      - [1. Introduction](#1-introduction-15)
       - [2. Use cases & Requirements](#2-use-cases--requirements-11)
         - [P01 - Data Transfer to the Charging Station](#p01---data-transfer-to-the-charging-station)
         - [P02 - Data Transfer to the CSMS](#p02---data-transfer-to-the-csms)
@@ -486,8 +555,8 @@
         - [2.13. Charging Infrastructure related](#213-charging-infrastructure-related)
         - [2.14. ISO 15118 related](#214-iso-15118-related)
   - [Part 2 - Appendices](#part-2---appendices)
-    - [Disclaimer](#disclaimer-1)
-    - [Version History](#version-history-1)
+    - [Disclaimer](#disclaimer-3)
+    - [Version History](#version-history-3)
     - [1. Security Events](#1-security-events)
     - [2. Standardized Units of Measure](#2-standardized-units-of-measure)
     - [3. Standardized Components](#3-standardized-components)
@@ -699,9 +768,9 @@
     - [UpdateFirmwareRequest.json](#updatefirmwarerequestjson)
     - [UpdateFirmwareResponse.json](#updatefirmwareresponsejson)
   - [Part 4 - JSON over WebSockets implementation guide](#part-4---json-over-websockets-implementation-guide)
-    - [Disclaimer](#disclaimer-2)
-    - [Version History](#version-history-2)
-    - [1. Introduction](#1-introduction-14)
+    - [Disclaimer](#disclaimer-4)
+    - [Version History](#version-history-4)
+    - [1. Introduction](#1-introduction-16)
       - [1.1. Purpose of this document](#11-purpose-of-this-document)
       - [1.2. Intended audience](#12-intended-audience)
       - [1.3. OCPP-S and OCPP-J](#13-ocpp-s-and-ocpp-j)
@@ -762,6 +831,2015 @@
 > replaces the specification text.
 >
 > The copy is not complete yet. Parts and chapters that are not in this document yet will be added later.
+
+## Part 0 - Introduction
+
+Edition 4, 2025-12-03
+
+### Disclaimer
+
+Copyright © 2010 – 2025 Open Charge Alliance. All rights reserved.
+
+This document is made available under the *Creative Commons Attribution-NoDerivatives 4.0 International Public License*
+(<https://creativecommons.org/licenses/by-nd/4.0/legalcode>).
+
+### Version History
+
+| Version | Date | Description |
+| --- | --- | --- |
+| 2.0.1 Edition 4 | 2025-12-03 | OCPP 2.0.1 Edition 4. All errata from OCPP 2.0.1 Part 0 until and including Errata 2025-11 have been merged into this version of the specification. |
+| 2.0.1 Edition 3 | 2024-05-06 | OCPP 2.0.1 Edition 3. All errata from OCPP 2.0.1 Part 0 until and including Errata 2024-04 have been merged into this version of the specification. |
+| 2.0.1 | 2020-03-31 | Final version of OCPP 2.0.1 |
+| 2.0 | 2018-04-11 | OCPP 2.0 April 2018<br>First release of this Introduction document |
+
+### 1. Introduction
+
+Electric Vehicles (EVs) are becoming the new standard for mobility all over the world. This development is only possible
+with a good coverage of Charging Stations. To advance the roll out of charging infrastructure, open communication
+standards play a key role: to enable switching from charging network without necessarily replacing all the Charging
+Stations, to encourage innovation and cost effectiveness and to allow many and diverse players participate in this new
+industry.
+
+Additionally, the EV charging infrastructure is part of the Smart Grid, a larger and still evolving ecosystem of actors,
+devices and protocols. In this Smart Grid ecosystem, open communication standards are key enablers for bidirectional
+power flows, real time information exchange, demand control and eMobility services.
+
+The Open Charge Point Protocol (OCPP) is the industry-supported de facto standard for communication between a Charging
+Station and a Charging Station Management System (CSMS) and is designed to accommodate any type of charging technique.
+OCPP is an open standard with no cost or licensing barriers for adoption.
+
+#### 1.1. OCPP version 2.0.1
+
+This specification defines version 2.0.1 of OCPP.
+
+After the release of OCPP 2.0, some issues were found in OCPP 2.0. Some of these issues could not be fixed issuing
+errata to the specification text only, as has been done with OCPP 1.6, but required changes to the protocol’s
+machine-readable schema definition files that cannot be backward compatible.
+
+To prevent confusion in the market and possible interoperability issues in the field, OCA has decided to name this
+version: 2.0.1. OCPP 2.0.1 contains fixes for all the known issues, to date, not only the fixes to the messages.
+
+This version replaces OCPP 2.0. OCA advises implementers of OCPP to no longer implement OCPP 2.0 and only use version
+2.0.1 going forward.
+
+Any mentions of "OCPP 2.0" refers to revision 2.0.1 unless specifically stated otherwise.
+
+#### 1.2. Terms and abbreviations
+
+This section contains the terminology and abbreviations that are used throughout this document.
+
+##### 1.2.1. Terms
+
+| Term | Meaning |
+| --- | --- |
+| Charging Station | The Charging Station is the physical system where an EV can be charged. A Charging Station has one or more EVSEs. |
+| Charging Station Management System (CSMS) | Charging Station Management System: manages Charging Stations and has the information for authorizing Users for using its Charging Stations. |
+| Electric Vehicle Supply Equipment (EVSE) | EVSE is considered as an independently operated and managed part of the Charging Station that can deliver energy to one EV at a time. |
+| Energy Management System (EMS) | In this document this is defined as a device that manages the local loads (consumption and production) based on local and/or contractual constraints and/or contractual incentives. It has additional inputs, such as sensors and controls from e.g. PV, battery storage. |
+
+##### 1.2.2. Abbreviations
+
+| Term | Meaning |
+| --- | --- |
+| CSO | Charging Station Operator |
+| CSMS | Charging Station Management System |
+| EMS | Energy Management System. |
+| EV | Electric Vehicle |
+| EVSE | Electric Vehicle Supply Equipment |
+| RFID | Radio-Frequency Identification |
+
+#### 1.3. References
+
+Table 1. References
+
+| Reference | Description |
+| --- | --- |
+| [IEC61851-1] | IEC 61851-1 2017: EV conductive charging system - Part 1: General requirements. <https://webstore.iec.ch/publication/33644> |
+| [IEC62559-2:2015] | Definition of the templates for use cases, actor list and requirements list. <https://webstore.iec.ch/publication/22349> |
+| [ISO15118-1] | ISO 15118-1 specifies terms and definitions, general requirements and use cases as the basis for the other parts of ISO 15118. It provides a general overview and a common understanding of aspects influencing the charge process, payment and load leveling. <https://webstore.iec.ch/publication/9272> |
+| [OCPP1.5] | <http://www.openchargealliance.org/downloads/> |
+| [OCPP1.6] | <http://www.openchargealliance.org/downloads/> |
+
+### 2. New functionalities in OCPP2.0.1
+
+OCPP 2.0.1 introduces new functionalities compared to OCPP 1.6 [OCPP1.6].<br>Due to improvements and new features, OCPP
+2.0.1 is not backward compatible with OCPP 1.6 [OCPP1.6] or OCPP 1.5 [OCPP1.5].
+
+#### 2.1. Device Management
+
+Device Management (also known as Device Model) is a long awaited feature especially welcomed by CSOs who manage a
+network of (complex) charging stations (from different vendors).
+
+It provides the following functionality:
+
+- Inventory reporting
+- Improved error and state reporting
+- Improved configuration
+- Customizable Monitoring
+
+This all should help CSOs to reduce the costs of operating a Charging Station network.
+
+Charging Station Manufacturers are free to decide themselves how much details about a Charging Station they want to
+publish via Device Management: for example, they can decide what can be monitored, and what not.
+
+#### 2.2. Improvements for better handling of large amounts of transactions
+
+##### 2.2.1. One message for all transaction related functionalities
+
+With the growing of the EV charging market, the number of Charging Stations and transactions that the CSMS needs to
+manage also grows. The structure and method for reporting transaction is unified in OCPP 2.0. In OCPP 1.x, the reporting
+of transaction data is split over the messages StartTransaction, StopTransaction, MeterValue and StatusNotification.
+With the market progressing towards more enhanced scheduling, a need is born for more sophisticated handling of
+transaction data. All the StartTransaction, StopTransaction, and transaction related MeterValue and StatusNotification
+messages are replaced by 'TransactionEvent'. The StatusNotification message still exists, but only for non-transaction
+related status notifications about connector availability.
+
+##### 2.2.2. Data reduction
+
+With the introduction of JSON over Websockets in OCPP 1.6 [OCPP1.6] a great reduction of mobile data cost can be
+achieved. With OCPP 2.0, support for WebSocket Compression is introduced, which reduces the amount of data even more.
+
+#### 2.3. Improvements regarding cyber security
+
+The following improvements have been added to harden OCPP against cyber attacks:
+
+- Security profiles (3 levels) for Charging Station and/or CSMS authentication and Communication Security
+- Key management for Client-Side certificates
+- Secure firmware updates
+- Security event log
+
+#### 2.4. Extended Smart Charging
+
+In OCPP 2.0.1 Smart Charging functionality has been extended (compared to OCPP 1.6 [OCPP1.6]) to support:
+
+- Direct Smart Charging inputs from an Energy Management System (EMS) to a Charging Station
+- Improved Smart Charging with a local controller
+- Support for integrated smart charging of the CSMS, Charging Station and EV ([ISO15118-1]).
+
+#### 2.5. Support for ISO 15118
+
+The ISO 15118 standard [ISO15118-1] is a newer protocol for EVSE to EV communication, compared to IEC 61851
+[IEC61851-1]. ISO 15118 allows a lot of new features and more secure communication between EVSE and EV. OCPP 2.0.1
+supports the ISO 15118 standard, the newly added features are:
+
+- Plug & Charge
+- Smart Charging including input from the EV
+
+#### 2.6. Improvements for customer experience
+
+##### 2.6.1. More authorization options
+
+OCPP 1.x was designed (mainly) for Charging Stations that authorize an EV driver via an RFID card/token. If other
+authorization systems or a mix of systems are used, the CSMS needs to know what system is used for which authorization.
+OCPP 2.0.1 has been extended to support things like: 15118 Plug & Charge [ISO15118-1], Payment Terminals, local
+mechanical key, Smart-phones, etc.
+
+##### 2.6.2. Display Messages
+
+This provides Charging Station Operators with the possibility to configure - from the CSMS - a message on a Charging
+Station to be displayed to EV drivers. Messages can be transaction related or global.
+
+##### 2.6.3. EV Driver preferred languages
+
+To be able to show messages to an EV driver in a language the driver understands best, OCPP 2.0.1 provides the
+possibility to send the language preference of a driver to a Charging Station.
+
+##### 2.6.4. Tariff and Costs
+
+OCPP 2.0.1 allows Charging Stations to show the applicable tariff/price before an EV driver starts charging, to show the
+running total cost during a charging transaction and/or to show the final total cost after the transaction is finished.
+
+#### 2.7. Transport Protocols: OCPP-J Improvements
+
+##### 2.7.1. Simple Message routing
+
+A description has been added on how to create a simple solution for OCPP message routing in, for example, a Local
+Controller. This is defined in Part 4, Section 6: OCPP Routing.
+
+##### 2.7.2. No SOAP Support
+
+OCPP 2.0.1 no longer supports SOAP as a transport protocol. This decision was taken by the OCA members, who believe that
+the protocol does no longer lend itself for constrained computing resources that many Charging Stations operate under.
+The verbosity of the protocol could lead to slower performance and requires a higher bandwidth, which, in many cases,
+leads to higher cellular costs. SOAP is also difficult to support when communication is via local site networking.
+
+#### 2.8. Minor changes/extensions
+
+##### 2.8.1. Renamed messages
+
+In the OCPP 1.x series, the names of all messages were kept unchanged for backward compatibility, even though some
+message names were found to be confusing or misleading in practice. In OCPP 2.0.1 message names have been changed, where
+appropriate, to improve clarity and understanding.
+
+Example: RemoteStartTransaction.req: a lot of implementers though it meant the Charging Station should start the
+transaction, but in fact it is a request to try to start a transaction. However, for example, if no cable is plugged in,
+no transaction can be started. Since the message was always intended to be a request, it has been changed to a more
+logical name: RequestStartTransactionRequest.
+
+##### 2.8.2. TransactionId Identification & Message Sequencing
+
+In OCPP 2.0, transaction identifiers are generated by the Charging Station, to facilitate offline charging sessions, in
+contrast to OCPP 1.x, where transaction identifiers were generated at the CSMS and sent to the Charging Station. In
+addition, all messages relating to a transaction are assigned incremental sequence numbering, to facilitate transaction
+data completeness checking at the CSMS.
+
+##### 2.8.3. Extended enumerations
+
+Many enumerations have been extended to support more use cases, provide more options etc.
+
+##### 2.8.4. Offline Transaction Event Indication
+
+Charging Stations can optionally indicate in transaction messages that a transaction event occurred while the Charging
+Station was Offline. This can assist a CSMS with the processing of transactions.
+
+##### 2.8.5. Personal message
+
+Message that can be shown to the EV Driver and can be used for tariff information, user greetings and for indicating why
+a driver is not authorized to charge. When a driver uses an authorization method (RFID for example) and the CSMS does
+not authorize the driver to start charging, this field can thus contain additional reasons to provide the driver with a
+meaningful explanation why (s)he is not allowed to charge.
+
+### 3. OCPP 2.0.1 Documentation Structure
+
+#### 3.1. Overview of Specification Parts
+
+The overall structure of the standard has been improved, making the new specification easier to read, implement and
+test.
+
+For readability and implementation purposes, OCPP 2.0.1 is divided in seven parts.
+
+Table 2. Parts
+
+| Part 0 | Introduction (this document) |
+| --- | --- |
+| Part 1 | Architecture & Topology |
+| Part 2 | Specification:<br>Use Cases and Requirements, Messages, Data Types and Referenced Components and Variables Appendices:<br>Security Events, Standardized Units of Measure, Components and Variables |
+| Part 3 | Schemas |
+| Part 4 | Implementation Guide JSON |
+| Part 5 | Certification Profiles |
+| Part 6 | Test Cases |
+
+In contrast to OCPP 1.6 [OCPP1.6], the OCPP 2.0.1 specification is written in a different structure, based on
+[IEC62559-2:2015]: "Use case methodology - Part 2: Definition of the template for use cases, actor list and requirements
+list".
+
+Part 2, the specification, is divided into 'Functional Blocks'. These Functional Blocks contain use cases and
+requirements. Messages, Data Types and Referenced Components and Variables are described at the end of the document. The
+Appendices can be found in the separate document: Part 2 - Appendices.
+
+#### 3.2. Functional Blocks
+
+OCPP 2.0.1 consists of the following Functional Blocks.
+
+Table 3. Functional Blocks
+
+| Clause | Functional Block Title | Description |
+| --- | --- | --- |
+| A. | Security | This Functional Block describes a security specification for the OCPP protocol. |
+| B. | Provisioning | This Functional Block describes all the functionalities that help a CSO provision their Charging Stations, allowing them to be registered and accepted on their network and retrieving basic configuration information from these Charging Stations. |
+| C. | Authorization | This Functional Block describes all the authorization related functionality: AuthorizeRequest message handling/behavior and Authorization Cache functionality. |
+| D. | Local Authorization List Management | This Functional Block describes functionality for managing the Local Authorization List. |
+| E. | Transactions | This Functional Block describes the basic OCPP Transaction related functionality for transactions that are started/stopped on the Charging Station. |
+| F. | Remote Control | This Functional Block describes three types of use cases for remote control management from the CSMS: Remote Transaction Control, Unlocking a Connector and Remote Trigger. |
+| G. | Availability | This functional Block describes the functionality of sending status notification messages. |
+| H. | Reservation | This Functional Block describes the reservation functionality of a Charging Station. |
+| I. | Tariff and Cost | This Functional Block provides tariff and cost information to an EV Driver, when a Charging Station is capable of showing this on a display. Before a driver starts charging tariff information needs to be given, detailed prices for all the components that make up the tariff plan applicable to this driver at this Charging Station. During charging the EV Driver needs to be shown the running total cost, updated at a regular, fitting interval. When the EV Driver stops charging the total cost of this transaction needs to be shown. |
+| J. | Metering | This Functional Block describes the functionality for sending meter values, on a periodic sampling and/or clock-aligned timing basis. |
+| K. | Smart Charging | This Functional Block describes all the functionality that enables the CSO (or indirectly a third party) to influence the charging current/power of a charging session, or set limits to the amount of power/current a Charging Station can offer to an EV. |
+| L. | Firmware Management | This Functional Block describes the functionality that enables a CSO to update the firmware of a Charging Station. |
+| M. | Certificate Management | This Functional Block provides the installation and update of certificates. |
+| N. | Diagnostics | This Functional Block describes the functionality that enables a CSO to request and track the upload of a diagnostics file from a Charging Station, and to manage the monitoring of Charging Station data. |
+| O. | Display Message | With the DisplayMessage feature OCPP enables a CSO to display a message on a Charging Station, that is not part of the firmware of the Charging Station. The CSO gets control over these messages: the CSO can set, retrieve (get), replace and clear messages. |
+| P. | Data Transfer | This Functional Block describes the functionality that enables a party to add custom commands to OCPP, enabling custom extension to OCPP. |
+
+#### 3.3. All Functional Blocks and use cases
+
+The following table shows the full list of use cases supported by OCPP 2.0.1 and which use cases were already supported
+by OCPP 1.6 [OCPP1.6] .
+
+| Clause | Functional Block | UC ID | Use case name | OCPP 1.6 | New in OCPP 2.0.1 |
+| --- | --- | --- | --- | --- | --- |
+| A | Security | A01 | Update Charging Station Password for HTTP Basic Authentication |  | o |
+|  |  | A02 | Update Charging Station Certificate by request of CSMS |  | o |
+|  |  | A03 | Update Charging Station Certificate initiated by the Charging Station |  | o |
+|  |  | A04 | Security Event Notification |  | o |
+| B | Provisioning | B01 | Cold Boot Charging Station | o |  |
+|  |  | B02 | Cold Boot Charging Station - Pending | o |  |
+|  |  | B03 | Cold Boot Charging Station - Rejected | o |  |
+|  |  | B04 | Offline Behavior Idle Charging Station | o |  |
+|  |  | B05 | Set Variables |  | o |
+|  |  | B06 | Get Variables |  | o |
+|  |  | B07 | Get Base Report |  | o |
+|  |  | B08 | Get Custom Report |  | o |
+|  |  | B09 | Setting a new NetworkConnectionProfile |  | o |
+|  |  | B10 | Migrate to new CSMS |  | o |
+|  |  | B11 | Reset - Without Ongoing Transaction | o |  |
+|  |  | B12 | Reset - With Ongoing Transaction | o |  |
+| C | Authorization | C01 | EV Driver Authorization using RFID | o |  |
+|  |  | C02 | Authorization using a start button |  | o |
+|  |  | C03 | Authorization using credit/debit card |  | o |
+|  |  | C04 | Authorization using PIN-code |  | o |
+|  |  | C05 | Authorization for CSMS initiated transactions |  | o |
+|  |  | C06 | Authorization using local id type |  | o |
+|  |  | C07 | Authorization using Contract Certificates |  | o |
+|  |  | C08 | Authorization at EVSE using ISO 15118 External Identification Means (EIM) |  | o |
+|  |  | C09 | Authorization by GroupId | o |  |
+|  |  | C10 | Store Authorization Data in the Authorization Cache | o |  |
+|  |  | C11 | Clear Authorization Data in Authorization Cache | o |  |
+|  |  | C12 | Start Transaction - Cached Id | o |  |
+|  |  | C13 | Offline Authorization through Local Authorization List | o |  |
+|  |  | C14 | Online Authorization through Local Authorization List | o |  |
+|  |  | C15 | Offline Authorization of unknown Id | o |  |
+|  |  | C16 | Stop Transaction with a Master Pass |  | o |
+| D | LocalAuthorizationList | D01 | Send Local Authorization List | o |  |
+|  |  | D02 | Get Local List Version | o |  |
+| E | Transactions | E01 | Start Transaction Options |  | o |
+|  |  | E02 | Start Transaction - Cable Plugin First | o |  |
+|  |  | E03 | Start Transaction - IdToken First | o |  |
+|  |  | E04<br>E05 | Transaction started while Charging Station is offline<br>Start Transaction - Id not Accepted | o<br>o |  |
+|  |  | E06 | Stop Transaction Options |  | o |
+|  |  | E07 | Transaction locally stopped by IdToken | o |  |
+|  |  | E08 | Transaction stopped while Charging Station is offline | o |  |
+|  |  | E09 | When cable disconnected on EV-side: Stop Transaction | o |  |
+|  |  | E10 | When cable disconnected on EV-side: Suspend Transaction | o |  |
+|  |  | E11 | Connection Loss During Transaction | o |  |
+|  |  | E12 | Inform CSMS of an Offline Occurred Transaction | o |  |
+|  |  | E13 | Transaction related message not accepted by CSMS | o |  |
+|  |  | E14 | Check transaction status |  | o |
+|  |  | E15 | End of charging process | o |  |
+| F | RemoteControl | F01 | Remote Start Transaction - Cable Plugin First | o |  |
+|  |  | F02 | Remote Start Transaction - Remote Start First | o |  |
+|  |  | F03 | Remote Stop Transaction | o |  |
+|  |  | F04 | Remote Stop ISO 15118 charging from CSMS |  | o |
+|  |  | F05 | Remotely Unlock Connector | o |  |
+|  |  | F06 | Trigger Message | o |  |
+| G | Availability | G01 | Status Notification | o |  |
+|  |  | G02 | Heartbeat | o |  |
+|  |  | G03 | Change Availability EVSE | o |  |
+|  |  | G04 | Change Availability Charging Station | o |  |
+|  |  | G05 | Lock Failure | o |  |
+| H | Reservation | H01 | Reservation | o |  |
+|  |  | H02 | Cancel Reservation | o |  |
+|  |  | H03 | Use a reserved EVSE | o |  |
+|  |  | H04 | Reservation Ended, not used | o |  |
+| I | Tariff and Costs | I01 | Show EV Driver-specific tariff information |  | o |
+|  |  | I02 | Show EV Driver running total cost during charging |  | o |
+|  |  | I03 | Show EV Driver final total cost after charging |  | o |
+|  |  | I04 | Show fallback tariff information |  | o |
+|  |  | I05 | Show fallback total cost message |  | o |
+|  |  | I06 | Update Tariff Information During Transaction |  | o |
+| J | Metering | J01 | Sending Meter Values not related to a transaction | o |  |
+|  |  | J02 | Sending transaction related Meter Values | o |  |
+|  |  | J03 | Charging Loop with metering information exchange |  | o |
+| K | SmartCharging | K01 | SetChargingProfile | o |  |
+|  |  | K02 | Central Smart Charging | o |  |
+|  |  | K03 | Local Smart Charging | o |  |
+|  |  | K04 | Internal Load Balancing | o |  |
+|  |  | K05 | Remote Start Transaction with Charging Profile | o |  |
+|  |  | K06 | Offline Behavior Smart Charging During Transaction | o |  |
+|  |  | K07 | Offline Behavior Smart Charging at Start of Transaction | o |  |
+|  |  | K08<br>K09 | Get Composite Schedule<br>Get Charging Profiles | o | o |
+|  |  | K10 | Clear Charging Profile | o |  |
+|  |  | K11 | Set / Update External Charging Limit With Ongoing Transaction |  | o |
+|  |  | K12 | Set / Update External Charging Limit Without Ongoing Transaction |  | o |
+|  |  | K13 | Reset / release external charging limit |  | o |
+|  |  | K14 | External Charging Limit with Local Controller |  | o |
+|  |  | K15 | Charging with load leveling based on High Level Communication |  | o |
+|  |  | K16 | Optimized charging with scheduling to the CSMS |  | o |
+|  |  | K17 | Renegotiating a Charging Schedule |  | o |
+| L | Firmware Management | L01 | Secure Firmware Update |  | o |
+|  |  | L02 | Non-Secure Firmware Update | o |  |
+|  |  | L03 | Publish Firmware file on Local Controller |  | o |
+|  |  | L04 | Unpublish Firmware file on Local Controller |  | o |
+| M | Certificate Management | M01 | Certificate Installation EV |  | o |
+|  |  | M02 | Certificate Update EV |  | o |
+|  |  | M03 | Retrieve list of available certificates from a Charging Station |  | o |
+|  |  | M04 | Delete a specific certificate from a Charging Station |  | o |
+|  |  | M05 | Install CA certificate in a Charging Station |  | o |
+|  |  | M06 | Get Charging Station Certificate status |  | o |
+| N | Diagnostics | N01 | Retrieve Log Information | o |  |
+|  |  | N02 | Get Monitoring report |  | o |
+|  |  | N03 | Set Monitoring Base |  | o |
+|  |  | N04 | Set Variable Monitoring |  | o |
+|  |  | N05 | Set Monitoring Level |  | o |
+|  |  | N06 | Clear / Remove Monitoring |  | o |
+|  |  | N07 | Alert Event |  | o |
+|  |  | N08 | Periodic Event |  | o |
+|  |  | N09 | Get Customer Information |  | o |
+|  |  | N10 | Clear Customer Information |  | o |
+| O | Display Message | O01 | Set DisplayMessage |  | o |
+|  |  | OO2 | Set DisplayMessage for Transaction |  | o |
+|  |  | O03 | Get All DisplayMessages |  | o |
+|  |  | O04 | Get Specific DisplayMessages |  | o |
+|  |  | O05 | Clear a DisplayMessage |  | o |
+|  |  | O06 | Replace DisplayMessage |  | o |
+| P | DataTransfer | P01 | Data Transfer to the Charging Station | o |  |
+|  |  | P02 | Data Transfer to the CSMS | o |  |
+
+> **NOTE**: OCPP is used in many different regions and for many different charging solutions. Not all functionalities
+> offered<br>by OCPP will be applicable to all implementations. Implementers can decide what specific functionalities
+> apply to their charging solution.<br>For interoperability purposes, the Open Charge Alliance introduces Certification
+> Profiles in Part 5 of the specification.
+
+### 4. Basic implementation of OCPP 2.0.1
+
+O This section is informative.
+
+The OCPP protocol describes a large number of use cases and messages, which are not all needed to implement a basic
+Charging Station or CSMS. The table below lists messages that are typically implemented to deliver basic functionality
+for an OCPP managed Charging Station. The purpose of this list is to guide developers that are new to OCPP.
+
+Please note: this table does not define what needs to be done to become OCPP 2.0.1 "certified". The functionality that
+is to be implemented to become OCPP 2.0.1 certified is described in Part 5 of the specification, "Certification
+Profiles".
+
+Table 4. OCPP 2.0.1 Basic Implementation
+
+| Functionality | Use cases | Messages |
+| --- | --- | --- |
+| Booting a Charging Station | B01-B04 | BootNotification |
+| Configuring a Charging Station | B05-B07 | SetVariables, GetVariables and GetReportBase (respond correctly to requests with reportBase = ConfigurationInventory, FullInventory and SummaryInventory). |
+| Resetting a Charging Station | B11-B12 | Reset |
+| Authorization options | One of C01, C02 and C04 | Authorize |
+| Transaction mechanism | E01 (one of S1-S6), E02-E03, E05, E06 (one of S1-S6), E07- E08, One of E09-E10, E11-E13 | TransactionEvent |
+| Availability | G01, G03-G04 | Only ChangeAvailability and StatusNotification. |
+| Monitoring Events | G05, N07 | A basic implementation of the NotifyEvent message to be used to report operational state changes and problem/error conditions of the Charging Station, e.g. for Lock Failure. Also used for reporting built-in monitoring events. |
+| Sending transaction related Meter values | J02 | TransactionEvent |
+| DataTransfer | P01-P02 | Any OCPP implementations should at least be able to reject any request for DataTransfer if no (special) functionality is implemented. |
+
+> **NOTE**: Please also refer to the section on Minimum Device Model in part 1.
+
+## Part 1 - Architecture & Topology
+
+Edition 4, 2025-12-03
+
+### Disclaimer
+
+Copyright © 2010 – 2025 Open Charge Alliance. All rights reserved.
+
+This document is made available under the *Creative Commons Attribution-NoDerivatives 4.0 International Public License*
+(<https://creativecommons.org/licenses/by-nd/4.0/legalcode>).
+
+### Version History
+
+| Version | Date | Description |
+| --- | --- | --- |
+| 2.0.1 Edition 4 | 2025-12-03 | OCPP 2.0.1 Edition 4. All errata from OCPP 2.0.1 Part 1 until and including Errata 2025-11 have been merged into this version of the specification. |
+| 2.0.1 Edition 3 | 2024-05-06 | OCPP 2.0.1 Edition 3. All errata from OCPP 2.0.1 Part 1 until and including Errata 2024-04 have been merged into this version of the specification. |
+| 2.0.1 | 2020-03-31 | Final version of OCPP 2.0.1 |
+| 2.0 | 2018-04-11 | OCPP 2.0 April 2018<br>First release of this Architecture & Topology document |
+
+### 1. Introduction
+
+#### 1.1. Goal of this document
+
+The goal of this document is to describe a number of architecture related topics for OCPP 2.0.1 .
+
+OCPP was originally intended for two way communication between a backoffice, in OCPP the Charging Station Management
+System (in this document: CSMS) and a Charging Station. The protocol has become more advanced and with every new
+revision new functionalities and options are added. It has evolved into a protocol that can be used in different
+architectures for different types of Charging Stations.<br>This document describes, in addition to the original "simple"
+setup CSMS &lt;&gt; Charging Station, a number of topologies as an additional explanation for using OCPP. Furthermore,
+the Device Management concept to configure and monitor any type of Charging Station, the OCPP Information Model and the
+3-tier model are explained.
+
+This document is partially informative and partially normative and is not intended to limit the use of OCPP. However, it
+does add an explanation what kind of use of OCPP the creators of OCPP had in mind when creating this version of the
+specification. This document is therefore also intended to support the reader of the protocol specification in Part 2 of
+OCPP to understand how it can be used.
+
+#### 1.2. Terms and abbreviations
+
+This section contains the terminology and abbreviations that are used throughout this document.
+
+##### 1.2.1. Terms
+
+| Term | Meaning |
+| --- | --- |
+| Charging Station | The Charging Station is the physical system where EVs can be charged. A Charging Station has one or more EVSEs. |
+| Connector | The term Connector, as used in this specification, refers to an independently operated and managed electrical outlet on a Charging Station. In other words, this corresponds to a single physical Connector. In some cases an EVSE may have multiple physical socket types and/or tethered cable/Connector arrangements(i.e. Connectors) to facilitate different vehicle types (e.g. four-wheeled EVs and electric scooters). |
+| EVSE | An EVSE is considered as an independently operated and managed part of the Charging Station that can deliver energy to one EV at a time. |
+| Local port Smart Meter | The local port on a Smart Meter is a port (for example serial) on a digital electricity meter that provides access to information about meter readings and usage. |
+
+##### 1.2.2. Abbreviations
+
+| Abbreviation | Meaning |
+| --- | --- |
+| DSO | Distribution System Operator |
+| CSO | Charging Station Operator |
+| CSMS | Charging Station Management System |
+| EMS | Energy Management System. In this document this is defined as a device that manages the local loads (consumption an production) based on local and/or contractual constraints and/or contractual incentives. It has additional inputs, such as sensors and controls from e.g. PV, battery storage. |
+| EVSE | Electric Vehicle Supply Equipment |
+| LC | Local Controller. In this document this is defined as a device that can send messages to its Charging Stations, independently of the CSMS. A typical usage for this is the local smart charging case described in the Smart Charging chapter of Part 2 of OCPP, where a Local Controller can impose charge limits on its Charging Stations. |
+| LP | Local Proxy. Acts as a message router. |
+
+### 2. 3-tier model
+
+This section is informative.
+
+To understand the terminology in the OCPP specification, it is important to understand the starting point of this
+specification. The OCPP specification uses the term Charging Station as the physical system where EVs can be charged. A
+Charging Station can have one or more EVSEs (Electric Vehicle Supply Equipment). An EVSE is considered as a part of the
+Charging Station that can deliver energy to one EV at a time. The term Connector, as used in this specification, refers
+to an independently operated and managed electrical outlet on a Charging Station, in other words, this corresponds to a
+single physical Connector. In some cases an EVSE may have multiple physical socket types and/or tethered cable/connector
+arrangements to facilitate different vehicle types (e.g. four-wheeled EVs and electric scooters). This setup is referred
+to as the 3-tier model and visualized in the figure below.
+
+```mermaid
+flowchart TB
+    CSMS["CSMS"]
+    subgraph CS1["Charging Station"]
+        direction TB
+        subgraph E1["EVSE"]
+            C11["Connector"]
+            C12["Connector"]
+        end
+        subgraph E2["EVSE"]
+            C21["Connector"]
+            C22["Connector"]
+        end
+    end
+    subgraph CS2["Charging Station"]
+        direction TB
+        subgraph E3["EVSE"]
+            C31["Connector"]
+            C32["Connector"]
+        end
+        subgraph E4["EVSE"]
+            C41["Connector"]
+            C42["Connector"]
+        end
+    end
+    N1["EVSE can have 1 active Connector at a specific time"]
+    N2["EVSE can have multiple Connectors"]
+    N3["Charging Station can have multiple EVSE(s)"]
+    CSMS --- CS1
+    CSMS --- CS2
+    N1 -.-> C11
+    N2 -.-> C12
+    N3 -.-> CS1
+```
+
+> *Figure 1. 3-tier model as used in OCPP*
+
+<!-- -->
+
+> **NOTE**: This section describes the charging infrastructure on a logical level for communication purposes. We do not
+> wish to impose a mapping onto physical hardware. This is a manufacturer’s choice. For example, the EVSE might be
+> integrated into a Charging Station and to look as just a part of that device, but it might just as well have its own
+> casing and live outside of the physical entity Charging Station, for example a charging plaza with 20 EVSEs and
+> Connectors which communicates via 1 modem as 1 Charging Station to the CSMS is seen by OCPP as 1 Charging Station.
+
+### 3. Information Model
+
+This section is informative.
+
+Given the growing complexity of the messages of OCPP, OCPP 2.0.1 is based on an Information Model as a blueprint for the
+messages and inherent schemas of OCPP. With an information model, we mean a logical object set, describing real objects
+with all their properties. This provides an informative representation of information structure in the protocol.
+Furthermore, it enables making objects within OCPP reusable and enables consistent definition of messages and
+automatically generated message schemas (Part 3).<br>The Information Model is a model, also called Domain Model or Core
+Model, based on which the OCPP messages and datatypes are generated. These datatypes are extracted from the the OCPP 1.6
+specification and are named Core DataTypes and Qualified DataTypes. The figure below illustrates how the DataTypes in
+the information model are built up.
+
+In part 2 - Specification, chapter Datatypes, some DataTypes have the Common: prefix. This originates from the
+Information Model. It means that the DataType is able to be shared among other DataTypes and Messages. This has no
+impact on the OCPP implementation of a device.
+
+(from QualifiedDataTypes)
+
+```mermaid
+classDiagram
+    class `XSDDatatypes::decimal` {
+        <<XSDsimpleType>>
+    }
+    class `XSDDatatypes::normalizedString` {
+        <<XSDsimpleType>>
+    }
+    class `Decimal` {
+        <<PRIMSimpleType>>
+    }
+    class `NormalizedString` {
+        <<PRIMSimpleType>>
+    }
+    class `NumericType` {
+        <<CDTSimpleType,LDT,EC...>>
+        «Supplementary»
+        +format: String [0..1]
+    }
+    class `AmountType` {
+        <<CDTComplexType,ECDMChange,...>>
+        «Supplementary»
+        +currency: String [0..1]
+        +currencyCodeListVersion: String [0..1]
+    }
+    class `MeasureType` {
+        <<CDTComplexType,LDT,ECDMChange,...>>
+        «Supplementary»
+        +measureUnit: String [0..1]
+        +measureUnit.CodeListVersion: String [0..1]
+    }
+    class `IdentifierType` {
+        <<CDTComplexType,LDT,ECDMChange,CDT>>
+        «Supplementary»
+        +identificationScheme: String [0..1]
+        +identificationScheme.Agency: String [0..1]
+        +identificationScheme.AgencyName: String [0..1]
+        +identificationScheme.Name: String [0..1]
+        +identificationScheme.UniformResource: String [0..1]
+        +identificationScheme.Version: String [0..1]
+        +identificationSchemeData.UniformResource: String [0..1]
+    }
+    class `IntegerType` {
+        <<BDTSimpleType>>
+        «Facet»
+        +fractionDigits = 0 (readOnly)
+    }
+    class `PercentageType` {
+        <<BDTSimpleType>>
+        «Facet»
+        +fractionDigits = 0 (readOnly)
+        +minInclusive = 0 (readOnly)
+        +maxInclusive = 100 (readOnly)
+    }
+    class `PositiveAmount` {
+        <<BDTComplexType>>
+        «Facet»
+        +fractionDigits = 0 (readOnly)
+        +minInclusive = 0 (readOnly)
+    }
+    class `PowerType` {
+        <<BDTComplexType>>
+    }
+    class `CertificateSerialNumberType` {
+        <<BDTComplexType>>
+        «Facet»
+        +maxLength = 20 (readOnly)
+    }
+    `XSDDatatypes::decimal` --|> `anySimpleType`
+    `XSDDatatypes::normalizedString` --|> `string`
+    `Decimal` --|> `XSDDatatypes::decimal`
+    `NormalizedString` --|> `XSDDatatypes::normalizedString`
+    `NumericType` --|> `Decimal`
+    `AmountType` --|> `Decimal`
+    `MeasureType` --|> `Decimal`
+    `IdentifierType` --|> `NormalizedString`
+    `IntegerType` --|> `NumericType`
+    `PercentageType` --|> `NumericType`
+    `PositiveAmount` --|> `AmountType`
+    `PowerType` --|> `MeasureType`
+    `CertificateSerialNumberType` --|> `IdentifierType`
+```
+
+> *Figure 2. Example datatypes*
+
+The Information Model is divided into a number of "functions" to have a better overview of the model (thus for
+readability):
+
+- Transactions
+- SmartCharging
+- Metering
+- Security (Profiles/Authorization)
+- Communication
+- SecondaryActorSchedule
+
+For more details about the actual model per function, please refer to the appendix.
+
+### 4. Device Model: Addressing Components and Variables
+
+The Device Model refers to a generalized mechanism within OCPP to enable any model of Charging Station to report how it
+is build up, so it can be managed from any CSMS. To manage a Charging Station with the Device Model (i.e. "to manage a
+device") a number of messages and use cases is defined to configure and monitor a Charging Station in detail, without
+defining the structure of the Charging Station in advance. To be able do do this, OCPP provides a generalized mechanism
+to allow the exchange of a wide range of information about Charging Station. This version of the Device Model has the
+3-tier model (Charging Station, EVSE, Connector) as its starting point, which means that any description created with
+the Device Model follows these three tiers. The remainder of this chapter describes how the data (and associated
+meta-data) looks like that can be exchanged between a Charging Station and a CSMS. The use cases and messages that are
+used to manage a device are not described here, but in Part 2 of the specification. This chapter only focuses on the
+data model.
+
+#### 4.1. Components
+
+In OCPP 2.0.1 , a Charging Station is modelled as a set of "Components", typically representing physical devices
+(including any external equipment to which it is connected for data gathering and/or control), logical functionality, or
+logical data entities.
+
+Components of different types are primarily identified by a ComponentName, that is either the name of a standardized
+component (see OCPP part 2c), or a custom/non-standardized component name, for new, pre-standardized equipment, vendor
+specific extensions, etc.<br>ChargingStation (TopLevel), EVSE, and Connector represent the three major "tiers" of a
+Charging Station, and constitute an implicit "location-based" addressing scheme that is widely used in many OCPP data
+structures. Each "tier" has a component of the same name, which represents the tier.
+
+For example, EVSE 1 on a Charging Station is represented by the component named "EVSE" (no instance name) with "evseId =
+1". In the same manner, Connector 1 on EVSE 1 is represented by the component named "Connector" (no instance name) with
+"evseId = 1, connectorId = 1".<br>By default, all components are located at the ChargingStation tier, but individual
+instances of any component can be associated with a specific EVSE, or a specific Connector (on a specific EVSE) by
+including EVSE or EVSE and Connector identification numbers as part of a component addressing reference.
+
+Additionally, there can be more than one instance of a component (in the functional dimension), representing
+multi-occurrence physical or logical components (e.g. power converter modules, fan banks, resident firmware images,
+etc.).<br>Each distinct component instance is uniquely identified by an (optional) componentInstance addressing key. It
+is allowed for a component to exist without an instance and at the same time also exist with one of more instances. When
+no componentInstance is provided, then the component without an instance is referenced.
+
+Components do not in themselves hold data: all externally accessible data associated with each component instance is
+represented by a set of variables that can be read, set, and/or monitored for changes. The relationship of a Component
+with one or more Variables is illustrated in below.
+
+```mermaid
+classDiagram
+    class ComponentType {
+        Name
+        Instance [0..1]
+    }
+    class VariableType {
+        Name
+        Instance [0..1]
+    }
+    class EVSEType {
+        Id
+        ConnectorId [0..1]
+    }
+    VariableType "*" --> "1" ComponentType
+    EVSEType "0..1" --* "1" ComponentType
+```
+
+> *Figure 3. Component and variables*
+
+The table below illustrates some common components (by their standardized component-names), and examples of the
+hierarchical location levels at which they typically occur for a basic home charger and a typical public Charging
+Station.
+
+| Basic home charger example configuration |  |  |
+| --- | --- | --- |
+| ChargingStation tier | EVSE tier | Connector tier |
+| ChargingStation (itself, as a whole) | EVSE (itself, as a whole) | Connector (itself, as a whole) |
+| RadioLink | ControlMetering | PlugRetentionLock |
+| TokenReader | OverCurrentBreaker |  |
+| Controller | RCD |  |
+|  | ChargingStatusIndicator |  |
+
+| Public Charging Station example configuration |  |  |
+| --- | --- | --- |
+| ChargingStation tier | EVSE tier | Connector tier |
+| ChargingStation (itself, as a whole) | EVSE (itself, as a whole) | Connector (itself, as a whole) |
+| ElectricalFeed | ElectricalFeed | AccessProtection |
+| TokenReader | TokenReader | PlugRetentionLock |
+| Display | Display |  |
+| FiscalMetering | FiscalMetering |  |
+| Clock | ControlMetering |  |
+| Controller | OverCurrentBreaker |  |
+|  | RCD |  |
+|  | ChargingStatusIndicator |  |
+
+#### 4.2. Variables
+
+Every component has a number of variables, that can, as appropriate, be used to hold, set, read, and/or report on all
+(externally visible) data applicable to that component, including configuration parameters, measured values (e.g. a
+current or a temperature) and/or monitored changes to variable values.
+
+Although many components can have associated variables that are, by their nature, specific to the component type (e.g.
+ConnectorType for a Connector component), there is a minimal set of standardized variables that is used to provide
+standardized high level event notification and state/status reporting (e.g. Problem, Active) on a global and/or
+selective basis, and also to report component presence, availability, etc. during the inventorying/discovery process
+(e.g. Available, Enabled).
+
+A Charging Station is not required to report the base variables: Present, Available and Enabled when they are readonly
+and set to true. When a Charging Station does not report: Present, Available and/or Enabled the Central System SHALL
+assume them to be readonly and set to true
+
+Variables can be any of a range of common general-purpose data types (boolean, integer, decimal, date-time, string), but
+also can have their allowable values constrained to particular ranges, enumeration lists, sets, or ordered lists.
+
+To support complex components, there can be more than one instance of any given variable name associated with any
+component (e.g. power converter modules reporting temperature, current, or voltage at multiple points).<br>Each distinct
+variable instance is uniquely identified by an (optional) variableInstance addressing key string value. It is allowed
+for a variable to exist without an instance and at same time also with one or more instances. When no variableInstance
+is provided, then the variable without an instance is referenced.
+
+#### 4.3. Characteristics and Attributes
+
+Each variable, in addition to its primary ("Actual") value, can have a set of associated secondary data that is linked
+to the same primary variable name and variableInstance.<br>This greatly avoids cluttering the variables namespace with
+confusing clusters of ancillary variable names (e.g. FanSpeed, FanSpeedUnits, MinimumFanSpeed, BaseFanSpeed) that lack
+consistence and discoverability.<br>The ancillary variable data includes:
+
+- Variable characteristics meta-data (read-only) Unit of measure (V,W,kW,kWh, etc.) ◦ Data type (Integer, Decimal,
+  String, Date, OptionList, etc.) ◦ Lower limit ◦ Upper limit ◦ List of allowed values for enumerated variables ◦
+- Variable attributes (read-write): Actual value ◦ Target value ◦ Configured lower limit ◦ Configured upper limit ◦
+  Mutability (whether the value can be altered or not, e.g. ReadOnly or ReadWrite) ◦ Persistence (whether the value is
+  preserved in case of a reboot or power loss) ◦
+
+The relationship of a Variable with one or more VariableAttributes is illustrated in the figure below.
+
+```mermaid
+classDiagram
+    class ComponentType {
+        Name
+        Instance [0..1]
+    }
+    class VariableType {
+        Name
+        Instance [0..1]
+    }
+    class EVSEType {
+        Id
+        ConnectorId [0..1]
+    }
+    class VariableAttributeType {
+        Type [0..1]
+        Value
+        Mutability [0..1]
+        Persistent
+        Constant
+    }
+    class VariableCharacteristicsType {
+        Unit [0..1]
+        DataType
+        MinLimit [0..1]
+        MaxLimit [0..1]
+        ValuesList [0..1]
+        SupportsMonitoring
+    }
+    VariableType "*" --> "1" ComponentType
+    EVSEType "0..1" --* "1" ComponentType
+    VariableAttributeType "1..*" --> "1" VariableType
+    VariableCharacteristicsType "0..1" --> "1" VariableType
+```
+
+> *Figure 4. Variable attributes and characteristics*
+
+There is a difference between how to implement (physical) devices and (virtual) controller components, using the
+DeviceModel. A (virtual) controller component has to be implemented as described in part 2 chapter the "Referenced
+Components and Variables". These kind of components/variables are only using the variableAttribute type 'Actual'.
+Depending on if this variableAttribute is writable, the CSMS can use this to set a new value.
+
+(Physical) devices are a bit more complex to implement. For example, there is a fan with a fan speed, that has a
+(physical) limit with a range of 0 - 1000. But it should not be allowed to set the value below 200, because the fan can
+stop functioning. And it should not be set above 500, because that would be bad for the fan on the long run. When
+implementing this device using the DeviceModel, it can be defined as follows:
+
+| Component | name | Fan |  |
+| --- | --- | --- | --- |
+| Variable | name | FanSpeed |  |
+|  | variableAttribute 1 | type | Actual |
+|  |  | value | &lt;The current fan speed value of the fan.&gt; |
+|  |  | mutability | ReadOnly |
+|  | variableAttribute 2 | type | Target |
+|  |  | value | &lt;The CSMS can use this value to adjust the fan speed. The Charging Station SHALL try to keep the actual value at the target value.&gt; |
+|  |  | mutability | ReadWrite |
+|  | variableAttribute 3 | type | MaxSet |
+|  |  | value | &lt;The value '500' from the example. The target may not be set above this value.&gt; |
+|  | variableAttribute 4 | type | MinSet |
+|  |  | value | &lt;The value '200' from the example. The target may not be set below this value.&gt; |
+|  | variableCharacteristics | maxLimit | &lt;The value '1000' from the example. This could be the physical max limit of the fan.&gt; |
+|  |  | minLimit | &lt;The value '0' from the example. This could be the physical min limit of the fan. This could also be -1000, if the fan is also able to rotate in the other direction.&gt; |
+| Description | This is an example of how a fan could be defined using the DeviceModel. |  |  |
+
+When trying to set the target with value 600, the Charging Station will first check the allowed min and max
+values/limits and reject the set. If the target value is set to 500, the value is within range and the Charging Station
+will allow the set and start to adjust the actual fan speed. If the actual fan speed is measured to be 502, it’s out of
+range. But it should be reported to the CSMS, so the actual value of a physical component should be updated without
+checking the min and max values/limits.
+
+#### 4.4. Monitoring
+
+Optional monitoring settings can be associated with a variable, that allow changes to variable (Actual) values are to be
+reported to the CSMS as event notifications.<br>These include:
+
+- Monitoring value
+- Monitoring type: upper threshold, lower threshold, delta, periodic
+- Severity level when reporting the event
+
+The following table show which MonitorType/dataType combinations are possible.
+
+|  | string | decimal | integer | dateTime | boolean | OptionList | SequenceList | MemberList |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| UpperThresh old |  | X | X |  |  |  |  |  |
+| LowerThresh old |  | X | X |  |  |  |  |  |
+| Delta | X | X | X | X | X | X | X | X |
+| Periodic | X | X | X |  | X | X | X | X |
+| PeriodicCloc kAligned | X | X | X |  | X | X | X | X |
+
+- For UpperThreshold and LowerThreshold the value represents the to be exceeded value by the actual value of the
+  variable.
+- For Delta this value represents the change in value compared to the actual value from the moment the monitor was set.
+  When the dataType of the variable is integer or decimal, this value represents the absolute difference to be reached ◦
+  to trigger the monitor. When the dataType of the variable is dateTime the unit of measure will be in seconds. ◦ When
+  the dataType of the variable is string, boolean, OptionList, SequenceList or MemberList, this value is ignored. ◦ The
+  monitor will be triggered by every change in the actual value.
+
+- When a delta monitor is triggered OR when the Charging Station has rebooted, the Charging Station shall set a new
+  momentary value.
+- For Periodic and PeriodicClockAligned the value represents the interval in seconds.
+
+The relationship between a Variable and one or more VariableMonitoring elements is illustrated in the figure below.
+
+```mermaid
+classDiagram
+    class ComponentType {
+        Name
+        Instance [0..1]
+    }
+    class VariableType {
+        Name
+        Instance [0..1]
+    }
+    class EVSEType {
+        Id
+        ConnectorId [0..1]
+    }
+    class VariableAttributeType {
+        Type [0..1]
+        Value
+        Mutability [0..1]
+        Persistent
+        Constant
+    }
+    class VariableCharacteristicsType {
+        Unit [0..1]
+        DataType
+        MinLimit [0..1]
+        MaxLimit [0..1]
+        ValuesList [0..1]
+        SupportsMonitoring
+    }
+    VariableType "*" --> "1" ComponentType
+    EVSEType "0..1" --* "1" ComponentType
+    VariableAttributeType "1..*" --> "1" VariableType
+    VariableCharacteristicsType "0..1" --> "1" VariableType
+    class VariableMonitoringType {
+        Id
+        Severity
+        Transaction
+        Type
+        Value
+    }
+    VariableMonitoringType "0..*" --> "1" VariableType
+```
+
+> *Figure 5. Variables and monitoring*
+
+#### 4.5. Standardized lists of Components and Variables
+
+To provide some level of interoperability between different Charging Stations and CSMSs, besides the above defined model
+of Components and Variables, part 2 - appendices of the OCPP specification provides a list of standardized names for
+Components and Variables. The idea of this lists is to make sure that if a Charging Station and CSMS want to exchange
+information about a component, they both use the same name and description if it is listed in the OCPP specification.
+For names of a Components or Variables that are not listed in the specification, bilateral appointments between Charging
+Station manufacturer and CSMS are to be made. In these cases it is advised to provide feedback to the Open Charge
+Alliance to be able to include new/additional Components and Variables in new versions of OCPP.
+
+#### 4.6. Minimum Device Model
+
+Since the Device Model is a generalized mechanism which can be applied to any model of Charging Station, the complexity
+of different implementations can vary. It consists of a number of use cases and messages that are not all required. This
+section describes the minimum part of the Device Model that needs to be implemented to create a working implementation
+of OCPP 2.0.1.
+
+The Device Model introduces Components and Variables that can be used for configuring and monitoring a Charging Station.
+A number of these Components and Variables are included in the list of Referenced Components and Variables (grouped by
+Functional Block) in Part 2 of the specification. When implementing a Functional Block, ALL required Configuration
+Variables that belong to a Functional Block SHALL be implemented. The required Configuration Variables from the General
+section SHALL also be implemented for all implementations of OCPP 2.0.1.
+
+The following table describes which messages are required to implement for use cases that are part of the Device Model
+implementation.
+
+| Use cases / messages that are part of a minimium Device Model implementation |  |
+| --- | --- |
+| Use case | Messages |
+| B05 Set Variables | SetVariables message MUST be implemented |
+| B06 Get Variables | GetVariables message MUST be implemented. |
+| B07 Get Base Report | GetBaseReport message MUST be implemented and MUST support ConfigurationInventory and FullInventory. The content of these reports depends on the implementation of the Charging Station. It is up to the implementer to decide which components and variables exist in the implementation. |
+| Additional use cases / messages that are not part of a minimium Device Model implementation |  |
+| Use case | Messages |
+| B08 Get Custom Report | GetCustomReport message is optional. |
+| N02 Get Monitoring Report | GetMonitoringReportRequest message is optional. |
+| N03 Set Monitoring Base | SetMonitoringBaseRequest message is optional. |
+| N04 Set Variable Monitoring | SetVariableMonitoringRequest message is optional. |
+| N05 Set Monitoring Level | SetMonitoringLevelRequest message is optional. |
+| N06 Clear/Remove Monitoring | ClearVariableMonitoringRequest message is optional. |
+| N07 Alert Event | it is RECOMMENDED that NotifyEventRequest is implemented in the Charging Station even when monitoring is not implemented, so that this can be used to report built-in monitoring events. |
+| N08 Periodic Event | see N07. |
+
+### 5. Information Model vs. Device Model
+
+As described above, the terms Information Model and Device Model refer to different concepts. The Information Model
+refers to a model of the information structure upon which the messages and datatypes in OCPP are based, whereas the
+Device Model refers to a generalized mechanism within OCPP to enable any model of Charging Station to report how it is
+build up so, it can be managed from any CSMS without defining the structure of the Charging Station in advance.
+
+### 6. Using OCPP for other purposes than EV charging
+
+As indicated in the introduction of this document, OCPP is primarily intended for two way communication between a CSMS
+and a Charging Station. However, with the addition of the Device Model as described in the chapter Device Model, OCPP
+can additionally be used for other purposes. For example, the reporting of Events or Status changes in transformers or
+stand-alone battery packs might also be useful for companies that are rolling out EV charging infrastructure. In this
+example, a BootNotification could be used to connect these devices to a management system. In the device model a device
+that is not a Charging Station, can be recognized by the fact that the component Charging Station is not present at the
+top level. At the moment the OCPP specification does not provide use cases for non Charging Station devices. However,
+they may be added in a future version of OCPP.
+
+### 7. Numbering
+
+This section is normative.
+
+#### 7.1. EVSE numbering
+
+To enable the CSMS to address all the EVSEs of a Charging Station, EVSEs MUST always be numbered in the same way.
+
+EVSEs numbering (evseIds) MUST be as follows:
+
+- The EVSEs MUST be sequentially numbered, starting from 1 at every Charging Station (no numbers may be skipped).
+- evseIds MUST never be higher than the total number of EVSEs of a Charging Station
+- For operations initiated by the CSMS, evseId 0 is reserved for addressing the entire Charging Station.
+- For operations initiated by the Charging Station (when reporting), evseId 0 is reserved for the Charging Station main
+  controller.
+
+Example: A Charging Station with 3 EVSEs: All EVSEs MUST be numbered with the IDs: 1, 2 and 3. It is advisable to number
+the EVSEs of a Charging Station in a logical way: from left to right, top to bottom incrementing.
+
+#### 7.2. Connector numbering
+
+To enable the CSMS to address all the Connectors of a Charging Station, Connectors MUST always be numbered in the same
+way.
+
+Connector numbering (connectorIds) MUST be as follows:
+
+- The connectors are numbered (increasing) starting at connectorId 1 on every EVSE
+- Every connector per EVSE has a unique number
+- ID of the first Connector of an EVSE MUST be 1
+- Additional Connectors of the same EVSE MUST be sequentially numbered (no numbers may be skipped)
+- connectorIds MUST never be higher than the total number of connectors on that EVSE
+
+Example: A Charging Station with 3 EVSEs that each have 2 connectors, is numbered as follows:
+
+- EVSE 1 has connectors with connectorId 1 and 2
+- EVSE 2 has connectors with connectorId 1 and 2
+- EVSE 3 has connectors with connectorId 1 and 2
+
+#### 7.3. Transaction IDs
+
+TransactionIds are now generated by the Charging Station and MUST be unique on this Charging Station for every started
+transaction.
+
+In OCPP 1.x this was done by the CSMS.
+
+The format of the transaction ID is left to implementation. This MAY for example be an incremental number or an UUID.
+
+### 8. Topologies supported by OCPP
+
+This chapter shows a number of topologies for using OCPP. As indicated in the introduction, OCPP was originally used for
+a setup where each Charging Station communicates directly with the CSMS. It is important to keep in mind that OCPP has
+no knowledge of the topology of the Charging Station network. The following figure shows the possible components in a
+setup using OCPP and the relations between these components:
+
+```mermaid
+flowchart LR
+    TP["Third Parties"]
+    CSMS["CSMS"]
+    subgraph Site
+        EMS["EMS"]
+        PV["e.g. PV, meter, battery"]
+        LC["Local Controller"]
+        CS["Charging Station"]
+        LP["Local Proxy"]
+    end
+    TP <--> EMS
+    TP <-.-> CSMS
+    EMS <--> PV
+    EMS <-.-> LC
+    EMS <-.-> CS
+    CSMS <-. OCPP .-> LC
+    LC <-. OCPP .-> CS
+    CSMS <-- OCPP --> CS
+    CSMS <-. OCPP .-> LP
+    LP <-. OCPP .-> CS
+```
+
+> *Figure 6. Possible components in a setup using OCPP*
+
+#### 8.1. Charging Station(s) directly connected to CSMS
+
+Description<br>This is the basic setup for using OCPP.
+
+```mermaid
+flowchart LR
+    CSMS["CSMS"] ---|OCPP| CS["Charging Station"]
+```
+
+> *Figure 7. Charging Station directly connected to CSMS*
+
+#### 8.2. Multiple Charging Stations connected to CSMS via Local Proxy
+
+Description<br>In some situations it is desirable to route all communications for a group of Charging Stations through a
+single network node (i.e. modem, router, etc.). A typical example is the situation where a number of a Charging Stations
+are located in an underground parking garage with little or no access to the mobile network. In order to provide access
+to mobile data the Charging Stations are linked to a central data communications unit over a LAN. This central unit
+connects to the mobile network and acts as a proxy between CSMS and Charging Stations. Such a unit is called a "local
+proxy" (LP) in OCPP. A local proxy acts as a message router. Neither the CSMS nor the Charging Stations are aware of the
+topology of the network. For the Charging Stations in the group the local proxy "is" the CSMS. Similarly, for the CSMS
+the local proxy "is" the Charging Station. The diagram below illustrates this configuration.
+
+```mermaid
+flowchart LR
+    CSMS["CSMS"] ---|OCPP| LP["LP"]
+    LP ---|OCPP| CS1["Charging Station 1"]
+    LP ---|OCPP| CSn["Charging Station n"]
+```
+
+> *Figure 8. Multiple Charging Stations connected to CSMS via Local Proxy*
+
+#### 8.3. Multiple Charging Stations connected to CSMS via Local Controller
+
+Description<br>Whereas a local proxy does little more than route OCPP messages, a Local Controller can send messages to
+its Charging Stations, independently of the CSMS. A typical usage for this is the local smart charging case described in
+the Smart Charging chapter of Part 2 of OCPP, where a Local Controller can impose charge limits on its Charging
+Stations. In order for a Local Controller to be addressed by the CSMS, it needs to have its own Charging Station
+identity. From the point of view from OCPP, the Local Controller will just be a Charging Station (without any
+EVSEs/Connectors). The CSMS will possess the logic to deal with the Local Controller in order to support, for example,
+local smart charging. It is up to the implementation of the CSMS, whether the group topology is manually configured or
+deduced from the network based on IP addresses and information in BootNotifications. The diagram below illustrate this
+configuration.
+
+```mermaid
+flowchart LR
+    CSMS["CSMS"] ---|OCPP| LC["LC"]
+    LC ---|OCPP| CS1["Charging Station 1"]
+    LC ---|OCPP| CSn["Charging Station n"]
+```
+
+> *Figure 9. Multiple Charging Stations connected to CSMS via Local Controller*
+
+<!-- -->
+
+> **NOTE**: Technically this topology can be realized in multiple ways. When using this setup with websockets, this
+> implies<br>that when a Charging Station connects to the Local Controller, it should open a websocket connection with
+> the same address to the CSMS. The advantages of this approach is that the Local Controller can see all the<br>messages
+> and act on it, messages don’t have to wait, firmware updates etc. on the Charging Stations are<br>possible and the
+> CSMS does not need special software. It could (in big installations) lead to a lot of websocket connections between
+> CSMS and LC needed. For further information, please refer to OCPP implementation guide<br>in Part 4.
+
+#### 8.4. Non-OCPP Charging Stations connected to CSMS via OCPP Local Controller
+
+Description<br>This setup has multiple non-OCPP Charging Stations that are abstracted away using a OCPP enabled Local
+Controller. When applying OCPP in this situation, the LC should be considered as a Charging Station with many EVSEs or
+the LC should act as multiple OCPP Charging Stations (having their own Charging Station Identity).
+
+```mermaid
+flowchart LR
+    CSMS["CSMS"] ---|OCPP| LC["LC"]
+    LC -.-|non OCPP| CS1["Charging Station 1"]
+    LC -.-|non OCPP| CSn["Charging Station n"]
+```
+
+> *Figure 10. Multiple non-OCPP Charging Stations connected to CSMS via Local Controller*
+
+#### 8.5. DSO control signals to CSMS
+
+Description<br>This is a set-up in which the CSMS is the only application sending signals to a its Charging Stations,
+but the CSMS receives smart charging signals from a DSO based on (most likely) grid constraints. This means that a
+non-OCPP signal such as OpenADR or OSCP is received and based on this signal, the CSMS limits charging on its Charging
+Stations. CSOs that want full control over their Charging Station use this architecture, this way they are in control of
+the amount of energy being used by their Charging Stations. This can be done by sending charging profiles / charging
+schedules to Charging Stations.
+
+```mermaid
+flowchart LR
+    DSO["DSO"] -.-|"Non-OCPP (e.g. OpenADR or OSCP)"| CSMS["CSMS"]
+    CSMS ---|OCPP| CS["Charging Station"]
+```
+
+> *Figure 11. Smart Charging - DSO control signals to CSMS*
+
+#### 8.6. Parallel control by CSMS and EMS
+
+Description<br>In a (semi-)private situation where a Charging Station is not only connected to the CSMS, but also to an
+Energy Management System, some form of parallel control should be supported. OCPP should at least be used for Charging
+Station maintenance, but OCPP 2.0.1 also supports reporting external smart charging control limits. So if the Energy
+Management System decides that charging at a later time is "better", the Energy Management System can impose an external
+limit (e.g. 0) to a Charging Station, which the Charging Station in turn can report to the CSMS via OCPP. The Energy
+Management System might get input from e.g. Local port of Smart Meter to prevent overloading connection but can also
+have other reasons for not charging (e.g. weather conditions).
+
+```mermaid
+flowchart LR
+    CSMS["CSMS"] ---|OCPP| CS["Charging Station"]
+    CS -.-|OCPP or other| EMS["EMS"]
+```
+
+> *Figure 12. Parallel control by CSMS and EMS*
+
+### 9. Part 1 Appendix: OCPP Information Model
+
+#### 9.1. Explanation of UML representation and message generation
+
+In the next paragraph, the UML schemes of the OCPP Information Model are shown. The model is based on the Common
+Information Model (CIM) and to some extent to the CEFACT naming standards (only part of the standard). The objects in
+the model are named BusinessComponents and inherit properties from the CIM IdentifiedObject, such as MRID and Name. In
+the UML diagrams the attributes that are inherited from IdentifiedObject are shown under the IdentifiedObject stereotype
+(between &lt; &lt; &gt; &gt;). Other attributes are listed under the stereotype &lt; &lt; Content &gt; &gt;.<br>The
+messages in OCPP are derived from the model represented in the next paragraph, in a 3 step process:
+
+```mermaid
+flowchart LR
+    IM["Information Model"] --> MM["Message Model"]
+    MM --> SP["Specification"]
+    MM --> SC["Schemas"]
+```
+
+> *Figure 13. Process from information Model to Messages / schemes*
+
+After creating the Information Model, the messages are created based on the Information Model. However, in this
+transition (first arrow), some rules are (manually) applied for modelling messages. The most important rule that is
+applied, is that messages containing a reference to a &lt;class&gt; with only one &lt;field&gt;, are replaced by a field
+with the name &lt;class&gt;&lt;field&gt;. For example, if a message contains a Transaction, with only an Id, this is
+replaced by a transactionId.<br>In the next step, when generating the messages and datatypes section of Part 2 of the
+specification, for readability, all Core DataTypes such as CounterType, are replaced by the Primitive DataType they
+refer to (except for enumerations) in this example integer.
+
+#### 9.2. Visual Representation of OCPP Information Model
+
+```mermaid
+classDiagram
+    class `Components::IdentifiedObject` {
+        <<BusinessComponent>>
+        «Content»
+        +MRID: NumericIdentifierType [0..1]
+        +ObjectID: IdentifierType [0..*]
+        +Name: NameType [0..1]
+        +AliasName: NameType [0..*]
+        +Description: TextType [0..*]
+    }
+    class `Metering::SampledValueType` {
+        <<BusinessComponent>>
+        «Content»
+        +Value: MeasureType [0..1]
+        +Context: ReadingContextEnumType [0..1]
+        +Measurand: MeasurandEnumType [0..1]
+        +Phase: PhaseEnumType [0..1]
+        +Location: LocationEnumType [0..1]
+    }
+    class `Components::MessageInfoType` {
+        <<BusinessComponent>>
+        «Content»
+        +Priority: MessagePriorityEnumType [0..1]
+        +State: MessageStateEnumType [0..1]
+        +StartDateTime: DateTimeType [0..1]
+        +EndDateTime: DateTimeType [0..1]
+    }
+    class `TransactionType` {
+        <<BusinessComponent>>
+        «Content»
+        +SeqNo: CounterType [0..1]
+        +ChargingState: ChargingStateEnumType [0..1]
+        +Offline: IndicatorType [0..1]
+        +StartedTimestamp: DateTimeType [0..1]
+        +StoppedTimestamp: DateTimeType [0..1]
+        +TimeSpentCharging: SecondsType [0..1]
+        +StoppedReason: ReasonEnumType [0..1]
+        +NumberOfPhasesUsed: CounterType [0..1]
+        +MaxAllowedHours: SecondsType [0..1]
+        +MaxAllowedKwh: PowerType [0..1]
+        +TriggerReason: TriggerReasonEnumType [0..1]
+        +RemoteStartID: RequestIdType [0..1]
+        +Id: TransactionIdType [0..1]
+        +RunningCost: AmountType [0..1]
+        +TotalCost: AmountType [0..1]
+    }
+    class `RootModel::EVSEType` {
+        <<BusinessComponent>>
+        +ConnectorId: NumericIdentifierType [0..1]
+        «Content»
+        +Switch3To1PhaseSupported: IndicatorType [0..1]
+    }
+    class `Metering::MeteringFunctionType` {
+        <<BusinessComponent>>
+    }
+    class `RootModel::EVType` {
+        <<BusinessComponent>>
+    }
+    class `ReservationType` {
+        <<BusinessComponent>>
+        «Content»
+        +CreationTimestamp: DateTimeType [0..1]
+        +ExpiryDateTime: DateTimeType [0..1]
+        ::IdentifiedObject
+        +MRID: NumericIdentifierType [0..1]
+        +ObjectID: IdentifierType [0..*]
+        +Name: NameType [0..1]
+        +AliasName: NameType [0..*]
+        +Description: TextType [0..*]
+    }
+    class `SmartCharging::ChargingProfileType` {
+        <<BusinessComponent>>
+        +TransactionId: TransactionIdType [0..1]
+        «Content»
+        +StackLevel: CounterType [0..1]
+        +Primary: IndicatorType [0..1]
+        +TimeBase: DateTimeType [0..1]
+        +ChargingProfilePurpose: ChargingProfilePurposeEnumType [0..1]
+        +ChargingProfileKind: ChargingProfileKindEnumType [0..1]
+        +RecurrencyKind: RecurrencyKindEnumType [0..1]
+        +ValidFrom: DateTimeType [0..1]
+        +ValidTo: DateTimeType [0..1]
+        +ChargingLimitSource: ChargingLimitSourceEnumType [0..*]
+    }
+    class `Security::IDTokenType` {
+        <<BusinessComponent>>
+        +IDToken: TokenType [0..1]
+        +Type: IDTokenEnumType [0..1]
+    }
+    class `Security::IDTokenInfoType` {
+        <<BusinessComponent>>
+        «Content»
+        +Status: AuthorizationStatusEnumType [0..1]
+        +CacheExpiryDateTime: DateTimeType [0..1]
+        +Language1: LanguageType [0..1]
+        +Language2: LanguageType [0..1]
+        +ChargingPriority: NumericIdentifierType [0..1]
+        +ListID: IdentifierType [0..1]
+        +ListEntryTimestamp: DateTimeType [0..1]
+    }
+    class `RootModel::ConnectorType` {
+        <<BusinessComponent>>
+        «Content»
+        +ConnectorType: ConnectorEnumType [0..1]
+        +CableCapacity: CurrentType [0..*]
+    }
+    `RootModel::EVSEType` --|> `DeviceType`
+    `Metering::MeteringFunctionType` --|> `DeviceFunctionType`
+    `RootModel::ConnectorType` --|> `DeviceType`
+    `RootModel::EVSEType` "+EVSE 0..1" -- "+ChargingProfile 0..*" `SmartCharging::ChargingProfileType`
+    `TransactionType` "+Transaction 0..*" -- "+EVSE 0..1" `RootModel::EVSEType`
+    `TransactionType` --|> `Components::IdentifiedObject`
+    `TransactionType` "+Transaction 0..*" -- "+MeteringFunction 0..*" `Metering::MeteringFunctionType`
+    `Metering::SampledValueType` "+TxnStartSampledValue 0..*" --o `TransactionType`
+    `TransactionType` "+Transaction 0..1" -- "+Reservation 0..1" `ReservationType`
+    `Metering::SampledValueType` "+TxnStopSampledValue 0..*" --o `TransactionType`
+    `Metering::SampledValueType` "+TxnUpdateSampledValue 0..*" --o `TransactionType`
+    `TransactionType` "+Transaction 0..1" -- "+EV 0..1" `RootModel::EVType`
+    `TransactionType` "+Transaction 0..*" -- "+Connector 0..1" `RootModel::ConnectorType`
+    `SmartCharging::ChargingProfileType` "+ChargingProfile 0..1" -- "+Transaction 0..1" `TransactionType`
+    `Components::MessageInfoType` "+Message 0..*" -- "+Transaction 0..1" `TransactionType`
+    `RootModel::EVSEType` "+EVSE 0..1" -- "+Reservation 0..*" `ReservationType`
+    `ReservationType` "+Reservation 0..*" -- "+IDToken 0..1" `Security::IDTokenType`
+    `ReservationType` "+Reservation 0..*" -- "+GroupIDToken 0..1" `Security::IDTokenType`
+    `ReservationType` "+Reservation 0..*" -- "+Connector 0..1" `RootModel::ConnectorType`
+    `Security::IDTokenInfoType` "+IDTokenInfo 0..1" -- "+IDToken 0..1" `Security::IDTokenType`
+    `RootModel::EVType` "+EV 0..*" -- "+ChargingProfile 0..*" `SmartCharging::ChargingProfileType`
+    `TransactionType` "+Transaction 0..1" -- "+IDToken 0..*" `Security::IDTokenType`
+```
+
+> *Figure 14. OCPP Information Model: Transactions*
+
+```mermaid
+classDiagram
+    class `ChargingSchedulePeriodType` {
+        <<BusinessComponent>>
+        «Content»
+        +StartPeriod: SecondsType [0..1]
+        +Limit: MeasureType [0..1]
+        +NumberPhases: CounterType [0..1]
+        +PhaseToUse: NumericType [0..1]
+    }
+    class `ChargingLimitType` {
+        <<BusinessComponent>>
+        «Content»
+        +Limit: SingleFractionDigitNumericType [0..1]
+        +ChargingRateUnit: ChargingRateUnitEnumType [0..1]
+        +ChargingLimitSource: ChargingLimitSourceEnumType [0..1]
+        +IsGridCritical: IndicatorType [0..1]
+    }
+    class `CompositeScheduleType` {
+        <<BusinessComponent>>
+        «Content»
+        +Duration: SecondsType [0..1]
+        +ChargingRateUnit: ChargingRateUnitEnumType [0..1]
+        +StartDateTime: DateTimeType [0..1]
+    }
+    class `ChargingScheduleType` {
+        <<BusinessComponent>>
+        «Content»
+        +StartSchedule: DateTimeType [0..1]
+        +Duration: SecondsType [0..1]
+        +ChargingRateUnit: ChargingRateUnitEnumType [0..1]
+        +MinChargingRate: NumericType [0..1]
+    }
+    class `RootModel::EVSEType` {
+        <<BusinessComponent>>
+        +ConnectorId: NumericIdentifierType [0..1]
+        «Content»
+        +Switch3To1PhaseSupported: IndicatorType [0..1]
+    }
+    class `Transactions::TransactionType` {
+        <<BusinessComponent>>
+        «Content»
+        +SeqNo: CounterType [0..1]
+        +ChargingState: ChargingStateEnumType [0..1]
+        +Offline: IndicatorType [0..1]
+        +StartedTimestamp: DateTimeType [0..1]
+        +StoppedTimestamp: DateTimeType [0..1]
+        +TimeSpentCharging: SecondsType [0..1]
+        +StoppedReason: ReasonEnumType [0..1]
+        +NumberOfPhasesUsed: CounterType [0..1]
+        +MaxAllowedHours: SecondsType [0..1]
+        +MaxAllowedKwh: PowerType [0..1]
+        +TriggerReason: TriggerReasonEnumType [0..1]
+        +RemoteStartID: RequestIdType [0..1]
+        +Id: TransactionIdType [0..1]
+        +RunningCost: AmountType [0..1]
+        +TotalCost: AmountType [0..1]
+    }
+    class `RootModel::ChargingStationType` {
+        <<BusinessComponent>>
+    }
+    class `ChargingProfileType` {
+        <<BusinessComponent>>
+        +TransactionId: TransactionIdType [0..1]
+        «Content»
+        +StackLevel: CounterType [0..1]
+        +Primary: IndicatorType [0..1]
+        +TimeBase: DateTimeType [0..1]
+        +ChargingProfilePurpose: ChargingProfilePurposeEnumType [0..1]
+        +ChargingProfileKind: ChargingProfileKindEnumType [0..1]
+        +RecurrencyKind: RecurrencyKindEnumType [0..1]
+        +ValidFrom: DateTimeType [0..1]
+        +ValidTo: DateTimeType [0..1]
+        +ChargingLimitSource: ChargingLimitSourceEnumType [0..*]
+    }
+    class `RootModel::EVType` {
+        <<BusinessComponent>>
+    }
+    class `ChargingNeedsType` {
+        <<BusinessComponent>>
+        «Content»
+        +RequestedEnergyTransfer: EnergyTransferModeEnumType [0..1]
+        +DepartureTime: DateTimeType [0..1]
+    }
+    class `RootModel::ConnectorType` {
+        <<BusinessComponent>>
+        «Content»
+        +ConnectorType: ConnectorEnumType [0..1]
+        +CableCapacity: CurrentType [0..*]
+    }
+    class `RootModel::EVCCType` {
+        <<BusinessComponent>>
+        «Content»
+        +EMAID: ChargingContractIdentifierType [0..1]
+        +ContractSignatureEncryptedPrivateKey: SmallBinaryObjectType [0..1]
+        +DHPublicKey: PublicKeyType [0..1]
+        +Signature: SignatureType [0..1]
+    }
+    class `ACChargingParametersType` {
+        <<BusinessComponent>>
+        «Content»
+        +EnergyAmount: EnergyAmountType [0..1]
+        +EVMinCurrent: CurrentType [0..1]
+        +EVMaxCurrent: CurrentType [0..1]
+        +EVMaxVoltage: VoltageType [0..1]
+    }
+    class `Security::X509IssuerSerialType` {
+        <<BusinessComponent>>
+        «Content»
+        +X509IssuerName: IssuerIdentifierType [0..1]
+        +X509SerialNumber: IntegerType [0..1]
+    }
+    class `Security::CertificateChainType` {
+        <<BusinessComponent>>
+        «Content»
+        +Certificate: Base64String800Type [0..1]
+        +CertificateSerial: CI20TextType [0..1]
+        +ExpiryDate: DateType [0..1]
+        ::IdentifiedObject
+        +MRID: NumericIdentifierType [0..1]
+        +ObjectID: IdentifierType [0..*]
+        +Name: NameType [0..1]
+        +AliasName: NameType [0..*]
+        +Description: TextType [0..*]
+    }
+    class `DCChargingParametersType` {
+        <<BusinessComponent>>
+        «Content»
+        +EVMaxCurrent: NumericIdentifierType [0..1]
+        +EVMaxVoltage: NumericIdentifierType [0..1]
+        +EnergyAmount: NumericIdentifierType [0..1]
+        +EVMaxPower: NumericIdentifierType [0..1]
+        +StateOfCharge: PercentageType [0..1]
+        +EVEnergyCapacity: NumericIdentifierType [0..1]
+        +FullSoC: PercentageType [0..1]
+        +BulkSoC: PercentageType [0..1]
+    }
+    `ChargingScheduleType` --|> `IdentifiedObject`
+    `RootModel::EVSEType` --|> `DeviceType`
+    `Transactions::TransactionType` --|> `IdentifiedObject`
+    `RootModel::ChargingStationType` --|> `DeviceType`
+    `ChargingProfileType` --|> `IdentifiedObject`
+    `RootModel::ConnectorType` --|> `DeviceType`
+    `Security::CertificateChainType` --|> `IdentifiedObject`
+    `RootModel::EVType` "+EV 0..*" -- "+ChargingProfile 0..*" `ChargingProfileType`
+    `Security::X509IssuerSerialType` "+RootCertificate 0..*" --* `RootModel::EVCCType`
+    `Security::CertificateChainType` "+SAProvisioningCertificateChain 0..1" --* `RootModel::EVCCType`
+    `Security::CertificateChainType` "+OEMProvisioningCertificate 0..1" --* `RootModel::EVCCType`
+    `Security::CertificateChainType` "+ContractSignatureCertificateChain 0..1" --* `RootModel::EVCCType`
+    `Security::CertificateChainType` "+ParentCertificate 0..1" --o `Security::CertificateChainType`
+    `Security::CertificateChainType` "+ChildCertificate 0..*" --o `Security::CertificateChainType`
+    `RootModel::EVSEType` "+EVSE 0..1" -- "+EV 0..1" `RootModel::EVType`
+    `RootModel::EVSEType` "+EVSE 0..1" -- "+Connector 0..*" `RootModel::ConnectorType` : {ConnectorUse}
+    `RootModel::EVSEType` "+EVSE 0..1" -- "+CompositeSchedule 0..*" `CompositeScheduleType`
+    `RootModel::EVSEType` "+EVSE 0..*" -- "+ChargingLimit 0..1" `ChargingLimitType`
+    `Security::CertificateChainType` "+CertificateChain 0..*" --* `RootModel::EVCCType`
+    `RootModel::EVType` "+EV 0..1" -- "+ChargingNeeds 0..1" `ChargingNeedsType`
+    `RootModel::ChargingStationType` "+ChargePoint 0..1" -- "+CompositeSchedule 0..*" `CompositeScheduleType`
+    `RootModel::EVType` "+EV 0..1" -- "+EVCC 0..1" `RootModel::EVCCType`
+    `ChargingNeedsType` "+ACChargingParameters 0..*" -- "+ChargingNeeds 0..1" `ACChargingParametersType`
+    `ChargingNeedsType` "+ChargingNeeds 0..*" -- "+DCChargingParameters 0..1" `DCChargingParametersType`
+    `ChargingProfileType` "+ChargingProfile 0..*" -- "+ChargingSchedule 0..1" `ChargingScheduleType`
+    `ChargingProfileType` "+ChargingProfile 0..1" -- "+Transaction 0..1" `Transactions::TransactionType`
+    `ChargingScheduleType` "+ChargingSchedule 0..*" -- "+ChargingSchedulePeriod 0..*" `ChargingSchedulePeriodType`
+    `Transactions::TransactionType` "+Transaction 0..*" -- "+EVSE 0..1" `RootModel::EVSEType`
+    `Transactions::TransactionType` "+Transaction 0..1" -- "+EV 0..1" `RootModel::EVType`
+    `Transactions::TransactionType` "+Transaction 0..*" -- "+Connector 0..1" `RootModel::ConnectorType`
+    `CompositeScheduleType` o-- "+ChargingSchedule 0..1" `ChargingScheduleType`
+    `RootModel::ChargingStationType` "+ChargingProfile 0..1" -- "+ChargePoint 0..*" `ChargingProfileType`
+    `RootModel::EVType` "+EV 0..1" -- "+Connector 0..1" `RootModel::ConnectorType`
+```
+
+> *Figure 15. OCPP Information Model: SmartCharging*
+
+```mermaid
+classDiagram
+    class `Unnamed1` {
+        <<PRIMSimpleType>>
+    }
+    class `Unnamed2` {
+        <<CDTComplexType,LDT,ECDMChange,...>>
+        «Supplementary»
+        +measureUnit: String [0..1]
+        +measureUnit.CodeListVersion: String [0..1]
+    }
+    class `RootModel::DeviceFunctionType` {
+        <<BusinessComponent>>
+    }
+    class `MeterValueType` {
+        <<BusinessComponent>>
+        «Content»
+        +Timestamp: DateTimeType [0..1]
+    }
+    class `SampledValueType` {
+        <<BusinessComponent>>
+        «Content»
+        +Value: MeasureType [0..1]
+        +Context: ReadingContextEnumType [0..1]
+        +Measurand: MeasurandEnumType [0..1]
+        +Phase: PhaseEnumType [0..1]
+        +Location: LocationEnumType [0..1]
+    }
+    class `MeteringFunctionType` {
+        <<BusinessComponent>>
+    }
+    class `MeterType` {
+        <<BusinessComponent>>
+        «Content»
+        +Location: LocationEnumType [0..1]
+        +SupportedMeasurands: MeasurandEnumType [0..*]
+    }
+    class `ClockAlignedMeteringFunctionType` {
+        <<BusinessComponent>>
+        «Content»
+        +ClockAlignedDataInterval: SecondsType [0..1]
+        +MeterValuesAlignedData: MeasurandEnumType [0..*]
+        +MeterValuesAlignedDataMaxLength: CounterType [0..1]
+        +TxnStoppedAlignedData: MeasurandEnumType [0..*]
+        +TxnStoppedAlignedDataMaxLength: CounterType [0..1]
+    }
+    class `Unnamed3` {
+        +MeterValueSignature: Base64String2500Type [0..1]
+        +SignatureMethod: SignatureMethodEnumType
+        +EncodingMethod: EncodingMethodEnumType [0..1]
+        +EncodedMeterValue: Base64String512Type [0..1]
+    }
+    class `UnitOfMeasureType` {
+        <<BusinessComponent>>
+        +Unit: CI20TextType [0..1]
+        +Multiplier: IntegerType [0..1]
+    }
+    `RootModel::DeviceFunctionType` --|> `IdentifiedObject`
+    `MeteringFunctionType` --|> `RootModel::DeviceFunctionType`
+    `ClockAlignedMeteringFunctionType` --|> `MeteringFunctionType`
+    `MeterType` --|> `DeviceType`
+    `MeteringFunctionType` "+MeteringFunction 0..1" -- "+MeterValue 0..*" `MeterValueType`
+    `MeteringFunctionType` "+MeteringFunction 0..1" -- "+Meter 0..1" `MeterType`
+    `MeterValueType` "+MeterValue 0..*" -- "+Meter 0..1" `MeterType`
+    `SampledValueType` "+SampledValue 0..*" --o `MeterValueType`
+    `UnitOfMeasureType` "+UnitOfMeasure 0..1" --o `SampledValueType`
+    `SampledValueType` "+SampledValue 0..1" -- "+SignedMeterValue 0..1" `Unnamed3`
+```
+
+> *Figure 16. OCPP Information Model: Metering*
+
+```mermaid
+classDiagram
+    class `ComponentType` {
+        <<BusinessComponent>>
+        +Name: CI50TextType [0..1]
+        +Instance: CI50TextType [0..1]
+        +evse: NumericIdentifierType [0..1]
+        +connector: NumericIdentifierType [0..1]
+    }
+    class `VariableType` {
+        <<BusinessComponent>>
+        +Name: CI50TextType [0..1]
+        +Instance: CI50TextType [0..1]
+    }
+    class `VariableAttributeType` {
+        <<BusinessComponent>>
+        +Type: AttributeEnumType [0..1] = Actual
+        +Value: CI255TextType
+        +Mutability: MutabilityEnumType [0..1]
+        +Persistence: IndicatorType [0..1]
+        +Constant: IndicatorType
+    }
+    class `VariableMonitoringType` {
+        <<BusinessComponent>>
+        +Value: MeasureType
+        +Type: MonitorEnumType
+        +Severity: SeverityEnumType
+        +Cleared: IndicatorType [0..1] = false
+        +Transaction: IndicatorType [0..1]
+    }
+    class `VariableCharacteristicsType` {
+        <<BusinessComponent>>
+        +Units: MeasurementUnitType
+        +DataType: DataEnumType
+        +MinLimit: IntegerType [0..1]
+        +MaxLimit: IntegerType [0..1]
+        +ValuesList: CI500TextType [0..1]
+        +SupportsMonitoring: IndicatorType
+    }
+    `VariableType` "+Variable 0..1" -- "+VariableAttribute 0..*" `VariableAttributeType`
+    `ComponentType` "+Component 0..*" -- "+Variable 0..1" `VariableType`
+    `VariableType` "+Variable 0..1" --> "+VariableCharacteristics 0..*" `VariableCharacteristicsType`
+    `VariableMonitoringType` "+VariableMonitoring 1..*" --> "+Variable 1" `VariableType`
+```
+
+> *Figure 17. OCPP Information Model: Device Model*
+
+```mermaid
+classDiagram
+    class `RootModel::ChargingStationType` {
+        <<BusinessComponent>>
+        «deprecated, Content»
+        +ChargeBoxSerialNumber: SerialNumberType [0..1]
+        «Content»
+        +EVSECount: CounterType [0..1]
+    }
+    class `Components::LogType` {
+        <<BusinessComponent>>
+        «Content»
+        +Filename: FilenameType [0..1]
+        +RemoteLocation: URIType [0..1]
+        +LogStartedDateTime: DateTimeType [0..1]
+        +LogStoppedDateTime: DateTimeType
+        +OldestTimestamp: DateTimeType [0..1]
+        +LatestTimestamp: DateTimeType [0..1]
+    }
+    class `SecurityProfileType` {
+        <<BusinessComponent>>
+        «Content»
+        ::IdentifiedObject
+        +MRID: NumericIdentifierType [0..1]
+        +ObjectID: IdentifierType [0..*]
+        +Name: NameType [0..1]
+        +AliasName: NameType [0..*]
+        +Description: TextType [0..*]
+    }
+    class `BasicAuthenticationProfileType` {
+        <<BusinessComponent>>
+        «Content»
+        +UserName: UserNameType [0..1]
+        +Password: PasswordType [0..1]
+    }
+    class `TLSDigestProfileType` {
+        <<BusinessComponent>>
+        «Content»
+        +ChargePointCertificate: X509CertificateDigestType [0..1]
+        +CentralServerCertificate: X509CertificateDigestType [0..1]
+    }
+    class `CertificateHierarchyType` {
+        <<BusinessComponent>>
+        «Content»
+        +Type: CertificateHierarchyCodeType [0..1]
+    }
+    class `CertificateChainType` {
+        <<BusinessComponent>>
+        «Content»
+        +Certificate: Base64String800Type [0..1]
+        +CertificateSerial: CI20TextType [0..1]
+        +ExpiryDate: DateType [0..1]
+    }
+    class `X509IssuerSerialType` {
+        <<BusinessComponent>>
+        «Content»
+        +X509IssuerName: IssuerIdentifierType [0..1]
+        +X509SerialNumber: IntegerType [0..1]
+    }
+    class `TLSBasicAuthenticationProfileType` {
+        <<BusinessComponent>>
+    }
+    class `Components::FirmwareType` {
+        <<BusinessComponent>>
+        «Content»
+        +Version: VersionType [0..1]
+        +Status: FirmwareStatusEnumType [0..1]
+        +Location: URIType [0..1]
+        +RetrieveDateTime: DateTimeType [0..1]
+        +InstallDateTime: DateTimeType [0..1]
+        +Signature: Base64String800Type [0..1]
+        +ServiceURL: URIType [0..1]
+    }
+    `RootModel::ChargingStationType` --|> `DeviceType`
+    `Components::LogType` --|> `IdentifiedObject`
+    `SecurityProfileType` --|> `IdentifiedObject`
+    `CertificateChainType` --|> `IdentifiedObject`
+    `Components::FirmwareType` --|> `IdentifiedObject`
+    `BasicAuthenticationProfileType` --|> `SecurityProfileType`
+    `TLSDigestProfileType` --|> `SecurityProfileType`
+    `CertificateChainType` "+ChildCertificate 0..*" --o `CertificateChainType`
+    `X509IssuerSerialType` "+RootCertificate 0..1" --o `CertificateChainType`
+    `RootModel::ChargingStationType` "+ChargePoint 0..1" -- "+SecurityProfile 0..1" `SecurityProfileType`
+    `CertificateHierarchyType` "+ChargePointOperatorHierarchy 0..1" --* `RootModel::ChargingStationType`
+    `CertificateHierarchyType` "+ManufacturerHierarchy 0..1" --* `RootModel::ChargingStationType`
+    `CertificateChainType` "+ParentCertificate 0..1" --o `CertificateChainType`
+    `CertificateChainType` "+FirmwareSigningCertificate 0..1" --o `Components::FirmwareType`
+    `X509IssuerSerialType` "+RootCertificate 0..*" --* `CertificateHierarchyType`
+    `TLSBasicAuthenticationProfileType` --|> `BasicAuthenticationProfileType`
+    `CertificateChainType` "+CentralServerCertificate 0..1" --o `TLSBasicAuthenticationProfileType`
+    `CertificateChainType` "+ChargePointCertificate 0..1" --o `TLSDigestProfileType`
+    `CertificateChainType` "+CentralServerCertificate 0..1" --o `TLSDigestProfileType`
+    `CertificateChainType` "+CertificateChain 0..*" --* `CertificateHierarchyType`
+    `Components::LogType` "+SecurityLog 0..1" --* `RootModel::ChargingStationType`
+```
+
+> *Figure 18. OCPP Information Model: Security-Profiles*
+
+```mermaid
+classDiagram
+    class `Components::IdentifiedObject` {
+        <<BusinessComponent>>
+        «Content»
+        +MRID: NumericIdentifierType [0..1]
+        +ObjectID: IdentifierType [0..*]
+        +Name: NameType [0..1]
+        +AliasName: NameType [0..*]
+        +Description: TextType [0..*]
+    }
+    class `RootModel::DeviceFunctionType` {
+        <<BusinessComponent>>
+    }
+    class `OCSPRequestDataType` {
+        <<BusinessComponent>>
+        +HashAlgorithm: HashAlgorithmEnumType [0..1]
+        +IssuerNameHash: IssuerNameType [0..1]
+        +IssuerKeyHash: HashType [0..1]
+        +SerialNumber: SerialNumberType [0..1]
+        +ResponderURL: URIType [0..1]
+    }
+    class `AuthorizationListType` {
+        <<BusinessComponent>>
+        «Content»
+        +VersionNumber: IntegerType [0..1]
+        +MaxLength: CounterType [0..1]
+        +MaxTransmitCount: CounterType [0..1]
+        +LocalAuthListEnabled: IndicatorType [0..1]
+        +LocalAuthListMaxLength: CounterType [0..1]
+        +SendLocalListMaxLength: CounterType [0..1]
+    }
+    class `AuthorizationFunctionType` {
+        <<BusinessComponent>>
+        «Content»
+        +AuthorizationListSupported: IndicatorType [0..1]
+        +LocalAuthorizationEnabled: IndicatorType [0..1]
+        +LocalAuthorizeOffline: IndicatorType [0..1]
+        +LocalPreAuthorize: IndicatorType [0..1]
+        +AuthorizationCacheEnabled: IndicatorType [0..1]
+        +AllowOfflineTxForUnknownID: IndicatorType [0..1]
+        +AuthorizeRequestTxRequests: IndicatorType [0..1]
+        +LawEnforcementGroupId: TokenType [0..1]
+    }
+    class `Transactions::TransactionType` {
+        <<BusinessComponent>>
+        «Content»
+        +SeqNo: CounterType [0..1]
+        +ChargingState: ChargingStateEnumType [0..1]
+        +Offline: IndicatorType [0..1]
+        +StartedTimestamp: DateTimeType [0..1]
+        +StoppedTimestamp: DateTimeType [0..1]
+        +TimeSpentCharging: SecondsType [0..1]
+        +StoppedReason: ReasonEnumType [0..1]
+        +NumberOfPhasesUsed: CounterType [0..1]
+        +MaxAllowedHours: SecondsType [0..1]
+        +MaxAllowedKwh: PowerType [0..1]
+        +TriggerReason: TriggerReasonEnumType [0..1]
+        +RemoteStartID: RequestIdType [0..1]
+        +Id: TransactionIdType [0..1]
+        +RunningCost: AmountType [0..1]
+        +TotalCost: AmountType [0..1]
+    }
+    class `IDTokenType` {
+        <<BusinessComponent>>
+        +IDToken: TokenType [0..1]
+        +Type: IDTokenEnumType [0..1]
+    }
+    class `CodeLists::AuthorizationStatusEnumType` {
+        <<enumeration,BDTEnu...>>
+        «enum, Facet»
+        Accepted
+        Blocked
+        Expired
+        Invalid
+        NoCredit
+        NotAllowedTypeEVSE
+        NotAtThisLocation
+        NotAtThisTime
+        ConcurrentTx
+        Unknown
+    }
+    class `CodeLists::IDTokenEnumType` {
+        <<enumeration,BDT...>>
+        «enum, Facet»
+        Central
+        eMAID
+        ISO14443
+        ISO15693
+        Local
+        NoAuthorization
+        KeyCode
+    }
+    class `IDTokenInfoType` {
+        <<BusinessComponent>>
+        «Content»
+        +Status: AuthorizationStatusEnumType [0..1]
+        +CacheExpiryDateTime: DateTimeType [0..1]
+        +Language1: LanguageType [0..1]
+        +Language2: LanguageType [0..1]
+        +ChargingPriority: NumericIdentifierType [0..1]
+        +ListID: IdentifierType [0..1]
+        +ListEntryTimestamp: DateTimeType [0..1]
+    }
+    class `Components::MessageContentType` {
+        <<BusinessComponent>>
+        «Content»
+        +Format: MessageFormatEnumType [0..1]
+        +Language: LanguageType [0..1]
+        +Content: MessageType [0..1]
+    }
+    `Transactions::TransactionType` "+Transaction 0..1" -- "+IDToken 0..*" `IDTokenType`
+    `Transactions::TransactionType` --|> `Components::IdentifiedObject`
+    `AuthorizationListType` --|> `Components::IdentifiedObject`
+    `IDTokenInfoType` "+IDTokenInfo 0..*" -- "+PersonalMessage 0..1" `Components::MessageContentType`
+    `IDTokenInfoType` "+IDTokenInfo 0..1" -- "+IDToken 0..1" `IDTokenType`
+    `IDTokenInfoType` "+IDTokenInfo 0..*" -- "+TariffMessage 0..1" `Components::MessageContentType`
+    `AuthorizationListType` "+AuthorizationList 0..1" -- "+LocalAuthorization 0..*" `IDTokenType`
+    `RootModel::DeviceFunctionType` --|> `Components::IdentifiedObject`
+    `AuthorizationFunctionType` "+AuthorizationFunction 0..*" -- "+OCSPCertificateHash 0..*" `OCSPRequestDataType`
+    `AuthorizationListType` "+AuthorizationCache 0..1" --* `AuthorizationFunctionType`
+    `AuthorizationListType` "+AuthorizationList 0..*" --* `AuthorizationFunctionType`
+    `AuthorizationFunctionType` "+AuthorizationFunction 0..1" -- "+Transaction 0..*" `Transactions::TransactionType`
+    `AuthorizationFunctionType` --|> `RootModel::DeviceFunctionType`
+```
+
+> *Figure 19. OCPP Information Model: Security-Authorization*
+
+```mermaid
+classDiagram
+    class `Components::IdentifiedObject` {
+        <<BusinessComponent>>
+        «Content»
+        +MRID: NumericIdentifierType [0..1]
+        +ObjectID: IdentifierType [0..*]
+        +Name: NameType [0..1]
+        +AliasName: NameType [0..*]
+        +Description: TextType [0..*]
+    }
+    class `VPNType` {
+        <<BusinessComponent>>
+        «Content»
+        +Server: URIType [0..1]
+        +User: UserNameType [0..1]
+        +Group: GroupNameType [0..1]
+        +Password: PasswordType [0..1]
+        +Key: VPNKeyType [0..1]
+        +Type: VPNCodeType [0..1]
+    }
+    class `RootModel::DeviceFunctionType` {
+        <<BusinessComponent>>
+    }
+    class `NetworkConnectionProfileType` {
+        <<BusinessComponent>>
+        «Content»
+        +Priority: IntegerType [0..1]
+        +HeartbeatInterval: SecondsType [0..1]
+        +OcppVersion: OCPPVersionCodeType [0..1]
+        +OcppTransport: OCPPTransportCodeType [0..1]
+        +OcppCsmsUrl: URIType [0..*]
+        +OcppInterface: OCPPInterfaceCodeType [0..1]
+    }
+    class `TriggerType` {
+        <<BusinessComponent>>
+        «Content»
+        +TriggerCode: MessageTriggerEnumType [0..1]
+    }
+    class `APNType` {
+        <<BusinessComponent>>
+        «Content»
+        +APN: URIType [0..1]
+        +APNUserName: UserNameType [0..1]
+        +APNPassword: PasswordType [0..1]
+        +SimPin: PINEnumType [0..1]
+        +PreferredNetwork: MobileNetworkIDType [0..1]
+        +UseOnlyPreferredNetwork: IndicatorType [0..1]
+        +APNAuthentication: APNAuthenticationCodeType [0..1]
+    }
+    class `ModemType` {
+        <<BusinessComponent>>
+        «Content»
+        +ICCID: SimIdentifierType [0..1]
+        +IMSI: SimIdentifierType [0..1]
+    }
+    `TriggerType` --|> `Components::IdentifiedObject`
+    `APNType` "+APN 0..1" --o `ModemType`
+    `TriggerType` "+Trigger 0..*" -- "+Receiver 0..*" `NetworkConnectionProfileType`
+    `NetworkConnectionProfileType` "+CommunicationFunction 0..*" -- "+CommunicationModule 0..1" `ModemType`
+    `NetworkConnectionProfileType` --|> `RootModel::DeviceFunctionType`
+    `VPNType` "+VPN 0..1" --o `NetworkConnectionProfileType`
+    `RootModel::DeviceFunctionType` --|> `Components::IdentifiedObject`
+    `ModemType` --|> `Components::IdentifiedObject`
+```
+
+> *Figure 20. OCPP Information Model: Communication*
+
+```mermaid
+classDiagram
+    class `Components::IdentifiedObject` {
+        <<BusinessComponent>>
+        «Content»
+        +MRID: NumericIdentifierType [0..1]
+        +ObjectID: IdentifierType [0..*]
+        +Name: NameType [0..1]
+        +AliasName: NameType [0..*]
+        +Description: TextType [0..*]
+    }
+    class `SAScheduleType` {
+        <<BusinessComponent>>
+    }
+    class `SalesTariffType` {
+        <<BusinessComponent>>
+        «Content»
+        +SalesTariffDescription: TariffDescriptionType [0..1]
+        +NumEPriceLevels: CounterType [0..1]
+    }
+    class `SalesTariffEntryType` {
+        <<BusinessComponent>>
+        +EPriceLevel: UnsignedIntegerType [0..1]
+    }
+    class `PMaxScheduleType` {
+        <<BusinessComponent>>
+        «Content»
+        +PMax: PowerType [0..1]
+    }
+    class `ConsumptionCostType` {
+        <<BusinessComponent>>
+        «Content»
+        +StartValue: NumericType [0..1]
+    }
+    class `RelativeTimeIntervalType` {
+        <<BusinessComponent>>
+        «Content»
+        +Start: SecondsType [0..1]
+        +Duration: SecondsType [0..1]
+    }
+    class `CostType` {
+        <<BusinessComponent>>
+        «Content»
+        +CostKind: CostKindCodeType [0..1]
+        +Amount: AmountType [0..1]
+        +AmountMultiplier: IntegerType [0..1]
+    }
+    `SAScheduleType` --|> `Components::IdentifiedObject`
+    `SalesTariffType` --|> `Components::IdentifiedObject`
+    `SAScheduleType` "+SASchedule 0..*" --> "+SalesTariff 0..1" `SalesTariffType`
+    `SalesTariffEntryType` "+SalesTariffEntry 1..1024" --* "0..1" `SalesTariffType`
+    `ConsumptionCostType` "+ConsumptionCost 0..3" --* "0..*" `SalesTariffEntryType`
+    `SalesTariffEntryType` "0..1" -- "+RelativeTimeInterval 0..1" `RelativeTimeIntervalType`
+    `RelativeTimeIntervalType` "+RelativeTimeInterval 0..1" --o `PMaxScheduleType`
+    `CostType` "+Cost 0..*" --o `ConsumptionCostType`
+```
+
+> *Figure 21. OCPP Information Model: SecondaryActorSchedule*
 
 ## Part 2 - Specification
 
