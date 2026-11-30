@@ -3,3 +3,5 @@ MD013:
   tables: false
   headings: false
   code_blocks: false
+MD024:
+  siblings_only: true
