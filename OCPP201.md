@@ -9095,6 +9095,33 @@ Table 121. M06 - Requirements
 | M06.FR.09 |  | The OCSPResponse data SHALL be DER encoded. |
 | M06.FR.10 |  | The Charging Station SHALL refresh the cached OCSP data at least once a week. |
 
+> **Errata 2026-09, item 2.20: Page 491 - (2026-09) - New variable ISO15118Ctrlr.DisableOCSPPrefetching [1362]**
+>
+> Add a variable to disable OCSP response prefetching that is currently mandated by use case M06, which requires the
+> charging station to prefetch OCSP responses so they are available when the EV checks certificate validity, rather than
+> fetching them on demand at that point in time.
+>
+> In practice, apparently an EV never actually requests these OCSP responses to verify certificate validity, likely
+> because CharIN’s ISO 15118-2 implementation guide marks this check as optional on the EV side, which is why many
+> implementations skip it. If prefetching is truly unused, disabling it removes wasted effort.
+>
+> A precondition for M06.FR.06 was missing and it did not mention to check the cache before requesting the OCSP status.
+> This has been added. Requirements M06.FR.07 and M06.FR.10 have now become dependent on the value of
+> ISO15118Ctrlr.DisableOCSPPrefetching.
+>
+> **2.20.2. Updated M06 requirements accordingly**
+>
+> Changed requirements
+>
+> |  | ID | Precondition | Requirement definition |
+> | --- | --- | --- | --- |
+> | Old | M06.FR.06 |  | The Charging Station SHALL request and cache the OCSP status for its V2G certificates. |
+> | New | M06.FR.06 | When an EV request the OCSP status for a V2G certificate | The Charging Station SHALL check for its OCSP status in the cache first, and if no OCSP status is found or it is too old, Charging Station SHALL request and cache the OCSP status for its V2G certificates. |
+> | Old | M06.FR.07 |  | After the Charging Station Certificate has been updated, The Charging Station SHALL refresh the cached OCSP data by sending a GetCertificateStatusRequest for the new certificate, and also for the intermediate certificates. |
+> | New | M06.FR.07 | When the Charging Station’s V2G certifcate has been updated AND ISO15118Ctrlr.DisableOCSPrefetching is absent or false | After the Charging Station Certificate has been updated, The Charging Station SHALL refresh the cached OCSP data by sending a GetCertificateStatusRequest for the new certificate, and also for the intermediate certificates. |
+> | Old | M06.FR.10 |  | The Charging Station SHALL refresh the cached OCSP data at least once a week. |
+> | New | M06.FR.10 | If ISO15118Ctrlr.DisableOSCPPrefetching is absent or false | The Charging Station SHALL refresh the cached OCSP data at least once a week. |
+
 ### N. Diagnostics
 
 #### 1. Introduction
