@@ -2355,7 +2355,7 @@ classDiagram
     `RootModel::EVType` "+EV 0..1" -- "+ChargingNeeds 0..1" `ChargingNeedsType`
     `RootModel::ChargingStationType` "+ChargePoint 0..1" -- "+CompositeSchedule 0..*" `CompositeScheduleType`
     `RootModel::EVType` "+EV 0..1" -- "+EVCC 0..1" `RootModel::EVCCType`
-    `ChargingNeedsType` "+ACChargingParameters 0..*" -- "+ChargingNeeds 0..1" `ACChargingParametersType`
+    `ChargingNeedsType` "+ChargingNeeds 0..*" -- "+ACChargingParameters 0..1" `ACChargingParametersType`
     `ChargingNeedsType` "+ChargingNeeds 0..*" -- "+DCChargingParameters 0..1" `DCChargingParametersType`
     `ChargingProfileType` "+ChargingProfile 0..*" -- "+ChargingSchedule 0..1" `ChargingScheduleType`
     `ChargingProfileType` "+ChargingProfile 0..1" -- "+Transaction 0..1" `Transactions::TransactionType`
