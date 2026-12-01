@@ -26,7 +26,8 @@
 > (OCPP 2.0.1 Edition 4 Part 5). The text is not changed. The corrections in the *OCPP 2.0.1 Edition 4 Errata 2026-09*
 > (`spec.d/2.0.1/OCPP-2.0.1_edition4_errata_2026-09.pdf`) are shown as notes next to the text they correct. Each note
 > starts with "Errata 2026-09, item" and the item number in the errata document. Where a note applies, the errata text
-> replaces the specification text. The other parts of OCPP 2.0.1 are in [OCPP201.md](OCPP201.md).
+> replaces the specification text. Parts 0 to 4 of OCPP 2.0.1 are in [OCPP201.md](OCPP201.md). Part 6 is in
+> [OCPP201-Part6.md](OCPP201-Part6.md).
 
 Edition 4, 2025-12-03
 
