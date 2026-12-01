@@ -831,7 +831,7 @@
 > replaces the specification text.
 >
 > This document holds Parts 0 to 4. Part 5 (Certification Profiles) is in [OCPP201-Part5.md](OCPP201-Part5.md).
-> Part 6 (Test Cases) will be added in its own file later.
+> Part 6 (Test Cases) is in [OCPP201-Part6.md](OCPP201-Part6.md).
 
 ## Part 0 - Introduction
 
