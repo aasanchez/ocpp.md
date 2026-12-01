@@ -830,7 +830,8 @@
 > starts with "Errata 2026-09, item" and the item number in the errata document. Where a note applies, the errata text
 > replaces the specification text.
 >
-> The copy is not complete yet. Parts and chapters that are not in this document yet will be added later.
+> This document holds Parts 0 to 4. Part 5 (Certification Profiles) is in [OCPP201-Part5.md](OCPP201-Part5.md).
+> Part 6 (Test Cases) will be added in its own file later.
 
 ## Part 0 - Introduction
 
