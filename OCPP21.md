@@ -20,6 +20,98 @@
         - [3.2. Message Timeouts](#32-message-timeouts)
         - [3.3. Language support](#33-language-support)
     - [Messages, Datatypes & Enumerations](#messages-datatypes--enumerations)
+      - [1. Messages](#1-messages)
+        - [1.1. AdjustPeriodicEventStream](#11-adjustperiodiceventstream)
+        - [1.2. AFRRSignal](#12-afrrsignal)
+        - [1.3. Authorize](#13-authorize)
+        - [1.4. BatterySwap](#14-batteryswap)
+        - [1.5. BootNotification](#15-bootnotification)
+        - [1.6. CancelReservation](#16-cancelreservation)
+        - [1.7. CertificateSigned](#17-certificatesigned)
+        - [1.8. ChangeAvailability](#18-changeavailability)
+        - [1.9. ChangeTransactionTariff](#19-changetransactiontariff)
+        - [1.10. ClearCache](#110-clearcache)
+        - [1.11. ClearChargingProfile](#111-clearchargingprofile)
+        - [1.12. ClearDERControl](#112-cleardercontrol)
+        - [1.13. ClearDisplayMessage](#113-cleardisplaymessage)
+        - [1.14. ClearedChargingLimit](#114-clearedcharginglimit)
+        - [1.15. ClearTariffs](#115-cleartariffs)
+        - [1.16. ClearVariableMonitoring](#116-clearvariablemonitoring)
+        - [1.17. ClosePeriodicEventStream](#117-closeperiodiceventstream)
+        - [1.18. CostUpdated](#118-costupdated)
+        - [1.19. CustomerInformation](#119-customerinformation)
+        - [1.20. DataTransfer](#120-datatransfer)
+        - [1.21. DeleteCertificate](#121-deletecertificate)
+        - [1.22. FirmwareStatusNotification](#122-firmwarestatusnotification)
+        - [1.23. Get15118EVCertificate](#123-get15118evcertificate)
+        - [1.24. GetBaseReport](#124-getbasereport)
+        - [1.25. GetCertificateChainStatus](#125-getcertificatechainstatus)
+        - [1.26. GetCertificateStatus](#126-getcertificatestatus)
+        - [1.27. GetChargingProfiles](#127-getchargingprofiles)
+        - [1.28. GetCompositeSchedule](#128-getcompositeschedule)
+        - [1.29. GetDERControl](#129-getdercontrol)
+        - [1.30. GetDisplayMessages](#130-getdisplaymessages)
+        - [1.31. GetInstalledCertificateIds](#131-getinstalledcertificateids)
+        - [1.32. GetLocalListVersion](#132-getlocallistversion)
+        - [1.33. GetLog](#133-getlog)
+        - [1.34. GetMonitoringReport](#134-getmonitoringreport)
+        - [1.35. GetPeriodicEventStream](#135-getperiodiceventstream)
+        - [1.36. GetReport](#136-getreport)
+        - [1.37. GetTariffs](#137-gettariffs)
+        - [1.38. GetTransactionStatus](#138-gettransactionstatus)
+        - [1.39. GetVariables](#139-getvariables)
+        - [1.40. Heartbeat](#140-heartbeat)
+        - [1.41. InstallCertificate](#141-installcertificate)
+        - [1.42. LogStatusNotification](#142-logstatusnotification)
+        - [1.43. MeterValues](#143-metervalues)
+        - [1.44. NotifyAllowedEnergyTransfer](#144-notifyallowedenergytransfer)
+        - [1.45. NotifyChargingLimit](#145-notifycharginglimit)
+        - [1.46. NotifyCustomerInformation](#146-notifycustomerinformation)
+        - [1.47. NotifyDERAlarm](#147-notifyderalarm)
+        - [1.48. NotifyDERStartStop](#148-notifyderstartstop)
+        - [1.49. NotifyDisplayMessages](#149-notifydisplaymessages)
+        - [1.50. NotifyEVChargingNeeds](#150-notifyevchargingneeds)
+        - [1.51. NotifyEVChargingSchedule](#151-notifyevchargingschedule)
+        - [1.52. NotifyEvent](#152-notifyevent)
+        - [1.53. NotifyMonitoringReport](#153-notifymonitoringreport)
+        - [1.54. NotifyPeriodicEventStream](#154-notifyperiodiceventstream)
+        - [1.55. NotifyPriorityCharging](#155-notifyprioritycharging)
+        - [1.56. NotifyReport](#156-notifyreport)
+        - [1.57. NotifySettlement](#157-notifysettlement)
+        - [1.58. NotifyWebPaymentStarted](#158-notifywebpaymentstarted)
+        - [1.59. OpenPeriodicEventStream](#159-openperiodiceventstream)
+        - [1.60. PublishFirmware](#160-publishfirmware)
+        - [1.61. PublishFirmwareStatusNotification](#161-publishfirmwarestatusnotification)
+        - [1.62. PullDynamicScheduleUpdate](#162-pulldynamicscheduleupdate)
+        - [1.63. ReportChargingProfiles](#163-reportchargingprofiles)
+        - [1.64. ReportDERControl](#164-reportdercontrol)
+        - [1.65. RequestBatterySwap](#165-requestbatteryswap)
+        - [1.66. RequestStartTransaction](#166-requeststarttransaction)
+        - [1.67. RequestStopTransaction](#167-requeststoptransaction)
+        - [1.68. ReservationStatusUpdate](#168-reservationstatusupdate)
+        - [1.69. ReserveNow](#169-reservenow)
+        - [1.70. Reset](#170-reset)
+        - [1.71. SecurityEventNotification](#171-securityeventnotification)
+        - [1.72. SendLocalList](#172-sendlocallist)
+        - [1.73. SetChargingProfile](#173-setchargingprofile)
+        - [1.74. SetDefaultTariff](#174-setdefaulttariff)
+        - [1.75. SetDERControl](#175-setdercontrol)
+        - [1.76. SetDisplayMessage](#176-setdisplaymessage)
+        - [1.77. SetMonitoringBase](#177-setmonitoringbase)
+        - [1.78. SetMonitoringLevel](#178-setmonitoringlevel)
+        - [1.79. SetNetworkProfile](#179-setnetworkprofile)
+        - [1.80. SetVariableMonitoring](#180-setvariablemonitoring)
+        - [1.81. SetVariables](#181-setvariables)
+        - [1.82. SignCertificate](#182-signcertificate)
+        - [1.83. StatusNotification](#183-statusnotification)
+        - [1.84. TransactionEvent](#184-transactionevent)
+        - [1.85. TriggerMessage](#185-triggermessage)
+        - [1.86. UnlockConnector](#186-unlockconnector)
+        - [1.87. UnpublishFirmware](#187-unpublishfirmware)
+        - [1.88. UpdateDynamicSchedule](#188-updatedynamicschedule)
+        - [1.89. UpdateFirmware](#189-updatefirmware)
+        - [1.90. UsePriorityCharging](#190-useprioritycharging)
+        - [1.91. VatNumberValidation](#191-vatnumbervalidation)
       - [2. Datatypes](#2-datatypes)
         - [2.1. AbsolutePriceScheduleType](#21-absolutepricescheduletype)
         - [2.2. ACChargingParametersType](#22-acchargingparameterstype)
@@ -260,8 +352,9 @@
 > starts with "Errata 2026-09, item" and the item number in the errata document. Where a note applies, the errata text
 > replaces the specification text.
 >
-> This document holds, from Part 2, the Disclaimer, the Generic chapters and the chapters 2. Datatypes and
-> 3. Enumerations of "Messages, Datatypes & Enumerations". The other parts and chapters will be added later.
+> This document holds, from Part 2, the Disclaimer, the Generic chapters and the chapters 1. Messages,
+> 2. Datatypes and 3. Enumerations of "Messages, Datatypes & Enumerations". The other parts and chapters will be added
+> later.
 
 ## Part 2 - Specification
 
@@ -822,6 +915,2115 @@ For any Charging Station that shows messages on a display it is RECOMMENDED to a
 the other languages implemented in the Charging Station, it is RECOMMENDED to use "English" as fall-back.
 
 ### Messages, Datatypes & Enumerations
+
+#### 1. Messages
+
+##### 1.1. AdjustPeriodicEventStream
+
+###### 1.1.1. AdjustPeriodicEventStreamRequest
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| id | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. |
+| params | [PeriodicEventStreamParamsType](#275-periodiceventstreamparamstype) | 1..1 | Required. Updated rate of sending data |
+
+###### 1.1.2. AdjustPeriodicEventStreamResponse
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [GenericStatusEnumType](#343-genericstatusenumtype) | 1..1 | Required. Status of operation. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information |
+
+##### 1.2. AFRRSignal
+
+###### 1.2.1. AFRRSignalRequest
+
+(2.1) This message passes an aFRR signal on to the charging station. Charging station uses the value of signal to select
+a matching power value from the v2xSignalWattCurve in the ChargingSchedulePeriod.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| timestamp | [dateTime](#214-primitive-datatypes) | 1..1 | Required. Time when signal becomes active. |
+| signal | [integer](#214-primitive-datatypes) | 1..1 | Required. Value of signal in v2xSignalWattCurve. |
+
+###### 1.2.2. AFRRSignalResponse
+
+(2.1) Response stating whether signal was accepted. Response will be Accepted if a v2xSignalWattCurve_ element exists in
+the ChargingSchedulePeriodType for that point in time.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [GenericStatusEnumType](#343-genericstatusenumtype) | 1..1 | Required. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Additional information on status. |
+
+##### 1.3. Authorize
+
+###### 1.3.1. AuthorizeRequest
+
+This contains the field definition of the AuthorizeRequest PDU sent by the Charging Station to the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| certificate | [string[0..10000]](#214-primitive-datatypes) | 0..1 | Optional. (2.1) The X.509 certificate chain presented by EV and encoded in PEM format. Order of certificates in chain is from leaf up to (but excluding) root certificate. Only needed in case of central contract validation when Charging Station cannot validate the contract certificate. |
+| idToken | [IdTokenType](#261-idtokentype) | 1..1 | Required. This contains the identifier that needs to be authorized. |
+| iso15118CertificateHashData | [OCSPRequestDataType](#272-ocsprequestdatatype) | 0..4 | Optional. Contains the information needed to verify the EV Contract Certificate via OCSP.<br>Not needed if certificate is provided. |
+
+###### 1.3.2. AuthorizeResponse
+
+This contains the field definition of the AuthorizeResponse PDU sent by the CSMS to the Charging Station in response to
+an AuthorizeRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| certificateStatus | [AuthorizeCertificateStatusEnumType](#34-authorizecertificatestatusenumtype) | 0..1 | Optional. Certificate status information. - if all certificates are valid: return 'Accepted'. - if one of the certificates was revoked, return 'CertificateRevoked'. |
+| allowedEnergyTransfer | [EnergyTransferModeEnumType](#337-energytransfermodeenumtype) | 0..* | Optional. (2.1) List of allowed energy transfer modes the EV can choose from. If omitted this defaults to charging only. |
+| idTokenInfo | [IdTokenInfoType](#260-idtokeninfotype) | 1..1 | Required. This contains information about authorization status, expiry and group id. |
+| tariff | [TariffType](#2104-tarifftype) | 0..1 | Optional. (2.1) Tariff for this idToken. |
+
+##### 1.4. BatterySwap
+
+###### 1.4.1. BatterySwapRequest
+
+(2.1) Message sent by Charging Station when a battery is swapped in or out of a battery swap station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| eventType | [BatterySwapEventEnumType](#35-batteryswapeventenumtype) | 1..1 | Required. Battery in/out |
+| requestId | [integer](#214-primitive-datatypes) | 1..1 | Required. RequestId to correlate BatteryIn/Out events and optional RequestBatterySwapRequest. |
+| idToken | [IdTokenType](#261-idtokentype) | 1..1 | Required. Id token of EV Driver |
+| batteryData | [BatteryDataType](#28-batterydatatype) | 1..* | Required. Info on batteries inserted or taken out. |
+
+###### 1.4.2. BatterySwapResponse
+
+(2.1) Empty response by CSMS to confirm receipt of BatterySwapRequest.
+
+##### 1.5. BootNotification
+
+###### 1.5.1. BootNotificationRequest
+
+This contains the field definition of the BootNotificationRequest PDU sent by the Charging Station to the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| reason | [BootReasonEnumType](#36-bootreasonenumtype) | 1..1 | Required. This contains the reason for sending this message to the CSMS. |
+| chargingStation | [ChargingStationType](#221-chargingstationtype) | 1..1 | Required. Identifies the Charging Station |
+
+###### 1.5.2. BootNotificationResponse
+
+This contains the field definition of the BootNotificationResponse PDU sent by the CSMS to the Charging Station in
+response to a BootNotificationRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| currentTime | [dateTime](#214-primitive-datatypes) | 1..1 | Required. This contains the CSMS’s current time. |
+| interval | [integer](#214-primitive-datatypes) | 1..1 | Required. When Status is Accepted, this contains the heartbeat interval in seconds. If the CSMS returns something other than Accepted, the value of the interval field indicates the minimum wait time before sending a next BootNotification request. |
+| status | [RegistrationStatusEnumType](#385-registrationstatusenumtype) | 1..1 | Required. This contains whether the Charging Station has been registered within the CSMS. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.6. CancelReservation
+
+###### 1.6.1. CancelReservationRequest
+
+This contains the field definition of the CancelReservationRequest PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| reservationId | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. Id of the reservation to cancel. |
+
+###### 1.6.2. CancelReservationResponse
+
+This contains the field definition of the CancelReservationResponse PDU sent by the Charging Station to the CSMS in
+response to a CancelReservationRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [CancelReservationStatusEnumType](#37-cancelreservationstatusenumtype) | 1..1 | Required. This indicates the success or failure of the canceling of a reservation by CSMS. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.7. CertificateSigned
+
+###### 1.7.1. CertificateSignedRequest
+
+This contains the field definition of the CertificateSignedRequest PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| certificateChain | [string[0..10000]](#214-primitive-datatypes) | 1..1 | Required. The signed PEM encoded X.509 certificate. This SHALL also contain the necessary sub CA certificates, when applicable. The order of the bundle follows the certificate chain, starting from the leaf certificate.<br><br>The Configuration Variable MaxCertificateChainSize can be used to limit the maximum size of this field. |
+| certificateType | [CertificateSigningUseEnumType](#310-certificatesigninguseenumtype) | 0..1 | Optional. Indicates the type of the signed certificate that is returned. When omitted the certificate is used for both the 15118 connection (if implemented) and the Charging Station to CSMS connection. This field is required when a typeOfCertificate was included in the SignCertificateRequest that requested this certificate to be signed AND both the 15118 connection and the Charging Station connection are implemented. |
+| requestId | [integer](#214-primitive-datatypes) | 0..1 | Optional. (2.1) RequestId to correlate this message with the SignCertificateRequest. |
+
+###### 1.7.2. CertificateSignedResponse
+
+This contains the field definition of the CertificateSignedResponse PDU sent by the Charging Station to the CSMS in
+response to a CertificateSignedRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [CertificateSignedStatusEnumType](#39-certificatesignedstatusenumtype) | 1..1 | Required. Returns whether certificate signing has been accepted, otherwise rejected. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.8. ChangeAvailability
+
+###### 1.8.1. ChangeAvailabilityRequest
+
+This contains the field definition of the ChangeAvailabilityRequest PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| operationalStatus | [OperationalStatusEnumType](#374-operationalstatusenumtype) | 1..1 | Required. This contains the type of availability change that the Charging Station should perform. |
+| evse | [EVSEType](#247-evsetype) | 0..1 | Optional. Contains Id’s to designate a specific EVSE/connector by index numbers. When omitted, the message refers to the Charging Station as a whole. |
+
+###### 1.8.2. ChangeAvailabilityResponse
+
+This contains the field definition of the ChangeAvailabilityResponse PDU sent by the Charging Station to the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [ChangeAvailabilityStatusEnumType](#313-changeavailabilitystatusenumtype) | 1..1 | Required. This indicates whether the Charging Station is able to perform the availability change. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.9. ChangeTransactionTariff
+
+###### 1.9.1. ChangeTransactionTariffRequest
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| transactionId | [identifierString[0..36]](#214-primitive-datatypes) | 1..1 | Required. Transaction id for new tariff. |
+| tariff | [TariffType](#2104-tarifftype) | 1..1 | Required. New tariff to use for transaction. |
+
+###### 1.9.2. ChangeTransactionTariffResponse
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [TariffChangeStatusEnumType](#396-tariffchangestatusenumtype) | 1..1 | Required. Status of the operation |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information |
+
+##### 1.10. ClearCache
+
+###### 1.10.1. ClearCacheRequest
+
+This contains the field definition of the ClearCacheRequest PDU sent by the CSMS to the Charging Station. No fields are
+defined.
+
+###### 1.10.2. ClearCacheResponse
+
+This contains the field definition of the ClearCacheResponse PDU sent by the Charging Station to the CSMS in response to
+a ClearCacheRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [ClearCacheStatusEnumType](#319-clearcachestatusenumtype) | 1..1 | Required. Accepted if the Charging Station has executed the request, otherwise rejected. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.11. ClearChargingProfile
+
+###### 1.11.1. ClearChargingProfileRequest
+
+This contains the field definition of the ClearChargingProfileRequest PDU sent by the CSMS to the Charging Station. The
+CSMS can use this message to clear (remove) either a specific charging profile (denoted by id) or a selection of
+charging profiles that match with the values of the optional evse, stackLevel and ChargingProfilePurpose fields.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| chargingProfileId | [integer](#214-primitive-datatypes) | 0..1 | Optional. The Id of the charging profile to clear. |
+| chargingProfileCriteria | [ClearChargingProfileType](#222-clearchargingprofiletype) | 0..1 | Optional. Specifies the charging profile. |
+
+###### 1.11.2. ClearChargingProfileResponse
+
+This contains the field definition of the ClearChargingProfileResponse PDU sent by the Charging Station to the CSMS in
+response to a ClearChargingProfileRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [ClearChargingProfileStatusEnumType](#320-clearchargingprofilestatusenumtype) | 1..1 | Required. Indicates if the Charging Station was able to execute the request. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.12. ClearDERControl
+
+###### 1.12.1. ClearDERControlRequest
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| isDefault | [boolean](#214-primitive-datatypes) | 1..1 | Required. True: clearing default DER controls. False: clearing scheduled controls. |
+| controlType | [DERControlEnumType](#333-dercontrolenumtype) | 0..1 | Optional. Name of control settings to clear. Not used when controlId is provided. |
+| controlId | [identifierString[0..36]](#214-primitive-datatypes) | 0..1 | Optional. Id of control setting to clear. When omitted all settings for controlType are cleared. |
+
+###### 1.12.2. ClearDERControlResponse
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [DERControlStatusEnumType](#334-dercontrolstatusenumtype) | 1..1 | Required. Result of operation. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information |
+
+##### 1.13. ClearDisplayMessage
+
+###### 1.13.1. ClearDisplayMessageRequest
+
+This contains the field definition of the ClearDisplayMessageRequest PDU sent by the CSMS to the Charging Station. The
+CSMS asks the Charging Station to clear a display message that has been configured in the Charging Station to be
+cleared/removed. See also O05 - Clear a Display Message.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| id | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. Id of the message that SHALL be removed from the Charging Station. |
+
+###### 1.13.2. ClearDisplayMessageResponse
+
+This contains the field definition of the ClearDisplayMessageResponse PDU sent by the Charging Station to the CSMS in a
+response to a ClearDisplayMessageRequest. See also O05 - Clear a Display Message.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [ClearMessageStatusEnumType](#321-clearmessagestatusenumtype) | 1..1 | Required. Returns whether the Charging Station has been able to remove the message. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.14. ClearedChargingLimit
+
+###### 1.14.1. ClearedChargingLimitRequest
+
+This contains the field definition of the ClearedChargingLimitRequest PDU sent by the Charging Station to the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| chargingLimitSource | [string[0..20]](#214-primitive-datatypes) | 1..1 | Required. Source of the charging limit. Allowed values defined in Appendix as ChargingLimitSourceEnumStringType. |
+| evseId | [integer, 0 <= val](#214-primitive-datatypes) | 0..1 | Optional. EVSE Identifier. |
+
+###### 1.14.2. ClearedChargingLimitResponse
+
+This contains the field definition of the ClearedChargingLimitResponse PDU sent by the CSMS to the Charging Station. No
+fields are defined.
+
+##### 1.15. ClearTariffs
+
+###### 1.15.1. ClearTariffsRequest
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| tariffIds | [string[0..60]](#214-primitive-datatypes) | 0..* | Optional. List of tariff Ids to clear. When absent clears all tariffs at evseId. |
+| evseId | [integer, 0 <= val](#214-primitive-datatypes) | 0..1 | Optional. When present only clear tariffs matching tariffIds at EVSE evseId. |
+
+###### 1.15.2. ClearTariffsResponse
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| clearTariffsResult | [ClearTariffsResultType](#224-cleartariffsresulttype) | 1..* | Required. Result per tariff. |
+
+##### 1.16. ClearVariableMonitoring
+
+###### 1.16.1. ClearVariableMonitoringRequest
+
+This contains the field definition of the ClearVariableMonitoringRequest PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| id | [integer, 0 <= val](#214-primitive-datatypes) | 1..* | Required. List of the monitors to be cleared, identified by there Id. |
+
+###### 1.16.2. ClearVariableMonitoringResponse
+
+This contains the field definition of the ClearVariableMonitoringResponse PDU sent by the Charging Station to the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| clearMonitoringResult | [ClearMonitoringResultType](#223-clearmonitoringresulttype) | 1..* | Required. List of status per monitor. |
+
+##### 1.17. ClosePeriodicEventStream
+
+###### 1.17.1. ClosePeriodicEventStreamRequest
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| id | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. Id of stream to close. |
+
+###### 1.17.2. ClosePeriodicEventStreamResponse
+
+##### 1.18. CostUpdated
+
+###### 1.18.1. CostUpdatedRequest
+
+This contains the field definition of the CostUpdatedRequest PDU sent by the CSMS to the Charging Station. With this
+request the CSMS can send the current cost of a transaction to a Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| totalCost | [decimal](#214-primitive-datatypes) | 1..1 | Required. Current total cost, based on the information known by the CSMS, of the transaction including taxes. In the currency configured with the configuration Variable: [Currency] |
+| transactionId | [identifierString[0..36]](#214-primitive-datatypes) | 1..1 | Required. Transaction Id of the transaction the current cost are asked for. |
+
+###### 1.18.2. CostUpdatedResponse
+
+This contains the field definition of the CostUpdatedResponse PDU sent by the Charging Station to the CSMS in response
+to CostUpdatedRequest. No fields are defined.
+
+##### 1.19. CustomerInformation
+
+This contains the field definition of the CustomerInformationRequest PDU sent by the CSMS to the Charging Station.
+
+###### 1.19.1. CustomerInformationRequest
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| requestId | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. The Id of the request. |
+| report | [boolean](#214-primitive-datatypes) | 1..1 | Required. Flag indicating whether the Charging Station should return NotifyCustomerInformationRequest messages containing information about the customer referred to. |
+| clear | [boolean](#214-primitive-datatypes) | 1..1 | Required. Flag indicating whether the Charging Station should clear all information about the customer referred to. |
+| customerIdentifier | [string[0..64]](#214-primitive-datatypes) | 0..1 | Optional. A (e.g. vendor specific) identifier of the customer this request refers to. This field contains a custom identifier other than IdToken and Certificate. One of the possible identifiers (customerIdentifier, customerIdToken or customerCertificate) should be in the request message. |
+| idToken | [IdTokenType](#261-idtokentype) | 0..1 | Optional. The IdToken of the customer this request refers to. One of the possible identifiers (customerIdentifier, customerIdToken or customerCertificate) should be in the request message. |
+| customerCertificate | [CertificateHashDataType](#210-certificatehashdatatype) | 0..1 | Optional. The Certificate of the customer this request refers to. One of the possible identifiers (customerIdentifier, customerIdToken or customerCertificate) should be in the request message. |
+
+###### 1.19.2. CustomerInformationResponse
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [CustomerInformationStatusEnumType](#328-customerinformationstatusenumtype) | 1..1 | Required. Indicates whether the request was accepted. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.20. DataTransfer
+
+###### 1.20.1. DataTransferRequest
+
+This contains the field definition of the DataTransferRequest PDU sent either by the CSMS to the Charging Station or
+vice versa.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| messageId | [string[0..50]](#214-primitive-datatypes) | 0..1 | Optional. May be used to indicate a specific message or implementation. |
+| data | [anyType](#214-primitive-datatypes) | 0..1 | Optional. Data without specified length or format. This needs to be decided by both parties (Open to implementation). |
+| vendorId | [string[0..255]](#214-primitive-datatypes) | 1..1 | Required. This identifies the Vendor specific implementation |
+
+###### 1.20.2. DataTransferResponse
+
+This contains the field definition of the DataTransferResponse PDU sent by the Charging Station to the CSMS or vice
+versa in response to a DataTransferRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [DataTransferStatusEnumType](#330-datatransferstatusenumtype) | 1..1 | Required. This indicates the success or failure of the data transfer. |
+| data | [anyType](#214-primitive-datatypes) | 0..1 | Optional. Data without specified length or format, in response to request. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.21. DeleteCertificate
+
+###### 1.21.1. DeleteCertificateRequest
+
+Used by the CSMS to request deletion of an installed certificate on a Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| certificateHashData | [CertificateHashDataType](#210-certificatehashdatatype) | 1..1 | Required. Indicates the certificate of which deletion is requested. |
+
+###### 1.21.2. DeleteCertificateResponse
+
+Response to a DeleteCertificateRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [DeleteCertificateStatusEnumType](#332-deletecertificatestatusenumtype) | 1..1 | Required. Charging Station indicates if it can process the request. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.22. FirmwareStatusNotification
+
+###### 1.22.1. FirmwareStatusNotificationRequest
+
+This contains the field definition of the FirmwareStatusNotificationRequest PDU sent by the Charging Station to the
+CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [FirmwareStatusEnumType](#341-firmwarestatusenumtype) | 1..1 | Required. This contains the progress status of the firmware installation. |
+| requestId | [integer](#214-primitive-datatypes) | 0..1 | Optional. The request id that was provided in the UpdateFirmwareRequest that started this firmware update. This field is mandatory, unless the message was triggered by a TriggerMessageRequest AND there is no firmware update ongoing. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. (2.1) Detailed status info |
+
+###### 1.22.2. FirmwareStatusNotificationResponse
+
+This contains the field definition of the FirmwareStatusNotificationResponse PDU sent by the CSMS to the Charging
+Station in response to a FirmwareStatusNotificationRequest. No fields are defined.
+
+##### 1.23. Get15118EVCertificate
+
+###### 1.23.1. Get15118EVCertificateRequest
+
+This message is sent by the Charging Station to the CSMS if an ISO 15118 vehicle selects the service Certificate
+installation. NOTE: This message is based on CertificateInstallationReq Res from ISO 15118 2.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| iso15118SchemaVersion | [string[0..50]](#214-primitive-datatypes) | 1..1 | Required. Schema version currently used for the 15118 session between EV and Charging Station. Needed for parsing of the EXI stream by the CSMS. |
+| action | [CertificateActionEnumType](#38-certificateactionenumtype) | 1..1 | Required. Defines whether certificate needs to be installed or updated. |
+| exiRequest | [string[0..11000]](#214-primitive-datatypes) | 1..1 | Required. (2.1) Raw CertificateInstallationReq request from EV, Base64 encoded.<br>Extended to support ISO 15118-20 certificates. The minimum supported length is 11000. If a longer exiRequest is supported, then the supported length must be communicated in variable OCPPCommCtrlr.FieldLength[ "Get15118EVCertificateRequest.exiRequest" ]. |
+| maximumContractCertificateChains | [integer, 0 <= val](#214-primitive-datatypes) | 0..1 | Optional. (2.1) Absent during ISO 15118-2 session. Required during ISO 15118-20 session.<br>Maximum number of contracts that EV wants to install. |
+| prioritizedEMAIDs | [identifierString[0..255]](#214-primitive-datatypes) | 0..8 | Optional. (2.1) Absent during ISO 15118-2 session. Optional during ISO 15118-20 session. List of EMAIDs for which contract certificates must be requested first, in case there are more certificates than allowed by maximumContractCertificateChains. |
+
+###### 1.23.2. Get15118EVCertificateResponse
+
+Response message from CSMS to Charging Station containing the status and optionally new certificate. NOTE: This message
+is based on CertificateInstallationReq Res from ISO 15118-2.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [Iso15118EVCertificateStatusEnumType](#355-iso15118evcertificatestatusenumtype) | 1..1 | Required. Indicates whether the message was processed properly. |
+| exiResponse | [string[0..17000]](#214-primitive-datatypes) | 1..1 | Required. (2/1) Raw CertificateInstallationRes response for the EV, Base64 encoded.<br>Extended to support ISO 15118-20 certificates. The minimum supported length is 17000. If a longer exiResponse is supported, then the supported length must be communicated in variable OCPPCommCtrlr.FieldLength[ "Get15118EVCertificateResponse.exiResponse" ]. |
+| remainingContracts | [integer, 0 <= val](#214-primitive-datatypes) | 0..1 | Optional. (2.1) Number of contracts that can be retrieved with additional requests. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.24. GetBaseReport
+
+###### 1.24.1. GetBaseReportRequest
+
+This contains the field definition of the GetBaseReportRequest PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| requestId | [integer](#214-primitive-datatypes) | 1..1 | Required. The Id of the request. |
+| reportBase | [ReportBaseEnumType](#386-reportbaseenumtype) | 1..1 | Required. This field specifies the report base. |
+
+###### 1.24.2. GetBaseReportResponse
+
+This contains the field definition of the GetBaseReportResponse PDU sent by the Charging Station to the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [GenericDeviceModelStatusEnumType](#342-genericdevicemodelstatusenumtype) | 1..1 | Required. This indicates whether the Charging Station is able to accept this request. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.25. GetCertificateChainStatus
+
+###### 1.25.1. GetCertificateChainStatusRequest
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| certificateStatusRequests | [CertificateStatusRequestInfoType](#211-certificatestatusrequestinfotype) | 1..4 | Required. Certificate to check revocation status for. |
+
+###### 1.25.2. GetCertificateChainStatusResponse
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| certificateStatus | [CertificateStatusType](#212-certificatestatustype) | 1..4 | Required. Status of the certificate revocation check. |
+
+##### 1.26. GetCertificateStatus
+
+###### 1.26.1. GetCertificateStatusRequest
+
+This contains the field definition of the GetCertificateStatusRequest PDU sent by the Charging Station to the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| ocspRequestData | [OCSPRequestDataType](#272-ocsprequestdatatype) | 1..1 | Required. Indicates the certificate of which the status is requested. |
+
+###### 1.26.2. GetCertificateStatusResponse
+
+This contains the field definition of the GetCertificateStatusResponse PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [GetCertificateStatusEnumType](#345-getcertificatestatusenumtype) | 1..1 | Required. This indicates whether the charging station was able to retrieve the OCSP certificate status. |
+| ocspResult | [string[0..18000]](#214-primitive-datatypes) | 0..1 | Optional. (2.1) OCSPResponse class as defined in IETF RFC 6960. DER encoded (as defined in IETF RFC 6960), and then base64 encoded. MAY only be omitted when status is not Accepted.<br>The minimum supported length is 18000. If a longer ocspResult is supported, then the supported length must be communicated in variable OCPPCommCtrlr.FieldLength[ "GetCertificateStatusResponse.ocspResult" ]. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.27. GetChargingProfiles
+
+###### 1.27.1. GetChargingProfilesRequest
+
+The message GetChargingProfilesRequest can be used by the CSMS to request installed charging profiles from the Charging
+Station. The charging profiles will then be reported by the Charging Station via ReportChargingProfilesRequest messages.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| requestId | [integer](#214-primitive-datatypes) | 1..1 | Required. Reference identification that is to be used by the Charging Station in the ReportChargingProfilesRequest when provided. |
+| evseId | [integer, 0 <= val](#214-primitive-datatypes) | 0..1 | Optional. For which EVSE installed charging profiles SHALL be reported. If 0, only charging profiles installed on the Charging Station itself (the grid connection) SHALL be reported. If omitted, all installed charging profiles SHALL be reported.<br>Reported charging profiles SHALL match the criteria in field chargingProfile. |
+| chargingProfile | [ChargingProfileCriterionType](#216-chargingprofilecriteriontype) | 1..1 | Required. Specifies the charging profile. |
+
+###### 1.27.2. GetChargingProfilesResponse
+
+This contains the field definition of the GetChargingProfilesResponse PDU sent by the Charging Station to the CSMS in
+response to a GetChargingProfilesRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [GetChargingProfileStatusEnumType](#346-getchargingprofilestatusenumtype) | 1..1 | Required. This indicates whether the Charging Station is able to process this request and will send ReportChargingProfilesRequest messages. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.28. GetCompositeSchedule
+
+###### 1.28.1. GetCompositeScheduleRequest
+
+This contains the field definition of the GetCompositeScheduleRequest PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| duration | [integer](#214-primitive-datatypes) | 1..1 | Required. Length of the requested schedule in seconds. |
+| chargingRateUnit | [ChargingRateUnitEnumType](#317-chargingrateunitenumtype) | 0..1 | Optional. Can be used to force a power or current profile. |
+| evseId | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. The ID of the EVSE for which the schedule is requested. When evseid=0, the Charging Station will calculate the expected consumption for the grid connection. |
+
+###### 1.28.2. GetCompositeScheduleResponse
+
+This contains the field definition of the GetCompositeScheduleResponse PDU sent by the Charging Station to the CSMS in
+response to a GetCompositeScheduleRequest .
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [GenericStatusEnumType](#343-genericstatusenumtype) | 1..1 | Required. The Charging Station will indicate if it was able to process the request |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+| schedule | [CompositeScheduleType](#227-compositescheduletype) | 0..1 | Optional. This field contains the calculated composite schedule. It may only be omitted when this message contains status Rejected. |
+
+##### 1.29. GetDERControl
+
+###### 1.29.1. GetDERControlRequest
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| requestId | [integer](#214-primitive-datatypes) | 1..1 | Required. RequestId to be used in ReportDERControlRequest. |
+| isDefault | [boolean](#214-primitive-datatypes) | 0..1 | Optional. True: get a default DER control. False: get a scheduled control. |
+| controlType | [DERControlEnumType](#333-dercontrolenumtype) | 0..1 | Optional. Type of control settings to retrieve. Not used when controlId is provided. |
+| controlId | [identifierString[0..36]](#214-primitive-datatypes) | 0..1 | Optional. Id of setting to get. When omitted all settings for controlType are retrieved. |
+
+###### 1.29.2. GetDERControlResponse
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [DERControlStatusEnumType](#334-dercontrolstatusenumtype) | 1..1 | Required. Result of operation. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status info. |
+
+##### 1.30. GetDisplayMessages
+
+###### 1.30.1. GetDisplayMessagesRequest
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| id | [integer, 0 <= val](#214-primitive-datatypes) | 0..* | Optional. If provided the Charging Station shall return Display Messages of the given ids. This field SHALL NOT contain more ids than set in NumberOfDisplayMessages.maxLimit |
+| requestId | [integer](#214-primitive-datatypes) | 1..1 | Required. The Id of this request. |
+| priority | [MessagePriorityEnumType](#361-messagepriorityenumtype) | 0..1 | Optional. If provided the Charging Station shall return Display Messages with the given priority only. |
+| state | [MessageStateEnumType](#362-messagestateenumtype) | 0..1 | Optional. If provided the Charging Station shall return Display Messages with the given state only. |
+
+###### 1.30.2. GetDisplayMessagesResponse
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [GetDisplayMessagesStatusEnumType](#347-getdisplaymessagesstatusenumtype) | 1..1 | Required. Indicates if the Charging Station has Display Messages that match the request criteria in the GetDisplayMessagesRequest |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.31. GetInstalledCertificateIds
+
+###### 1.31.1. GetInstalledCertificateIdsRequest
+
+Used by the CSMS to request an overview of the installed certificates on a Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| certificateType | [GetCertificateIdUseEnumType](#344-getcertificateiduseenumtype) | 0..* | Optional. Indicates the type of certificates requested. When omitted, all certificate types are requested. |
+
+###### 1.31.2. GetInstalledCertificateIdsResponse
+
+Response to a GetInstalledCertificateIDsRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [GetInstalledCertificateStatusEnumType](#348-getinstalledcertificatestatusenumtype) | 1..1 | Required. Charging Station indicates if it can process the request. |
+| certificateHashDataChain | [CertificateHashDataChainType](#29-certificatehashdatachaintype) | 0..* | Optional. The Charging Station includes the Certificate information for each available certificate. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.32. GetLocalListVersion
+
+###### 1.32.1. GetLocalListVersionRequest
+
+This contains the field definition of the GetLocalListVersionRequest PDU sent by the CSMS to the Charging Station. No
+fields are defined.
+
+###### 1.32.2. GetLocalListVersionResponse
+
+This contains the field definition of the GetLocalListVersionResponse PDU sent by the Charging Station to CSMS in
+response to a GetLocalListVersionRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| versionNumber | [integer](#214-primitive-datatypes) | 1..1 | Required. This contains the current version number of the local authorization list in the Charging Station. |
+
+##### 1.33. GetLog
+
+###### 1.33.1. GetLogRequest
+
+This contains the field definition of the GetLogRequest PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| logType | [LogEnumType](#357-logenumtype) | 1..1 | Required. This contains the type of log file that the Charging Station should send. |
+| requestId | [integer](#214-primitive-datatypes) | 1..1 | Required. The Id of this request |
+| retries | [integer, 0 <= val](#214-primitive-datatypes) | 0..1 | Optional. This specifies how many times the Charging Station must retry to upload the log before giving up. If this field is not present, it is left to Charging Station to decide how many times it wants to retry. If the value is 0, it means: no retries. |
+| retryInterval | [integer](#214-primitive-datatypes) | 0..1 | Optional. The interval in seconds after which a retry may be attempted. If this field is not present, it is left to Charging Station to decide how long to wait between attempts. |
+| log | [LogParametersType](#265-logparameterstype) | 1..1 | Required. This field specifies the requested log and the location to which the log should be sent. |
+
+###### 1.33.2. GetLogResponse
+
+This contains the field definition of the GetLogResponse PDU sent by the Charging Station to the CSMS in response to a
+GetLogRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [LogStatusEnumType](#358-logstatusenumtype) | 1..1 | Required. This field indicates whether the Charging Station was able to accept the request. |
+| filename | [string[0..255]](#214-primitive-datatypes) | 0..1 | Optional. This contains the name of the log file that will be uploaded. This field is not present when no logging information is available. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.34. GetMonitoringReport
+
+###### 1.34.1. GetMonitoringReportRequest
+
+This contains the field definition of the GetMonitoringReportRequest PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| requestId | [integer](#214-primitive-datatypes) | 1..1 | Required. The Id of the request. |
+| monitoringCriteria | [MonitoringCriterionEnumType](#367-monitoringcriterionenumtype) | 0..3 | Optional. This field contains criteria for components for which a monitoring report is requested |
+| componentVariable | [ComponentVariableType](#226-componentvariabletype) | 0..* | Optional. This field specifies the components and variables for which a monitoring report is requested. |
+
+###### 1.34.2. GetMonitoringReportResponse
+
+This contains the field definition of the GetMonitoringReportResponse PDU sent by the Charging Station to the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [GenericDeviceModelStatusEnumType](#342-genericdevicemodelstatusenumtype) | 1..1 | Required. This field indicates whether the Charging Station was able to accept the request. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.35. GetPeriodicEventStream
+
+###### 1.35.1. GetPeriodicEventStreamRequest
+
+###### 1.35.2. GetPeriodicEventStreamResponse
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| constantStreamData | [ConstantStreamDataType](#228-constantstreamdatatype) | 0..* | Optional. List of constant part of streams |
+
+##### 1.36. GetReport
+
+###### 1.36.1. GetReportRequest
+
+This contains the field definition of the GetReportRequest PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| requestId | [integer](#214-primitive-datatypes) | 1..1 | Required. The Id of the request. |
+| componentCriteria | [ComponentCriterionEnumType](#323-componentcriterionenumtype) | 0..4 | Optional. This field contains criteria for components for which a report is requested |
+| componentVariable | [ComponentVariableType](#226-componentvariabletype) | 0..* | Optional. This field specifies the components and variables for which a report is requested. |
+
+###### 1.36.2. GetReportResponse
+
+The response to a GetReportRequest, sent by the Charging Station to the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [GenericDeviceModelStatusEnumType](#342-genericdevicemodelstatusenumtype) | 1..1 | Required. This field indicates whether the Charging Station was able to accept the request. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.37. GetTariffs
+
+###### 1.37.1. GetTariffsRequest
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| evseId | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. EVSE id to get tariff from. When evseId = 0, this gets tariffs from all EVSEs. |
+
+###### 1.37.2. GetTariffsResponse
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [TariffGetStatusEnumType](#399-tariffgetstatusenumtype) | 1..1 | Required. Status of operation |
+| tariffAssignments | [TariffAssignmentType](#295-tariffassignmenttype) | 0..* | Optional. Installed default and user-specific tariffs per EVSE |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Details status information |
+
+##### 1.38. GetTransactionStatus
+
+###### 1.38.1. GetTransactionStatusRequest
+
+With this message, the CSMS can ask the Charging Station whether it has transaction-related messages waiting to be
+delivered to the CSMS. When a transactionId is provided, only messages for a specific transaction are asked for.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| transactionId | [identifierString[0..36]](#214-primitive-datatypes) | 0..1 | Optional. The Id of the transaction for which the status is requested. |
+
+###### 1.38.2. GetTransactionStatusResponse
+
+The response to a GetTransactionStatusRequest, sent by the Charging Station to the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| ongoingIndicator | [boolean](#214-primitive-datatypes) | 0..1 | Optional. Whether the transaction is still ongoing. |
+| messagesInQueue | [boolean](#214-primitive-datatypes) | 1..1 | Required. Whether there are still message to be delivered. |
+
+##### 1.39. GetVariables
+
+###### 1.39.1. GetVariablesRequest
+
+This contains the field definition of the GetVariablesRequest PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| getVariableData | [GetVariableDataType](#255-getvariabledatatype) | 1..* | Required. List of requested variables. |
+
+###### 1.39.2. GetVariablesResponse
+
+This contains the field definition of the GetVariablesResponse PDU sent by the CSMS to the Charging Station in response
+to GetVariablesRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| getVariableResult | [GetVariableResultType](#256-getvariableresulttype) | 1..* | Required. List of requested variables and their values. |
+
+##### 1.40. Heartbeat
+
+###### 1.40.1. HeartbeatRequest
+
+This contains the field definition of the HeartbeatRequest PDU sent by the Charging Station to the CSMS. No fields are
+defined.
+
+###### 1.40.2. HeartbeatResponse
+
+This contains the field definition of the HeartbeatResponse PDU sent by the CSMS to the Charging Station in response to
+a HeartbeatRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| currentTime | [dateTime](#214-primitive-datatypes) | 1..1 | Required. Contains the current time of the CSMS. |
+
+##### 1.41. InstallCertificate
+
+###### 1.41.1. InstallCertificateRequest
+
+Used by the CSMS to request installation of a certificate on a Charging Station. Note: This message is not for
+installing a TLS client certificate in a charging station. The CertificateSignedRequest mechanism is used for that.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| certificateType | [InstallCertificateUseEnumType](#353-installcertificateuseenumtype) | 1..1 | Required. Indicates the certificate type that is sent. |
+| certificate | [string[0..10000]](#214-primitive-datatypes) | 1..1 | Required. A PEM encoded X.509 certificate. |
+
+###### 1.41.2. InstallCertificateResponse
+
+The response to a InstallCertificateRequest, sent by the Charging Station to the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [InstallCertificateStatusEnumType](#352-installcertificatestatusenumtype) | 1..1 | Required. Charging Station indicates if installation was successful. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.42. LogStatusNotification
+
+###### 1.42.1. LogStatusNotificationRequest
+
+This contains the field definition of the LogStatusNotificationRequest PDU sent by the Charging Station to the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [UploadLogStatusEnumType](#3109-uploadlogstatusenumtype) | 1..1 | Required. This contains the status of the log upload. |
+| requestId | [integer](#214-primitive-datatypes) | 0..1 | Optional. The request id that was provided in GetLogRequest that started this log upload. This field is mandatory, unless the message was triggered by a TriggerMessageRequest AND there is no log upload ongoing. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. (2.1) Detailed status info |
+
+###### 1.42.2. LogStatusNotificationResponse
+
+This contains the field definition of the LogStatusNotificationResponse PDU sent by the CSMS to the Charging Station in
+response to LogStatusNotificationRequest. No fields are defined.
+
+##### 1.43. MeterValues
+
+###### 1.43.1. MeterValuesRequest
+
+This contains the field definition of the MeterValuesRequest PDU sent by the Charging Station to the CSMS. This message
+might be removed in a future version of OCPP. It will be replaced by Device Management Monitoring events.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| evseId | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. This contains a number (>0) designating an EVSE of the Charging Station. ‘0’ (zero) is used to designate the main power meter. |
+| meterValue | [MeterValueType](#268-metervaluetype) | 1..* | Required. The sampled meter values with timestamps. The following Configuration Variables are used to configure which measurands are sent:<br>- AlignedDataMeasurands - AlignedDataUpstreamMeasurands |
+
+###### 1.43.2. MeterValuesResponse
+
+This contains the field definition of the MeterValuesResponse PDU sent by the CSMS to the Charging Station in response
+to a MeterValuesRequest PDU. This message might be removed in a future version of OCPP. It will be replaced by Device
+Management Monitoring events.
+
+No fields are defined.
+
+##### 1.44. NotifyAllowedEnergyTransfer
+
+###### 1.44.1. NotifyAllowedEnergyTransferRequest
+
+(2.1) Message sent by CSMS to update the list of authorized energy services, e.g. to allow bidirectional charging for a
+charging session that is already in progress. One example is that the EV has already started a transaction in
+charging-only mode and meanwhile the CSMS has found that this EV is authorized by some secondary actor, such as an
+aggregating party, to use bidirectional charging. This message is then used to give the EV the opportunity to change
+energy service from charging-only to bidirectional charging.
+
+Another example is that the CSMS wishes to change the active energy service. This is done by updating the list of
+authorized energy services and omitting the currently active energy service.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| transactionId | [identifierString[0..36]](#214-primitive-datatypes) | 1..1 | Required. The transaction for which the allowed energy transfer is allowed. |
+| allowedEnergyTransfer | [EnergyTransferModeEnumType](#337-energytransfermodeenumtype) | 1..* | Required. Modes of energy transfer that are accepted by CSMS. |
+
+###### 1.44.2. NotifyAllowedEnergyTransferResponse
+
+(2.1) Status of NotifyAllowedEnergyServicesRequest. Request should normally not be rejected, unless there are some
+technical problems.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [NotifyAllowedEnergyTransferStatusEnumType](#369-notifyallowedenergytransferstatusenumtype) | 1..1 | Required. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. |
+
+##### 1.45. NotifyChargingLimit
+
+###### 1.45.1. NotifyChargingLimitRequest
+
+The message NotifyChargingLimitRequest can be used to communicate a charging limit, set by an external system on the
+Charging Station (Not installed by the CSO via SetChargingProfileRequest), to the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| evseId | [integer, 0 <= val](#214-primitive-datatypes) | 0..1 | Optional. The EVSE to which the charging limit is set. If absent or when zero, it applies to the entire Charging Station. |
+| chargingLimit | [ChargingLimitType](#213-charginglimittype) | 1..1 | Required. This contains the source of the charging limit and whether it is grid critical. |
+| chargingSchedule | [ChargingScheduleType](#219-chargingscheduletype) | 0..* | Optional. Contains limits for the available power or current over time, as set by the external source. |
+
+###### 1.45.2. NotifyChargingLimitResponse
+
+The NotifyChargingLimitResponse message is sent by the CSMS to the Charging Station in response to a
+NotifyChargingLimitsRequest. No fields are defined.
+
+##### 1.46. NotifyCustomerInformation
+
+This contains the field definition of the NotifyCustomerInformationRequest PDU sent by the Charging Station to the CSMS.
+
+###### 1.46.1. NotifyCustomerInformationRequest
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| data | [string[0..512]](#214-primitive-datatypes) | 1..1 | Required. (Part of) the requested data. No format specified in which the data is returned. Should be human readable. |
+| tbc | [boolean](#214-primitive-datatypes) | 0..1 | Optional. “to be continued” indicator. Indicates whether another part of the monitoringData follows in an upcoming notifyMonitoringReportRequest message.<br>Default value when omitted is false. |
+| seqNo | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. Sequence number of this message. First message starts at 0. |
+| generatedAt | [dateTime](#214-primitive-datatypes) | 1..1 | Required. Timestamp of the moment this message was generated at the Charging Station. |
+| requestId | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. The Id of the request. |
+
+###### 1.46.2. NotifyCustomerInformationResponse
+
+##### 1.47. NotifyDERAlarm
+
+###### 1.47.1. NotifyDERAlarmRequest
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| controlType | [DERControlEnumType](#333-dercontrolenumtype) | 1..1 | Required. Name of DER control, e.g. LFMustTrip |
+| gridEventFault | [GridEventFaultEnumType](#350-grideventfaultenumtype) | 0..1 | Optional. Type of grid event that caused this |
+| alarmEnded | [boolean](#214-primitive-datatypes) | 0..1 | Optional. True when error condition has ended. Absent or false when alarm has started. |
+| timestamp | [dateTime](#214-primitive-datatypes) | 1..1 | Required. Time of start or end of alarm. |
+| extraInfo | [string[0..200]](#214-primitive-datatypes) | 0..1 | Optional. Optional info provided by EV. |
+
+###### 1.47.2. NotifyDERAlarmResponse
+
+This message has no fields.
+
+##### 1.48. NotifyDERStartStop
+
+###### 1.48.1. NotifyDERStartStopRequest
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| controlId | [identifierString[0..36]](#214-primitive-datatypes) | 1..1 | Required. Id of the started or stopped DER control. Corresponds to the controlId of the SetDERControlRequest. |
+| started | [boolean](#214-primitive-datatypes) | 1..1 | Required. True if DER control has started. False if it has ended. |
+| timestamp | [dateTime](#214-primitive-datatypes) | 1..1 | Required. Time of start or end of event. |
+| supersededIds | [identifierString[0..36]](#214-primitive-datatypes) | 0..24 | Optional. List of controlIds that are superseded as a result of this control starting. |
+
+###### 1.48.2. NotifyDERStartStopResponse
+
+This message has no fields.
+
+##### 1.49. NotifyDisplayMessages
+
+###### 1.49.1. NotifyDisplayMessagesRequest
+
+This contains the field definition of the NotifyDisplayMessagesRequest PDU sent by the Charging Station to the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| requestId | [integer](#214-primitive-datatypes) | 1..1 | Required. The id of the GetDisplayMessagesRequest that requested this message. |
+| tbc | [boolean](#214-primitive-datatypes) | 0..1 | Optional. "to be continued" indicator. Indicates whether another part of the report follows in an upcoming NotifyDisplayMessagesRequest message. Default value when omitted is false. |
+| messageInfo | [MessageInfoType](#267-messageinfotype) | 0..* | Optional. The requested display message as configured in the Charging Station. |
+
+###### 1.49.2. NotifyDisplayMessagesResponse
+
+The NotifyDisplayMessagesResponse message is sent by the CSMS to the Charging Station in response to a
+NotifyDisplayMessagesRequest. No fields are defined.
+
+##### 1.50. NotifyEVChargingNeeds
+
+###### 1.50.1. NotifyEVChargingNeedsRequest
+
+The Charging Station uses this message to communicate the charging needs as calculated by the EV to the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| evseId | [integer, 1 <= val](#214-primitive-datatypes) | 1..1 | Required. Defines the EVSE and connector to which the EV is connected. EvseId may not be 0. |
+| maxScheduleTuples | [integer, 0 <= val](#214-primitive-datatypes) | 0..1 | Optional. Contains the maximum elements the EV supports for:<br>- ISO 15118-2: schedule tuples in SASchedule (both Pmax and Tariff).<br>- ISO 15118-20: PowerScheduleEntry, PriceRule and PriceLevelScheduleEntries. |
+| timestamp | [dateTime](#214-primitive-datatypes) | 0..1 | Optional. (2.1) Time when EV charging needs were received.<br>Field can be added when charging station was offline when charging needs were received. |
+| chargingNeeds | [ChargingNeedsType](#214-chargingneedstype) | 1..1 | Required. The characteristics of the energy delivery required. |
+
+###### 1.50.2. NotifyEVChargingNeedsResponse
+
+Response to a NotifyEVChargingNeedsRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [NotifyEVChargingNeedsStatusEnumType](#370-notifyevchargingneedsstatusenumtype) | 1..1 | Required. Returns whether the CSMS has been able to process the message successfully. It does not imply that the evChargingNeeds can be met with the current charging profile. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. |
+
+##### 1.51. NotifyEVChargingSchedule
+
+###### 1.51.1. NotifyEVChargingScheduleRequest
+
+The Charging Station uses this message to communicate the charging schedule as calculated by the EV to the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| timeBase | [dateTime](#214-primitive-datatypes) | 1..1 | Required. Periods contained in the charging profile are relative to this point in time. |
+| evseId | [integer, 1 <= val](#214-primitive-datatypes) | 1..1 | Required. The charging schedule contained in this notification applies to an EVSE. EvseId must be > 0. |
+| selectedChargingScheduleId | [integer, 0 <= val](#214-primitive-datatypes) | 0..1 | Optional. (2.1) Id of the chargingSchedule that EV selected from the provided ChargingProfile. |
+| powerToleranceAcceptance | [boolean](#214-primitive-datatypes) | 0..1 | Optional. (2.1) True when power tolerance is accepted by EV. This value is taken from EVPowerProfile.PowerToleranceAcceptance in the ISO 15118-20 PowerDeliverReq message.. |
+| chargingSchedule | [ChargingScheduleType](#219-chargingscheduletype) | 1..1 | Required. Planned energy consumption of the EV over time. Always relative to timeBase. |
+
+###### 1.51.2. NotifyEVChargingScheduleResponse
+
+Response to a NotifyEVChargingScheduleRequest message.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [GenericStatusEnumType](#343-genericstatusenumtype) | 1..1 | Required. Returns whether the CSMS has been able to process the message successfully. It does not imply any approval of the charging schedule. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.52. NotifyEvent
+
+###### 1.52.1. NotifyEventRequest
+
+This contains the field definition of the NotifyEventRequest PDU sent by the Charging Station to the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| generatedAt | [dateTime](#214-primitive-datatypes) | 1..1 | Required. Timestamp of the moment this message was generated at the Charging Station. |
+| tbc | [boolean](#214-primitive-datatypes) | 0..1 | Optional. “to be continued” indicator. Indicates whether another part of the report follows in an upcoming notifyEventRequest message. Default value when omitted is false. |
+| seqNo | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. Sequence number of this message. First message starts at 0. |
+| eventData | [EventDataType](#243-eventdatatype) | 1..* | Required. List of EventData. An EventData element contains only the Component, Variable and VariableMonitoring data that caused the event. The list of EventData will usally contain one eventData element, but the Charging Station may decide to group multiple events in one notification. For example, when multiple events triggered at the same time. |
+
+###### 1.52.2. NotifyEventResponse
+
+Response to NotifyEventRequest. No fields are defined.
+
+##### 1.53. NotifyMonitoringReport
+
+###### 1.53.1. NotifyMonitoringReportRequest
+
+This contains the field definition of the NotifyMonitoringRequest PDU sent by the Charging Station to the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| requestId | [integer](#214-primitive-datatypes) | 1..1 | Required. The id of the GetMonitoringRequest that requested this report. |
+| tbc | [boolean](#214-primitive-datatypes) | 0..1 | Optional. “to be continued” indicator. Indicates whether another part of the monitoringData follows in an upcoming notifyMonitoringReportRequest message.<br>Default value when omitted is false. |
+| seqNo | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. Sequence number of this message. First message starts at 0. |
+| generatedAt | [dateTime](#214-primitive-datatypes) | 1..1 | Required. Timestamp of the moment this message was generated at the Charging Station. |
+| monitor | [MonitoringDataType](#270-monitoringdatatype) | 0..* | Optional. List of MonitoringData containing monitoring settings. |
+
+###### 1.53.2. NotifyMonitoringReportResponse
+
+Response to a NotifyMonitoringRequest message. No fields are defined.
+
+##### 1.54. NotifyPeriodicEventStream
+
+This is a message of messageType SEND. It does not have a response.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| id | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. Id of stream. |
+| pending | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. Number of data elements still pending to be sent. |
+| basetime | [dateTime](#214-primitive-datatypes) | 1..1 | Required. Base timestamp to add to time offset of values. |
+| data | [StreamDataElementType](#294-streamdataelementtype) | 1..* | Required. Variable part of stream data |
+
+##### 1.55. NotifyPriorityCharging
+
+###### 1.55.1. NotifyPriorityChargingRequest
+
+(2.1) Message sent by Charging Station to notify CSMS that it has switched to the priority charging profile, that allows
+for the maximum possible current or power under current circumstances. Message contains a transactionId, because it only
+applies to the transaction in progress.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| transactionId | [identifierString[0..36]](#214-primitive-datatypes) | 1..1 | Required. The transaction for which priority charging is requested. |
+| activated | [boolean](#214-primitive-datatypes) | 1..1 | Required. True if priority charging was activated. False if it has stopped using the priority charging profile. |
+
+###### 1.55.2. NotifyPriorityChargingResponse
+
+(2.1) This response message has an empty body.
+
+##### 1.56. NotifyReport
+
+###### 1.56.1. NotifyReportRequest
+
+This contains the field definition of the NotifyReportRequest PDU sent by the Charging Station to the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| requestId | [integer](#214-primitive-datatypes) | 1..1 | Required. The id of the GetReportRequest or GetBaseReportRequest that requested this report |
+| generatedAt | [dateTime](#214-primitive-datatypes) | 1..1 | Required. Timestamp of the moment this message was generated at the Charging Station. |
+| tbc | [boolean](#214-primitive-datatypes) | 0..1 | Optional. “to be continued” indicator. Indicates whether another part of the report follows in an upcoming notifyReportRequest message. Default value when omitted is false. |
+| seqNo | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. Sequence number of this message. First message starts at 0. |
+| reportData | [ReportDataType](#284-reportdatatype) | 0..* | Optional. List of ReportData. |
+
+###### 1.56.2. NotifyReportResponse
+
+Response to a NotifyReportRequest message. No fields are defined.
+
+##### 1.57. NotifySettlement
+
+###### 1.57.1. NotifySettlementRequest
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| transactionId | [identifierString[0..36]](#214-primitive-datatypes) | 0..1 | Optional. The transactionId that the settlement belongs to. Can be empty if the payment transaction is canceled prior to the start of the OCPP transaction. |
+| pspRef | [identifierString[0..255]](#214-primitive-datatypes) | 1..1 | Required. The payment reference received from the payment terminal and is used as the value for idToken. |
+| status | [PaymentStatusEnumType](#376-paymentstatusenumtype) | 1..1 | Required. The status of the settlement attempt. |
+| statusInfo | [string[0..500]](#214-primitive-datatypes) | 0..1 | Optional. Additional information from payment terminal/payment process. |
+| settlementAmount | [decimal](#214-primitive-datatypes) | 1..1 | Required. The amount that was settled, or attempted to be settled (in case of failure). |
+| settlementTime | [dateTime](#214-primitive-datatypes) | 1..1 | Required. The time when the settlement was done. |
+| receiptId | [string[0..50]](#214-primitive-datatypes) | 0..1 | Optional. |
+| receiptUrl | [string[0..2000]](#214-primitive-datatypes) | 0..1 | Optional. The receipt URL, to be used if the receipt is generated by the payment terminal or the CS. |
+| vatNumber | [string[0..20]](#214-primitive-datatypes) | 0..1 | Optional. VAT number for a company receipt. |
+| vatCompany | [AddressType](#25-addresstype) | 0..1 | Optional. Company address associated with VAT number. |
+
+###### 1.57.2. NotifySettlementResponse
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| receiptUrl | [string[0..2000]](#214-primitive-datatypes) | 0..1 | Optional. The receipt URL if receipt generated by CSMS. The Charging Station can QR encode it and show it to the EV Driver. |
+| receiptId | [string[0..50]](#214-primitive-datatypes) | 0..1 | Optional. The receipt id if the receipt is generated by CSMS. |
+
+##### 1.58. NotifyWebPaymentStarted
+
+###### 1.58.1. NotifyWebPaymentStartedRequest
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| evseId | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. EVSE id for which transaction is requested. |
+| timeout | [integer](#214-primitive-datatypes) | 1..1 | Required. Timeout value in seconds after which no result of web payment process (e.g. QR code scanning) is to be expected anymore. |
+
+###### 1.58.2. NotifyWebPaymentStartedResponse
+
+##### 1.59. OpenPeriodicEventStream
+
+###### 1.59.1. OpenPeriodicEventStreamRequest
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| constantStreamData | [ConstantStreamDataType](#228-constantstreamdatatype) | 1..1 | Required. Constant part of stream data |
+
+###### 1.59.2. OpenPeriodicEventStreamResponse
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [GenericStatusEnumType](#343-genericstatusenumtype) | 1..1 | Required. Result of request. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status info |
+
+##### 1.60. PublishFirmware
+
+###### 1.60.1. PublishFirmwareRequest
+
+This contains the field definition of the PublishFirmwareRequest PDU sent by the CSMS to the Local Controller.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| location | [string[0..2000]](#214-primitive-datatypes) | 1..1 | Required. This contains a string containing a URI pointing to a location from which to retrieve the firmware. |
+| retries | [integer, 0 <= val](#214-primitive-datatypes) | 0..1 | Optional. This specifies how many times Charging Station must retry to download the firmware before giving up. If this field is not present, it is left to Charging Station to decide how many times it wants to retry. If the value is 0, it means: no retries. |
+| checksum | [identifierString[0..32]](#214-primitive-datatypes) | 1..1 | Required. The MD5 checksum over the entire firmware file as a hexadecimal string of length 32. |
+| requestId | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. The Id of the request. |
+| retryInterval | [integer, 0 <= val](#214-primitive-datatypes) | 0..1 | Optional. The interval in seconds after which a retry may be attempted. If this field is not present, it is left to Charging Station to decide how long to wait between attempts. |
+
+###### 1.60.2. PublishFirmwareResponse
+
+This contains the field definition of the PublishFirmwareResponse PDU sent by the Local Controller to the CSMS in
+response to a PublishFirmwareRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [GenericStatusEnumType](#343-genericstatusenumtype) | 1..1 | Required. Indicates whether the request was accepted. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.61. PublishFirmwareStatusNotification
+
+###### 1.61.1. PublishFirmwareStatusNotificationRequest
+
+This contains the field definition of the PublishFirmwareStatusNotificationRequest PDU sent by the Charging Station to
+the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [PublishFirmwareStatusEnumType](#381-publishfirmwarestatusenumtype) | 1..1 | Required. This contains the progress status of the publishfirmware installation. |
+| location | [string[0..2000]](#214-primitive-datatypes) | 0..* | Optional. Required if status is Published. Can be multiple URI’s, if the Local Controller supports e.g. HTTP, HTTPS, and FTP. |
+| requestId | [integer, 0 <= val](#214-primitive-datatypes) | 0..1 | Optional. The request id that was provided in the PublishFirmwareRequest which triggered this action. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. (2.1) Detailed status info |
+
+###### 1.61.2. PublishFirmwareStatusNotificationResponse
+
+This contains the field definition of the PublishFirmwareStatusNotificationResponse PDU sent by the CSMS to the Charging
+station in response to a PublishFirmwareStatusNotificationRequest.
+
+##### 1.62. PullDynamicScheduleUpdate
+
+###### 1.62.1. PullDynamicScheduleUpdateRequest
+
+(2.1) This message is sent by a Charging Station to request an update of setpoints and/or limits of the charging profile
+with given chargingProfileId.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| chargingProfileId | [integer](#214-primitive-datatypes) | 1..1 | Required. Id of charging profile to update. |
+
+###### 1.62.2. PullDynamicScheduleUpdateResponse
+
+(2.1) If no data can be provided by CSMS, then the response will only contain status.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [ChargingProfileStatusEnumType](#316-chargingprofilestatusenumtype) | 1..1 | Required. Result of request. |
+| scheduleUpdate | [ChargingScheduleUpdateType](#220-chargingscheduleupdatetype) | 0..1 | Optional. Updated charging schedule period values. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Additional info about status |
+
+##### 1.63. ReportChargingProfiles
+
+###### 1.63.1. ReportChargingProfilesRequest
+
+Reports charging profiles installed in the Charging Station, as requested via a GetChargingProfilesRequest message. The
+charging profile report can be split over multiple ReportChargingProfilesRequest messages, this can be because charging
+profiles for different charging sources need to be reported, or because there is just to much data for one message.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| requestId | [integer](#214-primitive-datatypes) | 1..1 | Required. Id used to match the GetChargingProfilesRequest message with the resulting ReportChargingProfilesRequest messages. When the CSMS provided a requestId in the GetChargingProfilesRequest, this field SHALL contain the same value. |
+| chargingLimitSource | [string[0..20]](#214-primitive-datatypes) | 1..1 | Required. Source that has installed this charging profile. Values defined in Appendix as ChargingLimitSourceEnumStringType. |
+| tbc | [boolean](#214-primitive-datatypes) | 0..1 | Optional. To Be Continued. Default value when omitted: false. false indicates that there are no further messages as part of this report. |
+| evseId | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. The evse to which the charging profile applies. If evseId = 0, the message contains an overall limit for the Charging Station. |
+| chargingProfile | [ChargingProfileType](#217-chargingprofiletype) | 1..* | Required. The charging profile as configured in the Charging Station. |
+
+###### 1.63.2. ReportChargingProfilesResponse
+
+The ReportChargingProfilesResponse message is sent by the CSMS to the Charging Station in response to a
+ReportChargingProfilesRequest. No fields are defined.
+
+##### 1.64. ReportDERControl
+
+###### 1.64.1. ReportDERControlRequest
+
+Reports DER controls requested by a GetDERControlRequest message. The report may consist of more than one message.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| requestId | [integer](#214-primitive-datatypes) | 1..1 | Required. RequestId from GetDERControlRequest. |
+| tbc | [boolean](#214-primitive-datatypes) | 0..1 | Optional. To Be Continued. Default value when omitted: false.<br>False indicates that there are no further messages as part of this report. |
+| fixedPFAbsorb | [FixedPFGetType](#249-fixedpfgettype) | 0..24 | Optional. Fixed power factor setpoint when absorbing active power |
+| fixedPFInject | [FixedPFGetType](#249-fixedpfgettype) | 0..24 | Optional. Fixed power factor setpoint when injecting active power |
+| fixedVar | [FixedVarGetType](#251-fixedvargettype) | 0..24 | Optional. Fixed reactive power setting |
+| limitMaxDischarge | [LimitMaxDischargeGetType](#263-limitmaxdischargegettype) | 0..24 | Optional. Limit maximum discharge as percentage of rated capability |
+| freqDroop | [FreqDroopGetType](#253-freqdroopgettype) | 0..24 | Optional. Frequency-Watt parameterized mode |
+| enterService | [EnterServiceGetType](#238-enterservicegettype) | 0..24 | Optional. Enter service after trip parameters |
+| gradient | [GradientGetType](#257-gradientgettype) | 0..24 | Optional. Gradient settings |
+| curve | [DERCurveGetType](#235-dercurvegettype) | 0..24 | Optional. Voltage/Frequency/Active/Reactive curve |
+
+###### 1.64.2. ReportDERControlResponse
+
+This is an empty message sent by CSMS in response to a ReportDERControlRequest message.
+
+##### 1.65. RequestBatterySwap
+
+###### 1.65.1. RequestBatterySwapRequest
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| requestId | [integer](#214-primitive-datatypes) | 1..1 | Required. Request id to match with BatterySwapRequest. |
+| idToken | [IdTokenType](#261-idtokentype) | 1..1 | Required. Id token of EV driver. |
+
+###### 1.65.2. RequestBatterySwapResponse
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [GenericStatusEnumType](#343-genericstatusenumtype) | 1..1 | Required. Accepted or rejected the request. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Additional info on status |
+
+##### 1.66. RequestStartTransaction
+
+###### 1.66.1. RequestStartTransactionRequest
+
+This contains the field definitions of the RequestStartTransactionRequest PDU sent to Charging Station by CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| evseId | [integer, 1 <= val](#214-primitive-datatypes) | 0..1 | Optional. Number of the EVSE on which to start the transaction. EvseId SHALL be > 0 |
+| remoteStartId | [integer](#214-primitive-datatypes) | 1..1 | Required. Id given by the server to this start request. The Charging Station will return this in the TransactionEventRequest, letting the server know which transaction was started for this request. Use to start a transaction. |
+| idToken | [IdTokenType](#261-idtokentype) | 1..1 | Required. The identifier that the Charging Station must use to start a transaction. |
+| chargingProfile | [ChargingProfileType](#217-chargingprofiletype) | 0..1 | Optional. Charging Profile to be used by the Charging Station for the requested transaction.<br>ChargingProfilePurpose MUST be set to TxProfile |
+| groupIdToken | [IdTokenType](#261-idtokentype) | 0..1 | Optional. The groupIdToken is only relevant when the transaction is to be started on an EVSE for which a reservation for groupIdToken is active, and the configuration variable AuthorizeRemoteStart = false (otherwise the AuthorizeResponse could return the groupIdToken). |
+
+###### 1.66.2. RequestStartTransactionResponse
+
+This contains the field definitions of the RequestStartTransactionResponse PDU sent from Charging Station to CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [RequestStartStopStatusEnumType](#387-requeststartstopstatusenumtype) | 1..1 | Required. Status indicating whether the Charging Station accepts the request to start a transaction. |
+| transactionId | [identifierString[0..36]](#214-primitive-datatypes) | 0..1 | Optional. When the transaction was already started by the Charging Station before the RequestStartTransactionRequest was received, for example: cable plugged in first. This contains the transactionId of the already started transaction. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.67. RequestStopTransaction
+
+###### 1.67.1. RequestStopTransactionRequest
+
+This contains the field definitions of the RequestStopTransactionRequest PDU sent to Charging Station by CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| transactionId | [identifierString[0..36]](#214-primitive-datatypes) | 1..1 | Required. The identifier of the transaction which the Charging Station is requested to stop. |
+
+###### 1.67.2. RequestStopTransactionResponse
+
+This contains the field definitions of the RequestStopTransactionResponse PDU sent from Charging Station to CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [RequestStartStopStatusEnumType](#387-requeststartstopstatusenumtype) | 1..1 | Required. Status indicating whether Charging Station accepts the request to stop a transaction. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.68. ReservationStatusUpdate
+
+###### 1.68.1. ReservationStatusUpdateRequest
+
+This contains the field definition of the ReservationStatusUpdateRequest PDU sent by the Charging Station to the CSMS.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| reservationId | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. The ID of the reservation. |
+| reservationUpdateStatus | [ReservationUpdateStatusEnumType](#388-reservationupdatestatusenumtype) | 1..1 | Required. The updated reservation status. |
+
+###### 1.68.2. ReservationStatusUpdateResponse
+
+This contains the field definition of the ReservationStatusUpdateResponse PDU sent by the CSMS to the Charging Station
+in response to a ReservationStatusUpdateRequest. No fields are defined.
+
+##### 1.69. ReserveNow
+
+###### 1.69.1. ReserveNowRequest
+
+This contains the field definition of the ReserveNowRequest PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| id | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. Id of reservation. |
+| expiryDateTime | [dateTime](#214-primitive-datatypes) | 1..1 | Required. Date and time at which the reservation expires. |
+| connectorType | [string[0..20]](#214-primitive-datatypes) | 0..1 | Optional. This field specifies the connector type. Values defined in Appendix as ConnectorEnumStringType. |
+| evseId | [integer, 0 <= val](#214-primitive-datatypes) | 0..1 | Optional. This contains ID of the evse to be reserved. |
+| idToken | [IdTokenType](#261-idtokentype) | 1..1 | Required. The identifier for which the reservation is made. |
+| groupIdToken | [IdTokenType](#261-idtokentype) | 0..1 | Optional. The group identifier for which the reservation is made. |
+
+###### 1.69.2. ReserveNowResponse
+
+This contains the field definition of the ReserveNowResponse PDU sent by the Charging Station to the CSMS in response to
+ReserveNowRequest PDU.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [ReserveNowStatusEnumType](#389-reservenowstatusenumtype) | 1..1 | Required. This indicates the success or failure of the reservation. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.70. Reset
+
+###### 1.70.1. ResetRequest
+
+This contains the field definition of the ResetRequest PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| type | [ResetEnumType](#390-resetenumtype) | 1..1 | Required. This contains the type of reset that the Charging Station or EVSE should perform. |
+| evseId | [integer, 0 <= val](#214-primitive-datatypes) | 0..1 | Optional. This contains the ID of a specific EVSE that needs to be reset, instead of the entire Charging Station. |
+
+###### 1.70.2. ResetResponse
+
+This contains the field definition of the ResetResponse PDU sent by the Charging Station to the CSMS in response to
+ResetRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [ResetStatusEnumType](#391-resetstatusenumtype) | 1..1 | Required. This indicates whether the Charging Station is able to perform the reset. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.71. SecurityEventNotification
+
+###### 1.71.1. SecurityEventNotificationRequest
+
+Sent by the Charging Station to the CSMS in case of a security event.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| type | [string[0..50]](#214-primitive-datatypes) | 1..1 | Required. Type of the security event. This value should be taken from the Security events list. |
+| timestamp | [dateTime](#214-primitive-datatypes) | 1..1 | Required. Date and time at which the event occurred. |
+| techInfo | [string[0..255]](#214-primitive-datatypes) | 0..1 | Optional. Additional information about the occurred security event. |
+
+###### 1.71.2. SecurityEventNotificationResponse
+
+Sent by the CSMS to the Charging Station to confirm the receipt of a SecurityEventNotificationRequest message. No fields
+are defined.
+
+##### 1.72. SendLocalList
+
+###### 1.72.1. SendLocalListRequest
+
+This contains the field definition of the SendLocalListRequest PDU sent by the CSMS to the Charging Station. If no
+(empty) localAuthorizationList is given and the updateType is Full, all IdTokens are removed from the list. Requesting a
+Differential update without or with empty localAuthorizationList will have no effect on the list. All IdTokens in the
+localAuthorizationList MUST be unique, no duplicate values are allowed.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| versionNumber | [integer](#214-primitive-datatypes) | 1..1 | Required. In case of a full update this is the version number of the full list. In case of a differential update it is the version number of the list after the update has been applied. |
+| updateType | [UpdateEnumType](#3107-updateenumtype) | 1..1 | Required. This contains the type of update (full or differential) of this request. |
+| localAuthorizationList | [AuthorizationData](#27-authorizationdata) | 0..* | Optional. This contains the Local Authorization List entries. |
+
+###### 1.72.2. SendLocalListResponse
+
+This contains the field definition of the SendLocalListResponse PDU sent by the Charging Station to the CSMS in response
+to SendLocalListRequest PDU.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [SendLocalListStatusEnumType](#392-sendlocalliststatusenumtype) | 1..1 | Required. This indicates whether the Charging Station has successfully received and applied the update of the Local Authorization List. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.73. SetChargingProfile
+
+###### 1.73.1. SetChargingProfileRequest
+
+This contains the field definition of the SetChargingProfileRequest PDU sent by the CSMS to the Charging Station. The
+CSMS uses this message to send charging profiles to a Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| evseId | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. For TxDefaultProfile an evseId=0 applies the profile to each individual evse. For ChargingStationMaxProfile and ChargingStationExternalConstraints an evseId=0 contains an overal limit for the whole Charging Station. |
+| chargingProfile | [ChargingProfileType](#217-chargingprofiletype) | 1..1 | Required. The charging profile to be set at the Charging Station. |
+
+###### 1.73.2. SetChargingProfileResponse
+
+This contains the field definition of the SetChargingProfileResponse PDU sent by the Charging Station to the CSMS in
+response to SetChargingProfileRequest PDU.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [ChargingProfileStatusEnumType](#316-chargingprofilestatusenumtype) | 1..1 | Required. Returns whether the Charging Station has been able to process the message successfully. This does not guarantee the schedule will be followed to the letter. There might be other constraints the Charging Station may need to take into account. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. |
+
+##### 1.74. SetDefaultTariff
+
+###### 1.74.1. SetDefaultTariffRequest
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| evseId | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. EVSE that tariff applies to. When evseId = 0, then tarriff applies to all EVSEs. |
+| tariff | [TariffType](#2104-tarifftype) | 1..1 | Required. Tariff structure. |
+
+###### 1.74.2. SetDefaultTariffResponse
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [TariffSetStatusEnumType](#3101-tariffsetstatusenumtype) | 1..1 | Required. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed info on status |
+
+##### 1.75. SetDERControl
+
+###### 1.75.1. SetDERControlRequest
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| isDefault | [boolean](#214-primitive-datatypes) | 1..1 | Required. True if this is a default DER control |
+| controlId | [identifierString[0..36]](#214-primitive-datatypes) | 1..1 | Required. Unique id of this control, e.g. UUID |
+| controlType | [DERControlEnumType](#333-dercontrolenumtype) | 1..1 | Required. Type of control. Determines which setting field below is used. |
+| curve | [DERCurveType](#237-dercurvetype) | 0..1 | Optional. Voltage/Frequency/Active/Reactive curve |
+| fixedPFAbsorb | [FixedPFType](#250-fixedpftype) | 0..1 | Optional. Fixed power factor setpoint when absorbing active power |
+| fixedPFInject | [FixedPFType](#250-fixedpftype) | 0..1 | Optional. Fixed power factor setpoint when injecting active power |
+| fixedVar | [FixedVarType](#252-fixedvartype) | 0..1 | Optional. Fixed reactive power |
+| limitMaxDischarge | [LimitMaxDischargeType](#264-limitmaxdischargetype) | 0..1 | Optional. Limit maximum discharge as percentage of rated capability |
+| freqDroop | [FreqDroopType](#254-freqdrooptype) | 0..1 | Optional. Frequency-Watt parameterized mode |
+| enterService | [EnterServiceType](#239-enterservicetype) | 0..1 | Optional. Enter service after trip parameters (default control only) |
+| gradient | [GradientType](#258-gradienttype) | 0..1 | Optional. Gradient (default ramp rate) settings (default control only) |
+
+###### 1.75.2. SetDERControlResponse
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [DERControlStatusEnumType](#334-dercontrolstatusenumtype) | 1..1 | Required. Result of operation. |
+| supersededIds | [identifierString[0..36]](#214-primitive-datatypes) | 0..24 | Optional. List of controlIds that are superseded as a result of setting this control. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Additional details on status |
+
+##### 1.76. SetDisplayMessage
+
+###### 1.76.1. SetDisplayMessageRequest
+
+This contains the field definition of the SetDisplayMessageRequest PDU sent by the CSMS to the Charging Station. The
+CSMS asks the Charging Station to configure a new display message that the Charging Station will display (in the
+future). See also O01 - Set Display Message, O02 - Set Display Message for Transaction and O06 - Replace Display Message
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| message | [MessageInfoType](#267-messageinfotype) | 1..1 | Required. Message to be configured in the Charging Station, to be displayed. |
+
+###### 1.76.2. SetDisplayMessageResponse
+
+This contains the field definition of the SetDisplayMessageResponse PDU sent by the Charging Station to the CSMS in a
+response to a SetDisplayMessageRequest. See also O01 - Set Display Message, O02 - Set Display Message for Transaction
+and O06 - Replace Display Message
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [DisplayMessageStatusEnumType](#336-displaymessagestatusenumtype) | 1..1 | Required. This indicates whether the Charging Station is able to display the message. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.77. SetMonitoringBase
+
+###### 1.77.1. SetMonitoringBaseRequest
+
+This contains the field definition of the SetMonitoringBaseRequest PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| monitoringBase | [MonitoringBaseEnumType](#366-monitoringbaseenumtype) | 1..1 | Required. Specify which monitoring base will be set |
+
+###### 1.77.2. SetMonitoringBaseResponse
+
+This contains the field definition of the SetMonitoringBaseResponse PDU sent by the Charging Station to the CSMS in
+response to a SetMonitoringBaseRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [GenericDeviceModelStatusEnumType](#342-genericdevicemodelstatusenumtype) | 1..1 | Required. Indicates whether the Charging Station was able to accept the request. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.78. SetMonitoringLevel
+
+###### 1.78.1. SetMonitoringLevelRequest
+
+This contains the field definition of the SetMonitoringLevelRequest PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| severity | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. The Charging Station SHALL only report events with a severity number lower than or equal to this severity. The severity range is 0-9, with 0 as the highest and 9 as the lowest severity level.<br><br>The severity levels have the following meaning:<br>0-Danger<br>Indicates lives are potentially in danger. Urgent attention is needed and action should be taken immediately. 1-Hardware Failure<br>Indicates that the Charging Station is unable to continue regular operations due to Hardware issues. Action is required.<br>2-System Failure<br>Indicates that the Charging Station is unable to continue regular operations due to software or minor hardware issues. Action is required.<br>3-Critical<br>Indicates a critical error. Action is required.<br>4-Error<br>Indicates a non-urgent error. Action is required. 5-Alert<br>Indicates an alert event. Default severity for any type of monitoring event.<br>6-Warning<br>Indicates a warning event. Action may be required. 7-Notice<br>Indicates an unusual event. No immediate action is required.<br>8-Informational<br>Indicates a regular operational event. May be used for reporting, measuring throughput, etc. No action is required.<br>9-Debug<br>Indicates information useful to developers for debugging, not useful during operations. |
+
+###### 1.78.2. SetMonitoringLevelResponse
+
+This contains the field definition of the SetMonitoringLevelResponse PDU sent by the Charging Station to the CSMS in
+response to a SetMonitoringLevelRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [GenericStatusEnumType](#343-genericstatusenumtype) | 1..1 | Required. Indicates whether the Charging Station was able to accept the request. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.79. SetNetworkProfile
+
+###### 1.79.1. SetNetworkProfileRequest
+
+With this message the CSMS gains the ability to configure the connection data (e.g. CSMS URL, OCPP version, APN, etc) on
+a Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| configurationSlot | [integer](#214-primitive-datatypes) | 1..1 | Required. Slot in which the configuration should be stored. |
+| connectionData | [NetworkConnectionProfileType](#271-networkconnectionprofiletype) | 1..1 | Required. Connection details. |
+
+###### 1.79.2. SetNetworkProfileResponse
+
+This contains the field definition of the SetNetworkProfileResponse PDU sent by the Charging Station to the CSMS in
+response to a SetNetworkProfileRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [SetNetworkProfileStatusEnumType](#394-setnetworkprofilestatusenumtype) | 1..1 | Required. Result of operation. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.80. SetVariableMonitoring
+
+###### 1.80.1. SetVariableMonitoringRequest
+
+This contains the field definition of the SetVariableMonitoringRequest PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| setMonitoringData | [SetMonitoringDataType](#288-setmonitoringdatatype) | 1..* | Required. List of MonitoringData containing monitoring settings. |
+
+###### 1.80.2. SetVariableMonitoringResponse
+
+This contains the field definition of the SetVariableMonitoringResponse PDU sent by the Charging Station to the CSMS in
+response to a SetVariableMonitoringRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| setMonitoringResult | [SetMonitoringResultType](#289-setmonitoringresulttype) | 1..* | Required. List of result statuses per monitor. |
+
+##### 1.81. SetVariables
+
+###### 1.81.1. SetVariablesRequest
+
+This contains the field definition of the SetVariablesRequest PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| setVariableData | [SetVariableDataType](#290-setvariabledatatype) | 1..* | Required. List of Component-Variable pairs and attribute values to set. |
+
+###### 1.81.2. SetVariablesResponse
+
+This contains the field definition of the SetVariablesResponse PDU sent by the Charging Station to the CSMS in response
+to a SetVariablesRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| setVariableResult | [SetVariableResultType](#291-setvariableresulttype) | 1..* | Required. List of result statuses per Component-Variable. |
+
+##### 1.82. SignCertificate
+
+###### 1.82.1. SignCertificateRequest
+
+Sent by the Charging Station to the CSMS to request that the Certificate Authority signs the public key into a
+certificate.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| csr | [string[0..5500]](#214-primitive-datatypes) | 1..1 | Required. The Charging Station SHALL send the public key in form of a Certificate Signing Request (CSR) as described in RFC 2986 [22] and then PEM encoded, using the SignCertificateRequest message. |
+| certificateType | [CertificateSigningUseEnumType](#310-certificatesigninguseenumtype) | 0..1 | Optional. Indicates the type of certificate that is to be signed. When omitted the certificate is to be used for both the 15118 connection (if implemented) and the Charging Station to CSMS connection. |
+| requestId | [integer](#214-primitive-datatypes) | 0..1 | Optional. (2.1) RequestId to match this message with the CertificateSignedRequest. |
+| hashRootCertificate | [CertificateHashDataType](#210-certificatehashdatatype) | 0..1 | Optional. (2.1) The hash of the root certificate to identify the PKI to use. |
+
+###### 1.82.2. SignCertificateResponse
+
+Sent by the CSMS to the Charging Station in response to the SignCertificateRequest message.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [GenericStatusEnumType](#343-genericstatusenumtype) | 1..1 | Required. Specifies whether the CSMS can process the request. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.83. StatusNotification
+
+###### 1.83.1. StatusNotificationRequest
+
+This contains the field definition of the StatusNotificationRequest PDU sent by the Charging Station to the CSMS. This
+message might be removed in a future version of OCPP. It will be replaced by Device Management Monitoring events.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| timestamp | [dateTime](#214-primitive-datatypes) | 1..1 | Required. The time for which the status is reported. |
+| connectorStatus | [ConnectorStatusEnumType](#324-connectorstatusenumtype) | 1..1 | Required. This contains the current status of the Connector. |
+| evseId | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. The id of the EVSE to which the connector belongs for which the the status is reported. |
+| connectorId | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. The id of the connector within the EVSE for which the status is reported. |
+
+###### 1.83.2. StatusNotificationResponse
+
+This contains the field definition of StatusNotificationResponse sent by the CSMS to the Charging Station in response to
+a StatusNotificationRequest. This message might be removed in a future version of OCPP. It will be replaced by Device
+Management Monitoring events.
+
+No fields are defined.
+
+##### 1.84. TransactionEvent
+
+###### 1.84.1. TransactionEventRequest
+
+This section contains the field definition of the TransactionEventRequest PDU sent by the Charging Station to the CSMS.
+For each of the eventTypes; Started, Updated and Ended, the corresponding cardinality is specified.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| eventType | [TransactionEventEnumType](#3102-transactioneventenumtype) | 1..1 | Required. This contains the type of this event. The first TransactionEvent of a transaction SHALL contain: "Started" The last TransactionEvent of a transaction SHALL contain: "Ended" All others SHALL contain: "Updated" |
+| timestamp | [dateTime](#214-primitive-datatypes) | 1..1 | Required. The date and time at which this transaction event occurred. |
+| triggerReason | [TriggerReasonEnumType](#3104-triggerreasonenumtype) | 1..1 | Required. Reason the Charging Station sends this message to the CSMS |
+| seqNo | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. Incremental sequence number, helps with determining if all messages of a transaction have been received. |
+| offline | [boolean](#214-primitive-datatypes) | 0..1 | Optional. Indication that this transaction event happened when the Charging Station was offline. Default = false, meaning: the event occurred when the Charging Station was online. |
+| numberOfPhasesUsed | [integer, 0 <= val <= 3](#214-primitive-datatypes) | 0..1 | Optional. If the Charging Station is able to report the number of phases used, then it SHALL provide it. When omitted the CSMS may be able to determine the number of phases used as follows:<br>1: The numberPhases in the currently used ChargingSchedule.<br>2: The number of phases provided via device management. |
+| cableMaxCurrent | [integer](#214-primitive-datatypes) | 0..1 | Optional. The maximum current of the connected cable in Ampere (A). |
+| reservationId | [integer, 0 <= val](#214-primitive-datatypes) | 0..1 | Optional. This contains the Id of the reservation that terminates as a result of this transaction. |
+| preconditioningStatus | [PreconditioningStatusEnumType](#379-preconditioningstatusenumtype) | 0..1 | Optional. (2.1) The current preconditioning status of the BMS in the EV. Default value is Unknown. |
+| evseSleep | [boolean](#214-primitive-datatypes) | 0..1 | Optional. (2.1) True when EVSE electronics are in sleep mode for this transaction. Default value (when absent) is false. |
+| meterValue | [MeterValueType](#268-metervaluetype) | 0..* | Optional. This contains the meter values relevant to the transaction. Depending on the eventType of this TransactionEventRequest the following Configuration Variable is used to configure which measurands are used:<br>Started: SampledDataTxStartedMeasurands Updated: SampledDataTxUpdatedMeasurands and AlignedDataMeasurands Ended: SampledDataTxEndedMeasurands and AlignedDataTxEndedMeasurands |
+| idToken | [IdTokenType](#261-idtokentype) | 0..1 | Optional. This contains the identifier for which a transaction is (or will be) started or stopped. Is required when the EV Driver becomes authorized for this transaction and when the EV Driver ends authorization. The IdToken should only be sent once in a TransactionEventRequest for every authorization (for starting or for stopping) done for this transaction, so that CSMS can return the idTokenInfo in the TransactionEventResponse. idToken should not be present in the TransactionEventRequest when a transaction is ended by a RequestStopTransactionRequest or a ResetRequest. |
+| evse | [EVSEType](#247-evsetype) | 0..1 | Optional. This identifies which evse (and connector) of the Charging Station is used. |
+| transactionInfo | [TransactionType](#2111-transactiontype) | 1..1 | Required. Contains transaction specific information. |
+| costDetails | [CostDetailsType](#230-costdetailstype) | 0..1 | Optional. (2.1) Optional. Only required in TransactionEventRequest('Ended') and only if Charging Station calculated cost locally. |
+
+###### 1.84.2. TransactionEventResponse
+
+This contains the field definition of the TransactionEventResponse PDU sent by the CSMS to the Charging Station in
+response to a TransactionEventRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| totalCost | [decimal](#214-primitive-datatypes) | 0..1 | Optional. When eventType of TransactionEventRequest is Updated, then this value contains the running cost. When eventType of TransactionEventRequest is Ended, then this contains the final total cost of this transaction, including taxes, in the currency configured with the Configuration Variable: Currency. Absence of this value does not imply that the transaction was free. To indicate a free transaction, the CSMS SHALL send a value of 0.00. |
+| chargingPriority | [integer](#214-primitive-datatypes) | 0..1 | Optional. Priority from a business point of view. Default priority is 0, The range is from -9 to 9. Higher values indicate a higher priority. The chargingPriority in TransactionEventResponse is temporarily, so it may not be set in the IdTokenInfoType afterwards. Also the chargingPriority in TransactionEventResponse has a higher priority than the one in IdTokenInfoType. |
+| idTokenInfo | [IdTokenInfoType](#260-idtokeninfotype) | 0..1 | Optional. This contains information about authorization status, expiry and group id. Is required when the transactionEventRequest contained an idToken. |
+| updatedPersonalMessage | [MessageContentType](#266-messagecontenttype) | 0..1 | Optional. This can contain updated personal message that can be shown to the EV Driver. This can be used to provide updated tariff information . |
+| updatedPersonalMessageExtra | [MessageContentType](#266-messagecontenttype) | 0..4 | Optional. (2.1) Additional languages besides the default language in updatedPersonalMessage. |
+| transactionLimit | [TransactionLimitType](#2110-transactionlimittype) | 0..1 | Optional. (2.1) Maximum cost/energy/time limit allowed for this transaction. |
+
+##### 1.85. TriggerMessage
+
+###### 1.85.1. TriggerMessageRequest
+
+This contains the field definition of the TriggerMessageRequest PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| requestedMessage | [MessageTriggerEnumType](#363-messagetriggerenumtype) | 1..1 | Required. Type of message to be triggered. |
+| customTrigger | [string[0..50]](#214-primitive-datatypes) | 0..1 | Optional. (2.1) When requestedMessage = CustomTrigger this will trigger sending the corresponding message in field customTrigger, if supported by Charging Station. |
+| evse | [EVSEType](#247-evsetype) | 0..1 | Optional. Can be used to specifiy the EVSE and Connector if required for the message which needs to be sent. |
+
+###### 1.85.2. TriggerMessageResponse
+
+This contains the field definition of the TriggerMessageResponse PDU sent by the Charging Station to the CSMS in
+response to TriggerMessageResponse.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [TriggerMessageStatusEnumType](#3103-triggermessagestatusenumtype) | 1..1 | Required. Indicates whether the Charging Station will send the requested notification or not. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.86. UnlockConnector
+
+###### 1.86.1. UnlockConnectorRequest
+
+This contains the field definition of the UnlockConnectorRequest PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| evseId | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. This contains the identifier of the EVSE for which a connector needs to be unlocked. |
+| connectorId | [integer, 0 <= val](#214-primitive-datatypes) | 1..1 | Required. This contains the identifier of the connector that needs to be unlocked. |
+
+###### 1.86.2. UnlockConnectorResponse
+
+This contains the field definition of the UnlockConnectorResponse PDU sent by the Charging Station to the CSMS in
+response to an UnlockConnectorRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [UnlockStatusEnumType](#3105-unlockstatusenumtype) | 1..1 | Required. This indicates whether the Charging Station has unlocked the connector. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.87. UnpublishFirmware
+
+###### 1.87.1. UnpublishFirmwareRequest
+
+This contains the field definition of the UnpublishFirmwareRequest PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| checksum | [identifierString[0..32]](#214-primitive-datatypes) | 1..1 | Required. The MD5 checksum over the entire firmware file as a hexadecimal string of length 32. |
+
+###### 1.87.2. UnpublishFirmwareResponse
+
+This contains the field definition of the UnpublishFirmwareResponse PDU sent by the Charging Station to the CSMS in
+response to a UnpublishFirmwareRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [UnpublishFirmwareStatusEnumType](#3106-unpublishfirmwarestatusenumtype) | 1..1 | Required. Indicates whether the Local Controller succeeded in unpublishing the firmware. |
+
+##### 1.88. UpdateDynamicSchedule
+
+###### 1.88.1. UpdateDynamicScheduleRequest
+
+(2.1) This message is used to update a setpoint or limit in a dynamic charging profile.
+
+Class
+
+Id of dynamic charging profile to update.
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| chargingProfileId | [integer](#214-primitive-datatypes) | 1..1 | Required. Id of charging profile to update. |
+| scheduleUpdate | [ChargingScheduleUpdateType](#220-chargingscheduleupdatetype) | 1..1 | Required. Updated values for charging schedule period. |
+
+###### 1.88.2. UpdateDynamicScheduleResponse
+
+(2.1) Returns whether the Charging Station has been able to process the message successfully.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [ChargingProfileStatusEnumType](#316-chargingprofilestatusenumtype) | 1..1 | Required. Returns whether message was processed successfully. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status info. |
+
+##### 1.89. UpdateFirmware
+
+###### 1.89.1. UpdateFirmwareRequest
+
+This contains the field definition of the UpdateFirmwareRequest PDU sent by the CSMS to the Charging Station.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| retries | [integer, 0 <= val](#214-primitive-datatypes) | 0..1 | Optional. This specifies how many times Charging Station must retry to download the firmware before giving up. If this field is not present, it is left to Charging Station to decide how many times it wants to retry. If the value is 0, it means: no retries. |
+| retryInterval | [integer](#214-primitive-datatypes) | 0..1 | Optional. The interval in seconds after which a retry may be attempted. If this field is not present, it is left to Charging Station to decide how long to wait between attempts. |
+| requestId | [integer](#214-primitive-datatypes) | 1..1 | Required. The Id of this request |
+| firmware | [FirmwareType](#248-firmwaretype) | 1..1 | Required. Specifies the firmware to be updated on the Charging Station. |
+
+###### 1.89.2. UpdateFirmwareResponse
+
+This contains the field definition of the UpdateFirmwareResponse PDU sent by the Charging Station to the CSMS in
+response to an UpdateFirmwareRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [UpdateFirmwareStatusEnumType](#3108-updatefirmwarestatusenumtype) | 1..1 | Required. This field indicates whether the Charging Station was able to accept the request. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Detailed status information. |
+
+##### 1.90. UsePriorityCharging
+
+###### 1.90.1. UsePriorityChargingRequest
+
+(2.1) Message sent by CSMS to tell Charging Station to switch to the priority charging profile, that allows for the
+maximum possible current or power under current circumstances. Message contains a transactionId, because it only applies
+to the transaction in progress.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| transactionId | [identifierString[0..36]](#214-primitive-datatypes) | 1..1 | Required. The transaction for which priority charging is requested. |
+| activate | [boolean](#214-primitive-datatypes) | 1..1 | Required. True to request priority charging. False to request stopping priority charging. |
+
+###### 1.90.2. UsePriorityChargingResponse
+
+(2.1) Status of the UsePriorityChargingRequest.
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| status | [PriorityChargingStatusEnumType](#380-prioritychargingstatusenumtype) | 1..1 | Required. Result of the request. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. |
+
+##### 1.91. VatNumberValidation
+
+###### 1.91.1. VatNumberValidationRequest
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| vatNumber | [string[0..20]](#214-primitive-datatypes) | 1..1 | Required. VAT number to check. |
+| evseId | [integer, 0 <= val](#214-primitive-datatypes) | 0..1 | Optional. EVSE id for which check is done |
+
+###### 1.91.2. VatNumberValidationResponse
+
+Class
+
+| Field Name | Field Type | Card. | Description |
+| ---------- | ---------- | ----- | ----------- |
+| vatNumber | [string[0..20]](#214-primitive-datatypes) | 1..1 | Required. VAT number that was requested. |
+| evseId | [integer, 0 <= val](#214-primitive-datatypes) | 0..1 | Optional. EVSE id for which check was requested. |
+| status | [GenericStatusEnumType](#343-genericstatusenumtype) | 1..1 | Required. Result of operation. |
+| company | [AddressType](#25-addresstype) | 0..1 | Optional. Company address associated with vatNumber. |
+| statusInfo | [StatusInfoType](#293-statusinfotype) | 0..1 | Optional. Additional info on status |
 
 #### 2. Datatypes
 
