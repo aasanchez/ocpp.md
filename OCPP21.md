@@ -674,6 +674,31 @@
         - [3.108. UpdateFirmwareStatusEnumType](#3108-updatefirmwarestatusenumtype)
         - [3.109. UploadLogStatusEnumType](#3109-uploadlogstatusenumtype)
         - [3.110. VPNEnumType](#3110-vpnenumtype)
+    - [Referenced Components and Variables](#referenced-components-and-variables)
+      - [1. Controller Components](#1-controller-components)
+      - [2. Referenced Components and Variables](#2-referenced-components-and-variables)
+        - [General requirements](#general-requirements)
+        - [Shortcut notation for variables](#shortcut-notation-for-variables)
+        - [2.1. General](#21-general)
+        - [2.2. Security related](#22-security-related)
+        - [2.3. Authorization related](#23-authorization-related)
+        - [2.4. Adhoc payment related](#24-adhoc-payment-related)
+        - [2.5. Authorization Cache related](#25-authorization-cache-related)
+        - [2.6. Local Authorization List Management related](#26-local-authorization-list-management-related)
+        - [2.7. Transaction related](#27-transaction-related)
+        - [2.8. Metering related](#28-metering-related)
+        - [2.9. Reservation related](#29-reservation-related)
+        - [2.10. Smart Charging related](#210-smart-charging-related)
+        - [2.11. Tariff & Cost related](#211-tariff--cost-related)
+        - [2.12. Diagnostics related](#212-diagnostics-related)
+        - [2.13. Display Message related](#213-display-message-related)
+        - [2.14. Charging Infrastructure related](#214-charging-infrastructure-related)
+        - [2.15. ISO 15118 related](#215-iso-15118-related)
+        - [2.16. ConnectedEV related](#216-connectedev-related)
+        - [2.17. Bidirectional Charging related](#217-bidirectional-charging-related)
+        - [2.18. DER Control related](#218-der-control-related)
+        - [2.19. Battery Swapping related](#219-battery-swapping-related)
+        - [2.20. Device Model hierarchy variables](#220-device-model-hierarchy-variables)
 
 > **About this document.** This document is a Markdown copy of the OCPP 2.1 Edition 2 specification files in
 > `spec.d/2.1`. The text of each part is not changed. The corrections in the *OCPP 2.1 Edition 2 Errata 2026-09*
@@ -682,8 +707,8 @@
 > replaces the specification text.
 >
 > This document holds, from Part 2, the Disclaimer, the Generic chapters, the Functional Blocks A to S and the
-> chapters 1. Messages, 2. Datatypes and 3. Enumerations of "Messages, Datatypes & Enumerations". The other parts and
-> chapters will be added later.
+> chapters 1. Messages, 2. Datatypes and 3. Enumerations of "Messages, Datatypes & Enumerations", and "Referenced
+> Components and Variables". The other parts and chapters will be added later.
 
 ## Part 2 - Specification
 
@@ -22670,3 +22695,3572 @@ VPNEnumType is used by: setNetworkProfile:SetNetworkProfileRequest.VPNType
 | IPSec | IPSec VPN |
 | L2TP | L2TP VPN |
 | PPTP | PPTP VPN |
+
+### Referenced Components and Variables
+
+#### 1. Controller Components
+
+This section gives an overview of the 'Controller' components, which are introduced in OCPP 2.0. A controller component
+can be recognized by the 'Ctrlr' suffix and is responsible for the configuration of a certain functionality. Most of the
+'Referenced' components that are described in this document, are 'Controller' components.
+
+The table below contains a summary of all Controller components, for more details, please refer to Part 2 - Appendices.
+
+| Controller Component | Description |
+| --- | --- |
+| AlignedDataCtrlr | Responsible for configuration relating to the reporting of clock-aligned meter data. |
+| AuthCtrlr | Responsible for configuration relating to the use of authorization for Charging Station use. |
+| AuthCacheCtrlr | Responsible for configuration relating to the use of a local cache for authorization for Charging Station use. |
+| CHAdeMOCtrlr | Responsible for configuration relating to the CHAdeMO controller |
+| ClockCtrlr | Provides a means to configure management of time tracking by Charging Station. |
+| CustomizationCtrlr | Responsible for configuration relating to custom vendor-specific implementations, like the DataTransfer message and CustomData extensions or CustomTriggers. |
+| DeviceDataCtrlr | Responsible for configuration relating to the exchange and storage of Charging Station device model data. |
+| DisplayMessageCtrlr | Responsible for configuration relating to the display of messages to Charging Station users. |
+| ISO15118Ctrlr | Responsible for configuration relating to the ISO 15118 controller |
+| LocalAuthListCtrlr | Responsible for configuration relating to the use of local authorization lists for Charging Station use. |
+| MonitoringCtrlr | Responsible for configuration relating to the exchange of monitoring event data. |
+| OCPPCommCtrlr | Responsible for configuration relating to information exchange between Charging Station and CSMS. |
+| ReservationCtrlr | Responsible for configuration relating to reservations. |
+| SampledDataCtrlr | Responsible for configuration relating to the reporting of sampled meter data. |
+| SecurityCtrlr | Responsible for configuration relating to security of communications between Charging Station and CSMS. |
+| SmartChargingCtrlr | Responsible for configuration relating to Smart Charging. |
+| TariffCostCtrlr | Responsible for configuration relating to tariff and cost display. |
+| TxCtrlr | Responsible for configuration relating to transaction characteristics and behaviour. |
+| V2XChargingCtrlr (2.1) | Responsible for configuration relating to V2X charging/discharging. This component exists on the EVSE tier hierarchy. |
+| DCDERCtrlr (2.1) | Responsible for configuration relating to DER capabilities of the DC inverter of the EVSE in the Charging Station. The component is located at the EVSE level, since it represents the DER capabilities, also referred to as nameplate information, of the EVSE. |
+| ACDERCtrlr (2.1) | Responsible for configuration relating to DER capabilities that the EVSE of the Charging Station can emulate by using ISO 15118-20 ChargeLoop messages to control the inverter in the EV. The component is located at the EVSE level, since it represents the DER capabilities of the EVSE. |
+| BatterySwapCtrlr (2.1) | Responsible for configuration relating to Battery swapping. |
+| PaymentCtrlr (2.1) | Responsible for configuration relating to a payment terminal. |
+| WebPaymentsCtrlr (2.1) | Responsible for configuration of a dynamic QR code for ad hoc payments. |
+
+Every Controller component has an 'Enabled' variable. This variable can be used to enable/disable a certain
+functionality. Any data in the charging station is not part of the controller component, so when disabling a
+functionality, any relating data stored in the Charging Station will not be changed or removed.<br>For example: if
+ReservationCtrlr is disabled when there is an active reservation, the EVSE will become available, but the reservation
+entries will still be there – they are just not used. If afterwards ReservationCtrlr is enabled again, the reservation
+entries will become active again as long as they have not expired and no transaction is in progress. If a transaction
+has started in the mean time, that transaction remains active. The reservation is then considered expired.
+
+#### 2. Referenced Components and Variables
+
+Below follows a list of all Component Variable combinations with a role standardized in this specification.
+
+These Configuration Variables replace the Configuration Keys from OCPP 1.x
+
+The list is split by functionality; General, Security, Authorization, Local Authorization List Management, Authorization
+Cache, Transaction, Metering, Reservation, Smart Charging, Tariff & Cost, Diagnostics, Display Message, Battery
+Swapping, Charging Infrastructure, ISO 15118, Bidirectional Charging related, and some additional components / variables
+that received a dedicated section; ConnectedEV, FrequencySimulator, DataCollector, Device Model hierarchy variables,
+DCDERCtrlr, ACDERCtrlr.
+
+A required Configuration Variable mentioned under a particular function block only has to be supported by the Charging
+Station if it supports that functional block.
+
+Please see chapter 4 in "Part 1 - Architecture & Topology" about the addressing of Components and Variables in the
+Device Model.
+
+##### General requirements
+
+Requirements for all the Configuration Variables in this document:
+
+- All variables that are writable SHALL have the VariableAttribute field: persistence = true, and SHALL thus be stored
+  in a persistent way.
+
+- Any fields not defined SHALL be left empty.
+- Any field marked with a * (Asterisk) can be of any possible value.
+- When the AttributeType is NOT given, the CSMS and Charging Station SHALL assume the AttributeType to be Actual.
+
+##### Shortcut notation for variables
+
+A Configuration Variable is a device model variable. Such a variable is identified by:
+
+1. its variable name, and optional variable instance
+
+2. the component it is a part of, and optional component instance
+
+3. the EVSE and optional connector to which component belongs.
+
+Configuration Variables can be referenced by their simplified name, which is the section header in this chapter in which
+the variable is described, or by their full definition which is described in the following shortcut notation:
+
+- componentName[instance].variableName[instance]
+
+As an example, the Configuration Variable TariffAvailable, which is the "Tariff" instance of the variable "Available"
+as<br>part of component "TariffCostCtrlr", can also be referred to as:
+
+TariffCostCtrlr.Available[Tariff].
+
+The EVSE and Connector are not part of the shortcut notation. If a Configuration Variable has a value that is specific
+for an EVSE or Connector, then this explicitly mentioned in the text.
+
+##### 2.1. General
+
+> **NOTE**: WebSocket-related variables are described in "OCPP-2.1 Part 4 JSON over WebSockets".
+
+###### 2.1.1. ActiveNetworkProfile
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | OCPPCommCtrlr |  |
+| Variable | variableName | ActiveNetworkProfile |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | This variable indicates the NetworkConnectionProfile configuration slot the Charging Station currently uses for its connection with the CSMS. |  |  |
+
+###### 2.1.2. AllowNewSessionsPendingFirmwareUpdate
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ChargingStation |  |
+| Variable | variableName | AllowNewSessionsPendingFirmwareUpdate |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | Indicates whether new sessions can be started on EVSEs, while Charging Station is waiting for all EVSEs to become Available in order to start a pending firmware update.<br>When a firmware update is waiting to be installed and this variable exists and has the value true, then, the Charging Station will not set free EVSEs to Unavailable, pending the update. This means that it may take longer until there is a point in time when all EVSEs of the Charging Station are free and it can perform the firmware update. |  |  |
+
+###### 2.1.3. DefaultMessageTimeout
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | OCPPCommCtrlr |  |
+| Variable | variableName | MessageTimeout |  |
+|  | variableInstance | Default |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | unit | s |
+|  |  | dataType | integer |
+| Description | The purpose of the message timeout is to be able to consider a request message as not sent and continue with other tasks when the message did not arrive due to communication errors or software failure. The message timeout setting in a Charging Station can be configured in the messageTimeout field in the NetworkConnectionProfile. |  |  |
+
+###### 2.1.4. FileTransferProtocols
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | OCPPCommCtrlr |  |
+| Variable | variableName | FileTransferProtocols |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | FTP, FTPS, HTTP, HTTPS, SFTP |
+| Description | List of supported file transfer protocols. |  |  |
+
+###### 2.1.5. HeartbeatInterval
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | OCPPCommCtrlr |  |
+| Variable | variableName | HeartbeatInterval |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | unit | s |
+|  |  | dataType | integer |
+|  |  | minLimit | &gt; 0 |
+| Description | Interval of inactivity (no OCPP exchanges) with CSMS after which the Charging Station should send HeartbeatRequest. |  |  |
+
+###### 2.1.6. NetworkConfigurationPriority
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | OCPPCommCtrlr |  |
+| Variable | variableName | NetworkConfigurationPriority |  |
+|  | variableAttributes | attributeType | Actual |
+|  |  | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | SequenceList |
+|  |  | valuesList | List of possible values |
+| Description | A comma separated ordered list of the priority of the possible Network Connection Profiles. The list of possible available profile slots for the network configuration profiles SHALL be reported, via the valuesList characteristic of this Variable. |  |  |
+
+###### 2.1.7. NetworkProfileConnectionAttempts
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | OCPPCommCtrlr |  |
+| Variable | variableName | NetworkProfileConnectionAttempts |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | integer |
+| Description | Specifies the number of connection attempts the Charging Station executes before switching to a different profile. |  |  |
+
+###### 2.1.8. NetworkConfiguration
+
+New in OCPP 2.1
+
+> **NOTE**: For improved readability the variables below are listed in a concise format.
+
+The component NetworkConfiguration represents network connection configurations. Its values can be set via
+SetNetworkProfileRequest message, or when its variables are reported as writable, directly via SetVariablesRequest
+messages. The component instance of NetworkConfiguration is the same as the configurationSlot parameter of a
+SetNetworkProfileRequest.
+
+The component NetworkConfiguration is located at the top tier, i.e. not assigned to a specific EVSE.<br>For the
+variables in NetworkConfiguration that are identical to parameters of SetNetworkProfileRequest, the same types and
+limits are used.<br>If the Charging Station only supports setting the network configuration via the
+SetNetworkProfileRequest, then all variables are reported as ReadOnly, except for BasicAuthPassword which must be
+omitted.<br>If the Charging Station supports setting the network configuration via this NetworkConfiguration component,
+then all variables are reported as ReadWrite, except for BasicAuthPassword which must be WriteOnly.
+
+| Req’d | Component | Instance | Variable | Comments |
+| --- | --- | --- | --- | --- |
+| yes | NetworkConfiguration | [configurationSlot] | OcppCsmsUrl | URL of the CSMS (without the Charging Station Identity) |
+| yes | NetworkConfiguration | [configurationSlot] | OcppInterface | OptionList of values of OcppInterfaceEnumType. |
+| yes | NetworkConfiguration | [configurationSlot] | OcppTransport | OptionList of values of OCPPTransportEnumType. Is always "JSON". |
+| yes | NetworkConfiguration | [configurationSlot] | OcppVersion | OptionList of values of OcppVersionEnumType. This field is ignored, but only present here because it is in SetNetworkProfileRequest. |
+| yes | NetworkConfiguration | [configurationSlot] | MessageTimeout | Duration in seconds before a message send by the Charging Station via this network connection times out. |
+|  |  |  |  |  |
+| yes | NetworkConfiguration | [configurationSlot] | SecurityProfile | Security profile level |
+| yes | NetworkConfiguration | [configurationSlot] | Identity | Writing to this variable only sets the identity for the “instance” configurationSlot |
+| yes/n o | NetworkConfiguration | [configurationSlot] | BasicAuthPassword | This variable shall only be available (with mutability WriteOnly) at the device model configuration, if the NetworkConfiguration component can be used to set NetworkProfiles.<br>Writing to this variable only sets the password for the “instance” configurationSlot |
+| no | NetworkConfiguration | [configurationSlot] | CsmsRootCertificate HashAlgorithm | References a specific CSMS Root Certificate which has to be contained in the chain. Same variable as CertificateHashDataType.hashAlgorithm. |
+| no | NetworkConfiguration | [configurationSlot] | CsmsRootCertificate IssuerKeyHash | References a specific CSMS Root Certificate which has to be contained in the chain. Same variable as CertificateHashDataType.issuerKeyHash. |
+| no | NetworkConfiguration | [configurationSlot] | CsmsRootCertificate IssuerNameHash | References a specific CSMS Root Certificate which has to be contained in the chain. Same variable as CertificateHashDataType.issuerNameHash. |
+| no | NetworkConfiguration | [configurationSlot] | CsmsRootCertificate SerialNumber | References a specific CSMS Root Certificate which has to be contained in the chain. Same variable as CertificateHashDataType.serialNumber. |
+|  |  |  |  |  |
+| yes | NetworkConfiguration | [configurationSlot] | VpnEnabled | True: VPN is configured.<br>False: VPN is not configured.<br>If variable is ReadOnly and set to False: VPN is not supported.<br>When False the values of variables "Vpn*" have no meaning. |
+| no | NetworkConfiguration | [configurationSlot] | VpnType | Value from VPNEnumType |
+| no | NetworkConfiguration | [configurationSlot] | VpnServer | VPN server address |
+| no | NetworkConfiguration | [configurationSlot] | VpnUser | VPN user name |
+| no | NetworkConfiguration | [configurationSlot] | VpnGroup | VPN group name |
+| no | NetworkConfiguration | [configurationSlot] | VpnPassword | VPN password |
+| no | NetworkConfiguration | [configurationSlot] | VpnKey | VPN shared secret |
+|  |  |  |  |  |
+| yes | NetworkConfiguration | [configurationSlot] | ApnEnabled | True: APN is configured.<br>False: APN is not configured.<br>If variable is ReadOnly and set to False: APN is not supported.<br>When False the values of variables "Apn*", SimPin, PreferredNetwork and UseOnlyPreferredNetwork have no meaning. |
+| no | NetworkConfiguration | [configurationSlot] | Apn | Access Point Name as URL |
+| no | NetworkConfiguration | [configurationSlot] | ApnUserName | APN user name |
+| no | NetworkConfiguration | [configurationSlot] | ApnPassword | APN password |
+| no | NetworkConfiguration | [configurationSlot] | SimPin | SIM card PIN code |
+| no | NetworkConfiguration | [configurationSlot] | PreferredNetwork | Preferred network as concatenation of MCC and MNC |
+| no | NetworkConfiguration | [configurationSlot] | UseOnlyPreferredNetwork | When true use only the preferred network |
+| no | NetworkConfiguration | [configurationSlot] | ApnAuthentication | Value from APNAuthenticationEnumType |
+
+Note: The variables CsmsRootCertificateXXX are printed on two lines for readability, but are a single word: e.g.
+CsmsRootCertificateHashAlgorithm.
+
+###### 2.1.9. OfflineThreshold
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | OCPPCommCtrlr |  |
+| Variable | variableName | OfflineThreshold |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | unit | s |
+|  |  | dataType | integer |
+| Description | When the offline period of a Charging Station exceeds the OfflineThreshold it is recommended to send a StatusNotificationRequest for all its Connectors when the Charging Station is back online. |  |  |
+
+###### 2.1.10. QueueAllMessages
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | OCPPCommCtrlr |  |
+| Variable | variableName | QueueAllMessages |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | When this variable is set to true, the Charging Station will queue all message until they are delivered to the CSMS. When set to false the Charging Station will only queue Transaction related messages as required in: E04.FR.01. and other requirements<br>When this variable is the to true, and the Charging Station is running low on memory, the Charging Station SHALL drop TransactionEvent messages last, and when dropping measurements/meter data, the Charging Station SHALL drop intermediate values first (2nd value, 4th value, 6th etc), not drop the start and end values of the measurements/meter data.<br>Default = false |  |  |
+
+###### 2.1.11. MessageAttemptsTransactionEvent
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | OCPPCommCtrlr |  |
+| Variable | variableName | MessageAttempts |  |
+|  | variableInstance | TransactionEvent |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | integer |
+| Description | How often the Charging Station should try to submit a TransactionEventRequest message when the CSMS fails to process it. |  |  |
+
+###### 2.1.12. MessageAttemptIntervalTransactionEvent
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | OCPPCommCtrlr |  |
+| Variable | variableName | MessageAttemptInterval |  |
+|  | variableInstance | TransactionEvent |  |
+|  | variableAttributes | attributeType | Actual |
+|  |  | mutability | ReadWrite |
+|  | variableCharacteristics | unit | s |
+|  |  | dataType | integer |
+| Description | How long the Charging Station should wait before resubmitting a TransactionEventRequest message that the CSMS failed to process. |  |  |
+
+###### 2.1.13. UnlockOnEVSideDisconnect
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | OCPPCommCtrlr |  |
+| Variable | variableName | UnlockOnEVSideDisconnect |  |
+|  | variableAttributes | mutability | ReadWrite/ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | When set to true, the Charging Station SHALL unlock the cable on the Charging Station side when the cable is unplugged at the EV. For an EVSE with only fixed cables, the mutability SHALL be ReadOnly and the actual value SHALL be false. For a charging station with fixed cables and sockets, the variable is only applicable to the sockets. |  |  |
+
+###### 2.1.14. WebSocketPingInterval
+
+This configuration variable is described in "OCPP-2.1 Part 4 JSON over WebSockets".
+
+###### 2.1.15. ResetRetries
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | OCPPCommCtrlr |  |
+| Variable | variableName | ResetRetries |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | integer |
+| Description | Number of times to retry a reset of the Charging Station when a reset was unsuccessful. |  |  |
+
+###### 2.1.16. MessageFieldLength
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | OCPPCommCtrlr |  |
+| Variable | variableName | FieldLength |  |
+|  | variableInstance | &lt;message&gt;.&lt;field&gt; |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | This variable is used to report the length of &lt;field&gt; in &lt;message&gt; when it is larger than the length that is defined in the standard OCPP message schema. |  |  |
+
+###### 2.1.17. ItemsPerMessageGetReport
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | DeviceDataCtrlr |  |
+| Variable | variableName | ItemsPerMessage |  |
+|  | variableInstance | GetReport |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | Maximum number of ComponentVariable entries that can be sent in one GetReportRequest or GetMonitoringReportRequest message. |  |  |
+
+###### 2.1.18. ItemsPerMessageGetVariables
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | DeviceDataCtrlr |  |
+| Variable | variableName | ItemsPerMessage |  |
+|  | variableInstance | GetVariables |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | Maximum number of GetVariableData objects in GetVariablesRequest. |  |  |
+
+###### 2.1.19. BytesPerMessageGetReport
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | DeviceDataCtrlr |  |
+| Variable | variableName | BytesPerMessage |  |
+|  | variableInstance | GetReport |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | Message Size (in bytes) - puts constraint on GetReportRequest or GetMonitoringReportRequest message size. |  |  |
+
+###### 2.1.20. BytesPerMessageGetVariables
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | DeviceDataCtrlr |  |
+| Variable | variableName | BytesPerMessage |  |
+|  | variableInstance | GetVariables |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | Message Size (in bytes) - puts constraint on GetVariablesRequest message size. |  |  |
+
+###### 2.1.21. ConfigurationValueSize
+
+Updated in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | DeviceDataCtrlr |  |
+| Variable | variableName | ConfigurationValueSize |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+|  |  | maxLimit | 2500 |
+| Description | This Configuration Variable can be used to limit the following fields: SetVariableData.attributeValue and VariableCharacteristics.valuesList. The max size of these values will always remain equal. |  |  |
+
+###### 2.1.22. ReportingValueSize
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | DeviceDataCtrlr |  |
+| Variable | variableName | ReportingValueSize |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+|  |  | maxLimit | 2500 |
+| Description | This Configuration Variable can be used to limit the following fields: GetVariableResult.attributeValue, VariableAttribute.value and EventData.actualValue. The max size of these values will always remain equal. |  |  |
+
+###### 2.1.23. ItemsPerMessageSetVariables
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | DeviceDataCtrlr |  |
+| Variable | variableName | ItemsPerMessage |  |
+|  | variableInstance | SetVariables |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | Maximum number of SetVariableData objects in SetVariablesRequest. |  |  |
+
+###### 2.1.24. BytesPerMessageSetVariables
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | DeviceDataCtrlr |  |
+| Variable | variableName | BytesPerMessage |  |
+|  | variableInstance | SetVariables |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | Message Size (in bytes) - puts constraint on SetVariablesRequest message size. |  |  |
+
+###### 2.1.25. DateTime
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ClockCtrlr |  |
+| Variable | variableName | DateTime |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | DateTime |
+| Description | Contains the current date and time. |  |  |
+
+###### 2.1.26. NtpSource
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ClockCtrlr |  |
+| Variable | variableName | NtpSource |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | OptionList |
+|  |  | valuesList | DHCP, manual |
+| Description | When an NTP client is implemented, this variable can be used to configure the client: Use the NTP server provided via DHCP, or use the manually configured NTP server. |  |  |
+
+###### 2.1.27. NtpServerUri
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ClockCtrlr |  |
+| Variable | variableName | NtpServerUri |  |
+|  | variableInstance | Single digit, multiple servers allowed, primary NtpServer has instance '1', the secondary has instance '2'. etc |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | string |
+| Description | When an NTP client is implemented, this variable can be used to configure the client: This contains the address of the NTP server.<br><br>Multiple NTP servers can be configured. These can be back-up NTP servers. If the NTP client supports it, it can also connect to multiple NTP servers simultaneous to get a more reliable time source. |  |  |
+
+###### 2.1.28. TimeOffset
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ClockCtrlr |  |
+| Variable | variableName | TimeOffset |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | string |
+| Description | Configured current local time offset in the format: "+01:00", "-02:00" etc.<br><br>When a TimeOffset is used, it is advised not to implement: TimeZone. If a Charging Station has implemented both TimeOffset and TimeZone it is RECOMMENDED to not use both at the same time.<br><br>The time offset is for display purposes to show local time and is also used for charging profiles that have useLocalTime = true. |  |  |
+
+###### 2.1.29. NextTimeOffsetTransitionDateTime
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ClockCtrlr |  |
+| Variable | variableName | NextTimeOffsetTransitionDateTime |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | DateTime |
+| Description | Date time of the next time offset transition. On this date time, the clock displayed to the EV driver will be given the new offset as configured via TimeOffsetNextTransition.<br>This can be used to manually configure the next start or end of a daylight saving time period. |  |  |
+
+###### 2.1.30. TimeOffsetNextTransition
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ClockCtrlr |  |
+| Variable | variableName | TimeOffset |  |
+|  | variableInstance | NextTransition |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | string |
+| Description | Next local time offset in the format: "+01:00", "-02:00" etc.<br>New offset that will be set on the next time offset transition as configured via 'NextTimeOffsetTransitionDateTime'.<br>This can be used to manually configure the offset for the start or end of the daylight saving time period. |  |  |
+
+###### 2.1.31. TimeSource
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ClockCtrlr |  |
+| Variable | variableName | TimeSource |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | SequenceList |
+|  |  | valuesList | List of all implemented time sources. Possible values: Heartbeat, NTP, GPS, RealTimeClock, MobileNetwork, RadioTimeTransmitter |
+| Description | Via this variable, the Charging Station provides the CSMS with the option to configure a clock source, if more than 1 are implemented.<br><br>By providing a list of possible sources, the CSO can configure fallback sources.<br><br>Example:<br>"NTP,Heartbeat" means, use NTP, but when none of the NTP servers responses, use time synchronization via Heartbeat.<br><br>NOTE: RadioTimeTransmitter: At various locations around the globe, low- frequency radio transmitters provide accurate local time information e.g. DCF77 in Germany, MSF in the United Kingdom, JJY in Japan etc. Such a radio time clock can be used as a time source for a Charging Station. The Charging Station shall convert the broadcasted time to UTC. For this TimeZone, TimeOffset, 'NextTimeOffsetTransitionDateTime' and 'TimeOffsetNextTransition' can be used. |  |  |
+
+###### 2.1.32. TimeZone
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ClockCtrlr |  |
+| Variable | variableName | TimeZone |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | string |
+| Description | Configured current local time zone in the format: "Europe/Oslo", "Asia/Singapore" etc.<br><br>When a time zone is used, it is advised not to implement: TimeOffset. If a Charging Station has implemented both TimeOffset and TimeZone it is RECOMMENDED to not use both at the same time.<br><br>The time zone is for display purposes to show local time and is also used for charging profiles that have useLocalTime = true. |  |  |
+
+###### 2.1.33. TimeAdjustmentReportingThreshold
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ClockCtrlr |  |
+| Variable | variableName | TimeAdjustmentReportingThreshold |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | unit | s |
+|  |  | dataType | integer |
+| Description | When the clock time is adjusted forwards or backwards for more then TimeAdjustmentReportingThreshold number of seconds, a SecurityEventNotification( "SettingSystemTime" ) is sent by the charging station. A reasonable value is 20 seconds. |  |  |
+
+###### 2.1.34. CustomImplementationEnabled
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | CustomizationCtrlr |  |
+| Variable | variableName | CustomImplementationEnabled |  |
+|  | variableInstance | &lt;VendorId&gt; |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | This standard configuration variable is used to enable/disable custom implementations that the Charging Station supports.<br><br>It is recommended to first check if the custom behavior can be implemented using device model components/variables before resorting to DataTransfer message(s) and/or CustomData fields. |  |  |
+
+###### 2.1.35. CustomTriggers
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | CustomizationCtrlr |  |
+| Variable | variableName | CustomTriggers |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | MemberList |
+| Description | This variable defines the names of custom triggers that Charging Station supports in a customTrigger field of TriggerMessageRequest. The names are as comma-separated list in the Actual value of CustomTriggers. |  |  |
+
+###### 2.1.36. ExternalConfigChangeDate
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | OCPPCommCtrlr |  |
+| Variable | variableName | ExternalConfigChangeDate |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | DateTime |
+| Description | Date/time when the configuration was changed externally, i.e. outside of CSMS, for example by a local service action. This can be monitored by CSMS to decide whether to issue a new GetBaseReportRequest to get the updated configuration. |  |  |
+
+##### 2.2. Security related
+
+###### 2.2.1. BasicAuthPassword
+
+Deprecated in OCPP 2.1
+
+(2.1) This variable is deprecated, but remains for backwards compatibility. Please refer to use case B09 - Setting a new
+NetworkConnectionProfile instead to update/set the BasicAuthPassword.
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SecurityCtrlr |  |
+| Variable | variableName | BasicAuthPassword |  |
+|  | variableAttributes | mutability | WriteOnly |
+|  | variableCharacteristics | dataType | string |
+|  |  | maxLimit | At least 40, at most 64. |
+| Description | The basic authentication password is used for HTTP Basic Authentication. The password SHALL be a randomly chosen passwordString with a sufficiently high entropy, consisting of minimum 16 and a maximum as defined by the maxLimit of BasicAuthPassword, which must be at least 40 characters and at most 64. The password SHALL be sent as a UTF-8 encoded string (NOT encoded into octet string or base64). This configuration variable is write-only, so that it cannot be accidentally stored in plaintext by the CSMS when it reads out all configuration variables. |  |  |
+
+###### 2.2.2. Identity
+
+Deprecated in OCPP 2.1
+
+(2.1) This variable is deprecated, but remains for backwards compatibility. Please refer to use case B09 - Setting a new
+NetworkConnectionProfile instead to update/set the Identity.
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SecurityCtrlr |  |
+| Variable | variableName | Identity |  |
+|  | variableAttributes | mutability | ReadOnly or ReadWrite |
+|  | variableCharacteristics | dataType | string |
+|  |  | maxLimit | 48 (Charging Station Identity) |
+| Description | The Charging Station identity. Identity is an identifierString, however because this value is also used as the basic authentication username, the colon character ':' SHALL NOT be used.<br>Maximum length was chosen to ensure compatibility with EVSE ID from [ISO15118-2]. |  |  |
+
+###### 2.2.3. OrganizationName
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SecurityCtrlr |  |
+| Variable | variableName | OrganizationName |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | string |
+| Description | This configuration variable is used to set the organization name of the CSO or an organization trusted by the CSO. It is used to set the O (organizationName) RDN in the subject field of the client certificate. See also A00.FR.509. |  |  |
+
+###### 2.2.4. CertificateEntries
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SecurityCtrlr |  |
+| Variable | variableName | CertificateEntries |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+|  |  | maxLimit | Maximum number of Certificates installed at any time. |
+| Description | Amount of Certificates currently installed on the Charging Station. |  |  |
+
+###### 2.2.5. SecurityProfile
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SecurityCtrlr |  |
+| Variable | variableName | SecurityProfile |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | This configuration variable is used to report the security profile used by the Charging Station. |  |  |
+
+###### 2.2.6. AdditionalRootCertificateCheck
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SecurityCtrlr |  |
+| Variable | variableName | AdditionalRootCertificateCheck |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | When installing a new CSMS Root certificate, the new certificate SHALL replace the old one AND the new CSMS Root Certificate MUST be signed by the old CSMS Root Certificate it is replacing.<br>This configuration variable is required unless only "security profile 1 - Unsecured Transport with Basic Authentication" is implemented. Please note that security profile 1 SHOULD only be used in trusted networks.<br><br>Note: When using this additional security mechanism please be aware that the Charging Station needs to perform a full certificate chain verification when the new CSMS Root certificate is being installed. However, once the old CSMS Root certificate is set as the fallback certificate, the Charging Station needs to perform a partial certificate chain verification when verifying the server certificate during the TLS handshake. Otherwise the verification will fail once the old CSMS Root (fallback) certificate is either expired or removed.<br><br>Note 2: The statement that the variable is required, means that the configuration variable must be present, but does NOT indicate that the feature must be implemented. This is an optional feature. By setting the value to false, the Charging Station indicates that it does not support this feature, whereas true means that it does support the feature. |  |  |
+
+###### 2.2.7. MaxCertificateChainSize
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SecurityCtrlr |  |
+| Variable | variableName | MaxCertificateChainSize |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+|  |  | maxLimit | 10000 |
+| Description | This configuration variable can be used to limit the size of the 'certificateChain' field from the CertificateSignedRequest PDU. This value SHOULD NOT be set too small. The smaller this value, the less security architectures the Charging Station will support. It is RECOMMENDED to set at least a size of 5600. This will allow the Charging Station to support most security architectures. |  |  |
+
+###### 2.2.8. CertSigningWaitMinimum
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SecurityCtrlr |  |
+| Variable | variableName | CertSigningWaitMinimum |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | unit | s |
+|  |  | dataType | integer |
+| Description | This configuration variable defines how long the Charging Station has to wait before generating another CSR, in the case the CSMS accepts the SignCertificateRequest, but never returns the signed certificate back. This value will be doubled after every attempt. The amount of attempts is configured at CertSigningRepeatTimes If the certificate signing process is slow, this setting allows the CSMS to tell the Charging Station to allow more time. |  |  |
+
+###### 2.2.9. CertSigningRepeatTimes
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SecurityCtrlr |  |
+| Variable | variableName | CertSigningRepeatTimes |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | integer |
+| Description | This variable can be used to configure the amount of times the Charging Station SHALL double the previous back-off time, starting with the number of seconds configured at CertSigningWaitMinimum, every time the back-off time expires without having received the CertificateSignedRequest containing the from the CSR generated signed certificate. When the maximum number of increments is reached, the Charging Station SHALL stop resending the SignCertificateRequest, until it is requested by the CSMS using a TriggerMessageRequest. |  |  |
+
+###### 2.2.10. AllowSecurityProfileDowngrade
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SecurityCtrlr |  |
+| Variable | variableName | AllowSecurityProfileDowngrade |  |
+|  | variableAttributes | mutability | ReadWrite/ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If this variable is implemented and set to true, then the Charging Station allows downgrading the security profile from 3 to 2.<br><br>For security reasons it is not allowed to revert from profile 2 or profile 3 to security profile 1 using OCPP. |  |  |
+
+###### 2.2.11. AllowCSMSTLSWildcards
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SecurityCtrlr |  |
+| Variable | variableName | AllowCSMSTLSWildcards |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | This variable allows a Charging Station to support non-compliant OCPP behavior and connect to a CSMS that uses a wildcard TLS server certificate for the OCPP connection.<br>If this variable is present it SHALL be ReadWrite. If this variable is not implemented or has value false, the OCPP-compliant behavior is that a Charging Station rejects a connection from a CSMS that presents a wildcard certificate.<br>It is highly RECOMMENDED to not allow wildcard certificates. |  |  |
+
+##### 2.3. Authorization related
+
+###### 2.3.1. AuthEnabled
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AuthCtrlr |  |
+| Variable | variableName | Enabled |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If set to false, then no authorization is done before starting a transaction or when reading an idToken. If an idToken was provided, then it will be put in the idToken field of the TransactionEventRequest. If no idToken was provided, then idToken in TransactionEventRequest will be left empty and type is set to NoAuthorization. |  |  |
+
+###### 2.3.2. AdditionalInfoItemsPerMessage
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AuthCtrlr |  |
+| Variable | variableName | AdditionalInfoItemsPerMessage |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | Maximum number of additionalInfo items that can be sent in one message. This configuration variable only has to be implemented when Charging Station is able to receive additionalInfo fields from CSMS. It is not required when only the Charging Station can send additionalInfo fields, because CSMS is expected to be able to handle an arbitrary amount of additionalInfo fields from Charging Station. |  |  |
+
+###### 2.3.3. OfflineTxForUnknownIdEnabled
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AuthCtrlr |  |
+| Variable | variableName | OfflineTxForUnknownIdEnabled |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If this key exists, the Charging Station supports Unknown Offline Authorization. If this key reports a value of true, Unknown Offline Authorization is enabled. |  |  |
+
+###### 2.3.4. AuthorizeRemoteStart
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AuthCtrlr |  |
+| Variable | variableName | AuthorizeRemoteStart |  |
+|  | variableAttributes | mutability | ReadOnly or ReadWrite. Choice is up to Charging Station implementation. |
+|  | variableCharacteristics | dataType | boolean |
+| Description | Whether a remote request to start a transaction in the form of RequestStartTransactionRequest message should be authorized beforehand like a local action to start a transaction. |  |  |
+
+###### 2.3.5. LocalAuthorizeOffline
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AuthCtrlr |  |
+| Variable | variableName | LocalAuthorizeOffline |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | Whether the Charging Station, when Offline, will start a transaction for locally- authorized identifiers. |  |  |
+
+###### 2.3.6. LocalPreAuthorize
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AuthCtrlr |  |
+| Variable | variableName | LocalPreAuthorize |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | Whether the Charging Station, when online, will start a transaction for locally- authorized identifiers without waiting for or requesting an AuthorizeResponse from the CSMS. |  |  |
+
+###### 2.3.7. MasterPassGroupId
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AuthCtrlr |  |
+| Variable | variableName | MasterPassGroupId |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | string |
+|  |  | maxLimit | 36 (The maximum string length of MasterPassGroupId) |
+| Description | IdTokens that have this id as groupId belong to the Master Pass Group. Meaning they can stop any ongoing transaction, but cannot start transactions. This can, for example, be used by law enforcement personal to stop any ongoing transaction when an EV has to be towed away. |  |  |
+
+###### 2.3.8. DisableRemoteAuthorization
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AuthCtrlr |  |
+| Variable | variableName | DisableRemoteAuthorization |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | When set to true this instructs the Charging Station to not issue any AuthorizationRequests, but only use Authorization Cache and Local Authorization List to determine validity of idTokens.<br><br>Note: The difference between AuthCtrlr.DisableRemoteAuthorization and AuthCacheCtrlr.DisablePostAuthorization is that the latter only disables re-authorization of tokens that are as not-Accepted in the Authorization Cache or Local Authorization List, whereas AuthCtrlr.DisableRemoteAuthorization disables all authorization with CSMS. |  |  |
+
+###### 2.3.9. SupportedIdTokentypes
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AuthCtrlr |  |
+| Variable | variableName | SupportedIdTokenTypes |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | List of IdTokenEnumStringType in Appendix. |
+| Description | The subset of the list of supported IdTokenTypes as defined in Appendix 7. "Standardized values for enumerations as string: IdTokenEnumStringType", that is supported by the Charging Station. |  |  |
+
+> **Errata 2026-09, item 2.31.1: DisabledIdTokenTypes**
+>
+> Part of item 2.31: Page 736 - (2026-09) - New variable DisabledIdTokenTypes [1363].
+>
+> A new optional configuration variable has been added in order to allow an operator to disable the use of certain token
+> types for local authorization.
+>
+> | Required | no |  |  |
+> | --- | --- | --- | --- |
+> | Component | componentName | AuthCtrlr |  |
+> | Variable | variableName | DisabledIdTokenTypes |  |
+> |  | variableAttributes | mutability | ReadWrite |
+> |  | variableCharacteristics | dataType | MemberList |
+> |  |  | valuesList | List of IdTokenEnumType. |
+> | Description | This configuration variable is used to specifically disable certain supported idTokens. If absent, all idTokenTypes in AuthCtlr.SupportedIdTokenTypes are allowed as idToken, but when present, the idTokenTypes configured in AuthCtlr.DisabledIdTokenTypes cannot be used for local authorization. This setting does not affect the use of idTokens in RequestStartTransactionRequests. For example, to disallow MacAddress and EVCCID as idTokens for local authorization, set AuthCtrlr.DisabledIdTokenTypes = "MacAddress, EVCCID". |  |  |
+
+<!-- -->
+
+> **Errata 2026-09, item 2.31.2: MacAddressInAdditionalInfo**
+>
+> Part of item 2.31: Page 736 - (2026-09) - New variable DisabledIdTokenTypes [1363].
+>
+> A new optional configuration variable has been added in order to allow an operator to disable the use of certain token
+> types for local authorization.
+>
+> A new optional configuration variable has been added to allow an operator to define that the MacAddress of an EV (when
+> available) is added to the idToken in the additionalInfo field if it is not used as the primary idToken. This can, for
+> example, be used as an additional check for authorization.
+>
+> | Required | no |  |  |
+> | --- | --- | --- | --- |
+> | Component | componentName | AuthCtrlr |  |
+> | Variable | variableName | MacAddressInAdditionalInfo |  |
+> |  | variableAttributes | mutability | ReadWrite |
+> |  | variableCharacteristics | dataType | boolean |
+> | Description | When AuthCtrlr.MacAddressInAdditionalInfo = true the MacAddress of the EV (if available) will be added in the additionalInfo field of the idToken that is used for authorization if that idToken is not of type "MacAddress".<br>The MacAddress is added in additionalInfo as:<br>- additionalIdToken with the value of the MacAddress, and<br>- type = "MacAddress" |  |  |
+
+##### 2.4. Adhoc payment related
+
+New in OCPP 2.1
+
+###### 2.4.1. PaymentCtrlr
+
+Below is an overview of variables for component PaymentCtrlr. It contains configuration settings for a payment terminal.
+See use case C18 - Authorization using locally connected payment terminal.
+
+| Variable | Type | M/O | R/W | Description |
+| --- | --- | --- | --- | --- |
+| Enabled | boolean | M | RW | Payment terminal support is enabled. |
+| Problem | boolean | M | RO | There’s a problem with the payment terminal. |
+| Authorization and settlement |  |  |  |  |
+| AuthorizeDirectPayment | boolean | M | RW | If true, an AuthorizeRequest must be sent to CSMS to approve the direct payment. |
+| AuthorizationAmount | decimal | M | RW | Amount used for the pre-authorization. |
+| IncrementalAuthorizationAmount | decimal | O | RW | If value is 0, then incremental authorization is not allowed. Variable will be absent if Charging Station or payment terminal do not support incremental authorization. |
+| IncrementalAuthorizationThreshold | decimal | O | RW | If costs exceed current authorization amount minus IncrementalAuthorizationThreshold then the authorization needs to be increased.<br>When this variable is absent this threshold is defined by the implementation. |
+| PaymentDetails | MemberList | M | RW | The valuesList of PaymentDetails contains the information that the payment terminal is able to provide. The Actual value of PaymentDetails determines which of these details shall be provided in the idToken.additionInfo field.<br><br>valuesList: "PspRef", "SessionRef", "MerchantRef", "PaymentBrand", "ReadingMethod", "PaymentRecognition", "CardBin", "CardLast4Digits", "CardExpiryDate", "HashedCardNr", "WalletUserId".<br><br>See also chapter Standardized additionalInfo types in Appendix. |
+| SettlementByCSMS | boolean | M | RW | When true, CSMS will take care of settlement. |
+| Receipts |  |  |  |  |
+| ReceiptServerUrl | string | M | RW | URL to the receipt server, where an EV driver can find the receipt afterwards. |
+| ReceiptByCSMS | boolean | M | RW | When true, CSMS will provide a URL to receipt, else it is provided by payment terminal. |
+| Merchant[ Id ] | string | M | RW | Merchant ID to be added to a PSP/locally generated receipt. |
+| Merchant[ TaxId ] | string | M | RW | Tax ID of the merchant to be added to a PSP/locally generated receipt. |
+| Merchant[ Name ] | string | M | RW | Name of the merchant to be added to a PSP/locally generated receipt. |
+| Merchant[ Address ] | string | M | RW | Address of the merchant to be added to a PSP/locally generated receipt. |
+| Merchant[ City ] | string | M | RW | City of the merchant to be added to a PSP/locally generated receipt. |
+| Terminal data |  |  |  |  |
+| TerminalID | string | M | RO | Terminal ID of the payment terminal. |
+| PaymentServiceProvider | string | M | RO | The payment service provider that the terminal is using. Typically read-only. |
+| VendorName | string | M | RO | Manufacturer of the payment terminal. |
+| Model | string | M | RO | Model of the payment terminal. |
+| SerialNumber | string | M | RO | Payment terminal serial number. |
+| FirmwareVersion | string | M | RO | Payment terminal firmware version. |
+| IMSI | string | M | RO | IMSI of the payment terminals SIM card. |
+| ICCID | string | M | RO | ICCID of the payment terminals SIM card. |
+| Connected | boolean | M | RO | Boolean to indicate whether the payment terminal is connected to its payment service provider. |
+
+M = mandatory, O = optional<br>RO = read-only, RW = read-write<br>Note: notation "Merchant[ xxx ]" refers to instance
+"xxx" of variable "Merchant"
+
+###### 2.4.2. WebPaymentsCtrlr
+
+This logical component is used to configure the creation of dynamic QR codes for payment. See use case C25 - Ad hoc
+payment via static or dynamic QR code
+
+| Variable | Type | RW | M/O | Description |
+| --- | --- | --- | --- | --- |
+| URLTemplate | string | RW | M | URL template |
+| URLParameters | MemberList | RO | O | List of supported URL query parameters "maxtime", "maxenergy" and "maxcost".<br>valuesList: "maxtime", "maxenergy", "maxcost".<br>When absent, none of these are supported. |
+| TOTPVersion | OptionList | RW | M | Version of the TOTP algorithm to use.<br>valuesList: "v1"<br>The "TOTP algorithm, version 1" from C25 - Ad hoc payment via a QR code is referenced as "v1".<br>When a Charging Station supports multiple versions, they are listed in valuesList. |
+| RoamingEvseId | string | RW | O | Roaming EVSE Id to be used when URL is pointing to an external party. |
+| ValidityTime | integer | RW | M | Validity of a one-time password in seconds.<br>Acceptable range between 6 seconds up to 3600 seconds. |
+| SharedSecret | string | WO | M | &lt;random text&gt; set to a random value on first boot.<br>Must be at least 8 characters long. |
+| Length | integer | RW | M | Length of TOTP, e.g. 8 characters.<br>Must be at least 6 characters. |
+| QRCodeQuality | OptionList | RO/RW | O | The error correction level, defined as: Low, Medium, Quartile, High |
+
+M = mandatory, O = optional<br>RO = read-only, RW = read-write, WO = write-only
+
+##### 2.5. Authorization Cache related
+
+###### 2.5.1. AuthCacheEnabled
+
+> **NOTE**: When the value of this variable is changed, the content of the authorization cache should not be altered.
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AuthCacheCtrlr |  |
+| Variable | variableName | Enabled |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If this variable exists and reports a value of true, Authorization Cache is enabled. |  |  |
+
+###### 2.5.2. AuthCacheAvailable
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AuthCacheCtrlr |  |
+| Variable | variableName | Available |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If this variable exists and reports a value of true, Authorization Cache is supported, but not necessarily enabled. |  |  |
+
+###### 2.5.3. AuthCacheLifeTime
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AuthCacheCtrlr |  |
+| Variable | variableName | LifeTime |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | unit | s |
+|  |  | dataType | integer |
+| Description | Indicates how long it takes until a token expires in the authorization cache since it is last used. |  |  |
+
+###### 2.5.4. AuthCacheStorage
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AuthCacheCtrlr |  |
+| Variable | variableName | Storage |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+|  |  | maxLimit | The maximum number of bytes |
+| Description | Indicates the number of bytes currently used by the Authorization Cache. MaxLimit indicates the maximum number of bytes that can be used by the Authorization Cache. |  |  |
+
+###### 2.5.5. AuthCachePolicy
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AuthCacheCtrlr |  |
+| Variable | variableName | Policy |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | OptionList |
+|  |  | valuesList | LRU, LFU, FIFO, CUSTOM |
+| Description | Cache Entry Replacement Policy: least recently used, least frequently used, first in first out, other custom mechanism. |  |  |
+
+###### 2.5.6. AuthCacheDisablePostAuthorize
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AuthCacheCtrlr |  |
+| Variable | variableName | DisablePostAuthorize |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | When set to true this variable disables the behavior to request authorization for an idToken that is stored in the cache with a status other than Accepted, as stated in C10.FR.03 and C12.FR.05. |  |  |
+
+###### 2.5.7. AuthCacheEntries
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AuthCacheCtrlr |  |
+| Variable | variableName | Entries |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+|  |  | maxLimit | &lt;optional&gt; |
+| Description | Amount of IdTokens currently in the Authorization Cache. Optionally, a value for maxLimit may be supplied to provide maximum capacity of the cache. |  |  |
+
+##### 2.6. Local Authorization List Management related
+
+###### 2.6.1. LocalAuthListEnabled
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | LocalAuthListCtrlr |  |
+| Variable | variableName | Enabled |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If this variable exists and reports a value of true, Local Authorization List is enabled. |  |  |
+
+###### 2.6.2. LocalAuthListEntries
+
+| Required | when LocalAuthListAvailable is true |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | LocalAuthListCtrlr |  |
+| Variable | variableName | Entries |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+|  |  | maxLimit | The maximum number of IdTokens that can be stored in the Local Authorization List. |
+| Description | Amount of IdTokens currently in the Local Authorization List.<br>The maxLimit of this variable SHALL be provided to report the maximum number of IdTokens that can be stored in the Local Authorization List. |  |  |
+
+###### 2.6.3. LocalAuthListAvailable
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | LocalAuthListCtrlr |  |
+| Variable | variableName | Available |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If this variable exists and reports a value of true, Local Authorization List is supported. |  |  |
+
+###### 2.6.4. ItemsPerMessageSendLocalList
+
+| Required | when LocalAuthListAvailable is true |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | LocalAuthListCtrlr |  |
+| Variable | variableName | ItemsPerMessage |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | Maximum number of identifications that can be sent in a single SendLocalListRequest. |  |  |
+
+###### 2.6.5. BytesPerMessageSendLocalList
+
+| Required | when LocalAuthListAvailable is true |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | LocalAuthListCtrlr |  |
+| Variable | variableName | BytesPerMessage |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | Message Size (in bytes) - puts a constraint on SendLocalListRequest message size. |  |  |
+
+###### 2.6.6. LocalAuthListStorage
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | LocalAuthListCtrlr |  |
+| Variable | variableName | Storage |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+|  |  | maxLimit | The maximum number of bytes |
+| Description | Indicates the number of bytes currently used by the Local Authorization List. MaxLimit indicates the maximum number of bytes that can be used by the Local Authorization List. |  |  |
+
+###### 2.6.7. LocalAuthListDisablePostAuthorize
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | LocalAuthListCtrlr |  |
+| Variable | variableName | DisablePostAuthorize |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | When set to true this variable disables the behavior to request authorization for an idToken that is stored in the local authorization list with a status other than Accepted, as stated in C14.FR.03. |  |  |
+
+###### 2.6.8. LocalAuthListSupportsExpiryDateTime
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | LocalAuthListCtrlr |  |
+| Variable | variableName | SupportsExpiryDateTime |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | When set to true Charging Station will disregard idTokens for authorization as if not present in the Local Authorization List when current date/time is past the value of cacheExpiryDateTime.<br>Note, that cacheExpiryDateTime does not affect the behavior of SendLocalListRequest or GetLocalListRequest messages. |  |  |
+
+##### 2.7. Transaction related
+
+###### 2.7.1. EVConnectionTimeOut
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TxCtrlr |  |
+| Variable | variableName | EVConnectionTimeOut |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | unit | s |
+|  |  | dataType | integer |
+| Description | Interval from between "starting" of a transaction until incipient transaction is automatically canceled, due to failure of EV driver to (correctly) insert the charging cable connector(s) into the appropriate socket(s). The Charging Station SHALL go back to the original state, probably: 'Available'. "Starting" might be the swiping of the RFID, pressing a start button, a RequestStartTransactionRequest being received etc. |  |  |
+
+###### 2.7.2. StopTxOnEVSideDisconnect
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TxCtrlr |  |
+| Variable | variableName | StopTxOnEVSideDisconnect |  |
+|  | variableAttributes | mutability | ReadWrite or ReadOnly, depending on Charging Station implementation. |
+|  | variableCharacteristics | dataType | boolean |
+| Description | When set to true, the Charging Station SHALL deauthorize the transaction when the cable is unplugged from the EV. |  |  |
+
+###### 2.7.3. TxBeforeAcceptedEnabled
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TxCtrlr |  |
+| Variable | variableName | TxBeforeAcceptedEnabled |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | With this configuration variable the Charging Station can be configured to allow charging before having received a BootNotificationResponse with RegistrationStatus: Accepted. See: Transactions before being accepted by a CSMS. |  |  |
+
+###### 2.7.4. TxStartPoint
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TxCtrlr |  |
+| Variable | variableName | TxStartPoint |  |
+|  | variableAttributes | mutability | ReadOnly or ReadWrite. Choice is up to Charging Station implementation. |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | See TxStartStopPoint values for allowed values. It is not required to implement all possible values. |
+| Description | Defines when the Charging Station starts a new transaction: first transactioneventRequest: eventType = Started.<br>When any event in the given list occurs, the Charging Station SHALL start a transaction.<br>The Charging Station SHALL only send the Started event once for every transaction.<br>It is advised to put all events that should be part of a transaction in the list, in case the start event never occurs.<br>Because the possible events don’t always have to come in the same order it is possible to provide a list of events. Which ever comes first will then cause a transaction to be started. For example: EVConnected, Authorized would mean that a transaction is started when an EV is detected (Cable is connected), or when an EV Driver swipes his RFID card en the CSMS successfully authorizes the ID for charging. |  |  |
+
+###### 2.7.5. TxStopPoint
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TxCtrlr |  |
+| Variable | variableName | TxStopPoint |  |
+|  | variableAttributes | mutability | ReadOnly or ReadWrite. Choice is up to Charging Station implementation. |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | See TxStartStopPoint values for allowed values. It is not required to implement all possible values. |
+| Description | Defines when the Charging Station ends a transaction: last transactioneventRequest: eventType = Ended.<br>When any event in the given list is no longer valid, the Charging Station SHALL end the transaction.<br>The Charging Station SHALL only send the Ended event once for every transaction. |  |  |
+
+###### 2.7.6. TxStartStopPoint values
+
+**2.7.6.1. TxStartPoint values**
+
+The following table lists the values allowed for the TxStartPoint variable. These values represent logical steps or
+events that (may) occur during a charging session. When such an event occurs, and it is listed in in the TxStartPoint
+variable, then this marks the start of a transaction.
+
+| Value | Description |
+| --- | --- |
+| ParkingBayOccupancy | An object (probably an EV) is detected in the parking/charging bay. |
+| EVConnected | Both ends of the Charging Cable have been connected (if this can be detected, else detection of a cable being plugged into the socket), or for wireless charging: initial communication between EVSE and EV is established. |
+| Authorized | Driver or EV has been authorized, this can also be some form of anonymous authorization like a start button. |
+| PowerPathClosed | All preconditions for charging have been met, power can flow. This event is the logical AND of EVConnected and Authorized and should be used if a transaction is supposed to start when EV is connected and authorized. Despite its name, this event is not related to the state of the power relay.<br><br>Note: There may be situations where PowerPathClosed does not imply that charging starts at that moment, e.g. because of delayed charging or a battery that is too hot. |
+| EnergyTransfer | Energy is being transferred between EV and EVSE.<br><br>Note: Since energy needs to start flowing first to cause the transaction to be started, there is a small time gap (order of milliseconds) between the start of energy transfer and start of transaction. Depending on the implementation this may potentially skew the value of the energy meter reading associated with start of the transaction. Use PowerPathClosed as TxStartPoint to avoid this situation. |
+| DataSigned | The moment when the signed meter value is received from the fiscal meter, that is used in the TransactionEventRequest with context = Transaction.Begin and triggerReason = SignedDataReceived. This TxStartPoint might be applicable when legislation exists that only allows a billable transaction to start when the first signed meter value has been received. |
+
+**2.7.6.2. TxStopPoint values**
+
+The following table lists the values allowed for the TxStopPoint variable. These values represent logical steps or
+events that (may) occur during a charging session. When such an event occurs, and it is listed in in the TxStopPoint
+variable, then this marks the end of a transaction.
+
+The values are the same as for TxStartPoint, but in this case the meaning is different, since it refers to the ending of
+the event, rather than the start. For use with TxStopPoint each value should be interpreted as if it had "Not" prefixed
+to it. See the following table:
+
+| Value | Description |
+| --- | --- |
+| ParkingBayOccupancy | An object (probably an EV) is no longer detected in the parking/charging bay. |
+| EVConnected | One or both ends of the Charging Cable have been disconnected (if this can be detected, else detection of a cable being unplugged from the socket), or for wireless charging: communication between EVSE and EV is lost. |
+| Authorized | Driver or EV is no longer authorized, this can also be some form of anonymous authorization like a start button. The end of authorization will cause the Charging Station to stop the energy transfer, after which the TransactionEventRequest with eventType = Ended will be transmitted. |
+| PowerPathClosed | All preconditions for charging are no longer met. This event is the logical OR of EVConnected and Authorized and should be used if a transaction is supposed to end when EV is disconnected and/or deauthorized. This will cause the Charging Station to stop the energy transfer, after which the TransactionEventRequest with eventType = Ended will be transmitted. It is exactly the same as having the values EVConnected, Authorized in TxStopPoint.<br>Despite its name, this event is not related to the state of the power relay. |
+| EnergyTransfer | Energy is not being transferred between EV and EVSE.<br>This is not recommended to use as a TxStopPoint, because it will stop the transaction as soon as EV or EVSE (temporarily) suspend the charging. |
+| DataSigned | This condition has no meaning as a TxStopPoint and should not be used as such. |
+
+###### 2.7.7. MaxEnergyOnInvalidId
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TxCtrlr |  |
+| Variable | variableName | MaxEnergyOnInvalidId |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | unit | Wh |
+|  |  | dataType | integer |
+| Description | Maximum amount of energy in Wh delivered when an identifier is deauthorized by the CSMS after start of a transaction. |  |  |
+
+###### 2.7.8. StopTxOnInvalidId
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TxCtrlr |  |
+| Variable | variableName | StopTxOnInvalidId |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | Whether the Charging Station will deauthorize an ongoing transaction when it receives a non- Accepted authorization status in TransactionEventResponse for this transaction. |  |  |
+
+###### 2.7.9. TxResumptionTimeout
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TxCtrlr |  |
+| Variable | variableName | ResumptionTimeout |  |
+|  | variableAttributes | mutability | ReadWrite / ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+|  |  | unit | s |
+|  |  | minLimit | 0 |
+| Description | This variable defines the maximum number of seconds that a transaction may be interrupted by a power outage and still be resumed afterwards.<br>When absent default to 0. |  |  |
+
+###### 2.7.10. TxAllowEnergyTransferResumption
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TxCtrlr |  |
+| Variable | variableName | AllowEnergyTransferResumption |  |
+|  | variableAttributes | mutability | ReadWrite / ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | This variable defines whether energy transfer is allowed to be resumed when the transaction is resumed after a reset or power outage. Energy transfer will return to the state it had before the reset or power outage.<br>When absent this variable defaults to false. |  |  |
+
+###### 2.7.11. EnergyTransferResumptionRandomRange
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TxCtrlr |  |
+| Variable | variableName | EnergyTransferResumptionRandomRange |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | unit | s |
+|  |  | dataType | integer |
+| Description | When the Charging Station gets shut down unexpectedly, e.g. due to a software fault, watchdog event, maintenance mode activation or power loss and<br>the interruption was not longer than TxResumptionTimeout seconds and TxAllowEnergyTransferResumption = true and<br>before interruption the charging state was Charging and the EV and EVSE are not disconnected, then the Charging Station shall delay resuming energy transfer for a random amount of seconds, with a maximum of the value configured at EnergyTransferResumptionRandomRange. |  |  |
+
+###### 2.7.12. TxSupportedLimits
+
+New in OCPP 2.1
+
+> **Errata 2026-09, item 2.32.1: RemoteStartWithoutEvseId**
+>
+> Part of item 2.32: Page 746 - (2026-09) - New configuration variable RemoteStartWithoutEvseId [1311].
+>
+> Defining an optional variable indicating whether the charging station supports remote start without an EVSE ID. This
+> is useful for CSMS to know whether it can send a RequestStartTransaction without an evseId.
+>
+> | Required | no |  |  |
+> | --- | --- | --- | --- |
+> | Component | componentName | TxCtrlr |  |
+> | Variable | variableName | RemoteStartWithoutEvseId |  |
+> |  | variableAttributes | mutability | ReadOnly |
+> |  | variableCharacteristics | dataType | boolean |
+> | Description | If this variable is true, the Charging Station supports a RequestStartTransactionRequest without an evseId, which means that it is up to the Charging Station to select which EVSE to use. |  |  |
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TxCtrlr |  |
+| Variable | variableName | SupportedLimits |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | List of "maxCost, maxEnergy, maxTime, maxSoC" |
+| Description | This variable defines which transaction limits in TransactionLimitType are supported by the Charging Station. If the list is empty or this variable does not exist, then Charging Station supports no transaction limits. |  |  |
+
+##### 2.8. Metering related
+
+###### 2.8.1. SampledDataEnabled
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SampledDataCtrlr |  |
+| Variable | variableName | Enabled |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If this variable reports a value of true, Sampled Data is enabled. |  |  |
+
+###### 2.8.2. SampledDataAvailable
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SampledDataCtrlr |  |
+| Variable | variableName | Available |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If this variable reports a value of true, Sampled Data is supported. |  |  |
+
+###### 2.8.3. SampledDataRegisterValuesWithoutPhases
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SampledDataCtrlr |  |
+| Variable | variableName | RegisterValuesWithoutPhases |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If this variable reports a value of true, then meter values of measurand Energy.Active.Import.Register will only report the total energy over all phases without reporting the individual phase values.<br>If this variable is absent or false, then the value for each phase is reported, possibly also with a total value (depending on the meter). |  |  |
+
+###### 2.8.4. SampledDataSignReadings
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SampledDataCtrlr |  |
+| Variable | variableName | SignReadings |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If set to true, the Charging Station SHALL include signed meter values in the TransactionEventRequest(Ended) as defined in SampledDataTxEndedMeasurands. Some Charging Stations might only be able to sign Transaction.Begin and Transaction.End meter values. When a Charging Station does not support signed meter values, it SHALL NOT report this variable. |  |  |
+
+###### 2.8.5. SampledDataSignStartedReadings
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SampledDataCtrlr |  |
+| Variable | variableName | SignStartedReadings |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If set to true, the Charging Station SHALL include signed meter values for context = Transaction.Begin in the metervalues field in the TransactionEventRequest(Started or Updated) as defined in SampledDataTxStartedMeasurands.<br>This setting only has an effect if SampledDataSignReadings is set to true. When a Charging Station does not support signing meter values, it SHALL NOT report this variable. |  |  |
+
+###### 2.8.6. SampledDataSignUpdatedReadings
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SampledDataCtrlr |  |
+| Variable | variableName | SignUpdatedReadings |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If set to true, the Charging Station SHALL include signed meter values in the metervalues field in the TransactionEventRequest(Updated) as defined in SampledDataTxUpdatedMeasurands.<br>This setting only has an effect if SampledDataSignReadings is set to true. When a Charging Station does not support signing meter values, it SHALL NOT report this variable. |  |  |
+
+###### 2.8.7. SampledDataTxEndedMeasurands
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SampledDataCtrlr |  |
+| Variable | variableName | TxEndedMeasurands |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | maxLimit | The maximum length of the CSV formatted string, to be defined by the implementer. |
+|  |  | valuesList | values from Measurands |
+| Description | Sampled measurands to be included in the meterValues element of TransactionEventRequest (eventType = Ended), every SampledDataTxEndedInterval seconds from the start of the transaction until and including the last measurands at the end of the transaction.<br>The Charging Station reports the list of supported Measurands in VariableCharacteristicsType.valuesList of this variable. This way the CSMS knows which Measurands it can put in the TxEndedSampledData.<br><br>When left empty, no sampled measurands SHALL be put into the TransactionEventRequest (eventType = Ended). |  |  |
+
+###### 2.8.8. SampledDataTxEndedInterval
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SampledDataCtrlr |  |
+| Variable | variableName | TxEndedInterval |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | unit | s |
+|  |  | dataType | integer |
+| Description | Interval between sampling of metering (or other) data, intended to be transmitted in the TransactionEventRequest (eventType = Ended) message. For transaction data (evseId&gt;0), samples are acquired and transmitted only in the TransactionEventRequest (eventType = Ended) message.<br><br>A value of "0" (numeric zero), by convention, is to be interpreted to mean that only the values taken at the start and end of a transaction SHALL be transmitted (no intermediate values). A TxEndedInterval = 0 is recommended, since other values may result in a lot of data to be transmitted in the TransactionEventRequest (eventType = Ended) message. |  |  |
+
+###### 2.8.9. SampledDataTxStartedMeasurands
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SampledDataCtrlr |  |
+| Variable | variableName | TxStartedMeasurands |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | values from Measurands |
+|  |  | maxLimit | The maximum length of the CSV formatted string, to be defined by the implementer. |
+| Description | Sampled measurand(s) to be taken at the start of any transaction to be included in the meterValues field of the first TransactionEventRequest message send at the start of a transaction (eventType = Started).<br>The Charging Station reports the list of supported Measurands in VariableCharacteristicsType.valuesList of this variable. This way the CSMS knows which Measurands it can put in the SampledDataTxStartedMeasurands.<br><br>If the Charging Station has a meter, recommended to use as default: "Energy.Active.Import.Register" |  |  |
+
+###### 2.8.10. SampledDataTxUpdatedMeasurands
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SampledDataCtrlr |  |
+| Variable | variableName | TxUpdatedMeasurands |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | values from Measurands |
+|  |  | maxLimit | The maximum length of the CSV formatted string, to be defined by the implementer. |
+| Description | Sampled measurands to be included in the meterValues element of every TransactionEventRequest (eventType = Updated), every SampledDataTxUpdatedInterval seconds from the start of the transaction. The Charging Station reports the list of supported Measurands in VariableCharacteristicsType.valuesList of this variable. This way the CSMS knows which Measurands it can put in the SampledDataTxUpdatedMeasurands.<br><br>If the Charging Station has a meter, recommended to use as default: "Energy.Active.Import.Register" |  |  |
+
+###### 2.8.11. SampledDataTxUpdatedInterval
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SampledDataCtrlr |  |
+| Variable | variableName | TxUpdatedInterval |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | unit | s |
+|  |  | dataType | integer |
+| Description | Interval between sampling of metering (or other) data, intended to be transmitted via TransactionEventRequest (eventType = Updated) messages. For transaction data (evseId&gt;0), samples are acquired and transmitted periodically at this interval from the start of the charging transaction.<br><br>A value of "0" (numeric zero), by convention, is to be interpreted to mean that no sampled data should be transmitted during the transaction. |  |  |
+
+###### 2.8.12. SampledDataUpstreamMeasurands
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SampledDataCtrlr |  |
+| Variable | variableName | UpstreamMeasurands |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | values from Measurands |
+|  |  | maxLimit | The maximum length of the CSV formatted string, to be defined by the implementer. |
+|  |  | maxElements | Maximum number of values supported in variable. |
+| Description | Sampled measurands to be included in the meterValues element of every TransactionEventRequest (eventType = Updated), every SampledDataUpstreamInterval seconds from the start of the transaction for location = Upstream only.<br>The Charging Station reports the list of supported Measurands in VariableCharacteristicsType.valuesList of this variable. This way the CSMS knows which Measurands it can put in the SampledDataTxUpdatedMeasurands.<br><br>If the Charging Station has a meter, recommended to use as default: "Energy.Active.Import.Register" |  |  |
+
+###### 2.8.13. SampledDataUpstreamInterval
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SampledDataCtrlr |  |
+| Variable | variableName | UpstreamInterval |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | unit | s |
+|  |  | dataType | integer |
+| Description | Interval between sampling of metering (or other) data, intended to be transmitted via TransactionEventRequest (eventType = Updated) messages for location = Upstream only. For transaction data (evseId&gt;0), samples are acquired and transmitted periodically at this interval from the start of the charging transaction.<br><br>A value of "0" (numeric zero), by convention, is to be interpreted to mean that no sampled data should be transmitted during the transaction. |  |  |
+
+###### 2.8.14. AlignedDataEnabled
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AlignedDataCtrlr |  |
+| Variable | variableName | Enabled |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If this variable reports a value of true, Aligned Data is enabled. |  |  |
+
+###### 2.8.15. AlignedDataAvailable
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AlignedDataCtrlr |  |
+| Variable | variableName | Available |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If this variable reports a value of true, Aligned Data is supported. |  |  |
+
+###### 2.8.16. AlignedDataMeasurands
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AlignedDataCtrlr |  |
+| Variable | variableName | Measurands |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | values from Measurands |
+|  |  | maxLimit | The maximum length of the CSV formatted string, to be defined by the implementer. |
+| Description | Clock-aligned measurand(s) to be included in MeterValuesRequest or TransactionEventRequest, every AlignedDataInterval seconds. For all the allowed values see: Measurand.<br>The Charging Station reports the list of supported Measurands in VariableCharacteristicsType.valuesList of this variable. This way the CSMS knows which Measurands it can put in the AlignedDataMeasurands. |  |  |
+
+###### 2.8.17. AlignedDataInterval
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AlignedDataCtrlr |  |
+| Variable | variableName | Interval |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | unit | s |
+|  |  | dataType | integer |
+| Description | Size (in seconds) of the clock-aligned data interval, intended to be transmitted in the MeterValuesRequest or TransactionEventRequest message. This is the size (in seconds) of the set of evenly spaced aggregation intervals per day, starting at 00:00:00 (midnight). For example, a value of 900 (15 minutes) indicates that every day should be broken into 96 15-minute intervals.<br>A value of "0" (numeric zero), by convention, is to be interpreted to mean that no clock-aligned data should be transmitted. |  |  |
+
+###### 2.8.18. AlignedDataSendDuringIdle
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AlignedDataCtrlr |  |
+|  | evse | * |  |
+| Variable | variableName | SendDuringIdle |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If set to true, the Charging Station SHALL NOT send clock aligned meter values when a transaction is ongoing. When an EVSE is specified, it SHALL stop sending the clock aligned meter values for this EVSE when it has an ongoing transaction. When no EVSE is specified, it SHALL stop sending the clock aligned meter values when any transaction is ongoing on this Charging Station. |  |  |
+
+###### 2.8.19. AlignedDataSignReadings
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AlignedDataCtrlr |  |
+| Variable | variableName | SignReadings |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If set to true, the Charging Station SHALL include signed meter values in the SampledValueType in the TransactionEventRequest(Ended) for those measurands defined in AlignedDataTxEndedMeasurands and optionally in TransactionEventRequest(Updated) as controlled by AlignedDataSignUpdatedReadings.<br>When a Charging Station does not support signed meter values, it SHALL NOT report this variable. |  |  |
+
+###### 2.8.20. AlignedDataSignUpdatedReadings
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AlignedDataCtrlr |  |
+| Variable | variableName | SignUpdatedReadings |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If set to true, the Charging Station SHALL include signed meter values in the SampledValueType in the TransactionEventRequest(Updated) for those measurands configured in AlignedDataMeasurands. This variable only has an effect if AlignedDataSignReadings is set to true.<br>When a Charging Station does not support signed meter values, it SHALL NOT report this variable. |  |  |
+
+###### 2.8.21. AlignedDataTxEndedMeasurands
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AlignedDataCtrlr |  |
+| Variable | variableName | TxEndedMeasurands |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | values from Measurands |
+|  |  | maxLimit | The maximum length of the CSV formatted string, to be defined by the implementer. |
+| Description | Clock-aligned periodic measurand(s) to be included in the meterValues element of TransactionEventRequest (eventType = Ended) for every AlignedDataTxEndedInterval of the transaction.<br>The Charging Station reports the list of supported Measurands in VariableCharacteristicsType.valuesList of this variable. This way the CSMS knows which Measurands it can put in the TxEndedAlignedData.<br><br>When left empty, no Clock-aligned measurands SHALL be put into the TransactionEventRequest (eventType = Ended). |  |  |
+
+###### 2.8.22. AlignedDataTxEndedInterval
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AlignedDataCtrlr |  |
+| Variable | variableName | TxEndedInterval |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | unit | s |
+|  |  | dataType | integer |
+| Description | Size (in seconds) of the clock-aligned data interval, intended to be transmitted in the TransactionEventRequest (eventType = Ended) message. This is the size (in seconds) of the set of evenly spaced aggregation intervals per day, starting at 00:00:00 (midnight). For example, a value of 900 (15 minutes) indicates that every day should be broken into 96 15-minute intervals.<br>All intervals are transmitted (if so enabled) at the end of the transaction in one (1) TransactionEventRequest (eventType = Ended) message.<br>This is not a recommended practice, since the size of the message can become very large. |  |  |
+
+###### 2.8.23. AlignedDataUpstreamMeasurands
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AlignedDataCtrlr |  |
+| Variable | variableName | UpstreamMeasurands |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | values from Measurands |
+|  |  | maxLimit | The maximum length of the CSV formatted string, to be defined by the implementer. |
+|  |  | maxElements | Maximum number of values supported in variable. |
+| Description | Clock-aligned measurand(s) to be included in MeterValuesRequest, every AlignedDataUpstreamInterval seconds for location Upstream only. For all the allowed values see: Measurand.<br>The Charging Station reports the list of supported Measurands in VariableCharacteristicsType.valuesList of this variable. This way the CSMS knows which Measurands it can put in the AlignedDataUpstreamMeasurands. |  |  |
+
+###### 2.8.24. AlignedDataUpstreamInterval
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | AlignedDataCtrlr |  |
+| Variable | variableName | UpstreamInterval |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | unit | s |
+|  |  | dataType | integer |
+| Description | Size (in seconds) of the clock-aligned data interval, intended to be transmitted in the MeterValuesRequest message for location Upstream only. This is the size (in seconds) of the set of evenly spaced aggregation intervals per day, starting at 00:00:00 (midnight). For example, a value of 900 (15 minutes) indicates that every day should be broken into 96 15-minute intervals.<br>A value of "0" (numeric zero), by convention, is to be interpreted to mean that no clock-aligned data should be transmitted. |  |  |
+
+###### 2.8.25. PublicKeyWithSignedMeterValue
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | OCPPCommCtrlr |  |
+| Variable | variableName | PublicKeyWithSignedMeterValue |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | OptionList |
+|  |  | valuesList | Never,OncePerTransaction,EveryMeterValue |
+| Description | This Configuration Variable can be used to configure whether a public key needs to be sent with a signed meter value.<br>Note, that instead of omitting the field when the public key is not sent, it is also allowed to send it as an empty string (as was the case in OCPP 2.0.1). |  |  |
+
+###### 2.8.26. FiscalMeterPublicKey
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | FiscalMetering |  |
+|  | evse | &lt;any&gt; |  |
+| Variable | variableName | PublicKey |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | string |
+| Description | Configuration variable that can be used to retrieve the public key for a meter connected to a specific EVSE.<br>The FiscalMetering component will typically be on the EVSE-tier level. There may be one at the Charging Station tier level for the overall input of the Charging Station, or for a Charging Station with a single EVSE. |  |  |
+
+##### 2.9. Reservation related
+
+###### 2.9.1. ReservationEnabled
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ReservationCtrlr |  |
+| Variable | variableName | Enabled |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | Whether Reservation is enabled. |  |  |
+
+###### 2.9.2. ReservationAvailable
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ReservationCtrlr |  |
+| Variable | variableName | Available |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | Whether Reservation is supported. |  |  |
+
+###### 2.9.3. ReservationNonEvseSpecific
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ReservationCtrlr |  |
+| Variable | variableName | NonEvseSpecific |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If this configuration variable is present and set to true: Charging Station supports Reservation where EVSE id is not specified. |  |  |
+
+##### 2.10. Smart Charging related
+
+###### 2.10.1. SmartChargingEnabled
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | Enabled |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | Whether Smart Charging is enabled. |  |  |
+
+###### 2.10.2. SmartChargingAvailable
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | Available |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | Whether Smart Charging is supported. |  |  |
+
+###### 2.10.3. ACPhaseSwitchingSupported
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | ACPhaseSwitchingSupported |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | This variable can be used to indicate an on-load/in-transaction capability. If defined and true, this EVSE supports the selection of which phase to use for 1 phase AC charging. |  |  |
+
+###### 2.10.4. ChargingProfileMaxStackLevel
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | ProfileStackLevel |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | Maximum acceptable value for stackLevel in a ChargingProfile. Since the lowest stackLevel is 0, this means that if SmartChargingCtrlr.ProfileStackLevel = 1, there can be at most 2 valid charging profiles per Charging Profile Purpose per EVSE. |  |  |
+
+###### 2.10.5. ChargingScheduleChargingRateUnit
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | RateUnit |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | A,W |
+| Description | A list of supported quantities for use in a ChargingSchedule. |  |  |
+
+###### 2.10.6. PeriodsPerSchedule
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | PeriodsPerSchedule |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | Maximum number of periods that may be defined per ChargingSchedule. |  |  |
+
+###### 2.10.7. ExternalControlSignalsEnabled
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | ExternalControlSignalsEnabled |  |
+|  | variableAttributes | mutability | ReadOnly or ReadWrite. Choice is up to Charging Station implementation. |
+|  | variableCharacteristics | dataType | boolean |
+| Description | Indicates whether a Charging Station is able to respond to external control signals that influence charging.<br>If the variable is true, but CSMS has set ExternalConstraintsProfileDisallowed = true, then external control signals are only allowed during a charging profile from CSMS with a chargingProfilePeriod = ExternalLimits or ExternalSetpoint. |  |  |
+
+###### 2.10.8. ExternalConstraintsProfileDisallowed
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | ExternalConstraintsProfileDisallowed |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | Indicates whether a Charging Station allows an external system to submit limits to be represented as a ChargingStationExternalConstraints charging profile.<br>When false or absent this configuration variable allows that ChargingStationExternalConstraints charging profiles are created. When true this forbids the creation of a ChargingStationExternalConstraints charging profile. In that case the only way for an external system to influence charging is when CSMS explicitly allows this during a charging profile with a schedule that contains an ExternalLimits or ExternalSetpoint period. |  |  |
+
+###### 2.10.9. NotifyChargingLimitWithSchedules
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | NotifyChargingLimitWithSchedules |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | Indicates if the Charging Station should include the externally set charging limit/schedule in the message when it sends a NotifyChargingLimitRequest message. This might increase the data usage significantly, especially when an external system sends new profiles/limits with a short interval. Default is false when omitted. |  |  |
+
+###### 2.10.10. Phases3to1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | Phases3to1 |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If defined and true, this Charging Station supports switching from 3 to 1 phase during a transaction. |  |  |
+
+###### 2.10.11. ChargingProfileEntries
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | Entries |  |
+|  | variableInstance | ChargingProfiles |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+|  |  | maxLimit | Maximum number of Charging profiles installed at any time. |
+| Description | Amount of Charging profiles currently installed on the Charging Station. |  |  |
+
+###### 2.10.12. LimitChangeSignificance
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | LimitChangeSignificance |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | decimal |
+| Description | If at the Charging Station side a change in the limit in a ChargingProfile is lower than this percentage, the Charging Station MAY skip sending a NotifyChargingLimitRequest or a TransactionEventRequest message to the CSMS. It is RECOMMENDED to set this key to a low value. See Smart Charging signals to a Charging Station from multiple actors. |  |  |
+
+###### 2.10.13. ChargingProfilePersistence
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | ChargingProfilePersistence |  |
+|  | variableInstance | "TxProfile", "LocalGeneration", "ChargingStationExternalConstraints" |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If an instance of this variable is true, then charging profiles with the chargingProfilePurpose mentioned in the variableInstance are persistent, i.e. they are stored persistently and will still exist after a reboot.<br>When these variables are not present or false, then these profiles are not stored in persistent memory.<br><br>Note: ChargingStationMaxProfile, TxDefaultProfile and PriorityCharging are always persistent (as per K01.FR.27) |  |  |
+
+###### 2.10.14. ChargingProfileUpdateRateLimit
+
+New in OCPP 2.1
+
+Deprecated
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | UpdateRateLimit |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | This configuration key limits how often a persistent charging profile can be updated. It is the minimum duration in seconds between updates of charging profiles of the same chargingProfilePurpose. A Charging Station may reject SetChargingProfileRequests that occur too frequently, as per K01.FR.56.<br><br>Note: This configuration variable has been deprecated, because a simple variable with number of seconds between updates does not determine when a Charging Station may reject a message or not. |  |  |
+
+###### 2.10.15. SetpointPriority
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | SetpointPriority |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | OptionList |
+|  |  | valuesList | ExternalSystem,CSMS |
+| Description | Defines which setpoint shall be used when a ChargingStationExternalConstraints profile with a operationMode = ExternalSetpoint is active, but at the same time a Tx(Default)Profile charging profile is also active with a setpoint.<br>By default, (when variable is absent) the setpoint from ChargingStationExternalConstraints takes precedence. |  |  |
+
+###### 2.10.16. MaxExternalConstraintsId
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | MaxExternalConstraintsId |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | integer |
+| Description | Defines the highest value that a charging profile id of a ChargingStationExternalConstraints profile in the Charging Station can have. CSMS will use charging profile id’s above this value to avoid conflicts with ChargingStationExternalConstraints profiles created by the Charging Station. |  |  |
+
+###### 2.10.17. SupportedAdditionalPurposes
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | SupportedAdditionalPurposes |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | PriorityCharging, LocalGeneration |
+| Description | This configuration variable lists the additional ChargingProfilePurposeEnumType, that have been introduced in OCPP 2.1, that are supported by the Charging Station.<br>When this variable is absent or an empty list, then the purposes PriorityCharging and LocalGeneration are not supported. |  |  |
+
+###### 2.10.18. SupportsDynamicProfiles
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | SupportsFeature |  |
+|  | instanceName | DynamicProfiles |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | hvariableCharacteristics | dataType | boolean |
+| Description | When this variable has value True, then the Charging Station supports charging profiles of ChargingProfileKindEnumType Dynamic. This implies that the fields dynUpdateInterval and dynUpdateTime in ChargingProfileType are supported. When this variable is absent or false, dynamic charging profiles are not supported. |  |  |
+
+###### 2.10.19. SupportsMaxOfflineDuration
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | SupportsFeature |  |
+|  | instanceName | MaxOfflineDuration |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | When this variable has value True, then the Charging Station supports the fields maxOfflineDuration and invalidAfterOfflineDuration in ChargingProfileType. When this variable is absent or false then these fields are not supported. |  |  |
+
+###### 2.10.20. SupportsLocalTime
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | SupportsFeature |  |
+|  | instanceName | UseLocalTime |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | When this variable has value True, then the Charging Station supports the field useLocalTime in ChargingScheduleType. If useLocalTime = true in a charging schedule, then the startSchedule is treated as unqualified local time of the Charging Station.<br>When this variable is absent or false, the useLocalTime is not supported. |  |  |
+
+###### 2.10.21. SupportsRandomizedDelay
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | SupportsFeature |  |
+|  | instanceName | RandomizedDelay |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | When this variable has value True, then the Charging Station supports the field randomizedDelay in ChargingScheduleType, which will delay the start of each charging schedule period by a random number between 0 and randomizedDelay. When this variable is absent or false, then randomizedDelay is not supported. |  |  |
+
+###### 2.10.22. SupportsLimitAtSoC
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | SupportsFeature |  |
+|  | instanceName | LimitAtSoC |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | When this variable has value True, then the Charging Station supports the field limitAtSoC in ChargingScheduleType, which will cap the limit or setpoint in the ChargingSchedulePeriodType by the value of limitAtSoC.limit.<br>When this variable is absent or false, then limitAtSoC is not supported. |  |  |
+
+###### 2.10.23. SupportsEvseSleep
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | SmartChargingCtrlr |  |
+| Variable | variableName | SupportsFeature |  |
+|  | instanceName | EvseSleep |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | When reported as true the Charging Station supports the evseSleep flag in a ChargingSchedulePeriodType, which requests the EVSE electronics to go to sleep during operationMode = 'Idle'.<br>When absent or false this option is not supported. |  |  |
+
+##### 2.11. Tariff & Cost related
+
+###### 2.11.1. TariffAvailable
+
+Updated in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TariffCostCtrlr |  |
+| Variable | variableName | Available |  |
+|  | variableInstance | Tariff |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If true then the Charging Station supports the TariffType structure, that describes the tariff in a machine-readable format.<br>Note 1: The capability will not be active until TariffEnabled is set to true. Note 2: Local cost calculation based on this tariff requires that CostEnabled is true. |  |  |
+
+###### 2.11.2. TariffEnabled
+
+Updated in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TariffCostCtrlr |  |
+| Variable | variableName | Enabled |  |
+|  | variableInstance | Tariff |  |
+|  | variableAttributes | mutability | ReadWrite / ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If true then the Charging Station has enabled support for the TariffType structure, that describes the tariff in a machine-readable format.<br>Note: Local cost calculation based on this tariff requires that CostEnabled is true. |  |  |
+
+###### 2.11.3. TariffFallbackMessage
+
+Updated in OCPP 2.1
+
+Required for Charging Stations supporting tariff information.
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TariffCostCtrlr |  |
+| Variable | variableName | TariffFallbackMessage |  |
+|  | variableInstance | &lt;RFC5646 language code&gt; |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | string |
+|  |  | maxLimit | 512 |
+| Description | Message (and/or tariff information) to be shown to an EV Driver when there is no driver specific tariff information available. |  |  |
+
+###### 2.11.4. CostAvailable
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TariffCostCtrlr |  |
+| Variable | variableName | Available |  |
+|  | variableInstance | Cost |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If true, then Charging Station supports local cost calculation.<br>Note: The capability will not be active until CostEnabled is set to true. |  |  |
+
+###### 2.11.5. CostEnabled
+
+Updated in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TariffCostCtrlr |  |
+| Variable | variableName | Enabled |  |
+|  | variableInstance | Cost |  |
+|  | variableAttributes | mutability | ReadWrite / ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If true, then local cost calculation is enabled on Charging Station.<br>If false, then CSMS is responsible for cost calculation.<br>If TariffEnabled is true, then the local cost calculation is performed based on the provided TariffType, else the local cost calculation is based on other non- specified (e.g. proprietary) information. |  |  |
+
+###### 2.11.6. TotalCostFallbackMessage
+
+Updated in OCPP 2.1
+
+Required for Charging Stations supporting Tariff Information.
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TariffCostCtrlr |  |
+| Variable | variableName | TotalCostFallbackMessage |  |
+|  | variableInstance | &lt;RFC5646 language code&gt; |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | string |
+|  |  | maxLimit | 512 |
+| Description | Message to be shown to an EV Driver when the Charging Station cannot retrieve the cost for a transaction at the end of the transaction. |  |  |
+
+###### 2.11.7. Currency
+
+Updated in OCPP 2.1
+
+| Required | yes, only when TariffEnabled = false |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TariffCostCtrlr |  |
+| Variable | variableName | Currency |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | string |
+|  |  | maxLimit | 3 |
+| Description | Currency used by this Charging Station in a ISO 4217 [ISO4217] formatted currency code.<br>Charging Station will omit or ignore this value when TariffEnabled = true, because TariffType already contains a currency. |  |  |
+
+###### 2.11.8. OfflineTariffFallbackMessage
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TariffCostCtrlr |  |
+| Variable | variableName | OfflineTariffFallbackMessage |  |
+|  | variableInstance | &lt;RFC5646 language code&gt; |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | string |
+|  |  | maxLimit | 512 |
+| Description | Message (and/or tariff information) to be shown to an EV Driver when Charging Station is offline. Language codes shall be specified as RFC5646. The short form is allowed if no regional variant is needed. For example: "en" (English), "es" (Spanish), "fr" (French).<br><br>As instances aren’t dynamic in the device model, the station will need to expose all languages that it supports.<br><br>A Charging Station that has no language support and does not support multiple languages should report a single variable without an instance. |  |  |
+
+###### 2.11.9. RunningCostEnabled
+
+New in OCPP 2.1
+
+| Required | yes, if CostAvailable = true |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TariffCostCtrlr |  |
+| Variable | variableName | Enabled |  |
+|  | variableInstance | RunningCost |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If true then Charging Station will provide periodic running cost updates in costDetails in TransactionEventRequest messages. |  |  |
+
+###### 2.11.10. CostInterval
+
+New in OCPP 2.1
+
+| Required | yes, if CostAvailable = true |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TariffCostCtrlr |  |
+| Variable | variableName | Interval |  |
+|  | variableInstance | Cost |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | unit | s |
+|  |  | dataType | integer |
+|  |  | minLimit | &gt;0 |
+| Description | Specifies the interval in seconds to use to provide periodic running cost updates during a transaction. The value of minLimit given by Charging Station specifies the minimal interval that Charging Station will accept. |  |  |
+
+###### 2.11.11. TariffInterval
+
+New in OCPP 2.1
+
+| Required | yes, if TariffAvailable = true and CostAvailable = true |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TariffCostCtrlr |  |
+| Variable | variableName | Interval |  |
+|  | variableInstance | Tariff |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | unit | s |
+|  |  | dataType | integer |
+|  |  | minLimit | &gt;=0 |
+| Description | Interval specifies the maximum interval in seconds to use when evaluating the conditions regarding current, power and energy of a tariff element during a transaction. The value of minLimit given by Charging Station specifies the minimal interval that Charging Station will accept.<br>A value of Interval[Tariff] of 0 means Charging Station will evaluate current, power and energy values using the shortest interval possible for this Charging Station. |  |  |
+
+###### 2.11.12. TariffMaxElements
+
+New in OCPP 2.1
+
+| Required | yes, if TariffAvailable = true |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TariffCostCtrlr |  |
+| Variable | variableName | MaxElements |  |
+|  | variableInstance | Tariff |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+|  |  | minLimit | &gt;=0 |
+| Description | Specifies the maximum number of prices elements that the Charging Station supports in each TariffEnergyType (energy), TariffTimeType (chargingTime, idleTime) and TariffFixedType (fixedFee) of a TariffType. |  |  |
+
+###### 2.11.13. TariffConditionsSupported
+
+New in OCPP 2.1
+
+| Required | yes, if TariffAvailable = true |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TariffCostCtrlr |  |
+| Variable | variableName | ConditionsSupported |  |
+|  | variableInstance | Tariff |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If set to true the Charging Station supports tariffs with conditions (TariffConditionsType and TariffConditionsFixedType). If set to false, the Charging Station does not support conditions in tariffs. |  |  |
+
+###### 2.11.14. HandleFailedTariff
+
+New in OCPP 2.1
+
+| Required | yes, if TariffAvailable = true |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | TariffCostCtrlr |  |
+| Variable | variableName | HandleFailedTariff . |  |
+|  | variableInstance | Tariff |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | OptionList |
+|  |  | memberL ist | "Deauthorize", "UseDefaultTariff", "CentralCost" |
+| Description | This configuration determines how to act when a driver-specific tariff is received, which cannot be processed.<br><br>• Deauthorize: deauthorize the idToken, such that no energy will be delivered.<br>• UseDefaultTariff: fallback to the default tariff.<br>• CentralCost: let CSMS perform the cost calculation. |  |  |
+
+##### 2.12. Diagnostics related
+
+###### 2.12.1. MonitoringEnabled
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | MonitoringCtrlr |  |
+| Variable | variableName | Enabled |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | Whether Monitoring is enabled. |  |  |
+
+###### 2.12.2. MonitoringAvailable
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | MonitoringCtrlr |  |
+| Variable | variableName | Available |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | Whether Monitoring is supported. |  |  |
+
+###### 2.12.3. ItemsPerMessageClearVariableMonitoring
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | MonitoringCtrlr |  |
+| Variable | variableName | ItemsPerMessage |  |
+|  | variableInstance | ClearVariableMonitoring |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | Maximum number of IDs in a ClearVariableMonitoringRequest. |  |  |
+
+###### 2.12.4. ItemsPerMessageSetVariableMonitoring
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | MonitoringCtrlr |  |
+| Variable | variableName | ItemsPerMessage |  |
+|  | variableInstance | SetVariableMonitoring |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | Maximum number of setMonitoringData elements that can be sent in one setVariableMonitoringRequest message. |  |  |
+
+###### 2.12.5. BytesPerMessageClearVariableMonitoring
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | MonitoringCtrlr |  |
+| Variable | variableName | BytesPerMessage |  |
+|  | variableInstance | ClearVariableMonitoring |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | Message Size (in bytes) - puts constraint on ClearVariableMonitoringRequest message size. |  |  |
+
+###### 2.12.6. BytesPerMessageSetVariableMonitoring
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | MonitoringCtrlr |  |
+| Variable | variableName | BytesPerMessage |  |
+|  | variableInstance | SetVariableMonitoring |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | Message Size (in bytes) - puts constraint on setVariableMonitoringRequest message size. |  |  |
+
+###### 2.12.7. OfflineMonitoringEventQueuingSeverity
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | MonitoringCtrlr |  |
+| Variable | variableName | OfflineQueuingSeverity |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | integer |
+| Description | When set and the Charging Station is offline, the Charging Station shall queue any NotifyEventRequest messages triggered by a monitor with a severity number equal to or lower than the severity configured here. Value ranging from 0 (Emergency) to 9 (Debug). |  |  |
+
+###### 2.12.8. ActiveMonitoringBase
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | MonitoringCtrlr |  |
+| Variable | variableName | ActiveMonitoringBase |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | OptionList |
+|  |  | valuesList | values from MonitoringBaseEnumType |
+| Description | Shows the last set MonitoringBase. Valid values according MonitoringBaseEnumType: All, FactoryDefault, HardwiredOnly. |  |  |
+
+###### 2.12.9. ActiveMonitoringLevel
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | MonitoringCtrlr |  |
+| Variable | variableName | ActiveMonitoringLevel |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | Shows the currently used MonitoringLevel. Valid values are severity levels of SetMonitoringLevelRequest: 0-9. |  |  |
+
+###### 2.12.10. ActiveMonitors
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | MonitoringCtrlr |  |
+| Variable | variableName | ActiveMonitors |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+|  |  | maxLimit | &lt;max supported number&gt; |
+|  |  | minLimit | &lt;hardwired monitors&gt; |
+| Description | Shows the number of active monitors.<br>maxLimit provides the maximum number of monitors supported.<br>minLimit is the minimum number of active monitors: the hardwired monitors (that cannot be cleared). |  |  |
+
+###### 2.12.11. MonitoringMaxPeriodicEventStreams
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | MonitoringCtrlr |  |
+| Variable | variableName | MaxPeriodicEventStreams |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | The maximum number of open periodic event streams that Charging Station supports. A periodic event stream is opened by a Charging Station in reaction to a SetVariableMonitoringRequest with a periodicEventStream field, or can be opened at its own initiative.<br>This variable is required, when event streams are supported. |  |  |
+
+##### 2.13. Display Message related
+
+###### 2.13.1. DisplayMessageEnabled
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | DisplayMessageCtrlr |  |
+| Variable | variableName | Enabled |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | Whether Display Message is enabled. |  |  |
+
+###### 2.13.2. DisplayMessageAvailable
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | DisplayMessageCtrlr |  |
+| Variable | variableName | Available |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | Whether Display Message is supported. |  |  |
+
+###### 2.13.3. NumberOfDisplayMessages
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | DisplayMessageCtrlr |  |
+| Variable | variableName | DisplayMessages |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+|  |  | maxLimit | Maximum number of different messages that can configured in this Charging Station simultaneous, via SetDisplayMessageRequest. |
+| Description | Amount of different messages that are currently configured in this Charging Station, via SetDisplayMessageRequest |  |  |
+
+###### 2.13.4. DisplayMessageSupportedFormats
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | DisplayMessageCtrlr |  |
+| Variable | variableName | SupportedFormats |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | values from MessageFormatEnumType |
+| Description | List of message formats supported by this Charging Station. |  |  |
+
+###### 2.13.5. DisplayMessageSupportedPriorities
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | DisplayMessageCtrlr |  |
+| Variable | variableName | SupportedPriorities |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | values from MessagePriorityEnumType |
+| Description | List of the priorities supported by this Charging Station. |  |  |
+
+###### 2.13.6. DisplayMessageSupportedStates
+
+New in OCPP 2.1
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | DisplayMessageCtrlr |  |
+| Variable | variableName | SupportedStates |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | values from MessageStateEnumType |
+| Description | List of the states during which to display a message, supported by this Charging Station. |  |  |
+
+###### 2.13.7. DisplayMessageLanguage
+
+New in OCPP 2.1
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | DisplayMessageCtrlr |  |
+| Variable | variableName | Language |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | OptionList |
+|  |  | valuesList | values from RFC 5646 |
+| Description | Default language code, per RFC 5646, of this Charging Station. Languages that are supported are listed in the valuesList. |  |  |
+
+##### 2.14. Charging Infrastructure related
+
+###### 2.14.1. Available
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Components | componentName | ChargingStation |  |
+|  |  | EVSE |  |
+|  |  | Connector |  |
+|  | evse | * (for EVSE and Connector) |  |
+| Variable | variableName | Available |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | When true the Component exists and is locally configured/wired for use, but may not be (remotely) Enabled.<br>This variable is required on any Component that can be reported by the Charging Station. As a minimum it shall exist on ChargingStation, EVSE and Connector. |  |  |
+| Note | If any other variables are reported for a Component, then reporting Available does not add much value and may be omitted. However, the variable needs to exist, because it can be queried for by a GetCustomReport request for all Components that are 'available'.<br><br>EVSE and Connector components are addressed on their respective tier. So, EVSE #1 is addressed as component EVSE on tier "evse = 1" and connector #1 on this EVSE is addressed as component Connector on tier "evse = 1, connector = 1. |  |  |
+
+###### 2.14.2. AvailabilityState
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Components | componentName | ChargingStation |  |
+|  |  | EVSE |  |
+|  |  | Connector |  |
+|  | evse | * (for EVSE and Connector) |  |
+| Variable | variableName | AvailabilityState |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | optionList |
+|  |  | valuesList | Available, Occupied, Reserved, Unavailable, Faulted |
+| Description | This variable reports current availability state for the ChargingStation, EVSE and Connector. When this variable reports the Connector AvailabilityState, it replicates the connectorStatus values as would be reported by the StatusNotification messages.<br><br>An EVSE or Connector component is addressed on its own tier. So, EVSE #1 is addressed as component EVSE on tier evse.id = 1, and EVSE #1, Connector #1 is addressed as component Connector on tier evse.id = 1, evse.connectorId = 1. |  |  |
+
+###### 2.14.3. AllowReset
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | EVSE |  |
+|  | evse | * |  |
+| Variable | variableName | AllowReset |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | Component can be reset. Can be used to announce that an EVSE can be reset individually. |  |  |
+
+###### 2.14.4. ConnectorType
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | Connector |  |
+|  | evse | * |  |
+| Variable | variableName | ConnectorType |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | string |
+| Description | Value of the type of connector as defined by ConnectorEnumType in "Part 2 - Specification" plus additionally: cGBT, cChaoJi, OppCharge. |  |  |
+
+###### 2.14.5. PhaseRotation
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | * |  |
+|  | evse | * |  |
+| Variable | variableName | PhaseRotation |  |
+|  | variableAttributes | mutability | ReadOnly or ReadWrite. |
+|  | variableCharacteristics | dataType | String |
+| Description | This variable describes the phase rotation of a Component relative to its parent Component, using a three letter string consisting of the letters: R, S, T and x.<br><br>The letter 'R' can be identified as phase 1 (L1), 'S' as phase 2 (L2), 'T' as phase 3 (L3).<br>The lower case 'x' is used to designate a phase that is not connected.<br>An empty string means that phase rotation is not applicable or not known.<br><br>Certain measurands, like voltage and current, are reported with a phase relative to the grid connection. In order to support this, all components in the chain from Connector to ElectricalFeed need to have a value for PhaseRotation.<br><br>Some examples:<br>"" (unknown)<br>"RST" (Standard Reference Phasing)<br>"RTS" (Reversed Reference Phasing)<br>"SRT" (Reversed 240 degree rotation)<br>"STR" (Standard 120 degree rotation)<br>"TRS" (Standard 240 degree rotation)<br>"TSR" (Reversed 120 degree rotation)<br>"RSx" (Two phases connected)<br>"Rxx" (One phase connected) |  |  |
+
+###### 2.14.6. SupplyPhases
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Components | componentName | ChargingStation |  |
+|  |  | EVSE |  |
+|  |  | Connector |  |
+|  | evse | * (for EVSE and Connector) |  |
+| Variable | variableName | SupplyPhases |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | Number of alternating current phases connected/available. 1 or 3 for AC, 0 means DC (no alternating phases). Null value indicates that the number of phases (e.g. in use) is unknown. |  |  |
+
+###### 2.14.7. DCInputPhaseControl
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | EVSE |  |
+|  | evse | * |  |
+| Variable | variableName | DCInputPhaseControl |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | When DCInputPhaseControl is true, then the values of numberPhases and PhaseToUse in a ChargingSchedulePeriodType will select the input phases from the grid to be used by the DC EVSE. |  |  |
+
+###### 2.14.8. Power
+
+| Required | yes (maxLimit only) |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | EVSE |  |
+|  | evse | * |  |
+| Variable | variableName | Power |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | decimal |
+|  |  | maxLimit | decimal |
+| Description | The variableCharacteristic maxLimit, that holds the maximum power that this EVSE can provide, is required. The Actual value of the instantaneous (real) power is desired, but not required. |  |  |
+
+###### 2.14.9. DischargePower
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | EVSE |  |
+|  | evse | * |  |
+| Variable | variableName | DischargePower |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | decimal |
+|  |  | maxLimit | decimal |
+|  |  | maxSet | decimal |
+| Description | This variable is required when V2X is supported.<br>The variableCharacteristic maxLimit holds the maximum rated discharge power that this EVSE can provide.<br>The variableCharacteristic maxSet holds the maximum configured discharge power that this EVSE can provide.<br>The Actual value of the instantaneous (real) discharge power is recommended to be supported, but not required.<br>Discharge power is represented by a positive value. |  |  |
+
+###### 2.14.10. EvseChargingState
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | EVSE |  |
+|  | evse | * |  |
+| Variable | variableName | ChargingState |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | OptionList |
+|  |  | valuesList | "EVConnected", "Charging", "SuspendedEV", "SuspendedEVSE", "Idle" |
+| Description | This variable reports the current transaction charging state for an EVSE. |  |  |
+
+###### 2.14.11. EvseActiveTransactionId
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | EVSE |  |
+|  | evse | * |  |
+| Variable | variableName | ActiveTransactionId |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | string |
+| Description | This variable contains the transaction ID of the running transaction at the EVSE. If no transaction is active, it is an empty string. |  |  |
+
+###### 2.14.12. ChargingStationActiveTransactionId
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ChargingStation |  |
+| Variable | variableName | ActiveTransactionId |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | string |
+| Description | This variable for the ChargingStation component contains a comma-separated list of transaction IDs actively running on the Charging Station. This list may contain transaction IDs that are not part of EvseActiveTransactionId when the transaction has not yet been assigned to an EVSE. |  |  |
+
+###### 2.14.13. Example Reporting of EVSEs and Connectors via device model
+
+The following example illustrates how the device model reports EVSEs and Connectors for an example charging station that
+has two EVSEs, of which EVSE #1 has one Type2 connector and EVSE #2 has two connectors: CCS and CHAdeMO.
+
+| Component |  |  |  | Variable |  | VariableAttribute |  | VariableCharacteristics |  |  |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| name | evse id | evse connectorId | instance | name | instance | type | value | dataType | maxLimit | supports Monitoring |
+| ChargingStation |  |  |  | Available |  | Actual | true | boolean |  | false |
+| ChargingStation |  |  |  | AvailabilityState |  | Actual | Available | boolean |  | false |
+| ChargingStation |  |  |  | SupplyPhases |  | Actual | 3 | integer |  | false |
+| ChargingStation |  |  |  | ACCurrent | "L1" | Actual | 45.0 | decimal |  | true |
+| ChargingStation |  |  |  | ACCurrent | "L2" | Actual | 44.9 | decimal |  | true |
+| ChargingStation |  |  |  | ACCurrent | "L3" | Actual | 44.9 | decimal |  | true |
+| EVSE | 1 |  | "left" | Available |  | Actual | true | boolean |  | false |
+| EVSE | 1 |  | "left" | AvailabilityState |  | Actual | Available | optionList |  | false |
+| EVSE | 1 |  | "left" | SupplyPhases |  | Actual | 3 | integer |  | false |
+| EVSE | 1 |  | "left" | Power |  | Actual | 0.0 | decimal | 22000.0 | true |
+| Connector | 1 | 1 |  | Available |  | Actual | true | boolean |  | false |
+| Connector | 1 | 1 |  | ConnectorType |  | Actual | sType2 | string |  | false |
+| Connector | 1 | 1 |  | SupplyPhases |  | Actual | 3 | integer |  | false |
+| EVSE | 2 |  | "right" | Available |  | Actual | true | boolean |  | false |
+| EVSE | 2 |  | "right" | AvailabilityState |  | Actual | Occupied | optionList |  | false |
+| EVSE | 2 |  | "right" | SupplyPhases |  | Actual | 0 | integer |  | false |
+| EVSE | 2 |  | "right" | Power |  | Actual | 41000.0 | decimal | 50000.0 | true |
+| Connector | 2 | 1 |  | Available |  | Actual | true | boolean |  | false |
+| Connector | 2 | 1 |  | AvailabilityState |  | Actual | Occupied | optionList |  | false |
+| Connector | 2 | 1 |  | ConnectorType |  | Actual | cCCS2 | string |  | false |
+| Connector | 2 | 1 |  | SupplyPhases |  | Actual | 0 | integer |  | false |
+| Connector | 2 | 2 |  | Available |  | Actual | true | boolean |  | false |
+| Connector | 2 | 2 |  | AvailabilityState |  | Actual | Unavailable | optionList |  | false |
+| Connector | 2 | 2 |  | ConnectorType |  | Actual | cG105 | string |  | false |
+| Connector | 2 | 2 |  | SupplyPhases |  | Actual | 0 | integer |  | false |
+
+##### 2.15. ISO 15118 related
+
+###### 2.15.1. ISO15118Enabled
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ISO15118Ctrlr |  |
+| Variable | variableName | Enabled |  |
+|  | variableAttributes | mutability | ReadOnly/ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If this variable exists and has the value true, then Charging Station supports ISO 15118 charging sessions. |  |  |
+
+###### 2.15.2. CentralContractValidationAllowed
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ISO15118Ctrlr |  |
+| Variable | variableName | CentralContractValidationAllowed |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If this variable exists and has the value true, then Charging Station can provide a contract certificate that it cannot validate, to the CSMS for validation as part of the AuthorizeRequest. |  |  |
+
+###### 2.15.3. ContractValidationOffline
+
+| Required | yes |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ISO15118Ctrlr |  |
+| Variable | variableName | ContractValidationOffline |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If this variable is true, then Charging Station will try to validate a contract certificate when it is offline. |  |  |
+
+###### 2.15.4. ISO15118PnCEnabled
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ISO15118Ctrlr |  |
+| Variable | variableName | PnCEnabled |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If this variable is true, then ISO 15118 plug and charge as described by use case C07 - Authorization using Contract Certificates is enabled.<br>If this variable is false, then ISO 15118 plug and charge as described by use case C07 - Authorization using Contract Certificates is disabled. |  |  |
+
+###### 2.15.5. ISO15118V2GCertificateInstallationEnabled
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ISO15118Ctrlr |  |
+| Variable | variableName | V2GCertificateInstallationEnabled |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If this variable is true, then ISO 15118 V2G Charging Station certificate installation as described by use case A02 - Update Charging Station Certificate by request of CSMS and A03 - Update Charging Station Certificate initiated by the Charging Station is enabled.<br>If this variable is false, then ISO 15118 V2G Charging Station certificate installation as described by use case A02 - Update Charging Station Certificate by request of CSMS and A03 - Update Charging Station Certificate initiated by the Charging Station is disabled. |  |  |
+
+###### 2.15.6. ISO15118ContractCertificateInstallationEnabled
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ISO15118Ctrlr |  |
+| Variable | variableName | ContractCertificateInstallationEnabled |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If this variable is true, then ISO 15118 contract certificate installation/update as described by use case M01 - Certificate installation EV and M02 - Certificate Update EV is enabled.<br>If this variable is false, then ISO 15118 contract certificate installation/update as described by use case M01 - Certificate installation EV and M02 - Certificate Update EV is disabled. |  |  |
+
+###### 2.15.7. ISO15118RequestMeteringReceipt
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ISO15118Ctrlr |  |
+| Variable | variableName | RequestMeteringReceipt |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If this variable is true, then Charging Station shall request a metering receipt from EV before sending a fiscal meter value to CSMS. |  |  |
+
+###### 2.15.8. ISO15118SeccId
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ISO15118Ctrlr |  |
+|  | evse | * (optional) |  |
+| Variable | variableName | SeccId |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | string |
+| Description | The name of the SECC in the string format as required by ISO 15118.<br>It is used as the commonName (CN) of the SECC leaf certificate.<br>Maximum length of a commonName is 64 characters.<br>Example: "DE-ICE-S-0003C4D5578786756453309675436-2" |  |  |
+
+###### 2.15.9. ISO15118CountryName
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ISO15118Ctrlr |  |
+|  | evse | * (optional) |  |
+| Variable | variableName | CountryName |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | string |
+| Description | The countryName of the SECC in the ISO 3166-1 format.<br>It is used as the countryName (C) of the SECC leaf certificate.<br>Example: "DE" |  |  |
+
+###### 2.15.10. ISO15118OrganizationName
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ISO15118Ctrlr |  |
+|  | evse | * (optional) |  |
+| Variable | variableName | OrganizationName |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | string |
+| Description | The organizationName of the CSO operating the charging station.<br>It is used as the organizationName (O) of the SECC leaf certificate.<br>Example: "John Doe Charging Services Ltd"<br>Note: This value will usually be identical to SecurityCtrlr.OrganizationName, but it does not have to be. |  |  |
+
+###### 2.15.11. ISO15118EvseId
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | EVSE |  |
+|  | evse | * |  |
+| Variable | variableName | ISO15118EvseId |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | string |
+| Description | The name of the EVSE in the string format as required by ISO 15118 and IEC 63119-2.<br>Example: "DE*ICE*E*1234567890*1" |  |  |
+
+###### 2.15.12. ISO15118NotificationMaxDelay
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ISO15118Ctrlr |  |
+|  | evse | * |  |
+| Variable | variableName | NotificationMaxDelay |  |
+|  | variableAttributes | mutability | ReadOnly, ReadWrite |
+|  | variableCharacteristics | dataType | integer |
+| Description | The SECC (EVSE) uses the NotificationMaxDelay element in the EVSEStatus to indicate the time in seconds until it expects the EVCC (EV) to react on the action request indicated in EVSENotification. |  |  |
+
+###### 2.15.13. ISO15118ServiceRenegotiationSupport
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ISO15118Ctrlr |  |
+|  | evse | * |  |
+| Variable | variableName | ServiceRenegotiationSupport |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | If set to 'True' the SECC (EVSE) is capable of ServiceRenegotiation.<br>When absent defaults to 'False'. |  |  |
+
+###### 2.15.14. ISO15118SupportedProviders
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ISO15118Ctrlr |  |
+|  | evse | * |  |
+| Variable | variableName | SupportedProviders |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | string |
+| Description | A comma-separated list of all providers (eMSPs) that are supported on this Charging Station. The providers are listed using country and provider ID from the EMAID, as defined in ISO 15118-20.<br>When receiving an ISO 15118-20 AuthorizationSetupReq from EV, charging station may use this string to return a list of supported providers. |  |  |
+
+###### 2.15.15. ISO15118MaxPriceElements
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ISO15118Ctrlr |  |
+|  | evse | * |  |
+| Variable | variableName | MaxPriceElements |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+|  |  | maxLimit | 1024 |
+|  |  | minLimit | 12 |
+| Description | The maximum number of priceRuleStacks and priceLevelScheduleEntries that Charging Station is able to accept in a ChargingScheduleType.<br>ISO 15118 requires support for a minimum of 12 entries. |  |  |
+
+###### 2.15.16. ISO15118ProtocolSupported
+
+New in OCPP 2.1
+
+> **Errata 2026-09, item 2.33.1: ISO15118ProtocolEnabled**
+>
+> Part of item 2.33: Page 782 - (2026-06) - New optional ISO15118ProtocolEnabled variable [1252].
+>
+> The variable ISO15118Ctrlr.ProtocolSupported[] lists the ISO 15118 versions that the SECC supports.
+>
+> A new (optional) configuration variable ISO15118ProtocolEnabled has been added to allow the selective
+> enabling/disabling of these protocol versions. The variable ProtocolEnabled[] in the ISO15118Ctrlr specifies for each
+> matching instance in ProtocolSupported[] whether it is enabled or not.
+>
+> New configuration variable
+>
+> New in OCPP 2.1
+>
+> | Required | no |  |  |
+> | --- | --- | --- | --- |
+> | Component | componentName | ISO15118Ctrlr |  |
+> |  | evse | * |  |
+> | Variable | variableName | ProtocolEnabled |  |
+> |  | variableInstance | &lt;instance number in ProtocolSupported variable&gt; |  |
+> |  | variableAttributes | mutability | ReadWrite |
+> |  | variableCharacteristics | dataType | boolean |
+> | Description | By default, a protocol listed in ISO15118Ctrlr.ProtocolSupported is enabled, unless an instance of ISO15118Ctrlr.ProtocolEnabled with the same instance name exists that has a value of false. In that case the protocol mentioned in ISO15118Ctrl.ProtocolSupported with the same instance is explicitly disabled and cannot be used.<br><br>ProtocolEnabled shall always have the same number of instances and the same instance names as ProtocolSupported, such that instance "1" of ProtocolEnabled matches with instance "1" of ProtocolSupported and instance "2" of ProtocolEnabled matches with instance "2" of ProtocolSupported, and so on.<br><br>Below example shows how the ISO 15118-20:DC protocol can be disabled, even though it is supported:<br><br>Example: Charging Station supports ISO 15118-2 and ISO 15118-20 DC<br>- ISO15118Ctrlr.ProtocolSupported["1"] = "urn:iso:15118:2:2013:MsgDef,2,0"<br>- ISO15118Ctrlr.ProtocolSupported["2"] = "urn:iso:std:iso:15118:-20:DC,1,0"<br><br>CSO disables ISO 15118-20 DC:<br>- ISO15118Ctrlr.ProtocolEnabled["1"] = true<br>- ISO15118Ctrlr.ProtocolEnabled["2"] = false |  |  |
+
+<!-- -->
+
+> **Errata 2026-09, item 2.34.1: ISO15118DisableOCSPPrefetching**
+>
+> Part of item 2.34: Page 783 - (2026-09) - New variable ISO15118Ctrlr.DisableOCSPPrefetching [1362].
+>
+> Add a variable to disable OCSP response prefetching that is currently mandated by use case M06, which requires the
+> charging station to prefetch OCSP responses so they are available when the EV checks certificate validity, rather than
+> fetching them on demand at that point in time.
+>
+> In practice, apparently an EV never actually requests these OCSP responses to verify certificate validity, likely
+> because CharIN’s ISO 15118-2 implementation guide marks this check as optional on the EV side, which is why many
+> implementations skip it. If prefetching is truly unused, disabling it removes wasted effort.
+>
+> A precondition for M06.FR.06 was missing and it did not mention to check the cache before requesting the OCSP status.
+> This has been added. Requirements M06.FR.07 and M06.FR.10 have now become dependent on the value of
+> ISO15118Ctrlr.DisableOCSPPrefetching.
+>
+> New configuration variable
+>
+> | Required | no |  |  |
+> | --- | --- | --- | --- |
+> | Component | componentName | ISO15118Ctrlr |  |
+> |  | evse | * (optional) |  |
+> | Variable | variableName | DisableOCSPPrefetching |  |
+> |  | variableAttributes | mutability | ReadWrite |
+> |  | variableCharacteristics | dataType | boolean |
+> | Description | When this variable is true the Charging Station will not prefetch OCSP responses anymore as it would have according to use case M06 - GetV2GChargingStation Certificate Status.<br>By default, this variable is absent or false in which case standard M06 behaviour applies. |  |  |
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ISO15118Ctrlr |  |
+|  | evse | * |  |
+| Variable | variableName | ProtocolSupported |  |
+|  | variableInstance | &lt;for number of protocols supported&gt; |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | string |
+| Description | A string with the following comma-separated items:<br>“&lt;uri&gt;,&lt;major&gt;,&lt;minor&gt;”.<br>&lt;uri&gt; is in the format as used in the SupportedAppProtocolReq message from ISO 15118-2 and ISO 15118-20.<br>This variable has at most 20 instances; one for each supported protocol version. Instances are numbered from 1 to 20 (at most) as a string, i.e. "1", "2", etc, but unlike the variable ProcotolSupportedByEV from ConnectedEV for ISO 15118 this does not specify a priority, since priority is given by EV.<br><br>Example:<br>- ISO15118Ctrlr.ProtocolSupported["1"] = "urn:iso:15118:2:2013:MsgDef,2,0"<br>- ISO15118Ctrlr.ProtocolSupported["2"] = "urn:iso:std:iso:15118:-20:DC,1,0" |  |  |
+
+##### 2.16. ConnectedEV related
+
+New in OCPP 2.1
+
+This section is new, but the ConnectedEV component already existed in OCPP 2.0.1. The full list of variables of the
+ConnectedEV component has been moved from part 2 - Appendices, to part 2 Specification - Referenced Components and
+Variables.
+
+###### 2.16.1. ConnectedEV for ISO 15118
+
+Updated in OCPP 2.1
+
+| Required | When supporting V2X |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | ConnectedEV |  |
+|  | evse | * (EVSE to which EV is connected) |  |
+| Description |  |  |  |
+| ConnectedEV is a component that represents a connected vehicle for which data is received via an ISO 15118 or CHAdeMO interface. The information that is received, is represented as variables of ConnectedEV. |  |  |  |
+
+**Required variables**
+
+| Variable | Unit | ISO 15118-2 value | ISO 15118-20 value |
+| --- | --- | --- | --- |
+| Available | boolean | When true this means an EV is connected.<br>When false, all other fields are meaningless and should be empty strings. |  |
+| Protocol and static vehicle information |  |  |  |
+| VehicleId | string | EVCCID (from SessionSetupReq)<br>Six bytes, represented as hexbinary encoded string, e.g. "010203040A0B", containing the EVCC MAC address. | EVCCID (from SesstionSetupReq)<br>Max 255 bytes with the first 3 bytes containing the WMI as defined in ISO 3780:2009. |
+| VehicleCertificate["Leaf"] | string | n/a | The PEM encoded X.509 Leaf certificate of the vehicle certificate chain |
+| VehicleCertificate["SubCA1"] | string | n/a | The PEM encoded X.509 intermediate SubCA1 certificate when present in the vehicle certificate chain |
+| VehicleCertificate["SubCA2"] | string | n/a | The PEM encoded X.509 intermediate SubCA2 certificate, when present in the vehicle certificate chain |
+| VehicleCertificate["Root"] | string | n/a | Optional. The PEM encoded X.509 Root certificate of the vehicle certificate chain |
+| ProtocolAgreed | string | A string with the following comma-separated items:<br>“&lt;uri&gt;,&lt;major&gt;,&lt;minor&gt;”.<br>This is the protocol uri and version information agreed upon between EV and EVSE in the supportedAppProtocolReq handshake from ISO 15118.<br>Example for ISO 15118-2: "urn:iso:15118:2:2013:MsgDef,1,0"<br>(1,0 = version 1.0)<br>For DIN SPEC 70121: "urn:din:70121:2012:MsgDef" | Same definition.<br>Example for ISO 15118-20: "urn:iso:std:iso:15118:-20:DC,1,0"<br>(or AC, ACDP, WPT, etc.) |
+| ProtocolSupportedByEV["1"]<br>to ProtocolSupportedByEV["20"] | multi-instance string | A string with the following comma-separated items:<br>“&lt;uri&gt;,&lt;major&gt;,&lt;minor&gt;”.<br>This is information from the SupportedAppProtocolReq message from ISO 15118<br>This variable has 20 instances; one for each priority number. Priority is a number from 1 to 20 as a string, i.e. "1", "2", etc.<br><br>Example:<br>- ConnectedEV.ProtocolSupportedByEV["1"] = "urn:iso:15118:2:2013:MsgDef,2,0"<br>- ConnectedEV.ProtocolSupportedByEV["2"] = "urn:iso:15118:2:2010:MsgDef,1,0" | Same definition.<br>Example for ISO 15118-20: "urn:iso:std:iso:15118:-20:DC,1,0"<br>(or AC, ACDP, WPT, etc.) |
+
+**Optional variables**
+
+> **NOTE**: In below table the notation "&lt;variable&gt;(type)" refers to the attributeType &lt;type&gt; of the
+> variable. For example, "ACCurrent(MinSet)" refers to value of the attributeType MinSet of the variable ACCurrent.
+> "DCCurrent(Target) refers to the value of the attributeType Target of the variable DCCurrent.
+
+| Variable | Unit | ISO 15118-2 value | ISO 15118-20 value |
+| --- | --- | --- | --- |
+| Voltage and current values: (from ChargeParameterDiscoveryReq unless stated otherwise) |  |  |  |
+| ACCurrent(MinSet) | A | EVMinCurrent | - |
+| ACCurrent(MaxSet) | A | EVMaxCurrent | - |
+| ACVoltage(MaxSet) | V | EVMaxVoltage | - |
+| DCCurrent(MinSet) | A | - | EVMinimumChargeCurrent |
+| DCCurrent(MaxSet) | A | EVMaximumCurrentLimit | EVMaximumChargeCurrent |
+| DCCurrent(Target) | A | EVTargetCurrent (CurrentDemandReq) | EVTargetCurrent (DC_ChargeLoopReq) |
+| DCVoltage(MinSet) | V | - | EVMinimumVoltage |
+| DCVoltage(MaxSet) | V | EVMaximumVoltageLimit | EVMaximumVoltage |
+| DCVoltage(Target) | V | EVTargetVoltage (CurrentDemandReq) | EVTargetVoltage (DC_ChargeLoopReq) |
+| Power, energy and time values: |  |  |  |
+| Power(MaxSet) | W | EVMaximumPowerLimit (DC) | EVMaximumChargePower (AC/DC)<br>All phases combined. |
+| DischargePower(MaxSet) | W | - | EVMaximumDischargePower (AC/DC) Rated maximum, all phases combined (Actual discharging power is reported via EVSE) |
+| DischargePower | W | - | EVMaximumDischargePower (AC/DC) (BPT ChargeLoopReq)<br>Actual maximum, all phases combined |
+| EnergyImport(MaxSet) | Wh | EVEnergyCapacity (DC) | EVMaximumEnergyRequest (ScheduleExchangeReq, AC/DC_ChargeLoopReq) |
+| EnergyImport(MinSet) | Wh | - | EVMinimumEnergyRequest (ScheduleExchangeReq, AC/DC_ChargeLoopReq) |
+| EnergyImport(Target) | Wh | EVEnergyRequest (DC)<br>EAmount (AC) | EVTargetEnergyRequest (ScheduleExchangeReq, AC/DC_ChargeLoopReq) |
+| BatteryCapacity | Wh | EVEnergyCapacity (DC) | BatteryCapacity (AC/DC_ChargeLoopReq.DisplayParameters) |
+| DepartureTime | dateTime | DepartureTime<br>Provided as seconds since message receipt. Converted to absolute time. | DepartureTime (ScheduleExchangeReq, AC/DC_ChargeLoopReq)<br>Provided as seconds since message receipt. Converted to absolute time. |
+| RemainingTimeBulk | s | RemainingTimeToBulkSoC (CurrentDemandReq) | - |
+| RemainingTimeFull(MaxSet) | s | - | - |
+| RemainingTimeFull | s | RemainingTimeToFullSoc (CurrentDemandReq) | RemainingTimeToMaximumSOC (AC/DC_ChargeLoopReq.DisplayParameters) |
+| StateOfChargeBulk | % | BulkSoC | - |
+| StateOfCharge(MaxSet) | % | FullSoC | MaximumSOC (AC/DC_ChargeLoopReq.DisplayParameters) |
+| StateOfCharge | % | DC_EVStatus.EVRESSSOC | PresentSOC (AC/DC_ChargeLoopReq.DisplayParameters) |
+| ChargingCompleteBulk | boolean | BulkChargingComplete | - |
+| ChargingCompleteFull | boolean | ChargingComplete | ChargingComplete (AC/DC_ChargeLoopReq.DisplayParameters) |
+| Error status values: |  |  |  |
+| ChargingState<br>with a memberlist consisting of the following values: |  |  |  |
+| * BatteryOvervoltage |  | - | &lt;EVTerminationCode&gt; |
+| * BatteryUndervoltage |  | - | … |
+| * ChargingCurrentDeviation |  | FAILED_ChargingCurrentDifferential | … |
+| * BatteryTemperature |  | FAILED_RESSTemperatureInhibit | … |
+| * VoltageDeviation |  | FAILED_ChargingVoltageOutOfRange | … |
+| * ChargingSystemError |  | FAILED_EVRESSMalfunction | … |
+| * VehicleShiftPosition |  | FAILED_EVShiftPosition | … |
+| * VehicleChargingEnabled |  | - | … |
+| * ChargingSystemIncompatibility |  | FAILED_ChargingSystemIncompatibility | … |
+| * ChargerConnectorLockFault |  | FAILED_ChargerConnectorLockFault | … |
+| NOTE 1: ChargingState variable reports an error status and is not related to the chargingState in a TransactionEventRequest.<br>NOTE 2: ISO 15118-20 uses the EVTerminationCode from the SessionStopReq message to signal what has caused the session to end.<br>Future revisions of ISO 15118-20 will introduce concrete EVTerminationCode values (e.g. urn:iso:std:iso:15118:-20:EVTerminationCode:ChargerConnectorLockFault). |  |  |  |
+
+> **Errata 2026-09, item 2.35: Page 785 & Appendix 3.2 - (2026-06) - Added EnergyRequest to ConnectedEV [1318]**
+>
+> The current EnergyImport variable uses the attribute values MinSet, MaxSet and Target. However, the ISO 15118 value of
+> EnergyRequest changes continously during the charging session, whereas a value attribute Target is not supposed to be
+> moving.
+>
+> The variable EnergyImport represents the initial values at start of the session.<br>The variable EnergyRequest
+> represents the continuously changing value of the ISO 15118 EnergyRequest. The variable EnergyRequest has three
+> instances: Maximum, Minimum and Target.
+>
+> Updated table of optional variables for ConnectedEV for ISO 15118 table
+>
+> (Updated parts are highlighted)
+>
+> | Variable | Unit | ISO 15118-2 value | ISO 15118-20 value |
+> | --- | --- | --- | --- |
+> | Voltage and current values: (from ChargeParameterDiscoveryReq unless stated otherwise) |  |  |  |
+> | ACCurrent(MinSet) | A | EVMinCurrent | - |
+> | ACCurrent(MaxSet) | A | EVMaxCurrent | - |
+> | ACVoltage(MaxSet) | V | EVMaxVoltage | - |
+> | DCCurrent(MinSet) | A | - | EVMinimumChargeCurrent |
+> | DCCurrent(MaxSet) | A | EVMaximumCurrentLimit | EVMaximumChargeCurrent |
+> | DCCurrent(Target) | A | EVTargetCurrent (CurrentDemandReq) | EVTargetCurrent (DC_ChargeLoopReq) |
+> | DCVoltage(MinSet) | V | - | EVMinimumVoltage |
+> | DCVoltage(MaxSet) | V | EVMaximumVoltageLimit | EVMaximumVoltage |
+> | DCVoltage(Target) | V | EVTargetVoltage (CurrentDemandReq) | EVTargetVoltage (DC_ChargeLoopReq) |
+> | Power, energy and time values: |  |  |  |
+> | Power(MaxSet) | W | EVMaximumPowerLimit (DC) | EVMaximumChargePower (AC/DC)<br>All phases combined. |
+> | DischargePower(MaxSet) | W | - | EVMaximumDischargePower (AC/DC) Rated maximum, all phases combined (Actual discharging power is reported via EVSE) |
+> | DischargePower | W | - | EVMaximumDischargePower (AC/DC) (BPT ChargeLoopReq)<br>Actual maximum, all phases combined |
+> | EnergyImport(MaxSet)<br>Is set at beginning of session and is not updated during the session. It represents the initial maximum. | Wh | Initial value of<br>EVEnergyCapacity (DC) | Initial value of<br>EVMaximumEnergyRequest (ScheduleExchangeReq, AC/DC_ChargeLoopReq) |
+> | EnergyImport(MinSet)<br><br>Is set at beginning of session and is not updated during the session. It represents the initial minimum. | Wh | - | Initial value of<br>EVMinimumEnergyRequest (ScheduleExchangeReq, AC/DC_ChargeLoopReq) |
+> | EnergyImport(Target) Is set at beginning of session and is not updated during the session. It represents the initial target. | Wh | Initial value of<br>EVEnergyRequest (DC)<br>EAmount (AC) | Initial value of<br>EVTargetEnergyRequest (ScheduleExchangeReq, AC/DC_ChargeLoopReq) |
+> | EnergyRequest["Maximum"]<br>Instance name "Maximum" | Wh | Current value of<br>EVEnergyCapacity (DC) | Current value of EVMaximumEnergyRequest (ScheduleExchangeReq, AC/DC_ChargeLoopReq) |
+> | EnergyRequest["Minimum"]<br>Instance name "Minimum" | Wh | - | Current value of<br>EVMinimumEnergyRequest (ScheduleExchangeReq, AC/DC_ChargeLoopReq) |
+> | EnergyRequest["Target"]<br>Instance name "Target" | Wh | Current value of<br>EVEnergyRequest (DC)<br>EAmount (AC) | Current value of<br>EVTargetEnergyRequest (ScheduleExchangeReq, AC/DC_ChargeLoopReq) |
+> | BatteryCapacity | Wh | EVEnergyCapacity (DC) | BatteryCapacity (AC/DC_ChargeLoopReq.DisplayParameters) |
+> | DepartureTime | dateTime | DepartureTime<br>Provided as seconds since message receipt. Converted to absolute time. | DepartureTime (ScheduleExchangeReq, AC/DC_ChargeLoopReq)<br>Provided as seconds since message receipt. Converted to absolute time. |
+> | RemainingTimeBulk | s | RemainingTimeToBulkSoC (CurrentDemandReq) | - |
+> | RemainingTimeFull(MaxSet) | s | - | - |
+> | RemainingTimeFull | s | RemainingTimeToFullSoc (CurrentDemandReq) | RemainingTimeToMaximumSOC (AC/DC_ChargeLoopReq.DisplayParameters) |
+> | StateOfChargeBulk | % | BulkSoC | - |
+> | StateOfCharge(MaxSet) | % | FullSoC | MaximumSOC (AC/DC_ChargeLoopReq.DisplayParameters) |
+> | StateOfCharge | % | DC_EVStatus.EVRESSSOC | PresentSOC (AC/DC_ChargeLoopReq.DisplayParameters) |
+> | StateOfCharge["Minimum"]<br>Instance name "Minimum" | % | - | MinimumSOC (AC/DC_ChargeLoopReq.DisplayParameters) |
+> | StateOfCharge["Target"]<br>Instance name "Target" | % | - | TargetSOC (AC/DC_ChargeLoopReq.DisplayParameters) |
+> | ChargingCompleteBulk | boolean | BulkChargingComplete | - |
+> | ChargingCompleteFull | boolean | ChargingComplete | ChargingComplete (AC/DC_ChargeLoopReq.DisplayParameters) |
+> | Error status values: |  |  |  |
+> | ChargingState<br>with a memberlist consisting of the following values: |  |  |  |
+> | * BatteryOvervoltage |  | - | &lt;EVTerminationCode&gt; |
+> | * BatteryUndervoltage |  | - | … |
+> | * ChargingCurrentDeviation |  | FAILED_ChargingCurrentDifferential | … |
+> | * BatteryTemperature |  | FAILED_RESSTemperatureInhibit | … |
+> | * VoltageDeviation |  | FAILED_ChargingVoltageOutOfRange | … |
+> | * ChargingSystemError |  | FAILED_EVRESSMalfunction | … |
+> | * VehicleShiftPosition |  | FAILED_EVShiftPosition | … |
+> | * VehicleChargingEnabled |  | - | … |
+> | * ChargingSystemIncompatibility |  | FAILED_ChargingSystemIncompatibility | … |
+> | * ChargerConnectorLockFault |  | FAILED_ChargerConnectorLockFault | … |
+> | NOTE 1: ChargingState variable reports an error status and is not related to the chargingState in a TransactionEventRequest. NOTE 2: ISO 15118-20 uses the EVTerminationCode from the SessionStopReq message to signal what has caused the session to end.<br>Future revisions of ISO 15118-20 will introduce concrete EVTerminationCode values (e.g. urn:iso:std:iso:15118:- 20:EVTerminationCode:ChargerConnectorLockFault). |  |  |  |
+
+###### 2.16.2. ConnectedEV for CHAdeMO
+
+**Required variables**
+
+| Variable | Unit | CHAdeMO value |
+| --- | --- | --- |
+| Available | boolean | When true this means an EV is connected.<br>When false, all other fields are meaningless and should be empty strings. |
+| Vehicle ID: |  |  |
+| VehicleId | string | Vehicle ID (H'710 + H'711 + H'712)<br>Three times 8 bytes, represented as hexbinary encoded string, e.g. "010203040A0B0C0D111213141A1B1C1D212223242A2B2C2D". A concatenation of H'710 + H'711 + H'712. |
+| ProtocolAgreed | string | Lowest of Chademo protocol number from EV (H'102.0) and charger (H'109.0)<br>Example for CHAdeMO 2.0.1: "CHAdeMO,3"<br>(3 = version reported by CHAdeMO for v2.0.1) |
+| ProtocolSupportedByEV["1"]<br>to<br>ProtocolSupportedByEV["20"] | multi-instance string | Chademo protocol number (H'102.0) supported by EV.<br>For Chademo only the first instance ProtocolSupportedByEV["1"] is used. The other instances have an empty string as value.<br>Reported as a string with the following comma-separated items: “CHAdeMO,&lt;version&gt;”.<br>Example for CHAdeMO 2.0.1:<br>- ConnectedEV.ProtocolSupportedByEV["1"] = "CHAdeMO,3" |
+
+**Optional variables**
+
+> **NOTE**: In below table the notation "&lt;variable&gt;(type)" refers to the attributeType &lt;type&gt; of the
+> variable. For example, "ACCurrent(MinSet)" refers to value of the attributeType MinSet of the variable ACCurrent.
+> "DCCurrent(Target) refers to the value of the attributeType Target of the variable DCCurrent.
+
+| Variable | Unit | CHAdeMO value |
+| --- | --- | --- |
+| Voltage and current values: |  |  |
+| ACCurrent(MinSet) | A | - |
+| ACCurrent(MaxSet) | A | - |
+| ACVoltage(MaxSet) | V | - |
+| DCCurrent(MinSet) | A | Minimum charge current (H'100.0) |
+| DCCurrent(MaxSet) | A | - |
+| DCCurrent(Target) | A | Charging current request (H'102.3)<br>If HighCurrentControl is true, use the value from Charging current request (extended) (H'110.1,2). |
+| DCVoltage(MinSet) | V | Minimum battery voltage (H'100.2,3) |
+| DCVoltage(MaxSet) | V | Maximum battery voltage (H'100.4,5) |
+| DCVoltage(Target) | V | Target battery voltage (H'102.1,2) |
+| Power, energy and time values: |  |  |
+| Power(MaxSet) | W | - |
+| EnergyImport(MaxSet) | Wh | Total capacity of traction battery * 100 (H'101.5,6) |
+| EnergyImport(Target) | Wh | - |
+| DepartureTime | dateTime | - |
+| RemainingTimeBulk | s | - |
+| RemainingTimeFull(MaxSet) | s | Maximum charging time * 60 (H'101.2) |
+| RemainingTimeFull | s | Estimated charging time * 60 (H'101.3) |
+| StateOfChargeBulk | % | - |
+| StateOfCharge(MaxSet) | % | Charged rate reference constant (H'100.6) |
+| StateOfCharge | % | State of charge (H'102.6) |
+| ChargingCompleteBulk | boolean | - |
+| ChargingCompleteFull | boolean | - |
+| Error status values: |  |  |
+| ChargingState<br>with a memberlist consisting of the following values: |  |  |
+| * BatteryOvervoltage |  | Battery overvoltage (H'102.4.0) |
+| * BatteryUndervoltage |  | Battery undervoltage (H'102.4.1) |
+| * ChargingCurrentDeviation |  | Battery current deviation (H'102.4.2) |
+| * BatteryTemperature |  | High battery temperature (H'102.4.3) |
+| * VoltageDeviation |  | Battery voltage deviation (H'102.4.4) |
+| * ChargingSystemError |  | Charging system error (H'102.5.2) |
+| * VehicleShiftPosition |  | Vehicle shift position (H'102.5.1) |
+| * VehicleChargingEnabled |  | Vehicle charging enabled (H'102.5.0) |
+| * ChargingSystemIncompatibility |  | - |
+| * ChargerConnectorLockFault |  | - |
+| NOTE: ChargingState variable reports an error status and is not related to the chargingState in a TransactionEventRequest. |  |  |
+
+> **Errata 2026-09, item 2.36: Page 786 - (2026-06) - Updated values ConnectedEV for CHAdeMO [1192]**
+>
+> The highlighted rows have been added to the ConnectedEV for CHAdeMO in 2.16.2 in chapter Referenced Components and
+> Variables.
+>
+> | Variable | Unit | CHAdeMO value |
+> | --- | --- | --- |
+> | Voltage and current values: |  |  |
+> | ACCurrent(MinSet) | A | - |
+> | ACCurrent(MaxSet) | A | - |
+> | ACVoltage(MaxSet) | V | - |
+> | DCCurrent(MinSet) | A | Minimum charge current (H'100.0) |
+> | DCCurrent(MaxSet) | A | Maximum charge current (H'102.3) |
+> | DCCurrent(Target) | A | Charging current request (H'108.3)<br>If HighCurrentControl is true, use the value from Charging current request (extended) (H'110.1,2). |
+> | DCVoltage(MinSet) | V | Minimum battery voltage (H'100.2,3) |
+> | DCVoltage(MaxSet) | V | Maximum battery voltage (H'100.4,5) |
+> | DCVoltage(Target) | V | Target battery voltage (H'102.1,2) |
+> | DischargeDCCurrent(MaxSet) | A | Maximum discharge current (H'200.0) |
+> | DischargeDCCurrent(Target) | A | Discharging current request (H'208.0) |
+> | DischargeDCVoltage(MinSet) | V | Minimum battery discharging voltage (H'200.4,5) |
+> | Power, energy and time values: |  |  |
+> | Power(MaxSet) | W | - |
+> | EnergyImport(MaxSet) | Wh | Total capacity of traction battery * 100 (H'101.5,6) |
+> | EnergyImport(Target) | Wh | - |
+> | DepartureTime | dateTime | - |
+> | RemainingTimeBulk | s | - |
+> | RemainingTimeFull(MaxSet) | s | Maximum charging time * 60 (H'101.2) |
+> | RemainingTimeFull | s | Estimated charging time * 60 (H'101.3) |
+> | StateOfChargeBulk | % | - |
+> | StateOfCharge(MaxSet) | % | Charged rate reference constant (H'100.6) |
+> | StateOfCharge | % | State of charge (H'102.6) |
+> | ChargingCompleteBulk | boolean | - |
+> | ChargingCompleteFull | boolean | - |
+> | Error status values: |  |  |
+> | ChargingState<br>with a memberlist consisting of the following values: |  |  |
+> | * BatteryOvervoltage |  | Battery overvoltage (H'102.4.0) |
+> | * BatteryUndervoltage |  | Battery undervoltage (H'102.4.1) |
+> | * ChargingCurrentDeviation |  | Battery current deviation (H'102.4.2) |
+> | * BatteryTemperature |  | High battery temperature (H'102.4.3) |
+> | * VoltageDeviation |  | Battery voltage deviation (H'102.4.4) |
+> | * ChargingSystemError |  | Charging system error (H'102.5.2) |
+> | * VehicleShiftPosition |  | Vehicle shift position (H'102.5.1) |
+> | * VehicleChargingEnabled |  | Vehicle charging enabled (H'102.5.0) |
+> | * ChargingSystemIncompatibility |  | - |
+> | * ChargerConnectorLockFault |  | - |
+> | NOTE: ChargingState variable reports an error status and is not related to the chargingState in a TransactionEventRequest. |  |  |
+
+###### 2.16.3. ConnectedEV for WPT
+
+New in OCPP 2.1
+
+The following parameters coming from the WPT_ChargeLoopReq messages can be represented in the ConnectedEV component.
+This information might be useful for troubleshooting, but is not required for normal operation.
+
+**Optional variables**
+
+| Variable | Unit | ISO 15118-20 value |
+| --- | --- | --- |
+| WPT_EVPCPowerRequest | decimal | Power the EVPC would like to have as output in Watt. |
+| WPT_EVPCPowerOutput | decimal | Power measured at the output of the EVPC electronics in Watt. |
+| WPT_EVPCChargeDiagnostics | OptionList | Values are:<br>"EVPCNoIssue",<br>"EVPCTempOverheatDetected", "EVPCPowerTransferAnomalyDetected",<br>"EVPCAnomalyDetected" |
+| WPT_EVPCOperatingFrequency | decimal | EVPC measured MF-WPT operating frequency. |
+| WPT_EVPCCoilCurrentRequest | decimal | EVPC wants the primary device to set a specific (preferred) coil current value. |
+| WPT_EVPCCoilCurrentInformation | decimal | Secondary device coil current (AC). |
+| WPT_EVPCCurrentOutputInformation | decimal | DC current supplied to the EV. |
+| WPT_EVPCVoltageOutputInformation | decimal | DC bus or battery voltage. |
+
+###### 2.16.4. ConnectedEV for ACDP
+
+New in OCPP 2.1
+
+The following parameters from ACDP_VehiclePositioningReq, ACPD_ConnectReq, ACDP_DisconnectReq and ACDP_SystemStatusReq
+can be represented in the ConnectedEV component. This information might be useful for troubleshooting, but is not
+required for normal operation.
+
+**Optional variables**
+
+| Variable | Unit | ISO 15118-20 value |
+| --- | --- | --- |
+| ACDP_EVMobilityStatus | boolean | Is true when an EV is immobilized |
+| ACDP_EVPositioningSupport | boolean | Is true when EV has positioning support |
+| ACDP_EVElectricalChargingDevice Status | OptionList | Values are:<br>"State_A" (disconnected),<br>"State_B", "State_C", "State_D" (connected) |
+| ACDP_EVReadyToCharge | boolean | Element signalizes if the EV is READY or NOT READY to charge. |
+| ACDP_EVImmobilizationRequest | boolean | Represents the request of immobilization of the EV. This may be related to the hand brake status. |
+| ACDP_EVImmobilized | boolean | The immobilization of the EV is a mandatory precondition to activate the pantograph. |
+| ACDP_WLANStrength | decimal | Element signalizes EV WiFi reception signal strength (-dBm) |
+| ACDP_EVCPStatus | OptionList | Values are:<br>"State_A", "State_B", "State_C", "State_D", "State_E".<br>Refer to IEC 61851-23-1. |
+| ACDP_EVSOC | decimal | For operation usable SOC status in %. This value may differ from physical SOC of the battery.<br>This parameter can be same as PresentSOC in DisplayParameter. |
+| ACDP_EVErrorCode | OptionList | One of:<br>"OK_NoEVError", "FAILED", "FAILED_EmergencyEvent", "FAILED_Breaker", "FAILED_RESSTemperatureInhibit", "FAILED_RESS", "FAILED_ChargingCurrentDifferential", "FAILED_ChargingVoltageOutOfRange", "FAILED_Reserved1", "FAILED_Reserved2" |
+| ACDP_EVTimeout | boolean | Indicates the occurrence of a timeout in the EVCC. |
+
+##### 2.17. Bidirectional Charging related
+
+###### 2.17.1. V2XEnabled
+
+New in OCPP 2.1
+
+| Required | yes, when supporting V2X |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | V2XChargingCtrlr |  |
+|  | evse | * |  |
+| Variable | variableName | Enabled |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | Way for the CSMS to either activate or deactivate V2X functionality on a Charging Station. |  |  |
+
+###### 2.17.2. V2XSupportedEnergyTransferMode
+
+New in OCPP 2.1
+
+| Required | yes, when supporting V2X |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | V2XChargingCtrlr |  |
+|  | evse | * |  |
+| Variable | variableName | SupportedEnergyTransferModes |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | Memberlist |
+|  |  | valuesList | values from EnergyTransferModeEnumType |
+|  |  | maxLimit | The maximum length of the values list, to be defined by the implementer. |
+| Description | Lists the energy transfer services that are supported by the Charging Station. |  |  |
+
+###### 2.17.3. V2XSupportedOperationModes
+
+New in OCPP 2.1
+
+| Required | yes, when supporting V2X |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | V2XChargingCtrlr |  |
+|  | evse | * |  |
+| Variable | variableName | SupportedOperationModes |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | values from OperationModeEnumType |
+|  |  | maxLimit | The maximum length of the values list, to be defined by the implementer. |
+| Description | Lists the operation modes that are supported by the Charging Station. |  |  |
+
+###### 2.17.4. V2XLocalFrequencyUpdateThreshold
+
+New in OCPP 2.1
+
+| Required | yes, when supporting V2X operationMode LocalFrequency |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | V2XChargingCtrlr |  |
+|  | evse | * |  |
+| Variable | variableName | LocalFrequencyUpdateThreshold |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | integer |
+| Description | The amount of change in net frequency in mHz is needed to trigger a recalculation of the setpoint.<br>Typical values range from 1 to 100. |  |  |
+
+###### 2.17.5. V2X Additional Sampled Data Measurands
+
+The following configuration variables define parameters that the Charging Station shall report via
+TransactionEventRequest messages in addition to those measurands that have been defined in the standard
+SampledDataCtrlr. The sampling interval for these additional measurands is configured in
+V2XChargingCtrlr.TxUpdatedInterval. When absent, the interval value from SampledDataCtrlr.TxUpdatedInterval is used.
+
+**2.17.5.1. V2XSampledDataTxStartedMeasurands[OperationMode]**
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | V2XChargingCtrlr |  |
+|  | evse | * |  |
+| Variable | variableName | TxStartedMeasurands |  |
+|  | variableInstance | &lt;OperationMode&gt; |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | values from MeasurandEnumType |
+| Description | List of sampled measurands to send in addition to those configured in SampledDataCtrlr.TxStartedMeasurands, when the Charging Station is in V2X operation mode &lt;OperationMode&gt;. Measurands that occur in TxStartedMeasurands of both SampledDataCtrlr and in V2XChargingCtrlr are reported as one measurand. |  |  |
+
+**2.17.5.2. V2XSampledDataTxEndedMeasurands[OperationMode]**
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | V2XChargingCtrlr |  |
+|  | evse | * |  |
+| Variable | variableName | TxEndedMeasurands |  |
+|  | variableInstance | &lt;OperationMode&gt; |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | values from MeasurandEnumType |
+| Description | List of sampled measurands to send in addition to SampledDataCtrlr.TxEndedMeasurands, when the Charging Station is in V2X operaion mode &lt;OperationMode&gt;. Measurands that occur in TxEndedMeasurands of both SampledDataCtrlr and in V2XChargingCtrlr are reported as one measurand. |  |  |
+
+**2.17.5.3. V2XSampledDataTxEndedInterval[OperationMode]**
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | V2XChargingCtrlr |  |
+|  | evse | * |  |
+| Variable | variableName | TxEndedInterval |  |
+|  | variableInstance | &lt;OperationMode&gt; |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | unit | s |
+|  |  | dataType | integer |
+| Description | The interval used to sample the list of measurands in V2XChargingCtrlr.TxEndedMeasurands, while the Charging Station is in V2X operation mode &lt;OperationMode&gt;. When absent the interval defaults to that in SampledDataCtrlr.TxEndedInterval. Measurands that occur in TxEndedMeasurands of both SampledDataCtrlr and in V2XChargingCtrlr are reported as with the sampling interval of V2XChargingCtrlr.TxEndedInterval. |  |  |
+
+**2.17.5.4. V2XSampledDataTxUpdatedMeasurands[OperationMode]**
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | V2XChargingCtrlr |  |
+|  | evse | * |  |
+| Variable | variableName | TxUpdatedMeasurands |  |
+|  | variableInstance | &lt;OperationMode&gt; |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | values from MeasurandEnumType |
+| Description | List of sampled measurands to send in addition to SampledDataCtrlr.TxUpdatedMeasurands, when the Charging Station is in V2X operation mode &lt;OperationMode&gt;. Measurands that occur in TxUpdatedMeasurands of both SampledDataCtrlr and in V2XChargingCtrlr are reported as one measurand. |  |  |
+
+**2.17.5.5. V2XSampledDataTxUpdatedInterval[OperationMode]**
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | V2XChargingCtrlr |  |
+|  | evse | * |  |
+| Variable | variableName | TxUpdatedInterval |  |
+|  | variableInstance | &lt;OperationMode&gt; |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | unit | s |
+|  |  | dataType | integer |
+| Description | The interval used to sample the list of measurands in V2XChargingCtrlr.TxUpdatedMeasurands, while the Charging Station is in V2X operation mode &lt;OperationMode&gt;. When absent the interval defaults to that in SampledDataCtrlr.TxUpdatedInterval. Measurands that occur in TxUpdatedMeasurands of both SampledDataCtrlr and in V2XChargingCtrlr are reported as with the sampling interval of V2XChargingCtrlr.TxUpdatedInterval. |  |  |
+
+###### 2.17.6. V2X Local Load Balancing
+
+The following variables control upper and lower threshold and offsets for local load balancing.
+
+**2.17.6.1. V2XLocalLoadBalancing[UpperThreshold]**
+
+New in OCPP 2.1
+
+| Required | yes, when supporting V2X operationMode LocalLoadBalancing |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | V2XChargingCtrlr |  |
+|  | evse | * |  |
+| Variable | variableName | LocalLoadBalancing |  |
+|  | variableInstance | UpperThreshold |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | decimal |
+| Description | When power (in Watts) exceeds this limit, the local load balancing mechanism will try limit the power to a maximum of UpperThreshold + UpperOffset. |  |  |
+
+**2.17.6.2. V2XLocalLoadBalancing[LowerThreshold]**
+
+New in OCPP 2.1
+
+| Required | yes, when supporting V2X operationMode LocalLoadBalancing |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | V2XChargingCtrlr |  |
+|  | evse | * |  |
+| Variable | variableName | LocalLoadBalancing |  |
+|  | variableInstance | LowerThreshold |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | decimal |
+| Description | When power (in Watts) drops below this limit, the local load balancing mechanism will try to keep the power to a minimum of LowerThreshold + LowerOffset. |  |  |
+
+**2.17.6.3. V2XLocalLoadBalancing[UpperOffset]**
+
+New in OCPP 2.1
+
+| Required | yes, when supporting V2X operationMode LocalLoadBalancing |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | V2XChargingCtrlr |  |
+|  | evse | * |  |
+| Variable | variableName | LocalLoadBalancing |  |
+|  | variableInstance | UpperOffset |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | decimal |
+| Description | An offset value (in Watts) to add to the UpperThreshold. This allows for some tuning of the upper limit without changing the threshold value. |  |  |
+
+**2.17.6.4. V2XLocalLoadBalancing[LowerOffset]**
+
+New in OCPP 2.1
+
+> **Errata 2026-09, item 2.37: Page 792 - (2026-02) - New configuration variable AutoThresholds**
+>
+> **V2XLocalLoadBalancing[AutoThresholds]**
+>
+> New in OCPP 2.1
+>
+> | Required | no |  |  |
+> | --- | --- | --- | --- |
+> | Component | componentName | V2XChargingCtrlr |  |
+> |  | evse | * |  |
+> | Variable | variableName | LocalLoadBalancing |  |
+> |  | variableInstance | AutoThresholds |  |
+> |  | variableAttributes | mutability | ReadWrite |
+> |  | variableCharacteristics | dataType | boolean |
+> | Description | When set to true, this will automatically set the value of UpperThreshold to the minimum charging power of the EV (minChargePower) and the value of LowerThreshold to the minus the minimum discharging rate (minDischargePower) from the NotifyEVChargingNeedsRequest message.<br>This ensures that the load balancing algorithm will not provide setpoints that cannot be achieved by EV. |  |  |
+
+| Required | yes, when supporting V2X operationMode LocalLoadBalancing |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | V2XChargingCtrlr |  |
+|  | evse | * |  |
+| Variable | variableName | LocalLoadBalancing |  |
+|  | variableInstance | LowerOffset |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | decimal |
+| Description | An offset value (in Watts) to add to the LowerThreshold. This allows for some tuning of the lower limit without changing the threshold value. |  |  |
+
+###### 2.17.7. FrequencySimulator Component
+
+The FrequencySimulator is an optional component that can simulate net frequencies during a certification process. It is
+a component that is reported as part of an EVSE and when enabled it only applies to that EVSE.
+
+**2.17.7.1. FrequencySimulatorEnabled**
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | FrequencySimulator |  |
+|  | evse | * |  |
+| Variable | variableName | Enabled |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | This variable must be set to true in order to activate the FrequencySimulator and gather data with the DataCollector. Sampling of data will occur between DateTime["Start"] and DateTime["End"]. |  |  |
+
+**2.17.7.2. FrequencySimulatorDateTime[Start]**
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | FrequencySimulator |  |
+|  | evse | * |  |
+| Variable | variableName | DateTime |  |
+|  | variableInstance | Start |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | dateTime |
+| Description | If Enabled the FrequencySimulator will simulate a net frequency as long as time &gt;= DateTime["Start"] and time &lt; DateTime["End"]. |  |  |
+
+**2.17.7.3. FrequencySimulatorDateTime[End]**
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | FrequencySimulator |  |
+|  | evse | * |  |
+| Variable | variableName | DateTime |  |
+|  | variableInstance | End |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | dateTime |
+| Description | If Enabled the FrequencySimulator will simulate a net frequency as long as time &gt;= DateTime["Start"] and time &lt; DateTime["End"]. |  |  |
+
+**2.17.7.4. FrequencySimulatorSchedule**
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | FrequencySimulator |  |
+|  | evse | * |  |
+| Variable | variableName | FrequencySchedule |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | string |
+| Description | A JSON-formatted string with an array of { time, freq } pairs, in which time is time in seconds (as integer) relative to the beginning of the schedule at DateTime("Start") and freq is the frequency to be simulated during that period in Hz (as decimal). Behaviour is similar to that of a ChargingSchedulePeriodType, i.e. the start of a new period marks the end of the previous period and the final period lasts until DateTime["End"].<br>Example: "[ { "time": 0, "freq": 50.0 }, { "time": 60, "freq": 49.2 }, { "time": 300, "freq": 47.8 } ]". |  |  |
+
+###### 2.17.8. DataCollector Component
+
+The DataCollector is an optional component that collects samples of measurands at a high frequency, typically with
+subsecond intervals. It is a component that is reported as part of an EVSE and when enabled it only applies to that
+EVSE. The samples are logged internally in the Charging Station and can be retrieved in bulk with the GetLogRequest by
+specifying LogEnumType DataCollectorLog. For small intervals and lots of data it is much more efficient to use the
+DataCollector than installing a sampling monitor.
+
+Its purpose is to collect high frequency samples (less than 100 ms intervals) that are needed during the certification
+process of a Charging Station that is doing local frequency control. The DataCollector component is, however, not
+specific to V2X operations and can be used for any sampling.
+
+**2.17.8.1. DataCollectorEnabled**
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | DataCollector |  |
+|  | evse | * |  |
+| Variable | variableName | Enabled |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | boolean |
+| Description | This variable must be set to True in order to activate the DataCollector. Sampling of data will occur between DateTime["Start"] and DateTime["End"]. |  |  |
+
+**2.17.8.2. DataCollectorDateTime[Start]**
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | DataCollector |  |
+|  | evse | * |  |
+| Variable | variableName | DateTime |  |
+|  | variableInstance | Start |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | dateTime |
+| Description | If Enabled the DataCollector will start sampling measurands from SampledMeasurands as long as time &gt;= DateTime["Start"] and time &lt; DateTime["End"]. |  |  |
+
+**2.17.8.3. DataCollectorDateTime[End]**
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | DataCollector |  |
+|  | evse | * |  |
+| Variable | variableName | DateTime |  |
+|  | variableInstance | End |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | dateTime |
+| Description | If Enabled the DataCollector will start sampling measurands from SampledMeasurands as long as time &gt;= DateTime["Start"] and time &lt; DateTime["End"]. |  |  |
+
+**2.17.8.4. DataCollectorSampledMeasurands**
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | DataCollector |  |
+|  | evse | * |  |
+| Variable | variableName | SampledMeasurands |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | MemberList |
+|  |  | valuesList | values from MeasurandEnumType |
+|  |  | maxLimit | Maximum length of the memberlist as a CSV formatted string. |
+| Description | The set of measurands to be sampled by the DataCollector. Samples are always appended to the DataCollectorLog until it is retrieved by a GetLogRequest(DataCollectorLog), after which it is cleared. |  |  |
+
+**2.17.8.5. DataCollectorSamplingInterval**
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | DataCollector |  |
+|  | evse | * |  |
+| Variable | variableName | SamplingInterval |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | unit | s |
+|  |  | dataType | decimal |
+| Description | The sampling interval in seconds. |  |  |
+
+##### 2.18. DER Control related
+
+###### 2.18.1. DCDERCtrlr
+
+New in OCPP 2.1
+
+The DCDERCtrlr component holds DER capabilities of the DC inverter of the EVSE in the Charging Station. The component is
+located at the EVSE level, since it represents the DER capabilities, also referred to as nameplate information, of the
+EVSE.
+
+| Variable | Data Type | M/O | Description |
+| --- | --- | --- | --- |
+| MaxW | decimal | M | Active power rating in watts at unity power factor |
+| OverExcitedW | decimal | M | Active power rating in watts at specified over-excited power factor |
+| OverExcitedPF | decimal | M | Over-excited power factor |
+| UnderExcitedW | decimal | M | Active power rating in watts at specified under-excited power factor |
+| UnderExcitedPF | decimal | M | Under-excited power factor |
+| MaxVA | decimal | M | Maximum apparent power rating in voltamperes |
+| MaxVar | decimal | M | Maximum injected reactive power rating in vars |
+| MaxVarNeg | decimal | M | Maximum absorbed reactive power rating in vars |
+| MaxChargeRateW | decimal | M | Maximum active power charge rating in watts |
+| MaxChargeRateVA | decimal | M | Maximum apparent power charge rating in voltamperes; may differ from the apparent power maximum rating |
+| VNom | decimal | O | Nominal ac voltage rating in rms volts |
+| MaxV | decimal | O | Maximum ac voltage rating in rms volts |
+| MinV | decimal | O | Minimum ac voltage rating in rms volts |
+| ModesSupported | MemberList of DERControlEnumType | M | Indication of support for each control mode function |
+| InverterManufacturer | string | M | Manufacturer of inverter |
+| InverterModel | string | M | Model of inverter |
+| InverterSerialNumber | string | O | Serial number of inverter |
+| InverterSwVersion | string | M | Software version of inverter |
+| InverterHwVersion | string | M | Hardware version of inverter |
+| IslandingDetectionMethod | OptionList of IslandingDetectionEnumType | O | Type of islanding detection method |
+| IslandingDetectionTripTime | decimal | O | Time until tripping after island detection |
+| ReactiveSusceptance | decimal | M | Reactive susceptance that remains connected to the electrical power system in the cease to energize and trip state |
+
+M/O = "mandatory when DER control supported" or "optional"
+
+###### 2.18.2. ACDERCtrlr
+
+New in OCPP 2.1
+
+The ACDERCtrlr component holds DER capabilities that the EVSE of the Charging Station can emulate by using ISO 15118-20
+ChargeLoop messages to control the inverter in the EV. The component is located at the EVSE level, since it represents
+the DER capabilities of the EVSE.
+
+If the modesSupported variable is an empty list, then all DER capabilities must be provided by the EV.
+
+| Variable | Data Type | M/O | Description |
+| --- | --- | --- | --- |
+| ModesSupported | MemberList of DERControlEnumType | M | Indication of support for each control mode function |
+
+M/O = "mandatory when DER control supported" or "optional"
+
+##### 2.19. Battery Swapping related
+
+###### 2.19.1. BatterySwapOrder
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | BatterySwapCtrlr |  |
+| Variable | variableName | SwapOrder |  |
+|  | variableAttributes | mutability | ReadOnly/ReadWrite |
+|  | variableCharacteristics | dataType | OptionList |
+|  |  | valuesList | "In-Out", "Out-In" |
+| Description | The order in which swapping needs to be done.<br>The default order is "In-Out", which means that the old (empty) battery is inserted first, before the new (charged) battery is extracted.<br>The reverse process, however, also exists. If that is the case, SwapOrder is set to "Out-In".<br>If BatterySwapCtrlr.SwapOrder is absent, the default method (In-Out) is assumed. |  |  |
+
+###### 2.19.2. BatterySwapTargetSoc
+
+New in OCPP 2.1
+
+| Required | yes, when supporting battery swapping |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | BatterySwapCtrlr |  |
+| Variable | variableName | TargetSoc |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | integer |
+| Description | The state of charge that a battery must have in order to be eligible for swapping. TargetSoc must be smaller or equal to MaxSoc. A battery will continue to be charged until MaxSoc. |  |  |
+
+###### 2.19.3. BatterySwapMaxSoc
+
+New in OCPP 2.1
+
+| Required | yes, when supporting battery swapping |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | BatterySwapCtrlr |  |
+| Variable | variableName | MaxSoc |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | integer |
+| Description | The maximum state of charge that a battery will be charged to. |  |  |
+
+###### 2.19.4. BatterySwapIdtoken
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | BatterySwapCtrlr |  |
+| Variable | variableName | IdToken |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | string |
+| Description | The idToken that is used for charging transactions of swap batteries. If absent or empty string, then tokenType = "NoAuthorization" is used, else the given value is used as idToken with tokenType = Central. |  |  |
+
+###### 2.19.5. BatterySwapInTimeout
+
+New in OCPP 2.1
+
+| Required | yes, when supporting battery swapping |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | BatterySwapCtrlr |  |
+| Variable | variableName | Timeout |  |
+|  | variableInstance | In |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | integer |
+| Description | Timeout in seconds in which a set of batteries must be inserted after successful authorization. |  |  |
+
+###### 2.19.6. BatterySwapOutTimeout
+
+New in OCPP 2.1
+
+| Required | yes, when supporting battery swapping |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | BatterySwapCtrlr |  |
+| Variable | variableName | Timeout |  |
+|  | variableInstance | Out |  |
+|  | variableAttributes | mutability | ReadWrite |
+|  | variableCharacteristics | dataType | integer |
+| Description | Timeout in seconds in which the set of batteries that is offered by Charging Station to take out in exchange for the inserted set of batteries must be removed. |  |  |
+
+###### 2.19.7. BatteryCartridgeAvailable
+
+New in OCPP 2.1
+
+| Required | yes, when supporting battery swapping |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | BatteryCartridge |  |
+|  | evse | * |  |
+| Variable | variableName | Available |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | boolean |
+| Description | Value is true when a battery cartridge is present in the battery slot. |  |  |
+
+###### 2.19.8. BatteryCartridgeSoC
+
+New in OCPP 2.1
+
+| Required | yes, when supporting battery swapping |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | BatteryCartridge |  |
+|  | evse | * |  |
+| Variable | variableName | SoC |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | The component BatteryCartridge refers to the battery that is inserted at the EVSE. The variable SoC represents current state of charge as a percentage from 0..100. |  |  |
+
+###### 2.19.9. BatteryCartridgeSoH
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | BatteryCartridge |  |
+|  | evse | * |  |
+| Variable | variableName | SoH |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | integer |
+| Description | The component BatteryCartridge refers to the battery that is inserted at the EVSE. The variable SoH represents current state of health as a value from 0..100. |  |  |
+
+###### 2.19.10. BatteryCartridgeWorkingMode
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | BatteryCartridge |  |
+|  | evse | * |  |
+| Variable | variableName | WorkingMode |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | OptionList |
+|  |  | valuesList | "CC, CV, Full, Ready, Standby" |
+| Description | This variable represents the current working mode of the battery.<br>CC: Continuous Current,<br>CV: Continuous Voltage,<br>Full: Fully Charged,<br>Ready: Ready to be charged,<br>Standby: Battery slot is empty<br><br>This optional variable can be sent to or monitored by CSMS for information. |  |  |
+
+###### 2.19.11. BatterySlotStatus
+
+New in OCPP 2.1
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | Connector |  |
+|  | evse | * |  |
+| Variable | variableName | SlotStatus |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | OptionList |
+|  |  | valuesList | "Open, Locked, Faulted" |
+| Description | This variable represents the status of the door of the battery slot.<br><br>This optional variable can be sent to or monitored by CSMS for information. |  |  |
+
+**2.19.11.1. Example representation of a battery swap station in device model**
+
+A battery swap station can be mapped onto the standard 3-tier model of a charging station. A battery slot is mapped onto
+an EVSE. The battery slot type is represented by the connector type. Variables associated with the inserted battery
+cartridge are represented by a BatteryCartridge component, which is only Available when a cartridge is inserted. The
+table below represents a battery swap station with two battery slots in which only slot #2 contains a battery cartridge.
+
+| Component |  |  |  | Variable |  | VariableAttribute |  | VariableCharacteristics |  |  |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| name | evse id | evse connectorId | instance | name | instance | type | value | dataType | maxLimit | supports Monitoring |
+| ChargingStation |  |  |  | Available |  | Actual | true | boolean |  | false |
+| ChargingStation |  |  |  | AvailabilityState |  | Actual | Available | boolean |  | true |
+| BatterySwapCtrlr |  |  |  | TargetSoC |  | Actual | 70 | integer | 100 | false |
+| BatterySwapCtrlr |  |  |  | MaxSoC |  | Actual | 80 | integer | 100 | false |
+| BatterySwapCtrlr |  |  |  | IdToken |  | Actual | BSS-001 | string |  | false |
+| EVSE | 1 |  |  | Available |  | Actual | true | boolean |  | false |
+| EVSE | 1 |  |  | AvailabilityState |  | Actual | Available | OptionList |  | true |
+| EVSE | 1 |  |  | Power |  | Actual | 0.0 | decimal | 22000.0 | true |
+| Connector | 1 | 1 |  | Available |  | Actual | true | boolean |  | false |
+| Connector | 1 | 1 |  | ConnectorType |  | Actual | bBatterySlot | string |  | false |
+| Connector | 1 | 1 |  | SlotStatus |  | Actual | Open | OptionList |  | true |
+| BatteryCartridge | 1 | 1 |  | Available |  | Actual | false | boolean |  | true |
+| BatteryCartridge | 1 | 1 |  | Temperature |  | Actual | 0 | decimal |  | true |
+| BatteryCartridge | 1 | 1 |  | SoC |  | Actual | 0 | integer |  | true |
+| BatteryCartridge | 1 | 1 |  | WorkingMode |  | Actual | CC | OptionList |  | true |
+| EVSE | 2 |  |  | Available |  | Actual | true | boolean |  | false |
+| EVSE | 2 |  |  | AvailabilityState |  | Actual | Occupied | optionList |  | true |
+| EVSE | 2 |  |  | Power |  | Actual | 4100.0 | decimal | 5000.0 | true |
+| Connector | 2 | 1 |  | Available |  | Actual | true | boolean |  | false |
+| Connector | 2 | 1 |  | AvailabilityState |  | Actual | Occupied | optionList |  | true |
+| Connector | 2 | 1 |  | ConnectorType |  | Actual | bBatterySlot | string |  | false |
+| Connector | 1 | 1 |  | SlotStatus |  | Actual | Locked | OptionList |  | true |
+| BatteryCartridge | 2 | 1 |  | Available |  | Actual | true | boolean |  | true |
+| BatteryCartridge | 2 | 1 |  | Temperature |  | Actual | 35 | decimal |  | true |
+| BatteryCartridge | 2 | 1 |  | SoC |  | Actual | 51 | integer |  | true |
+| BatteryCartridge | 2 | 1 |  | WorkingMode |  | Actual | CC | OptionList |  | true |
+
+> **NOTE**: The BatteryCartridge component a EVSE #1 is absent. As a result the Available variable is false. The
+> other<br>variables (like Temperature, SoC) still exist in the device model, but have no meaning when the battery
+> cartridge is not present.
+
+##### 2.20. Device Model hierarchy variables
+
+New in OCPP 2.1
+
+See Part 1 "Device Model Hierarchy" for the purpose of these variables.
+
+The value of a XxxParent variable (Communication/Electrical/Logical/PhysicalParent) is a shorthand notation that points
+to the parent component, as follows:<br>"[EvseId[#ConnectorId]/]Component[#Instance]".
+
+in which parts between square brackets "[]" are optional.
+
+For example:
+
+- To reference the Charging Station tier component "PowerBank" with instance "1", the variable value is "PowerBank#1"
+- To reference the EVSE tier component on evseId #2 named "Meter" with instance "1" the variable value is "2/Meter#1"
+- To reference the Connector tier component on evseId #2 and connectorId #1 named "Shutter" with no instance, the
+  variable value is "2#1/Shutter"
+
+###### 2.20.1. CommunicationParent
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | &lt;any&gt; |  |
+| Variable | variableName | CommunicationParent |  |
+|  | variableInstance | &lt;any&gt; or none |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | string |
+| Description | Points to a communication parent component (data flow source), to allow rendering the communication hierarchy in a UI.<br>Value format: [EvseId[#ConnectorId]/]Component[#Instance] |  |  |
+
+###### 2.20.2. ElectricalParent
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | &lt;any&gt;&gt; |  |
+| Variable | variableName | ElectricalParent |  |
+|  | variableInstance | &lt;any&gt; or none |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | string |
+| Description | Points to a electrical parent component (energy flow source), to allow rendering the electrical hierarchy in a UI.<br>Value format: [EvseId[#ConnectorId]/]Component[#Instance] |  |  |
+
+###### 2.20.3. LogicalParent
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | &lt;any&gt;&gt; |  |
+| Variable | variableName | LogicalParent |  |
+|  | variableInstance | &lt;any&gt; or none |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | string |
+| Description | Points to a logical parent component, to allow rendering a comprehensive overview of the Charging Station components in a UI.<br>Value format: [EvseId[#ConnectorId]/]Component[#Instance] |  |  |
+
+###### 2.20.4. PhysicalParent
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | &lt;any&gt;&gt; |  |
+| Variable | variableName | PhysicalParent |  |
+|  | variableInstance | &lt;any&gt; or none |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | string |
+| Description | Points to a physical parent component (container), to allow rendering an overview of the Charging Station component locations in a UI.<br>Value format: [EvseId[#ConnectorId]/]Component[#Instance] |  |  |
+
+###### 2.20.5. Label
+
+| Required | no |  |  |
+| --- | --- | --- | --- |
+| Component | componentName | &lt;any&gt;&gt; |  |
+| Variable | variableName | Label |  |
+|  | variableInstance | &lt;any&gt; or none |  |
+|  | variableAttributes | mutability | ReadOnly |
+|  | variableCharacteristics | dataType | string |
+| Description | Specifies a non-unique label to be used in a hierarchy UI rendering, in place of the unique component name and instance, in case a duplicate label is needed (e.g. when a component physically contained in a parent component has the same label as a component contained in another parent component). |  |  |
