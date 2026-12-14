@@ -13,7 +13,7 @@ repo_url="https://github.com/aasanchez/ocpp.md"
 
 rm -rf "$out"
 mkdir -p "$out/assets"
-cp "$site/style.css" "$site/diagrams.js" "$site"/assets/* "$out/assets/"
+cp "$site/style.css" "$site/diagrams.js" "$site/notice.js" "$site"/assets/* "$out/assets/"
 touch "$out/.nojekyll"
 
 # Mermaid is copied into the site, so the pages load no third-party script.
