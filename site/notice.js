@@ -22,10 +22,19 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    var notice = document.getElementById("notice");
     var button = document.getElementById("notice-ok");
-    if (!button) {
+    if (!notice || !button) {
       return;
     }
+
+    // Reserve the banner's real height at the end of the page.
+    function reserve() {
+      root.style.setProperty("--notice-height", notice.offsetHeight + "px");
+    }
+    reserve();
+    window.addEventListener("resize", reserve);
+
     button.addEventListener("click", function () {
       try {
         window.localStorage.setItem(key, String(Date.now()));
