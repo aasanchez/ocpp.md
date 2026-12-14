@@ -3,17 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>$pagetitle$</title>
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/mermaid.min.js" defer></script>
-<script src="assets/diagrams.js" defer></script>
+<meta name="description" content="$description$">
+$if(canonical)$
+<link rel="canonical" href="$canonical$">
+$endif$
+$if(noindex)$
+<meta name="robots" content="noindex">
+$endif$
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OCPP specifications">
+<meta property="og:title" content="$pagetitle$">
+<meta property="og:description" content="$description$">
+$if(canonical)$
+<meta property="og:url" content="$canonical$">
+$endif$
+<meta property="og:image" content="$siteurl$assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OCPP specifications: OCPP 1.6, 2.0.1 and 2.1 as plain HTML">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="$base$assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="$base$assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="$base$assets/apple-touch-icon.png">
+<link rel="stylesheet" href="$base$assets/style.css">
+<script src="$base$assets/diagrams.js" defer></script>
 </head>
 <body>
 <nav>
-<a href="index.html">Index</a> |
-<a href="ocpp16.html">OCPP 1.6</a> |
-<a href="ocpp201.html">OCPP 2.0.1</a> |
-<a href="ocpp21.html">OCPP 2.1</a>
+<a href="$base$index.html">Index</a> |
+<a href="$base$ocpp16.html">OCPP 1.6</a> |
+<a href="$base$ocpp201.html">OCPP 2.0.1</a> |
+<a href="$base$ocpp21.html">OCPP 2.1</a>
 $if(source)$<span class="source"><a href="$source$">Markdown source</a></span>$endif$
 </nav>
 <main>

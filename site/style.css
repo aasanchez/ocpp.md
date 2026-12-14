@@ -62,12 +62,22 @@ ol {
 }
 
 /* The table of contents at the top of each page. */
-main > h1 + ul ul {
+section.level1 > h1 + ul ul {
   margin: 0;
 }
 
-main > h1 + ul li {
+section.level1 > h1 + ul li {
   margin: 0;
+}
+
+
+/* The browser skips layout of third-level sections far off screen. This
+   keeps the large pages fast. Links to sections and find in page still
+   work. Do not add this to nested section levels: Chrome then misplaces
+   sections after a jump to a link target. */
+section.level3 {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1500px;
 }
 
 blockquote {
@@ -131,7 +141,32 @@ th {
   text-align: left;
 }
 
+@media (max-width: 600px) {
+  html {
+    font-size: 14px;
+  }
+
+  body {
+    padding: 0.75rem 0.75rem 3rem;
+  }
+
+  nav .source {
+    float: none;
+    display: block;
+    margin-top: 0.3rem;
+  }
+
+  ul,
+  ol {
+    padding-left: 2ch;
+  }
+}
+
 @media print {
+  section.level3 {
+    content-visibility: visible;
+  }
+
   nav {
     display: none;
   }
