@@ -28,6 +28,7 @@ $endif$
 <link rel="icon" href="$base$assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="$base$assets/apple-touch-icon.png">
 <link rel="stylesheet" href="$base$assets/style.css">
+<script src="$base$assets/notice.js"></script>
 <script src="$base$assets/diagrams.js" defer></script>
 </head>
 <body>
@@ -38,14 +39,15 @@ $endif$
 <a href="$base$ocpp21.html">OCPP 2.1</a>
 $if(source)$<span class="source"><a href="$source$">Markdown source</a></span>$endif$
 </nav>
-<aside class="notice" role="note" aria-label="About this site">
-<p><strong>Unofficial auxiliary site.</strong> All copyrights in the OCPP
-specifications belong to the Open Charge Alliance (OCA), not to this site.</p>
-<p>For authoritative information, use the official documentation on the
-<a href="https://openchargealliance.org/my-oca/ocpp/">OCA website</a>.</p>
-</aside>
 <main>
 $body$
 </main>
+<aside class="notice" id="notice" aria-label="About this site">
+<p><strong>Unofficial auxiliary site.</strong> All copyrights in the OCPP
+specifications belong to the Open Charge Alliance (OCA), not to this site.
+For authoritative information, use the official documentation on the
+<a href="https://openchargealliance.org/my-oca/ocpp/">OCA website</a>.</p>
+<button type="button" id="notice-ok">I understand</button>
+</aside>
 </body>
 </html>
