@@ -66,12 +66,14 @@ a {
 /* Without JavaScript the banner cannot be hidden, so it stays at the end
    of the page, in normal flow. With JavaScript it is fixed at the bottom
    of the screen and has a button. */
-html.js .notice {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 10;
+@media screen {
+  html.js .notice {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+  }
 }
 
 html.js .notice button {
@@ -84,8 +86,10 @@ html.notice-hidden .notice {
 
 /* Keep the end of the page readable above the banner. notice.js sets
    --notice-height to the banner's real height. */
-html.js:not(.notice-hidden) body {
-  padding-bottom: calc(var(--notice-height, 10rem) + 1rem);
+@media screen {
+  html.js:not(.notice-hidden) body {
+    padding-bottom: calc(var(--notice-height, 10rem) + 1rem);
+  }
 }
 
 a:visited {
