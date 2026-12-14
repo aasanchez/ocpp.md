@@ -5,7 +5,9 @@ is built from a Markdown file in [aasanchez/ocpp.md](https://github.com/aasanche
 The Markdown files are a faithful copy of the official PDF documents from the
 Open Charge Alliance, with the published errata as marked notes.
 
-| Page | Contents |
+Open a specification:
+
+| Specification | Contents |
 | --- | --- |
 | [OCPP 1.6](ocpp16.html) | OCPP 1.6 Edition 2 and OCPP-J 1.6 |
 | [OCPP 2.0.1](ocpp201.html) | OCPP 2.0.1 Edition 4, Parts 0 to 6 |

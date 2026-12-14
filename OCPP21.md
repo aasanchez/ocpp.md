@@ -17690,7 +17690,7 @@ Table 152. Q01 - Requirements
 >
 > |  | ID. | Precondition | Requirements | Note |
 > | --- | --- | --- | --- | --- |
-> | Old | Q01.FR.02 | When Charging Station’s ISO15118Ctrlr.Enabled = true and V2XChargingCtrlr.Enabled = true AND<br>Charging Station starts an ISO 15118-20 transaction | Charging Station SHALL add EVCCID to idToken in [transactioneventrequest](eventType=Started) in idToken.additionalInfo.additionalId Token and with idToken.additionalInfo.type set to "EVCCID". | This transaction may become bidirectional. This is needed in case CSMS uses the EVCCID of vehicle to decide whether to allow V2X. |
+> | Old | Q01.FR.02 | When Charging Station’s ISO15118Ctrlr.Enabled = true and V2XChargingCtrlr.Enabled = true AND<br>Charging Station starts an ISO 15118-20 transaction | Charging Station SHALL add EVCCID to idToken in \[transactioneventrequest\](eventType=Started) in idToken.additionalInfo.additionalId Token and with idToken.additionalInfo.type set to "EVCCID". | This transaction may become bidirectional. This is needed in case CSMS uses the EVCCID of vehicle to decide whether to allow V2X. |
 > | New | Q01.FR.02 | When Charging Station’s ISO15118Ctrlr.Enabled = true and V2XChargingCtrlr.Enabled = true AND<br>Charging Station starts an ISO 15118-20 transaction | Charging Station SHALL add EVCCID in the first TransactionEventRequest that occurs after Charging Station received the EVCCID from EV by providing it as part of the idToken in idToken.additionalInfo.additionalId Token with idToken.additionalInfo.type set to "EVCCID” | This may result in the idToken being sent for the second time. EVCCID is needed in case CSMS uses it to decide whether to allow V2X if requested. |
 
 ##### Q02 - Starting in operationMode ChargingOnly before enabling V2X
@@ -30111,7 +30111,7 @@ required for normal operation.
 | ChargingTime | Total time duration that EV is taking energy from an EVSE. Short pauses in charging (e.g. battery pre-, post-conditioning) are included |
 | PostChargingTime | Total time since EV has taken energy from EVSE |
 | Count[ChargingProfiles] | Charging Profiles present |
-| Count[ChargingProfiles](MaxLimit) | Maximum Charging Profiles supported |
+| Count\[ChargingProfiles\](MaxLimit) | Maximum Charging Profiles supported |
 | ISO15118EvseId | The name of the EVSE in the string format as required by ISO 15118 and IEC 63119-2. Example: "DE*ICE*E*1234567890*1" |
 
 ##### 3.2.30. ExternalTemperatureSensor
