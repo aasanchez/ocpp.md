@@ -27,6 +27,18 @@ a {
   color: #00e;
 }
 
+/* The notice at the top of every page: this is not the official source. */
+.notice {
+  border: 3px solid #000;
+  padding: 0.5rem 1.5ch;
+  margin: 0 0 1.5rem;
+  font-size: 1.15rem;
+}
+
+.notice p {
+  margin: 0.4em 0;
+}
+
 a:visited {
   color: #551a8b;
 }
@@ -163,6 +175,9 @@ th {
 }
 
 @media print {
+  .notice {
+    font-size: 1rem;
+  }
   section.level3 {
     content-visibility: visible;
   }

@@ -1,9 +1,13 @@
 # OCPP specifications
 
-The Open Charge Point Protocol (OCPP) specifications as plain HTML. Each page
-is built from a Markdown file in [aasanchez/ocpp.md](https://github.com/aasanchez/ocpp.md).
-The Markdown files are a faithful copy of the official PDF documents from the
-Open Charge Alliance, with the published errata as marked notes.
+The Open Charge Point Protocol (OCPP) specifications as plain HTML, for easier
+reading and searching. The Open Charge Alliance (OCA) owns all copyrights in
+these specifications. The official documents are on the [OCA website](https://openchargealliance.org/my-oca/ocpp/).
+
+Each page is built from a Markdown file in
+[aasanchez/ocpp.md](https://github.com/aasanchez/ocpp.md). The Markdown files
+follow the official PDF documents, with the published errata as marked notes.
+If this site and the official documents differ, the official documents apply.
 
 Open a specification:
 

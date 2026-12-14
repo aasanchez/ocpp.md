@@ -38,18 +38,18 @@ page() { # page <source.md> <output.html> <title> <description>
 
 page OCPP16.md ocpp16.html \
   "OCPP 1.6 specification (Edition 2) with OCPP-J 1.6" \
-  "The Open Charge Point Protocol 1.6 Edition 2 and OCPP-J 1.6 specifications as one plain HTML page, with errata as marked notes."
+  "Unofficial copy of the Open Charge Point Protocol 1.6 Edition 2 and OCPP-J 1.6 specifications as one plain HTML page, with errata as marked notes."
 page OCPP201.md ocpp201.html \
   "OCPP 2.0.1 specification (Edition 4), Parts 0 to 6" \
-  "The Open Charge Point Protocol 2.0.1 Edition 4 specification, Parts 0 to 6, as one plain HTML page, with errata as marked notes."
+  "Unofficial copy of the Open Charge Point Protocol 2.0.1 Edition 4 specification, Parts 0 to 6, as one plain HTML page, with errata as marked notes."
 page OCPP21.md ocpp21.html \
   "OCPP 2.1 specification (Edition 2), Parts 0 to 6" \
-  "The Open Charge Point Protocol 2.1 Edition 2 specification, Parts 0 to 6, as one plain HTML page, with errata as marked notes."
+  "Unofficial copy of the Open Charge Point Protocol 2.1 Edition 2 specification, Parts 0 to 6, as one plain HTML page, with errata as marked notes."
 
 pandoc --from gfm --to html5 --standalone --section-divs --wrap=none --lua-filter "$site/links.lua" \
   --template "$site/template.html" \
   --metadata pagetitle="OCPP specifications: OCPP 1.6, 2.0.1 and 2.1 as plain HTML" \
-  --variable description="The Open Charge Point Protocol (OCPP) 1.6, 2.0.1 and 2.1 specifications as plain, searchable HTML pages." \
+  --variable description="Unofficial copy of the Open Charge Point Protocol (OCPP) 1.6, 2.0.1 and 2.1 specifications as plain, searchable HTML. The Open Charge Alliance owns all copyrights." \
   --variable siteurl="$SITE_URL" \
   --variable canonical="$SITE_URL" \
   --output "$out/index.html" "$site/index.md"
