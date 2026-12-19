@@ -279,6 +279,110 @@
       - [6.2.3. What it does and does not secure](#623-what-it-does-and-does-not-secure)
       - [6.2.4. Applicability to OCPP-S](#624-applicability-to-ocpp-s)
   - [7. Configuration](#7-configuration)
+- [Improved security for OCPP 1.6-J](#improved-security-for-ocpp-16-j)
+  - [Version History](#version-history-2)
+  - [1. Scope](#1-scope-1)
+    - [1.1. Edition 4](#11-edition-4)
+    - [1.2. Security Objectives](#12-security-objectives)
+    - [1.3. Design Considerations](#13-design-considerations)
+    - [1.4. OCPP-J Only](#14-ocpp-j-only)
+    - [1.5. General documentation remarks](#15-general-documentation-remarks)
+    - [1.6. Conventions](#16-conventions)
+    - [1.7. References](#17-references)
+  - [2. Secure connection setup](#2-secure-connection-setup)
+    - [2.1. Security Profiles](#21-security-profiles)
+    - [2.2. Generic Security Profile requirements](#22-generic-security-profile-requirements)
+    - [2.3. Unsecured Transport with Basic Authentication Profile - 1](#23-unsecured-transport-with-basic-authentication-profile---1)
+      - [2.3.1. Unsecured Transport with Basic Authentication Profile - Requirements](#231-unsecured-transport-with-basic-authentication-profile---requirements)
+    - [2.4. TLS with Basic Authentication Profile - 2](#24-tls-with-basic-authentication-profile---2)
+      - [2.4.1. TLS with Basic Authentication Profile - Requirements](#241-tls-with-basic-authentication-profile---requirements)
+    - [2.5. TLS with Client Side Certificates Profile - 3](#25-tls-with-client-side-certificates-profile---3)
+      - [2.5.1. TLS with Client Side Certificates Profile - Requirements](#251-tls-with-client-side-certificates-profile---requirements)
+    - [2.6. Keys used in OCPP](#26-keys-used-in-ocpp)
+      - [2.6.1. Certificate Properties](#261-certificate-properties)
+      - [2.6.2. Certificate Hierarchy](#262-certificate-hierarchy)
+      - [2.6.3. Certificate Revocation](#263-certificate-revocation)
+      - [2.6.4. Installation during manufacturing or installation.](#264-installation-during-manufacturing-or-installation)
+    - [A01 - Update Charge Point Password for HTTP Basic Authentication](#a01---update-charge-point-password-for-http-basic-authentication)
+      - [A01 - Update Charge Point Password for HTTP Basic Authentication - Requirements](#a01---update-charge-point-password-for-http-basic-authentication---requirements)
+    - [A02 - Update Charge Point Certificate by request of Central System](#a02---update-charge-point-certificate-by-request-of-central-system)
+      - [A02 - Update Charge Point Certificate by request of Central System - Requirements](#a02---update-charge-point-certificate-by-request-of-central-system---requirements)
+    - [A03 - Update Charge Point Certificate initiated by the Charge Point](#a03---update-charge-point-certificate-initiated-by-the-charge-point)
+      - [A03 - Update Charge Point Certificate initiated by the Charge Point - Requirements](#a03---update-charge-point-certificate-initiated-by-the-charge-point---requirements)
+    - [A05 - Upgrade Charge Point Security Profile](#a05---upgrade-charge-point-security-profile)
+      - [A05 - Upgrade Charge Point Security Profile - Requirements](#a05---upgrade-charge-point-security-profile---requirements)
+    - [M03 - Retrieve list of available certificates from a Charge Point](#m03---retrieve-list-of-available-certificates-from-a-charge-point)
+      - [M03 - Retrieve list of available certificates from a Charge Point - Requirements](#m03---retrieve-list-of-available-certificates-from-a-charge-point---requirements)
+    - [M04 - Delete a specific certificate from a Charge Point](#m04---delete-a-specific-certificate-from-a-charge-point)
+      - [M04 - Delete a specific certificate from a Charge Point - Requirements](#m04---delete-a-specific-certificate-from-a-charge-point---requirements)
+    - [M05 - Install CA certificate in a Charge Point](#m05---install-ca-certificate-in-a-charge-point)
+      - [M05 - Install CA certificate in a Charge Point - Requirements](#m05---install-ca-certificate-in-a-charge-point---requirements)
+  - [3. Security events/logging](#3-security-eventslogging)
+    - [A04 - Security Event Notification](#a04---security-event-notification)
+      - [A04 - Security Event Notification - Requirements](#a04---security-event-notification---requirements)
+    - [N01 - Retrieve Log Information](#n01---retrieve-log-information)
+      - [N01 - Retrieve Log Information - Requirements](#n01---retrieve-log-information---requirements)
+  - [4. Secure firmware update](#4-secure-firmware-update)
+    - [L01 - Secure Firmware Update](#l01---secure-firmware-update)
+      - [L01 - Secure Firmware Update - Requirements](#l01---secure-firmware-update---requirements)
+  - [5. Messages](#5-messages)
+    - [5.1. CertificateSigned.req](#51-certificatesignedreq)
+    - [5.2. CertificateSigned.conf](#52-certificatesignedconf)
+    - [5.3. DeleteCertificate.req](#53-deletecertificatereq)
+    - [5.4. DeleteCertificate.conf](#54-deletecertificateconf)
+    - [5.5. ExtendedTriggerMessage.req](#55-extendedtriggermessagereq)
+    - [5.6. ExtendedTriggerMessage.conf](#56-extendedtriggermessageconf)
+    - [5.7. GetInstalledCertificateIds.req](#57-getinstalledcertificateidsreq)
+    - [5.8. GetInstalledCertificateIds.conf](#58-getinstalledcertificateidsconf)
+    - [5.9. GetLog.req](#59-getlogreq)
+    - [5.10. GetLog.conf](#510-getlogconf)
+    - [5.11. InstallCertificate.req](#511-installcertificatereq)
+    - [5.12. InstallCertificate.conf](#512-installcertificateconf)
+    - [5.13. LogStatusNotification.req](#513-logstatusnotificationreq)
+    - [5.14. LogStatusNotification.conf](#514-logstatusnotificationconf)
+    - [5.15. SecurityEventNotification.req](#515-securityeventnotificationreq)
+    - [5.16. SecurityEventNotification.conf](#516-securityeventnotificationconf)
+    - [5.17. SignCertificate.req](#517-signcertificatereq)
+    - [5.18. SignCertificate.conf](#518-signcertificateconf)
+    - [5.19. SignedFirmwareStatusNotification.req](#519-signedfirmwarestatusnotificationreq)
+    - [5.20. SignedFirmwareStatusNotification.conf](#520-signedfirmwarestatusnotificationconf)
+    - [5.21. SignedUpdateFirmware.req](#521-signedupdatefirmwarereq)
+    - [5.22. SignedUpdateFirmware.conf](#522-signedupdatefirmwareconf)
+  - [6. Datatypes](#6-datatypes)
+    - [6.1. CertificateHashDataType](#61-certificatehashdatatype)
+    - [6.2. CertificateSignedStatusEnumType](#62-certificatesignedstatusenumtype)
+    - [6.3. CertificateStatusEnumType](#63-certificatestatusenumtype)
+    - [6.4. CertificateUseEnumType](#64-certificateuseenumtype)
+    - [6.5. CiString40Type](#65-cistring40type)
+    - [6.6. CiString128Type](#66-cistring128type)
+    - [6.7. DeleteCertificateStatusEnumType](#67-deletecertificatestatusenumtype)
+    - [6.8. FirmwareStatusEnumType](#68-firmwarestatusenumtype)
+    - [6.9. FirmwareType](#69-firmwaretype)
+    - [6.10. GenericStatusEnumType](#610-genericstatusenumtype)
+    - [6.11. GetInstalledCertificateStatusEnumType](#611-getinstalledcertificatestatusenumtype)
+    - [6.12. HashAlgorithmEnumType](#612-hashalgorithmenumtype)
+    - [6.13. LogEnumType](#613-logenumtype)
+    - [6.14. LogParametersType](#614-logparameterstype)
+    - [6.15. LogStatusEnumType](#615-logstatusenumtype)
+    - [6.16. MessageTriggerEnumType](#616-messagetriggerenumtype)
+    - [6.17. TriggerMessageStatusEnumType](#617-triggermessagestatusenumtype)
+    - [6.18. UpdateFirmwareStatusEnumType](#618-updatefirmwarestatusenumtype)
+    - [6.19. UploadLogStatusEnumType](#619-uploadlogstatusenumtype)
+  - [7. Configuration Keys](#7-configuration-keys)
+    - [7.1. AdditionalRootCertificateCheck](#71-additionalrootcertificatecheck)
+    - [7.2. AuthorizationKey](#72-authorizationkey)
+    - [7.3. CertificateSignedMaxChainSize](#73-certificatesignedmaxchainsize)
+    - [7.4. CertificateStoreMaxLength](#74-certificatestoremaxlength)
+    - [7.5. CpoName](#75-cponame)
+    - [7.6. SecurityProfile](#76-securityprofile)
+    - [7.7. AllowCentralSystemTLSWildcards](#77-allowcentralsystemtlswildcards)
+    - [7.8. AllowSecurityProfileDowngrade](#78-allowsecurityprofiledowngrade)
+    - [7.9. CertSigningWaitMinimum](#79-certsigningwaitminimum)
+    - [7.10. CertSigningRepeatTimes](#710-certsigningrepeattimes)
+  - [8. Security Events](#8-security-events)
+  - [9. Changelog Edition 2](#9-changelog-edition-2)
+  - [10. Changelog Edition 3](#10-changelog-edition-3)
+  - [11. Changelog Edition 4](#11-changelog-edition-4)
 
 Copyright © 2010 – 2017 Open Charge Alliance. All rights reserved.
 
@@ -6216,3 +6320,1730 @@ Table 8: Additional OCPP Keys
 > | KEY | VALUE |
 > |---|---|
 > | AuthorizationKey | String<br>WriteOnly<br>Hexadecimal representation of the password that the Charging Station uses to authenticate itself if HTTP Basic authentication is used. Maximum string length is 40 characters.<br>This configuration key is write-only, so that it cannot be accidentally stored in plaintext by the Central System when it reads out all configuration keys. |
+
+---
+
+<!-- markdownlint-disable-next-line MD025 -->
+# Improved security for OCPP 1.6-J
+
+edition 4, 2026-02-05
+
+**OCA white paper:**
+
+**Improved security for OCPP 1.6-J.**
+
+Relevant for OCPP 1.6-J (JSON over WebSockets)
+
+Copyright © 2026 Open Charge Alliance. All rights reserved.
+
+This document is made available under the *Creative Commons Attribution-NoDerivatives 4.0 International Public License*
+(<https://creativecommons.org/licenses/by-nd/4.0/legalcode>).
+
+> **About this part.** This part is a Markdown copy of the OCA white paper *Improved security for OCPP 1.6-J*, edition 4
+> (2026-02-05, `spec.d/whitepapers/OCPP-1.6-security-whitepaper-edition-4/OCPP 1.6 security whitepaper edition 4.pdf`).
+> The white paper text is not changed. The OCA has not published a separate errata sheet for this edition: edition 4
+> already contains the security errata published for OCPP 2.x. The figures are redrawn as Mermaid diagrams. Where a
+> figure sits inside a table in the PDF, it follows that table here. The JSON schemas of the 22 messages in
+> [5. Messages](#5-messages) are in `spec.d/whitepapers/OCPP-1.6-security-whitepaper-edition-4/schema`.
+
+## Version History
+
+| VERSION | DATE | DESCRIPTION |
+|---|---|---|
+| 1.4 Edition 4 | 2026-02-05 | Based on the security errata published for OCPP 2.x specification |
+| 1.3 Edition 3 | 2022-02-17 | Clarified the description of the certificateHashData fields |
+| 1.2 Edition 2 | 2020-03-31 | Edition 2, based on the security fixes in the OCPP 2.0.1 specification |
+| 1.0 | 2018-11-20 | Final release after last rework check |
+
+## 1. Scope
+
+This white paper describes how the security enhancements, introduced in OCPP 2.x, can be used, on top of OCPP 1.6-J, in
+a standardized way.
+
+The security part of OCPP 2.x was developed to strengthen and mature the future development and standardization of OCPP.
+It is based amongst others on the end-to-end security design by LaQuSo [11]. Security requirements are included, on
+security measures for both Charge Point and Central System, to help developers build a secure OCPP implementation.
+
+This document contains the following security improvements:
+
+- Secure connection setup
+
+- Security events/logging
+
+- Secure firmware update
+
+### 1.1. Edition 4
+
+This document is the Edition 4 of "Improved security for OCPP 1.6-J" white paper. The difference between Edition 4 and
+the previous version can be found at changelog edition 4.
+
+Edition 4 of this document replaces previous versions. OCA advises implementers of OCPP 1.6-J to no longer implement
+previous versions of this document and only use edition 4 going forward.
+
+As a rule, existing numbered requirements are only updated or removed, previously used requirements numbers are never
+reused for a completely different requirement.
+
+### 1.2. Security Objectives
+
+*This section is informative.*
+
+OCPP security has been designed to meet the following security objectives:
+
+1. To allow the creation of a secure communication channel between the Central System and Charge Point. The integrity
+   and confidentiality of messages on this channel should be protected with strong cryptographic measures.
+
+2. To provide mutual authentication between the Charge Point and the Central System. Both parties should be able to
+   identify who they are communicating with.
+
+3. To provide a secure firmware update process by allowing the Charge Point to check the source and the integrity of
+   firmware images, and by allowing non-repudiation of these images.
+
+4. To allow logging of security events to facilitate monitoring the security of the smart charging system.
+
+### 1.3. Design Considerations
+
+*This section is informative.*
+
+This document was designed to fit into the approach taken in OCPP. Standard web technologies are used whenever possible
+to allow cost-effective implementations using available web libraries and software. No application layer security
+measures are included. Based on these considerations, OCPP security is based on TLS and public key cryptography using
+X.509 certificates. Because the Central System usually acts as the server, different users or role-based access control
+on the Charge Point are not implemented in this standard. To mitigate this, it is recommended to implement access
+control on the Central System. To make sure the mechanisms implemented there cannot be bypassed, OCPP should not be used
+by qualified personnel performing maintenance to Charge Points locally at the Charge Point, as other protocols may be
+used for local maintenance purposes.
+
+### 1.4. OCPP-J Only
+
+*This section is informative.*
+
+This document is for OCPP 1.6-J (JSON over WebSockets) only, OCPP-S (SOAP) is NOT supported. This document was started,
+as it is seen as a simple step to port OCPP 2.x security to OCPP 1.6. But as OCPP 2.x only supports JSON over WebSockets
+(not SOAP), this document is also written for OCPP 1.6-J only. Adding SOAP to this document would have taken a lot of
+work and review by security experts.
+
+### 1.5. General documentation remarks
+
+*This section is informative.*
+
+This document is based on OCPP 2.x. To help developers that are implementing both 1.6J security improvement and OCPP
+2.x, we have kept the Use Case numbering from OCPP 2.x. So when implementing for example Use Case N01, it is the same
+use case in this document as in the 2.0.1 specification.
+
+### 1.6. Conventions
+
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and
+"OPTIONAL" in this document are to be interpreted as described in RFC2119 [13], subject to the following additional
+clarification clause:
+
+The phrase "valid reasons in particular circumstances" relating to the usage of the terms "SHOULD", "SHOULD NOT",
+"RECOMMENDED", and "NOT RECOMMENDED" is to be taken to mean technically valid reasons, such as the absence of necessary
+hardware to support a function from a Charge Point design: for the purposes of this specification it specifically
+excludes decisions made on commercial, or other non-technical grounds, such as cost of implementation, or likelihood of
+use.
+
+### 1.7. References
+
+Table 1. References
+
+| REFERENCE | DESCRIPTION |
+|---|---|
+| [1] | ENISA European Network and Information Security Agency, Algorithms, key size and parameters report 2014, 2014. (last accessed on 17 January 2016) <https://www.enisa.europa.eu/publications/algorithms-key-size-and-parameters-report-2014> |
+| [2] | Cooper, D., et al., Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile, Internet Engineering Task Force, Request for Comments 5280, May 2008, <http://www.ietf.org/rfc/rfc5280.txt> |
+| [3] | Dierks, T. and Rescorla, E., The Transport Layer Security (TLS) Protocol Version 1.2, Internet Engineering Task Force, Request for Comments 5246, August 2008, <http://www.ietf.org/rfc/rfc5246.txt> |
+| [4] | Hollenbeck, S., "Transport Layer Security Protocol Compression Methods", RFC 3749, May 2004. <https://www.ietf.org/rfc/> rfc3749.txt |
+| [5] | Bundesamt für Sicherheit in der Informationstechnik: Anwendungshinweise und Interpretationen zum Schema, AIS 20, Funktionalitätsklassen und Evaluationsmethodologie für deterministische Zufallszahlengeneratoren, Version 3.0, Bonn, Germany, May 2013. (in German) <https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Zertifizierung/Interpretationen/> AIS_20_pdf.html |
+| [6] | Adams, C., Farrell, S., Kause, T., and T. Mononen, "Internet X.509 Public Key Infrastructure Certificate Management Protocol (CMP)", RFC 4210, September 2005. <https://www.ietf.org/rfc/rfc4210.txt> |
+| [7] | National Institute of Standards and Technology. Special Publication 800-57 Part 1 Rev. 4, Recommendation for Key Management. January 2016. <https://csrc.nist.gov/publications/detail/sp/800-57-part-1/rev-4/final> |
+| [8] | RFC 2617. HTTP Authentication: Basic and Digest Access Authentication. <https://www.ietf.org/rfc/rfc2617.txt> |
+| [9] | RFC 5280. Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. <https://www.ietf.org/rfc/rfc5280.txt> |
+| [10] | OCPP 1.6. Interface description between Charge Point and Central System. October 2015. <http://www.openchargealliance.org/downloads/> |
+| [11] | Eekelen, M. van, Poll, E., Hubbers, E., Vieira, B., Broek, F. van den: An end-to-end security design for smart EV-charging for Enexis and ElaadNL by LaQuSo1. December 2, 2014. <https://www.elaad.nl/smart-charging-end2end-security-design/> |
+| [12] | RFC 2818. HTTP Over TLS. <https://tools.ietf.org/html/rfc2818> |
+| [13] | Key words for use in RFCs to Indicate Requirement Levels. S. Bradner. March 1997. <http://www.ietf.org/rfc/rfc2119.txt> |
+| [14] | RFC 2986. PKCS #10: Certification Request Syntax Specification, Version 1.7. <https://www.ietf.org/rfc/rfc2986.txt> |
+| [15] | RFC 6960. X.509 Internet Public Key Infrastructure Online Certificate Status Protocol - OCSP, <https://www.ietf.org/rfc/> rfc6960.txt |
+
+## 2. Secure connection setup
+
+### 2.1. Security Profiles
+
+This section defines the different OCPP security profiles and their requirement. This White Paper supports three
+security profiles:
+
+The table below shows which security measures are used by which profile.
+
+Table 2. Overview of OCPP security profiles
+
+| PROFILE | CHARGE POINT AUTHENTICATION | CENTRAL SYSTEM AUTHENTICATION | COMMUNICATION<br>SECURITY |
+|---|---|---|---|
+| 1. Unsecured Transport with Basic Authentication | HTTP Basic Authentication | - | - |
+| 2. TLS with Basic Authentication | HTTP Basic Authentication | TLS authentication<br>using certificate | Transport Layer Security<br>(TLS) |
+| 3. TLS with Client Side Certificates | TLS authentication<br>using certificate | TLS authentication<br>using certificate | Transport Layer Security<br>(TLS) |
+
+- The Unsecured Transport with Basic Authentication Profile does not include authentication for the Central System, or
+  measures to set up a secure communication channel. Therefore, it should only be used in trusted networks, for instance
+  in networks where there is a VPN between the Central System and the Charge Point. For field operation it is highly
+  recommended to use a security profile with TLS.
+
+- When the Charge Point does not have the correct date and time set, it cannot validate the server certificate. A
+  solution for this might be to either use NTP, mobile network to set time automatically, or have an installer tool that
+  sets the time before the first connection.
+
+### 2.2. Generic Security Profile requirements
+
+Table 3. Generic Security Profile requirements
+
+| ID | PRECONDITION | REQUIREMENT DEFINITION |
+|---|---|---|
+| A00.FR.001 |  | The Charge Point and Central System SHALL only use one security profile at a time |
+| A00.FR.002 | If the Charge Point tries to connect with a different profile than the Central System is using | The Central System SHALL reject the connection. |
+| A00.FR.004 |  | The security profile SHALL be configured before OCPP communication is enabled. |
+| A00.FR.005 |  | Lowering the security profile that is used, to a less secure profile, is for security reasons, not recommended.<br>The Charge Point SHALL only allow to lower the security profile if the configuration key AllowSecurityProfileDowngrade is implemented and set to *true*. In that case, the Charge Point SHALL only allow to downgrade from profile 3 to profile 2. The Charge Point SHALL NOT allow to downgrade from profile 2 or profile 3 to profile 1 using the OCPP protocol. |
+| A00.FR.006 | When a Central System communicates with Charge Points with different security profiles or different versions of OCPP. | The Central System MAY operate the Charge Points via different addresses or ports of the Central System.<br>For instance, the Central System server may have one TCP port for TLS with Basic Authentication, and another port for TLS with Client Side Certificates.<br>In this case there is only one security profile in use per port of the Central System, which is allowed. |
+
+> **NOTE**: Only securing the OCPP communication is not enough to build a secure Charge Point. All other interfaces to
+> the Charge Point should be equally well secured.
+
+### 2.3. Unsecured Transport with Basic Authentication Profile - 1
+
+Table 4. Security Profile 1 - Unsecured Transport with Basic Authentication
+
+| NO. | TYPE | DESCRIPTION |
+|---|---|---|
+| 1 | Name | Unsecured Transport with Basic Authentication |
+| 2 | Profile No. | 1 |
+| 3 | Description | The Unsecured Transport with Basic Authentication profile provides a low level of security. Charge Point authentication is done through a username and password. No measures are included to secure the communication channel. |
+| 4 | Charge Point Authentication | For Charge Point authentication HTTP Basic authentication is used. |
+| 5 | Central System Authentication | In this profile, the Central System does not authenticate itself to the Charge Point. The Charge Point has to trust that the server it connects to is indeed the Central System. |
+| 6 | Communication Security | No communication security measures are included in the profile. |
+| 7 | Remark(s) | The Charge Point should include the same header as used in Basic Auth RFC 2617, while requesting to upgrade the http connection to a websocket connection as described in RFC 6455. The server first needs to validate the Authorization header before upgrading the connection.<br><br>**Example:**<br>GET /ws HTTP/1.1<br>Remote-Addr: 127.0.0.1<br>UPGRADE: websocket<br>CONNECTION: Upgrade<br>HOST: 127.0.0.1:9999<br>ORIGIN: <http://127.0.0.1:9999><br>SEC-WEBSOCKET-KEY: Pb4obWo2214EfaPQuazMjA==<br>SEC-WEBSOCKET-VERSION: 13<br>AUTHORIZATION: Basic *\<Base64 encoded(\<ChargePointId>:\<AuthorizationKey>)>* |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charge Point
+    participant P2 as Central System
+    P1->>P2: HTTP GET / ProtectedData (clear text communication)
+    P2-->>P1: HTTP/401 Authorization Required
+    P1->>P2: HTTP GET / ProtectedData<br/>Authorization Basic<br/>Username / Password
+    P2-->>P1: HTTP 200 / ProtectedData
+    P1->>P2: Application Data
+```
+
+> *Figure 1. Sequence Diagram: HTTP Basic Authentication sequence diagram*
+
+#### 2.3.1. Unsecured Transport with Basic Authentication Profile - Requirements
+
+Table 5. Security Profile 1 - Unsecured Transport with Basic Authentication - Requirements
+
+| ID | PRECONDITION | REQUIREMENT DEFINITION |
+|---|---|---|
+| A00.FR.201 |  | The Unsecured Transport with Basic Authentication Profile SHOULD only be used in trusted networks. |
+| A00.FR.202 |  | The Charge Point SHALL authenticate itself to the Central System using HTTP Basic authentication [8] |
+| A00.FR.203 | A00.FR.202 | The client, i.e. the Charge Point, SHALL provide a username and password with every connection request. |
+| A00.FR.204 | A00.FR.203 | The username SHALL be equal to the Charge Point identity, which is the identifying string of the Charge Point as it uses it in the OCPP-J connection URL. |
+| A00.FR.205 |  | The password SHALL be stored in the `AuthorizationKey` Configuration Key. Minimal 16-bytes long, It is strongly advised to be randomly generated binary to get maximal entropy. Hexadecimal represented (20 bytes maximum, represented as a string of up to 40 hexadecimal digits). |
+| A00.FR.206 | A00.FR.203 | With HTTP Basic, the username and password are transmitted in clear text, encoded in base64 only. Hence, it is RECOMMENDED that this mechanism will only be used over connections that are already secured with other means, such as VPNs. |
+| A00.FR.207 | A00.FR.202 | The Central System SHALL validate that Charge Point identity and the `AuthorizationKey` match with username and password in the authorization header of the connection request. |
+
+### 2.4. TLS with Basic Authentication Profile - 2
+
+Table 6. Security Profile 2 - TLS with Basic Authentication
+
+| NO. | TYPE | DESCRIPTION |
+|---|---|---|
+| 1 | Name | TLS with Basic Authentication |
+| 2 | Profile No. | 2 |
+| 3 | Description | In the TLS with Basic Authentication profile, the communication channel is secured using Transport Layer Security (TLS). The Central System authenticates itself using a TLS server certificate. The Charge Points authenticate themselves using HTTP Basic Authentication. |
+| 4 | Charge Point Authentication | For Charge Point authentication HTTP Basic authentication is used.<br>Because TLS is used in this profile, the password will be sent encrypted, reducing the risks of using this authentication method. |
+| 5 | Central System Authentication | The Charge Point authenticates the Central System via the TLS server certificate. |
+| 6 | Communication Security | The communication between Charge Point and Central System is secured using TLS. |
+| 7 | Remark(s) | TLS allows a number of configurations, not all of which provide sufficient security. The requirements below describe the configurations allowed for OCPP. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charge Point
+    participant P2 as Central System
+    P1->>P2: Client Hello
+    P2-->>P1: Server Hello<br/>Server Certificate<br/>Server Hello Done
+    P1->>P2: ClientKeyExchange<br/>[ChangeCipherSpec]<br/>Finished
+    P2-->>P1: [ChangeCipherSpec]<br/>Finished
+    P1->>P2: HTTP GET / ProtectedData (Encrypted Communication)
+    P2-->>P1: HTTP/401 Authentication Required
+    P1->>P2: HTTP GET / ProtectedData<br/>Authorization Basic<br/>Username/Password
+    P2-->>P1: HTTP 200 / ProtectedData
+    P1->>P2: Application Data
+```
+
+> *Figure 2. Sequence Diagram: TLS with Basic Authentication sequence diagram*
+
+#### 2.4.1. TLS with Basic Authentication Profile - Requirements
+
+Table 7. Security Profile 2 - TLS with Basic Authentication - Requirements
+
+| ID | PRECONDITION | REQUIREMENT DEFINITION |
+|---|---|---|
+| A00.FR.301 |  | The Charge Point SHALL authenticate itself to the Central System using HTTP Basic authentication [8] |
+| A00.FR.302 | A00.FR.301 | The client, i.e. the Charge Point, SHALL provide a username and password with every connection request. |
+| A00.FR.303 | A00.FR.302 | The username SHALL be equal to the Charge Point identity, which is the identifying string of the Charge Point as it uses it in the OCPP-J connection URL. |
+| A00.FR.304 | A00.FR.302 | The password SHALL be stored in the `AuthorizationKey` Configuration Key. Minimal 16-bytes long, It is strongly advised to be randomly generated binary to get maximal entropy. Hexadecimal represented (20 bytes maximum, represented as a string of up to 40 hexadecimal digits). |
+| A00.FR.305 |  | The Central System SHALL act as the TLS server. |
+| A00.FR.306 |  | The Central System SHALL authenticate itself by using the Central System certificate as server side certificate. |
+| A00.FR.307 |  | The Charge Point SHALL verify the certification path of the Central System’s certificate according to the path validation rules established in Section 6 of [2]. |
+| A00.FR.308 |  | The Charge Point SHALL verify that the `commonName` matches the Central System’s Fully Qualified Domain Name (FQDN). |
+| A00.FR.309 | If the Central System does not own a valid certificate, or if the certification path is invalid | The Charge Point SHALL trigger an InvalidCentralSystemCertificate security event. |
+| A00.FR.310 | A00.FR.309 | The Charge Point SHALL terminate the connection. |
+| A00.FR.311 |  | The communication channel SHALL be secured using Transport Layer Security (TLS) [3]. |
+| A00.FR.312 |  | The Charge Point and Central System SHALL only use TLS v1.2 or above |
+| A00.FR.313 |  | Both of these endpoints SHALL check the version of TLS used. |
+| A00.FR.314 | A00.FR.313<br>AND<br>The Central System detects that the Charge Point only allows connections using an older version of TLS, and TLS v1.0/1.1 not expected for this Charge Point, or only allows SSL | The Central System SHALL terminate the connection. |
+| A00.FR.315 | A00.FR.313<br>AND<br>The Charge Point detects that the Central System only allows connections using an older version of TLS, or only allows SSL | The Charge Point SHALL trigger an InvalidTLSVersion security event AND terminate the connection.<br>NOTE: This is a critical security event that will need to be queued and sent to Central System once a successful connection has been made, as described in use case A04. A security event only needs to be sent once for repeated failed connection attempts, in order to avoid overflow to the offline queue. |
+| A00.FR.316 |  | TLS SHALL be implemented as in [3] or its successor standards without any modifications. |
+| A00.FR.317 |  | The Central System SHALL support at least the following four cipher suites: **TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256**<br>**TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384**<br>**TLS_RSA_WITH_AES_128_GCM_SHA256**<br>**TLS_RSA_WITH_AES_256_GCM_SHA384**<br><br>Note: The Central System will have to provide 2 different certificates to support both Digital Signature Algorithms (RSA and ECDSA). Also when using security profile 3, the Central System should be capable of generating client side certificates for both Digital Signature Algorithms. |
+| A00.FR.318 |  | The Charge Point SHALL support at least the cipher suites: (**TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256**<br>AND<br>**TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384**)<br>OR<br>(**TLS_RSA_WITH_AES_128_GCM_SHA256**<br>AND<br>**TLS_RSA_WITH_AES_256_GCM_SHA384**)<br><br>Note: TLS_RSA does not support forward secrecy, therefore TLS_ECDHE is RECOMMENDED. In certain jurisdictions forward secrecy is mandatory. Furthermore, if the Charge Point detects an algorithm used that is not secure, it SHOULD trigger an InvalidTLSCipherSuite security event (send to the Central System via a SecurityEventNotification.req). |
+| A00.FR.319 |  | The Charge Point and Central System SHALL NOT use cipher suites that use cryptographic primitives marked as unsuitable for legacy use in [1]. This will mean that when one (or more) of the cipher suites described in this specification becomes marked as unsuitable for legacy use, it SHALL NOT be used anymore. |
+| A00.FR.320 |  | The TLS Server and Client SHALL NOT use TLS compression methods to avoid compression side-channel attacks and to ensure interoperability as described in Section 6 of [4]. |
+| A00.FR.321 | A00.FR.319<br>AND<br>The Central System detects that the Charge Point only allows connections using one of these suites | The Central System SHALL terminate the connection. |
+| A00.FR.322 | A00.FR.319<br>AND<br>The Charge Point detects that the Central System only allows connections using one of these suites | The Charge Point SHALL trigger an InvalidTLSCipherSuite security event AND terminate the connection. |
+| A00.FR.323 | When the Central System terminates the connection because of a security reason | It is RECOMMENDED to log a security event in the Central System. |
+| A00.FR.324 | A00.FR.302 | The Central System SHALL validate that Charge Point identity and the `AuthorizationKey` match with username and password in the authorization header of the connection request. |
+
+### 2.5. TLS with Client Side Certificates Profile - 3
+
+Table 8. Security Profile 3 - TLS with Client Side Certificates
+
+| NO. | TYPE | DESCRIPTION |
+|---|---|---|
+| 1 | Name | TLS with Client Side Certificates |
+| 2 | Profile No. | 3 |
+| 3 | Description | In the TLS with Client Side Certificates profile, the communication channel is secured using Transport Layer Security (TLS). Both the Charge Point and Central System authenticate themselves using certificates. |
+| 4 | Charge Point Authentication | The Central System authenticates the Charge Point via the TLS client certificate. |
+| 5 | Central System Authentication | The Charge Point authenticates the Central System via the TLS server certificate. |
+| 6 | Communication Security | The communication between Charge Point and Central System is secured using TLS. |
+| 7 | Remark(s) | N/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charge Point
+    participant P2 as Central System
+    P1->>P2: Client Hello
+    P2-->>P1: Server Hello<br/>Server Certificate<br/>Certificate Server Request<br/>Server Hello Done
+    P1->>P2: Client Certificate<br/>Client Key Exchange<br/>Certificate Verify<br/>[ChangeCipherSpec]<br/>Finished
+    P2-->>P1: [ChangeCipherSpec]<br/>Finished
+    P1->>P2: Application Data (Authenticated and encrypted communication)
+```
+
+> *Figure 3. Sequence Diagram: TLS with Client Side Certificates*
+
+#### 2.5.1. TLS with Client Side Certificates Profile - Requirements
+
+Table 9. Security Profile 3 - TLS with Client Side Certificates - Requirements
+
+| ID | PRECONDITION | REQUIREMENT DEFINITION |
+|---|---|---|
+| A00.FR.401 |  | The Charge Point SHALL authenticate itself to the Central System using the Charge Point certificate. |
+| A00.FR.402 |  | The Charge Point certificate SHALL be used as a TLS client side certificate |
+| A00.FR.403 |  | The Central System SHALL verify the certification path of the Charge Point’s certificate according to the path validation rules established in Section 6 of [2] |
+| A00.FR.404 |  | The Central System SHALL verify that the certificate is owned by the CPO (or an organization trusted by the CPO) by checking that the O (`organizationName`) RDN in the subject field of the certificate contains the CPO name. |
+| A00.FR.405 |  | The Central System SHALL verify that the certificate belongs to this Charge Point by checking that the CN (`commonName`) RDN in the subject field of the certificate contains the unique Serial Number of the Charge Point |
+| A00.FR.406 | If the Charge Point certificate is not owned by the CPO, for instance immediately after installation | it is RECOMMENDED to update the certificate before continuing communication with the Charge Point (also see Installation during manufacturing or installation.) |
+| A00.FR.407 | NOT A00.FR.430 AND<br>If the Charge Point does not own a valid certificate, or if the certification path is invalid | The Central System SHALL terminate the connection. |
+| A00.FR.408 | A00.FR.407 | It is RECOMMENDED to log a security event in the Central System. |
+| A00.FR.409 |  | The Central System SHALL act as the TLS server. |
+| A00.FR.410 |  | The Central System SHALL authenticate itself by using the Central System certificate as server side certificate. |
+| A00.FR.411 |  | The Charge Point SHALL verify the certification path of the Central System’s certificate according to the path validation rules established in Section 6 of [2]. |
+| A00.FR.412 |  | The Charge Point SHALL verify that the `commonName` matches the Central System’s Fully Qualified Domain Name (FQDN). |
+| A00.FR.413 | If the Central System does not own a valid certificate, or if the certification path is invalid | The Charge Point SHALL trigger an InvalidCentralSystemCertificate security event. |
+| A00.FR.414 | A00.FR.413 | The Charge Point SHALL terminate the connection. |
+| A00.FR.415 |  | The communication channel SHALL be secured using Transport Layer Security (TLS) [3]. |
+| A00.FR.416 |  | The Charge Point and Central System SHALL only use TLS v1.2 or above |
+| A00.FR.417 |  | Both of these endpoints SHALL check the version of TLS used. |
+| A00.FR.418 | A00.FR.417<br>AND<br>The Central System detects that the Charge Point only allows connections using an older version of TLS, and TLS v1.0/1.1 not expected for this Charge Point, or only allows SSL | The Central System SHALL terminate the connection. |
+| A00.FR.419 | A00.FR.417<br>AND<br>The Charge Point detects that the Central System only allows connections using an older version of TLS, or only allows SSL | The Charge Point SHALL trigger an InvalidTLSVersion security event AND terminate the connection.<br>NOTE: This is a critical security event that will need to be queued and sent to Central System once a connection has been made, as described in use case A04.<br>A security event only needs to be sent once for repeated failed connection attempts, in order to avoid overflow to the offline queue. |
+| A00.FR.420 |  | TLS SHALL be implemented as in [3] or its successor standards without any modifications. |
+| A00.FR.421 |  | The Central System SHALL support at least the following four cipher suites: **TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256**<br>**TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384**<br>**TLS_RSA_WITH_AES_128_GCM_SHA256**<br>**TLS_RSA_WITH_AES_256_GCM_SHA384** |
+| A00.FR.422 |  | The Charge Point SHALL support at least the cipher suites: (**TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256**<br>AND<br>**TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384**)<br>OR<br>(**TLS_RSA_WITH_AES_128_GCM_SHA256**<br>AND<br>**TLS_RSA_WITH_AES_256_GCM_SHA384**)<br><br>Note: TLS_RSA does not support forward secrecy, therefore TLS_ECDHE is preferred. In certain jurisdictions forward secrecy is mandatory. Furthermore, if the Charge Point detects an algorithm used that is not secure, it SHOULD trigger an InvalidTLSCipherSuite security event. |
+| A00.FR.423 |  | The Charge Point and Central System SHALL NOT use cipher suites that use cryptographic primitives marked as unsuitable for legacy use in [1]. This will mean that when one (or more) of the cipher suites described in this specification becomes marked as unsuitable for legacy use, it SHALL NOT be used anymore. |
+| A00.FR.424 |  | The TLS Server and Client SHALL NOT use TLS compression methods to avoid compression side-channel attacks and to ensure interoperability as described in Section 6 of [4]. |
+| A00.FR.425 | A00.FR.424<br>AND<br>If the Central System detects that the Charge Point only allows connections using one of these suites | The Central System SHALL terminate the connection. |
+| A00.FR.426 | A00.FR.424<br>AND<br>The Charge Point detects that the Central System only allows connections using one of these suites | The Charge Point SHALL trigger an InvalidTLSCipherSuite security event AND terminate the connection. |
+| A00.FR.427 |  | A unique Charge Point certificate SHALL be used for each Charge Point. |
+| A00.FR.429 | When Charge Point supports Security Profile 3 | The manufacturer is required to give every Charge Point a unique Serial Number. |
+| A00.FR.430 | If Charge Point certificate has been expired AND<br>Central System has been explicitly configured to accept a connection by this specific Charge Point with an expired certificate. | Central System MAY accept this Charge Point in a BootNotification - Pending state, after which it SHALL immediately execute A02 - Update Charge Point Certificate by request of Central System to renew the certificate. |
+| A00.FR.431 | If the Charge Point certificate has expired | The Charge Point SHOULD still attempt to establish a connection with the Central System and leave the decision to accept the connection up to the Central System. |
+
+### 2.6. Keys used in OCPP
+
+OCPP uses a number of public private key pairs for its security, see below Table. To manage the keys on the Charge
+Point, messages have been added to OCPP. Updating keys on the Central System or at the manufacturer is out of scope for
+OCPP. If TLS with Client Side certificates is used, the Charge Point requires a "Charge Point certificate" for
+authentication against the Central System.
+
+Table 10. Certificates used in the OCPP security specification
+
+| CERTIFICATE | PRIVATE KEY STORED AT | DESCRIPTION |
+|---|---|---|
+| Central System Certificate | Central System | Key used to authenticate the Central System. |
+| Central System Root Certificate | Central System | Certificate used to authenticate the Central System. |
+| Charge Point Certificate | Charge Point | Key used to authenticate the Charge Point. |
+| Firmware Signing Certificate | Manufacturer | Key used to verify the firmware signature. |
+| Manufacturer Root Certificate | Manufacturer | Root certificate for verification of the Manufacturer certificate. |
+
+#### 2.6.1. Certificate Properties
+
+Table 11. Certificate Properties requirements
+
+| ID | PRECONDITION | REQUIREMENT DEFINITION |
+|---|---|---|
+| A00.FR.501 |  | All certificates SHALL use a private key that provides security equivalent to a symmetric key of at least 112 bits according to Section 5.6.1 of [7]. This is the key size that NIST recommends for the period 2011-2030. |
+| A00.FR.502 | A00.FR.501<br>AND<br>RSA or DSA | This translates into a key that SHALL be at least 2048 bits long. |
+| A00.FR.503 | A00.FR.501<br>AND<br>elliptic curve cryptography | This translates into a key that SHALL be at least 224 bits long. |
+| A00.FR.504 |  | For all cryptographic operations, only the algorithms recommended by BSI in [5], which are suitable for use in future systems, SHALL be used. This restriction includes the signing of certificates in the certificate hierarchy |
+| A00.FR.505 |  | For signing by the certificate authority RSA-PSS, or ECDSA SHOULD be used. |
+| A00.FR.506 |  | For computing hash values the SHA256 algorithm SHOULD be used. |
+| A00.FR.507 |  | The certificates SHALL be stored and transmitted in the X.509 format encoded in Privacy-Enhanced Mail (PEM) format. |
+| A00.FR.508 |  | All certificates SHALL include a serial number. |
+| A00.FR.509 |  | The subject field of the certificate SHALL contain the organization name of the certificate owner in the O (`organizationName`) RDN. |
+| A00.FR.510 |  | For the Central System certificate, the subject field SHALL match the Fully Qualified Domain Name (FQDN) of the server in the CN (`commonName`) RDN |
+| A00.FR.511 |  | For the Charge Point certificate, the subject field SHALL contain a CN (`commonName`) RDN which consists of the unique serial number of the Charge Point. This serial number SHALL NOT be in the format of a URL or an IP address so that Charge Point certificates can be differentiated from Central System certificates.<br>Note: According to RFC 2818 [12], if a `subjectAltName` extension of type `dnsName` is present, that must be used as the identity. This would be incompliant with OCPP. Therefore it SHOULD NOT be used in Charge Point and Central System certificates. It is allowed to use the subjectAltName extension of type dnsName for a Central System, when the Central System has multiple network paths to reached it. (for example, via a private APN + VPN using its IP address in the VPN and via public Internet using a named URL) |
+| A00.FR.512 |  | For all certificates the X.509 Key Usage extension [9] SHOULD be used to restrict the usage of the certificate to the operations for which it will be used. |
+
+#### 2.6.2. Certificate Hierarchy
+
+This White Paper adds support for the use of two separate certificate hierarchies:
+
+1. The Charge Point Operator hierarchy which contains the Central System, and Charge Point certificates.
+
+2. The Manufacturer hierarchy which contains the Firmware Signing certificate.
+
+The Central System can update the CPO root certificates stored on the Charge Point using the InstallCertificate.req
+message.
+
+Table 12. Certificate Hierarchy requirements
+
+| ID | PRECONDITION | REQUIREMENT DEFINITION |
+|---|---|---|
+| A00.FR.601 |  | The Charge Point Operator MAY act as a certificate authority for the Charge Point Operator hierarchy |
+| A00.FR.602 |  | The private keys belonging to the CPO root certificates MUST be well protected. |
+| A00.FR.603 |  | As the Manufacturer is usually a separate organization from the Charge Point Operator, a trusted third party SHOULD be used as a certificate authority. This is essential to have non-repudiation of firmware images. |
+
+> **NOTE**: It is not recommended to have preinstalled well-known root CA certificates as used in operating systems or
+> browsers on a Charge Point, like for example a CA bundle. Only root and
+>
+> intermediate certificates part of the Charge Point Operator hierarchy should be used for the
+>
+> OCPP connection, as described by section Certificate Hierarchy. Trusting many additional well- known root CA
+> certificates creates security risks.
+
+#### 2.6.3. Certificate Revocation
+
+In some cases a certificate may become invalid prior to the expiration of the validity period. Such cases include
+changes of the organization name, or the compromise or suspected compromise of the certificate’s private key. In such
+cases, the certificate needs to be revoked or indicate it is no longer valid. The revocation of the certificate does not
+mean that the connection needs to be closed as the the connection can stay open longer than 24 hours.
+
+Different methods are recommended for certificate revocation, see below Table.
+
+Table 13. Recommended revocation methods for the different certificates.
+
+| CERTIFICATE | REVOCATION |
+|---|---|
+| Central System certificate | Fast expiration |
+| Charge Point certificate | Online verification |
+| Firmware Signing certificate | Online verification |
+
+Table 14. Certificate Revocation requirements
+
+| ID | PRECOND ITION | REQUIREMENT DEFINITION |
+|---|---|---|
+| A00.FR.701 |  | Fast expiration SHOULD be used to revoke the Central System certificate. (See Note 1) |
+| A00.FR.702 |  | The Central System SHOULD use online certificate verification to verify the validity of the Charge Point certificates. |
+| A00.FR.703 |  | It is RECOMMENDED that a separate certificate authority server is used to manage the certificates. |
+| A00.FR.704 |  | The Central System SHALL verify the validity of the certificate with the certificate authority server. (See Note 2) |
+| A00.FR.706 |  | Prior to providing the certificate for firmware validation to the Charge Point, the Central System SHOULD validate both, the certificate and the signed firmware update. |
+
+Note 1: With fast expiration, the certificate is only valid for a short period, less than 24 hours. After that the
+server needs to request a new certificate from the Certificate Authority, which may be the CPO itself (see section
+Certificate Hierarchy). This prevents the Charge Points from needing to implement revocation lists or online certificate
+verification. This simplifies the implementation of certificate management at the Charge Point and reduces communication
+costs at the Charge Point side. By requiring fast expiration, if the certificate is compromised, the impact is reduced
+to only a short period.
+
+When the certificate chain should becomes compromised, attackers could used forged certificates to trick a Charge Point
+to connect to a "fake" Central System. By using fast expiration, the time a Charge Point is vulnerable is greatly
+reduced.
+
+The Charge Point always communicates with the Certificate Authority through the Central System, this way, if the Charge
+Points is compromised, the Charge Point cannot attack the CA directly.
+
+Note 2: This allows for immediate revocation of Charge Point certificates. Revocation of Charge Point certificates will
+happen for instance when a Charge Point is removed. This is more common than revoking the Central System certificate,
+which is normally only done when it is compromised.
+
+Note 3: It is best practice for any certificate authority server to keep track of revoked certificates.
+
+#### 2.6.4. Installation during manufacturing or installation.
+
+Unique credentials should be used to authenticate each Charge Point to the Central System, whether they are the password
+used for HTTP Basic Authentication (see Charge Point Authentication) or the Charge Point certificate. These unique
+credentials have to be put on the Charge Point at some point during manufacturing or installation.
+
+Table 15. Certificate Installation requirements
+
+| ID | PRECONDITION | REQUIREMENT DEFINITION |
+|---|---|---|
+| A00.FR.801 |  | It is RECOMMENDED that the manufacturer initializes the Charge Point with unique credentials during manufacturing. |
+| A00.FR.802 | A00.FR.801 | The credentials SHOULD be generated using a cryptographic random number generator, and installed in a secure environment. |
+| A00.FR.803 | A00.FR.801 | The information needed by the CPO to validate the Charge Point credentials SHOULD be sent to the CPO over a secure channel, so that the CPO can import them in the Central System. For example the password. The Certificate Private key is not needed by the CPO and SHOULD NOT be provided to the CPO. |
+| A00.FR.804 | If Charge Point certificates are used. | The manufacturer MAY sign these using their own certificate. |
+| A00.FR.805 | A00.FR.804 | It is RECOMMENDED that the CPO immediately updates the credentials after installation using the methods described in Section A01 - Update Charge Point Password for HTTP Basic Authentication or A02 - Update Charge Point Certificate by request of the Central System. |
+| A00.FR.806 | Before the 'factory credentials' have been updated | The Central System MAY restrict the functionality that the Charge Point can use. The Central System can use the BootNotification state: Pending for this. During the Pending state, the Central System can update the credentials. |
+| A00.FR.807 | A00.FR.804 AND<br>Charge Point manufacturer certificate has expired | The Central System MAY accept a connection by Charge Point in a `Pending` state after the BootNotification and immediately execute use case A02 - Update Charge Point Certificate by request of Central System to install a new valid CPO certificate. |
+
+### A01 - Update Charge Point Password for HTTP Basic Authentication
+
+Table 16. A01 - Password Management
+
+| NO. | TYPE | DESCRIPTION |
+|---|---|---|
+| 1 | Name | Update Charge Point Password for HTTP Basic Authentication |
+| 2 | ID | A01 *(OCPP 2.0.1)* |
+| 3 | Objective(s) | This use case defines how to use the authorizationKey, the password used to authenticate Charge Points in the Basic and TLS with Basic Authentication security profiles. |
+| 4 | Description | To enable the Central System to configure a new password for HTTP Basic Authentication, the Central System can send a new value for the `AuthorizationKey` Configuration Key. |
+|  | Actors | Charge Point, Central System |
+|  | Scenario description | 1. The Central System sends a ChangeConfiguration.req(key = AuthorizationKey) to the Charge Point with the `AuthorizationKey` Configuration Key.<br>2. The Charge Point responds with ChangeConfiguration.conf and the status *Accepted*.<br>3. The Charge Point disconnects it current connection. (Storing any queued messages)<br>4. The Charge Point connects to the Central System with the new password. |
+| 5 | Prerequisite(s) | Security Profile: Basic Security Profile or TLS with Basic Authentication in use. |
+| 6 | Postcondition(s) | **Successful postcondition:**<br>The Charge Point has reconnected to the Central System with the new password.<br><br>**Failure postcondition:**<br>If the Charge Point responds to the ChangeConfiguration.req with a ChangeConfiguration.req with a status other than *Accepted*, the Charge Point will keep using the old credentials. The Central System might treat the Charge Point differently, e.g. by not accepting the Charge Point’s boot notifications. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | n/a |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Central System
+    participant P2 as Charge Point
+    P1->>P2: ChangeConfiguration.req(key = AuthorizationKey)
+    P2-->>P1: ChangeConfiguration.req(state = Accepted)
+    P2->>P2: disconnect
+    P2->>P1: connect (using new password)
+```
+
+> *Figure 4. Update Charge Point Password for HTTP Basic Authentication (happy flow)*
+
+#### A01 - Update Charge Point Password for HTTP Basic Authentication - Requirements
+
+Table 17. A01 - Update Charge Point Password for HTTP Basic Authentication - Requirements
+
+| ID | PRECONDITION | REQUIREMENT DEFINITION |
+|---|---|---|
+| A01.FR.01 |  | The Charge Point SHALL store the password in the configuration key `AuthorizationKey`. |
+| A01.FR.02 |  | To set a Charge Point’s authorization key via OCPP, the Central System SHALL send the Charge Point a ChangeConfiguration.req message with the `AuthorizationKey` Configuration Key. |
+| A01.FR.03 | A01.FR.02<br>AND<br>The Charge Point responds to this ChangeConfiguration.req with a ChangeConfiguration.conf with status *Accepted*. | The Central System SHALL assume that the authorization key change was successful, and no longer accept the credentials previously used by the Charge Point. |
+| A01.FR.04 | A01.FR.02<br>AND<br>The Charge Point responds to this ChangeConfiguration.req with a ChangeConfiguration.conf with status *Rejected* or *NotSupported*. | The Central System SHALL assume that the Charge Point has NOT changed the password. Therefore the Central System SHALL keep accepting the old credentials. |
+| A01.FR.05 | A01.FR.04 | While the Central System SHALL still accepts a connection from the Charge Point, it MAY restrict the functionality that the Charge Point can use. The Central System can use the BootNotification state: Pending for this. During the Pending state, the Central System can for example retry to update the credentials. |
+| A01.FR.06 |  | Different passwords SHOULD be used for different Charge Points. |
+| A01.FR.07 |  | Passwords SHOULD be generated randomly to ensure that the passwords have sufficient entropy. |
+| A01.FR.08 |  | the Central System SHOULD only store salted password hashes, not the passwords themselves. |
+| A01.FR.09 |  | the Central System SHOULD NOT put the passwords in clear-text in log files or debug information. In this way, if the Central System is compromised not all Charge Point password will be immediately compromised. |
+| A01.FR.10 |  | On the Charge Point the password needs to be stored in clear-text. Extra care SHOULD be taken into storing it securely. Definitions of mechanisms how to securely store the credentials are however not in scope of the OCPP Security Profiles. |
+| A01.FR.11 | A01.FR.02 | The Charge Point SHALL log the change of `AuthorizationKey` in the Security log. |
+| A01.FR.12 | A01.FR.11 | The Charge Point SHALL NOT disclose the content of the `AuthorizationKey` in its logging. This is to prevent exposure of key material to persons that may have access to a diagnostics file. |
+
+### A02 - Update Charge Point Certificate by request of Central System
+
+Table 18. A02 - Update Charge Point Certificate by request of Central System
+
+| NO. | TYPE | DESCRIPTION |
+|---|---|---|
+| 1 | Name | Update Charge Point Certificate by request of Central System |
+| 2 | ID | A02 *(OCPP 2.0.1)* |
+| 3 | Objective(s) | To facilitate the management of the Charge Point client side certificate, a certificate update procedure is provided. |
+| 4 | Description | The Central System requests the Charge Point to update its key using ExtendedTriggerMessage.req (SignChargePointCertificate). |
+|  | Actors | Charge Point, Central System, Certificate Authority Server |
+|  | Scenario description | 1. The Central System requests the Charge Point to update its certificate using the ExtendedTriggerMessage.req (SignChargePointCertificate) message.<br>2. The Charge Point responds with ExtendedTriggerMessage.conf<br>3. The Charge Point generates a new public / private key pair.<br>4. The Charge Point sends a SignCertificate.req to the Central System.<br>5. The Central System responds with SignCertificate.conf, with status *Accepted*.<br>6. The Central System forwards the CSR to the Certificate Authority Server.<br>7. Certificate Authority Server signs the certificate.<br>8. The Certificate Authority Server returns the Signed Certificate to the Central System.<br>9. The Central System sends CertificateSigned.req to the Charge Point.<br>10. The Charge Point verifies the Signed Certificate.<br>11. The Charge Point responds with h to the Central System with the status *Accepted* or *Rejected*. |
+| 5 | Prerequisite(s) | The configuration variable `CpoName` MUST be set. |
+| 6 | Postcondition(s) | **Successful postcondition:**<br>New Client Side certificate installed in the Charge Point.<br>**Failure postcondition:**<br>New Client Side certificate is rejected and discarded. |
+| 7 | Error handling | The Central System accepts the CSR request from the Charge Point, before forwarding it to the CA. But when the CA cannot be reached, or rejects the CSR, the Charge Point will never be known. The Central System may do some checks on the CSR, but cannot do all the checks that a CA does, and it does not prevent connection timeout to the CA. When something like this goes wrong, either the CA is offline or the CSR send by the Charge Point is not correct, according to the CA. In both cases this is something an operator at the CPO needs to be notified of. The operator then needs to investigate the issue. When resolved, the operator can re-run A02. |
+| 8 | Remark(s) | The CPO may act as a Certification Authority, so the CA Server may be a local server.<br><br>The applicable Certification Authority SHALL check the information in the CSR.<br>If it is correct, the Certificate Authority SHALL sign the CSR, send it to the CPO, the CPO sends it back to the Charge Point in the CertificateSigned.req message<br>The certificate authority SHOULD implement strong measures to keep the certificate signing private keys secure.<br><br>Even though the messages CertificateSigned.req (see use cases A02 and A03) and InstallCertificate.req (use case M05 - Install CA Certificate in a Charge Point) are both used to send certificates, their purposes are different. CertificateSigned.req is used to return the the Charge Points *own* public certificate signed by a Certificate Authority. InstallCertificate.req is used to install Root certificates.<br><br>For (Sub-)CA certificate handling see use cases M03 - Retrieve list of available certificates from a Charge Point, M04 - Delete a specific certificate from a Charge Point, M05 - Install CA certificate in a Charge Point. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Central System
+    participant P2 as Charge Point
+    participant P3 as Certificate Authority Server
+    Note over P1,P2: Charge Point certificate is almost due
+    P1->>P2: ExtendedTriggerMessage.req(SignChargingStationCertificate)
+    P2-->>P1: ExtendedTriggerMessage.conf(Accepted)
+    P2->>P2: generate new<br/>public / private key pair
+    P2->>P1: SignCertificate.req(csr)
+    P1-->>P2: SignCertificate.conf(Accepted)
+    P1->>P3: forward CSR
+    P3->>P3: sign certificate
+    P3-->>P1: return Signed Certificate
+    P1->>P2: CertificateSigned.req(cert)
+    P2->>P2: Verify validity<br/>of signed certificate
+    P2-->>P1: CertificateSigned.conf(Accepted)
+    opt key valid
+        P2->>P2: Switch to new certificate
+    end
+```
+
+> *Figure 5. Update Charge Point Certificate*
+
+#### A02 - Update Charge Point Certificate by request of Central System - Requirements
+
+Table 19. A02 - Requirements
+
+| ID | PRECONDITION | REQUIREMENT DEFINITION |
+|---|---|---|
+| A02.FR.01 |  | A key update SHOULD be performed after installation of the Charge Point, to change the key from the one initially provisioned by the manufacturer (possibly a default key). |
+| A02.FR.02 | After sending a ExtendedTriggerMessage.conf. | The Charge Point SHALL generate a new public / private key pair using one of the key generation functions described in Section 4.2.1.3 of [6]. |
+| A02.FR.03 | A02.FR.02 | The Charge Point SHALL send the public key in form of a Certificate Signing Request (CSR) as described in RFC 2986 [14] and then PEM encoded, using the SignCertificate.req message. |
+| A02.FR.04 |  | The Central System SHOULD NOT sign the certificate itself, but instead forwards the CSR to a dedicated certificate authority server managing the certificates for the Charge Point infrastructure. The dedicated authority server MAY be operated by the CPO. |
+| A02.FR.05 |  | The private key generated by the Charge Point during the key update process SHALL NOT leave the Charge Point at any time, and SHALL NOT be readable via OCPP or any other (remote) communication connection. |
+| A02.FR.06 |  | The Charge Point SHALL verify the validity of the signed certificate in the CertificateSigned.req message, checking that the current date (at the time of the update) is within the certificate’s validity period, the properties in Certificate Properties, and that it is part of the Charge Point Operator certificate hierarchy as described in Certificate Hierarchy.<br>NOTE: When providing a newly signed client certificate with a start period that equals the current time, the Central System should take into account that there might be a slight discrepancy in the time between the Charge Point and Central System. This could cause the Charge Point to reject the new certificate, because in case a small time difference exists, the validity period might (just) be in the future for the device. |
+| A02.FR.07 | If the certificate is not valid. | The Charge Point SHALL respond to the CertificateSigned.conf with status *Rejected*, discard the certificate and trigger an InvalidChargePointCertificate security event. |
+| A02.FR.08 | If the certificate is valid. | The Charge Point SHALL respond to the CertificateSigned.req with status Accepted AND<br>the Charge Point SHALL switch to the new certificate by reconnecting the websocket and TLS connection. |
+| A02.FR.10 | ( A02.FR.08 OR A02.FR.28 ) AND<br>The Charge Point successfully connected to the Central System using either one of the certificates. | The Charge Point SHALL discard the client certificate that is NOT in use.<br>NOTE: This is to prevent having multiple client certificates installed at the Charge Point, which the Central System is unable to manage. |
+| A02.FR.11 | Upon receipt of a SignCertificate.req AND<br>It is able to process the request | The Central System SHALL set status to *Accepted* in the SignCertificate.conf. |
+| A02.FR.12 | Upon receipt of a SignCertificate.req AND<br>It is NOT able to process the request | The Central System SHALL set status to *Rejected* in the SignCertificate.conf. |
+| A02.FR.13 | A02.FR.03 | The Charge Point SHALL put the value of the `CpoName` configuration key in the organizationName (O) RDN in the CSR subject field. |
+| A02.FR.17 | When the Central System accepted the SignCertificate.req for a CSR AND<br>the Charge Point did not yet receive a CertificateSigned.req for this CSR AND the number of seconds configured at CertSigningWaitMinimum has expired | The Charge Point SHALL send a new SignCertificate.req for the CSR. Optionally, this CSR MAY be for a newly generated key pair. |
+| A02.FR.18 | A02.FR.17 | The Charge Point SHALL double the previous back-off time, starting with the number of seconds configured at CertSigningWaitMinimum, every time the back-off time expires without having received the CertificateSigned.req for this CSR. |
+| A02.FR.19 | A02.FR.18 AND<br>The CertSigningRepeatTimes is reached | The Charge Point SHALL stop resending the SignCertificate.req, until it is requested by the Central System via a ExtendedTriggerMessage.req for `SignChargePointCertificate` |
+| A02.FR.20 | A02.FR.07 | The Charge Point SHALL NOT initiate the back-off mechanism and resend the SignCertificate.req, until this is requested by the Central System via a ExtendedTriggerMessage.req for `SignChargePointCertificate` |
+| A02.FR.28 | A02.FR.08 AND<br>the Charge Point cannot successfully connect to the Central System using the new certificate | The Charge Point SHOULD reconnect to the Central System alternating between using the `old` and `new` client certificate.<br>NOTE: The Charge Point SHOULD NOT stop trying to reconnect to the Central System. This is to prevent the Charge Point from becoming a stranded asset. |
+| A02.FR.29 | A02.FR.10 AND<br>The Charge Point discarded the `new` client certificate. | The Charge Point SHOULD send a SecurityEventNotification.req *DiscardedRenewedClientCertificate* to the Central System.<br>NOTE: Otherwise the Central System is not aware that the Charge Point discarded the new client certificate and the Central System should again trigger a client certificate renewal. |
+
+### A03 - Update Charge Point Certificate initiated by the Charge Point
+
+Table 20. A03 - Update Charge Point Certificate initiated by the Charge Point
+
+| NO. | TYPE | DESCRIPTION |
+|---|---|---|
+| 1 | Name | Update Charge Point Certificate initiated by the Charge Point |
+| 2 | ID | A03 *(OCPP 2.0.1)* |
+| 3 | Objective(s) | To facilitate the management of the Charge Point client side certificate, a certificate update procedure is provided. |
+| 4 | Description | The Charge Point detects that the 'Charge Point Certificate' it is using will expire in one month. The Charge Point initiates the process to update its key using SignCertificate.req. |
+|  | Actors | Charge Point, Central System, Certificate Authority Server |
+|  | Scenario description | 1. The Charge Point detects that the Charge Point certificate is due to expire.<br>2. The Charge Point generates a new public / private key pair.<br>3. The Charge Point sends a SignCertificate.req to the Central System.<br>4. The Central System responds with a SignCertificate.conf, with status *Accepted*.<br>5. The Central System forwards the CSR to the Certificate Authority Server.<br>6. Certificate Authority Server signs the certificate.<br>7. The Certificate Authority Server returns the Signed Certificate to the Central System.<br>8. The Central System sends a CertificateSigned.req to the Charge Point.<br>9. The Charge Point verifies the Signed Certificate.<br>10. The Charge Point responds with a CertificateSigned.conf to the Central System with the status *Accepted* or *Rejected*. |
+| 5 | Prerequisite(s) | The configuration variable `CpoName` MUST be set AND<br>The Charge Point is connected to the Central System using Security Profile 3. |
+| 6 | Postcondition(s) | **Successful postcondition:**<br>New Client Side certificate installed in the Charge Point.<br>**Failure postcondition:**<br>New Client Side certificate is rejected and discarded. |
+| 7 | Error handling | The Central System accepts the CSR request from the Charge Point, before forwarding it to the CA. But when the CA cannot be reached, or rejects the CSR, the Charge Point will never be known. The Central System may do some checks on the CSR, but cannot do all the checks that a CA does, and it does not prevent connection timeout to the CA. When something like this goes wrong, either the CA is offline or the CSR send by the Charge Point is not correct, according to the CA. In both cases this is something an operator at the CPO needs to be notified of. The operator then needs to investigate the issue. When resolved, the operator can re-run A02. |
+| 8 | Remark(s) | Same remarks as in A02 - Update Charge Point Certificate by request of Central System apply. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charge Point
+    participant P2 as Central System
+    participant P3 as Certificate Authority Server
+    Note over P1: Charge Point certificate is almost due
+    P1->>P1: generate new public / private key pair
+    P1->>P2: SignCertificate.req(csr)
+    P2-->>P1: SignCertificate.conf(Accepted)
+    P2->>P3: forward CSR
+    P3->>P3: sign certificate
+    P3-->>P2: return Signed Certificate
+    P2->>P1: CertificateSigned.req(cert)
+    P1->>P1: Verify validity of signed certificate
+    P1-->>P2: CertificateSigned.conf(Accepted)
+    opt key valid
+        P1->>P1: Switch to new certificate
+    end
+```
+
+> *Figure 6. Update Charge Point Certificate initiated by Charge Point*
+
+#### A03 - Update Charge Point Certificate initiated by the Charge Point - Requirements
+
+Table 21. A03 - Requirements
+
+| ID | PRECONDITION | REQUIREMENT DEFINITION |
+|---|---|---|
+| A03.FR.01 |  | A key update MAY be performed after installation of the Charge Point, to change the key from the one initially provisioned by the manufacturer (possibly a default key). |
+| A03.FR.02 | When the Charge Point detects that the current Charge Point certificate will expire in one month. | The Charge Point SHALL generate a new public / private key pair using one of the key generation functions described in Section 4.2.1.3 of [6]. |
+| A03.FR.03 | A03.FR.02 | The Charge Point SHALL send the public key in form of a Certificate Signing Request (CSR) as described in RFC 2986 [14] and then PEM encoded, using the SignCertificate.req message. |
+| A03.FR.04 |  | The Central System SHOULD NOT sign the certificate itself, but instead forwards the CSR to a dedicated certificate authority server managing the certificates for the Charge Point infrastructure. The dedicated authority server MAY be operated by the CPO. |
+| A03.FR.05 |  | The private key generated by the Charge Point during the key update process SHALL NOT leave the Charge Point at any time, and SHALL NOT be readable via OCPP or any other (remote) communication connection. |
+| A03.FR.06 |  | The Charge Point SHALL verify the validity of the signed certificate in the CertificateSigned.req message, checking that the current date (at the time of the update) is within the certificate’s validity period, the properties in Certificate Properties, and that it is part of the Charge Point Operator certificate hierarchy as described in Certificate Hierarchy.<br>NOTE: When providing a newly signed client certificate with a start period that equals the current time, the Central System should take into account that there might be a slight discrepancy in the time between the Charge Point and Central System. This could cause the Charge Point to reject the new certificate, because in case a small time difference exists, the validity period might (just) be in the future for the device. |
+| A03.FR.07 | If the certificate is not valid. | The Charge Point SHALL respond to the CertificateSigned.conf with status *Rejected*, discard the certificate and trigger an InvalidChargePointCertificate security event. |
+| A03.FR.08 | If the certificate is valid. | The Charge Point SHALL respond to the CertificateSigned.req with status Accepted AND<br>the Charge Point SHALL switch to the new certificate by reconnecting the websocket and TLS connection. |
+| A03.FR.10 | ( A03.FR.08 OR A03.FR.24 ) AND<br>The Charge Point successfully connected to the Central System using either one of the certificates. | The Charge Point SHALL discard the client certificate that is NOT in use. (Same as A02.FR.10)<br>NOTE: This is to prevent having multiple client certificates installed at the Charge Point, which the Central System is unable to manage. |
+| A03.FR.11 | Upon receipt of a SignCertificate.req AND<br>It is able to process the request | The Central System SHALL set status to *Accepted* in the SignCertificate.conf. |
+| A03.FR.12 | Upon receipt of a SignCertificate.req AND<br>It is NOT able to process the request | The Central System SHALL set status to *Rejected* in the SignCertificate.conf. |
+| A03.FR.13 | A03.FR.03 | The Charge Point SHALL put the value of `CpoName` in the organizationName RDN in the CSR subject field. |
+| A03.FR.17 | When the Central System accepted the SignCertificate.req for a CSR AND<br>the Charge Point did not yet receive a CertificateSigned.req for this CSR AND the number of seconds configured at CertSigningWaitMinimum has expired | The Charge Point SHALL send a new SignCertificate.req for the CSR. Optionally, this CSR MAY be for a newly generated key pair. |
+| A03.FR.18 | A03.FR.17 | The Charge Point SHALL double the previous back-off time, starting with the number of seconds configured at CertSigningWaitMinimum, every time the back-off time expires without having received the CertificateSigned.req for this CSR. |
+| A03.FR.19 | A03.FR.18 AND<br>The CertSigningRepeatTimes is reached | The Charge Point SHALL stop resending the SignCertificate.req, until it is requested by the Central System via a ExtendedTriggerMessage.req for `SignChargePointCertificate` |
+| A03.FR.24 | A03.FR.08 AND<br>the Charge Point cannot successfully connect to the Central System using the new certificate | The Charge Point SHOULD reconnect to the Central System alternating between using the `old` and `new` client certificate.<br>NOTE: The Charge Point SHOULD NOT stop trying to reconnect to the Central System. This is to prevent the Charge Point from becoming a stranded asset. |
+| A03.FR.25 | A03.FR.10 AND<br>The Charge Point discarded the `new` client certificate. | The Charge Point SHOULD send a SecurityEventNotification.req *DiscardedRenewedClientCertificate* to the Central System.<br>NOTE: Otherwise the Central System is not aware that the Charge Point discarded the new client certificate and the Central System should again trigger a client certificate renewal. |
+
+### A05 - Upgrade Charge Point Security Profile
+
+Table 22. A05 - Upgrade Charge Point Security Profile
+
+| NO. | TYPE | DESCRIPTION |
+|---|---|---|
+| 1 | Name | Upgrade Charge Point Security Profile |
+| 2 | ID | A05 *(OCPP 2.0.1)* |
+| 3 | Objective(s) | Upgrade the security profile used by a Charge Point to a higher profile. |
+| 4 | Description | The CPO wants to change the security of the OCPP connection between Central System and a Charge Point.<br>This use case is especially relevant when migrating from OCPP 1.6 without security profiles to OCPP 1.6 with security profiles, before migrating to a security profile the prerequisites, like installed certificates or password need to be configured. The CPO ensures the prerequisite(s) for going to a new security certificates are met before sending the command to change to a new security profile.<br>the Charge Point reconnects to the Central System using the new security profile. |
+|  | Actors | Charge Point, Central System, CPO |
+|  | Scenario description | 1. CPO command the Central System to upgrade a Charge Point to a higher Security Profile.<br>2. The Central System sends a ChangeConfiguration.req for configuration key: `SecurityProfile` with a new (higher) value to the Charge Point.<br>3. The Charge Point checks all the prerequisites for the new Security Profile.<br>4. The Charge Point responds with ChangeConfiguration.conf.<br>5. The Charge Point disconnects it’s current connection the Central System. **6.** The Charge Point connects to the Central System using the new Security Profile. |
+| 5 | Prerequisite(s) | Configuration Key: `SecurityProfile` has an allowed value. AND<br>the prerequisite(s) for going to the new security profile are met before sending the command to change to the new security profile. |
+| 6 | Postcondition(s) | **Successful postcondition:**<br>The Charge Point is using the new security profile.<br>**Failure postcondition:**<br>The Charge Point is NOT using the new security profile. |
+| 7 | Error handling | If the Charge Point is unable to connect to the Central System using the configured (higher) security profile, it SHOULD fallback to its previous security profile settings. This is to prevent that the Charge Point will become unable to reconnect to the Central System on its own. |
+| 8 | Remark(s) | For security reasons it is by default not allowed to revert to a lower Security Profile using OCPP.<br><br>Only when the configuration key AllowSecurityProfileDowngrade is set to true, it is allowed to downgrade from profile 3 to profile 2. Even in that case, it is not allowed to revert from profile 2 or profile 3 to security profile 1 using OCPP. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as CPO
+    participant P2 as Central System
+    participant P3 as Charge Point
+    Note over P2,P3: Prerequisites for new Security Profile met
+    P1-->>P2: Set SecurityProfile
+    P2->>P3: ChangeConfiguration.req(SecurityProfile)
+    P3-->>P3: Check Prerequisites<br/>for new Security Profile
+    P3-->>P2: ChangeConfiguration.conf(Accepted)
+```
+
+> *Figure 7. Upgrade Charge Point Certificate initiated by Charge Point*
+
+#### A05 - Upgrade Charge Point Security Profile - Requirements
+
+Table 23. A05 - Requirements
+
+| ID | PRECONDITION | REQUIREMENT DEFINITION |
+|---|---|---|
+| A05.FR.01 | Charge Point receives ChangeConfiguration.req for `SecurityProfile` with a value greater than 1 and lower or equal to the current value AND<br>AllowSecurityProfileDowngrade is not implemented or set to *false*. | The Charge Point SHALL respond with ChangeConfiguration.conf(Rejected), and not change the value for `SecurityProfile` and/or reconnect to the Central System. NOTE: Downgrading from security profile 3 to 2 is allowed when AllowSecurityProfileDowngrade is true, but downgrading from security profile 2 or 3 to 1 is never allowed. |
+| A05.FR.02 | Charge Point receives ChangeConfiguration.req for `SecurityProfile` with a value higher than the current value AND<br>new value is 1 or 2<br>AND<br>configuration key: `AuthorizationKey` does not contain a value (that meets the requirements for `AuthorizationKey`) | The Charge Point SHALL respond with ChangeConfiguration.conf(Rejected), and not change the value for `SecurityProfile` and/or reconnect to the Central System. |
+| A05.FR.03 | Charge Point receives ChangeConfiguration.req for `SecurityProfile` with a value higher than the current value AND<br>new value is 2 or 3<br>AND<br>No valid CentralSystemRootCertificate installed | The Charge Point SHALL respond with ChangeConfiguration.conf(Rejected), and not change the value for `SecurityProfile` and/or reconnect to the Central System. |
+| A05.FR.04 | Charge Point receives ChangeConfiguration.req for `SecurityProfile` with a value higher than the current value AND<br>new value is 3<br>AND<br>No valid ChargePointCertificate installed | The Charge Point SHALL respond with ChangeConfiguration.conf(Rejected), and not change the value for `SecurityProfile` and/or reconnect to the Central System. |
+| A05.FR.05 | Charge Point receives ChangeConfiguration.req for `SecurityProfile` with a value higher than the current value AND<br>all prerequisites are met | The Charge Point SHALL respond with ChangeConfiguration.conf(Accepted) |
+| A05.FR.06 | A05.FR.05 OR A05.FR.10 | The Charge Point SHALL disconnect from the Central System |
+| A05.FR.07 | A05.FR.06 | The Charge Point SHALL reconnect the Central System with the new Security Profile |
+| A05.FR.08 | A05.FR.07 AND<br>The Charge Point was unable to connect to the Central System | The Charge Point SHOULD fallback to its previous security profile setting. |
+| A05.FR.09 | A05.FR.07 AND<br>The Charge Point was able to successfully connect to the Central System | The Central System SHALL NOT allow the Charge Point to connect with a lower security profile anymore. |
+| A05.FR.10 | The configuration key AllowSecurityProfileDowngrade is implemented and set to true AND<br>The currently active 'SecurityProfile' is 3 AND<br>The Charge Point receives a ChangeConfiguration.req for `SecurityProfile` with a value equal to 2. | The Charge Point SHALL respond with ChangeConfiguration.conf(Accepted) |
+
+### M03 - Retrieve list of available certificates from a Charge Point
+
+Table 24. M03 - Retrieve list of available certificates from a Charge Point
+
+| NO. | TYPE | DESCRIPTION |
+|---|---|---|
+| 1 | Name | Retrieve list of available certificates from a Charge Point |
+| 2 | ID | M03 *(OCPP 2.0.1)* |
+| 3 | Objective(s) | To enable the Central System to retrieve a list of available certificates from a Charge Point. |
+| 4 | Description | To facilitate the management of the Charge Point’s installed certificates, a method of retrieving the installed certificates is provided. The Central System requests the Charge Point to send a list of installed certificates |
+|  | Actors | Charge Point, Central System |
+|  | Scenario description | 1. The Central System requests the Charge Point to send a list of installed certificates by sending a GetInstalledCertificateIds.req<br>2. The Charge Point responds with a GetInstalledCertificateIds.conf |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | The Central System received a list of installed certificates |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | For installing the Charge Point Certificate, see use cases A02 - Update Charge Point Certificate by request of Central System and A03 - Update Charge Point Certificate initiated by the Charge Point. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Central System
+    participant P2 as Charge Point
+    P1->>P2: GetInstalledCertificateIDs.req(typeOfCertificate)
+    P2->>P2: Compute hashes and list matching certificates
+    P2-->>P1: GetInstalledCertificateIDs.conf(status, certificateHashData)
+```
+
+> *Figure 8. Retrieve list of available certificates from a Charge Point*
+
+#### M03 - Retrieve list of available certificates from a Charge Point - Requirements
+
+Table 25. M03 - Requirements
+
+| ID | PRECONDITION | REQUIREMENT DEFINITION |
+|---|---|---|
+| M03.FR.01 | After receiving a GetInstalledCertificateIds.req | The Charge Point SHALL respond with a GetInstalledCertificateIds.conf. |
+| M03.FR.02 | M03.FR.01 AND<br>No certificate matching *certificateType* was found | The Charge Point SHALL indicate this by setting *status* in the GetInstalledCertificateIds.conf to *NotFound*. |
+| M03.FR.03 | M03.FR.01 AND<br>A certificate matching *certificateType* was found | The Charge Point SHALL indicate this by setting *status* in the GetInstalledCertificateIds.conf to *Accepted*. |
+| M03.FR.04 | M03.FR.03 | The Charge Point SHALL include the hash data for each matching installed certificate in the GetInstalledCertificateIds.conf. |
+
+### M04 - Delete a specific certificate from a Charge Point
+
+Table 26. M04 - Delete a specific certificate from a Charge Point
+
+| NO. | TYPE | DESCRIPTION |
+|---|---|---|
+| 1 | Name | Delete a specific certificate from a Charge Point |
+| 2 | ID | M04 *(OCPP 2.0.1)* |
+| 3 | Objective(s) | To enable the Central System to request the Charge Point to delete an installed certificate. |
+| 4 | Description | To facilitate the management of the Charge Point’s installed certificates, a method of deleting an installed certificate is provided. The Central System requests the Charge Point to delete a specific certificate. |
+|  | Actors | Charge Point, Central System |
+|  | Scenario description | 1. The Central System requests the Charge Point to delete an installed certificate by sending a DeleteCertificate.req.<br>2. The Charge Point responds with a DeleteCertificate.conf. |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | The requested certificate was deleted from the Charge Point. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | For installing the Charge Point Certificate, see use cases A02 - Update Charge Point Certificate by request of Central System and A03 - Update Charge Point Certificate initiated by the Charge Point.<br><br>It is possible to delete the last (every) installed CentralSystemRootCertificates, when all CentralSystemRootCertificates are deleted, the Charge Point cannot validate Central System Certificates, so it will not be able to connect to a Central System.<br>Before a Central System would ever send a DeleteCertificate.req that would delete the last/all CentralSystemRootCertificates the Central System is ADVICED to make very sure that this is what is really wanted.<br><br>It is possible to delete the last (every) installed ManufacturerRootCertificates, when all ManufacturerRootCertificates are deleted, no "Signed Firmware" can be installed in the Charge Point. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Central System
+    participant P2 as Charge Point
+    P1->>P2: DeleteCertificate.req(certificateHashData)
+    P2-->>P1: DeleteCertificate.conf(status)
+```
+
+> *Figure 9. Delete Installed Certificate*
+
+#### M04 - Delete a specific certificate from a Charge Point - Requirements
+
+Table 27. M04 - Requirements
+
+| ID | PRECONDITION | REQUIREMENT DEFINITION |
+|---|---|---|
+| M04.FR.01 | After receiving a DeleteCertificate.req | The Charge Point SHALL respond with a DeleteCertificate.conf. |
+| M04.FR.02 | M04.FR.01 AND<br>The requested certificate was found | The Charge Point SHALL attempt to delete it, and indicate success by setting *status* to 'Success' in the DeleteCertificate.conf. |
+| M04.FR.03 | M04.FR.01 AND (The deletion fails OR<br>the Charge Point rejects the request to delete the specified certificate.) | The Charge Point SHALL indicate failure by setting *status* to `Failed` in the DeleteCertificate.conf.<br>(A Charge Point may reject the request to prevent the deletion of a certificate, if it is the last one from its certificate type.) |
+| M04.FR.04 | M04.FR.01 AND<br>The requested certificate was not found | The Charge Point SHALL indicate failure by setting 'status' to 'NotFound' in the DeleteCertificate.conf. |
+| M04.FR.05 |  | Deletion of the *Charge Point Certificate* SHALL NOT be possible via a DeleteCertificate.req. |
+| M04.FR.06 | M04.FR.01 AND<br>When *certificateHashData* refers to the *CentralSystemRootCertificate* | Charge Point SHALL respond with DeleteCertificate.conf with *status* = `Failed`. (Deletion of the *CentralSystemRootCertificate* is not allowed via DeleteCertificate.req.) |
+| M04.FR.07 | When deleting a certificate | The Central System SHALL use the same *hashAlgorithm* as the Charge Point uses to report the certificateHashData for the certificate in the GetInstalledCertificateIds.conf.<br>(This ensures Central System uses a *hashAlgorithm* that is supported by the Charge Point.) |
+| M04.FR.08 | M04.FR.02 AND<br>Certificate to delete is a sub-CA or root certificate | Charge Point MAY also delete all child certificates. |
+
+### M05 - Install CA certificate in a Charge Point
+
+Table 28. M05 - Install CA certificate in a Charge Point
+
+| NO. | TYPE | DESCRIPTION |
+|---|---|---|
+| 1 | Name | Install CA certificate in a Charge Point |
+| 2 | ID | M05 *(OCPP 2.0.1)* |
+| 3 | Objective(s) | To facilitate the management of the Charge Point’s installed certificates, a method to install a new CA certificate. |
+| 4 | Description | The Central System requests the Charge Point to install a new Central System root certificate or Manufacturer root certificate. |
+|  | Actors | Charge Point, Central System |
+|  | Scenario description | 1. The Central System requests the Charge Point to install a new certificate by sending an InstallCertificate.req.<br>2. The Charge Point responds with an InstallCertificate.conf. |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | The new certificate was installed in the Charge Point trust store. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | Even though the messages CertificateSigned.req (see use cases A02 - Update Charge Point Certificate by request of Central System and A03 - Update Charge Point Certificate initiated by the Charge Point) and InstallCertificate.req (use case M05) are both used to send certificates, their purposes are different. CertificateSigned.req is used to return the the Charge Points *own* public certificate signed by a Certificate Authority. InstallCertificate.req is used to install Root certificates.<br><br>For installing the Charge Point Certificate, see use cases A02 - Update Charge Point Certificate by request of Central System and A03 - Update Charge Point Certificate initiated by the Charge Point.<br><br>It is allowed to have multiple certificates of the same type installed. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Central System
+    participant P2 as Charge Point
+    P1->>P2: InstallCertificate.req(certificateUse, certificate)
+    P2-->>P1: InstallCertificate.conf(installCertificateStatus)
+```
+
+> *Figure 10. Install CA certificate in a Charge Point*
+
+#### M05 - Install CA certificate in a Charge Point - Requirements
+
+Table 29. M05 - Requirements
+
+| ID | PRECONDITION | REQUIREMENT DEFINITION |
+|---|---|---|
+| M05.FR.01 | After receiving an InstallCertificate.req | The Charge Point SHALL attempt to install the certificate and respond with an InstallCertificate.conf. |
+| M05.FR.02 | M05.FR.01 AND<br>The installation was successful | The Charge Point SHALL indicate success by setting 'status' to 'Accepted' in the InstallCertificate.conf. |
+| M05.FR.03 | M05.FR.01<br>AND<br>Current amount of install certificates >= `CertificateStoreMaxLength` | The Charge Point SHALL indicate failure (no more space to install more certificates) by setting 'status' to 'Rejected' in the InstallCertificate.conf |
+| M05.FR.04 | M05.FR.01 AND<br>The installation failed | The Charge Point SHALL indicate failure by setting 'status' to 'Failed' in the InstallCertificate.conf. |
+| M05.FR.06 | M05.FR.01 AND<br>The certificate is invalid and/or incorrect. | The Charge Point SHALL indicate rejection by setting 'status' to 'Rejected' in the InstallCertificate.conf. |
+| M05.FR.08 | When `AdditionalRootCertificateCheck` is true | Only one certificate (plus a temporarily fallback certificate) of certificateType CentralSystemRootCertificate is allowed to be installed at a time. |
+| M05.FR.09 | When `AdditionalRootCertificateCheck` is true AND<br>installing a new certificate of certificateType CentralSystemRootCertificate | The new Central System Root certificate SHALL replace the old Central System Root certificate AND the new Root Certificate MUST be signed by the old Root Certificate it is replacing |
+| M05.FR.10 | M05.FR.09 AND<br>the new Central System Root certificate is NOT signed by the old Central System Root certificate | The Charge Point SHALL NOT install the new Central System Root Certificate and respond with status *Rejected*. |
+| M05.FR.11 | M05.FR.09 AND<br>the new Central System Root certificate is signed by the old Central System Root certificate | The Charge Point SHALL install the new Central System Root Certificate AND temporarily keep the old Central System Root certificate as a fallback certificate AND respond with status *Accepted* |
+| M05.FR.12 | M05.FR.11 AND<br>the Charge Point successfully connected to the Central System using the new Central System Root certificate | The Charge Point SHALL remove the old Central System Root (fallback) certificate. |
+| M05.FR.13 | M05.FR.11 AND<br>The Charge Point is attempting to reconnect to the Central System, but determines that the server certificate provided by the Central System is invalid when using the new Central System Root certificate to verify it | The Charge Point SHALL try to use the old Central System Root (fallback) certificate to verify the server certificate. |
+| M05.FR.14 | NOT M05.FR.09 AND<br>After receiving an InstallCertificate.req for a certificate that is already present in the certificate trust store of the Charge Point | The Charge Point SHALL replace the certificate and respond with InstallCertificate.conf with *status* = `Accepted`. |
+
+## 3. Security events/logging
+
+### A04 - Security Event Notification
+
+Table 30. A04 - Security Event Notification
+
+| NO. | TYPE | DESCRIPTION |
+|---|---|---|
+| 1 | Name | Security Event Notification |
+| 2 | ID | A04 *(OCPP 2.0.1)* |
+| 3 | Objective(s) | To inform the Central System of critical security events. |
+| 4 | Description | This use case allows the Charge Point to immediately inform the Central System of changes in the system security. |
+|  | Actors | Central System, Charge Point |
+|  | Scenario description | 1. A *critical* security event happens.<br>2. The Charge Point sends a SecurityEventNotification.req to the Central System.<br>3. The Central System responds with SecurityEventNotification.conf to the Charge Point. |
+| 5 | Prerequisite(s) | n/a |
+| 6 | Postcondition(s) | The Charge Point *successfully* informed the Central System of critical security events by sending a SecurityEventNotification.req to the Central System. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | A list of security related events and their 'criticality' is provided at Security Events |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charge Point
+    participant P2 as Central System
+    P1->>P1: A security related event occurred
+    Note right of P1: see section 8:<br/>Security Events
+    opt critical security event
+        P1->>P2: SecurityEventNotification.req()
+        P2-->>P1: SecurityEventNotification.conf()
+    end
+```
+
+> *Figure 11. Security Event Notification*
+
+#### A04 - Security Event Notification - Requirements
+
+Table 31. A04 - Security Event Notification - Requirements
+
+| ID | PRECONDITION | REQUIREMENT DEFINITION | NOTE |
+|---|---|---|---|
+| A04.FR.01 | When a *critical* security event happens | The Charge Point SHALL inform the Central System of the security events by sending a SecurityEventNotification.req, to the Central System. |  |
+| A04.FR.02 | A04.FR.01 AND<br>the Charge Point is disconnected. | Security event notifications MUST be queued with a guaranteed delivery at the Central System. |  |
+| A04.FR.03 | A04.FR.01 | The Central System SHALL confirm the receipt of the notification using the SecurityEventNotification.conf message. |  |
+| A04.FR.04 | When a security event happens (also none-critical) | The Charge Point SHALL store the security event in a security log. | It is recommended to implement this in a rolling format. |
+
+### N01 - Retrieve Log Information
+
+Table 32. N01 - Retrieve Log Information
+
+| NO. | TYPE | DESCRIPTION |
+|---|---|---|
+| 1 | Name | Retrieve Log |
+| 2 | ID | N01 *(OCPP 2.0.1)* |
+| 3 | Objective(s) | To enable the Central System retrieving of log information from a Charge Point. |
+| 4 | Description | This use case covers the functionality of getting log information from a Charge Point. The Central System can request a Charge Point to upload a file with log information to a given location (URL). The format of this log file is not prescribed. The Charge Point uploads a log file and gives information about the status of the upload by sending status notifications to the Central System. |
+|  | Actors | Charge Point, Central System |
+|  | Scenario description | 1. The Central System sends a GetLog.req to the Charge Point.<br>2. The Charge Point responds with a GetLog.conf.<br>3. The Charge Point sends a LogStatusNotification.req with the status Uploading<br>4. The Central System responds with a LogStatusNotification.conf acknowledging the status update request.<br>5. Uploading of the diagnostics files.<br>6. The Charge Point sends LogStatusNotification.req with the status *Uploaded*.<br>7. The Central System responds with LogStatusNotification.conf, acknowledging the status update request.<br>8. The Charge Point returns to *Idle* status. |
+| 5 | Prerequisite(s) | - Requested information (either DiagnosticsLog or SecurityLog) is available for upload.<br>- URL to upload file to is reachable and exists. |
+| 6 | Postcondition(s) | **Successful postcondition:**<br>Log file *Successfully* uploaded.<br><br>**Failure postcondition:**<br>Log file *not Successfully* uploaded and *Failed*. |
+| 7 | Error handling | When the upload fails, and the transfer protocol supports "resume", it is recommended that the Charge Point tries "resume" before aborting the upload. |
+| 8 | Remark(s) | When a Charge Point is requested to upload a log file, the Central System supplies in the request an URL where the Charge Point SHALL upload the file. The URL also contains the protocol which must be used to upload the file.<br><br>It is recommended that the log file is uploaded via FTP or FTPS. FTP(S) is better optimized for large binary data than HTTP. Also FTP(S) has the ability to resume uploads. In case an upload is interrupted, the Charge Point can resume uploading after the part it already has uploaded. The FTP URL is of format: *ftp:*//*User*:*password*@*host*:*port* /*path* in which the parts *User*:*password*@, :*password* or :*port* may be excluded.<br><br>The Charge Point has an optional Configuration Key that reports which file transfer protocols it supports: `SupportedFileTransferProtocols.`<br><br>The format of the log file is not prescribed.<br><br>FTP needs to be able to use Passive FTP, to be able to transverse over as much different typologies as possible. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charge Point
+    participant P2 as Central System
+    P2->>P1: GetLog.req(logType)
+    P1-->>P2: GetLog.conf(fileName)
+    Note left of P1: Uploading log file...
+    P1->>P2: LogStatusNotification.req(status = Uploading, requestId = 123)
+    P2-->>P1: LogStatusNotification.conf()
+    Note left of P1: Uploaded log file...
+    P1->>P2: LogStatusNotification.req(status = Uploaded, requestId = 123)
+    P2-->>P1: LogStatusNotification.conf()
+```
+
+> *Figure 12. Sequence Diagram: Get Security Log*
+
+#### N01 - Retrieve Log Information - Requirements
+
+Table 33. N01 - Requirements
+
+| ID | PRECONDITION | REQUIREMENT DEFINITION | NOTE |
+|---|---|---|---|
+| N01.FR.01 | Upon receipt of a GetLog.req AND if the requested log information is available | The Charge Point SHALL respond with a GetLog.conf stating the name of the file and status *Accepted*. |  |
+| N01.FR.02 | N01.FR.01 | The Charge Point SHALL start uploading a single log file to the specified location |  |
+| N01.FR.03 | N01.FR.02<br>AND<br>The GetLog.req contained logType *SecurityLog* | The Charge Point SHALL upload its security log |  |
+| N01.FR.04 | N01.FR.02<br>AND<br>The GetLog.req contained logType *DiagnosticsLog* | The Charge Point SHALL upload its diagnostics. |  |
+| N01.FR.05 | When a security event happens | The Charge Point SHALL log this event in its security log. See Section 8. Security Events for a list of security events. |  |
+| N01.FR.07 |  | Every LogStatusNotification.req that is sent for the upload of a specific log SHALL contain the same requestId as the GetLog.req that started this log upload. |  |
+| N01.FR.08 | When uploading a log document is started | The Charge Point SHALL send a LogStatusNotification.req with status *Uploading*. |  |
+| N01.FR.09 | When a log document is uploaded successfully | The Charge Point SHALL send a LogStatusNotification.req with status *Uploaded*. |  |
+| N01.FR.10 | When uploading a log document failed | The Charge Point SHALL send a LogStatusNotification.req with status `UploadFailure`, `BadMessage`, `PermissionDenied` OR `NotSupportedOperation`. | It is RECOMMENDED to send the status only after all retry attempts have failed.<br>A Charge Point MAY send a new `Uploading` status upon each retry attempt. |
+| N01.FR.11 | When a Charge Point is uploading a log file AND the Charge Point receives a new GetLog.req | The Charge Point SHOULD cancel the ongoing log file upload AND respond with status *AcceptedCanceled*. |  |
+| N01.FR.12 |  | The field *requestId* in LogStatusNotification.req is mandatory, unless the message was triggered by an ExtendedTriggerMessage.req AND there is no log upload ongoing. |  |
+| N01.FR.14 |  | It is RECOMMENDED that Charge Point and Central System support at least HTTP(s) as transport mechanism for the log file upload | HTTP transport is most likely to be supported, since it is also used for OCPP messaging. |
+| N01.FR.15 |  | Charge Point SHALL at least support the Central System trust chain for secure transports |  |
+| N01.FR.16 |  | It is RECOMMENDED that Charge Point supports the usual CAs provided by the operating system | The log file storage of Central System may be a cloud service operated separately from the Central System itself and not part of the Central System trustchain. |
+| N01.FR.17 | When Central System requires basic authorization for the upload | Central System is RECOMMENDED to require a different basic authorization password for the upload, then the one used for OCPP connectivity. | This is to avoid leaking the OCPP password to 3rd parties if the log file storage is a different system. Basic authorization can be added to the URL as follows: <http://*username:password*@Central> System.org/logs |
+| N01.FR.18 |  | Is is RECOMMENDED that Central System accepts both PUT and POST requests for uploads from Charge Point. |  |
+| N01.FR.19 | When Charge Point uses a HTTP(s) POST request to upload the log file | Charge Point SHALL provide at least the following attributes: `Content-Type:` (e.g. application/octet-stream) and `Content- Disposition:` with a specification of the filename. | For example: Content-Type: application/octet- stream Content- Disposition: form- data; name="uploadedfile"; filename="logfile_20210420.zip" |
+| N01.FR.20 | N01.FR.12 AND<br>Charge Point cancels the log file upload | The Charge Point SHALL send a LogStatusNotification.req with *status* = `AcceptedCanceled`. | N01.FR.12 is a "SHOULD" requirement. Only send status notification when requirement is executed. |
+| N01.FR.21 | N01.FR.18 AND<br>the GetLog.req *log.remoteLocation* string ends with a slash character ("/") | The Charge Point SHALL append the filename that it returned in the GetLog.conf filename field to this string. |  |
+| N01.FR.22 | N01.FR.18 AND<br>the file to upload exceeds the threshold of 1MB (1024 \* 1024 bytes) | The Charge Point MAY include the "Expect: 100-continue" header in the HTTP PUT request. | This gives the server a chance to deny the request before a lot of data is sent. |
+| N01.FR.23 | N01.FR.18 | The Charge Point MAY implement a mechanism to resume HTTP uploads, if it can identify whether the upload server supports the same mechanism. | At the time of this writing, no official HTTP resume mechanism existed, only vendor-specific solutions and an IETF draft, which were not aligned. |
+
+## 4. Secure firmware update
+
+### L01 - Secure Firmware Update
+
+Table 34. L01 - Secure Firmware Update
+
+| NO. | TYPE | DESCRIPTION |
+|---|---|---|
+| 1 | Name | Secure Firmware Update |
+| 2 | ID | L01 |
+| 3 | Objective(s) | Download and install a Secure firmware update. |
+| 4 | Description | Illustrate how a Charge Point processes a Secure firmware update. |
+|  | Actors | Central System, Charge Point |
+|  | Scenario description | 1. The Central System sends a SignedUpdateFirmware.req message that contains the location of the firmware, the time after which it should be retrieved, and information on how many times the Charge Point should retry downloading the firmware.<br>2. The Charge Point verifies the validity of the certificate against the Manufacturer root certificate.<br>3. If the certificate is not valid and the retrieveDateTime has passed or could not be verified, the Charge Point aborts the firmware update process and sends a SignedUpdateFirmware.conf with status InvalidCertificate (or status RevokedCertificate when the certificate has been revoked) and a SecurityEventNotification.req with the security event InvalidFirmwareSigningCertificate.<br>If the certificate is valid, the Charge Point starts downloading the firmware, and sends a SignedFirmwareStatusNotification.req with status Downloading.<br>4. If the Firmware successfully downloaded, the Charge Point sends a SignedFirmwareStatusNotification.req with status Downloaded.<br>Otherwise, it sends a SignedFirmwareStatusNotification.req with status DownloadFailed.<br>5. If the verification is successful and the retrieveDateTime has passed, the Charge Point sends a SignedFirmwareStatusNotification.req with status Installing.<br>If the verification of the firmware fails or if a signature is missing entirely, the Charge Point sends a SignedFirmwareStatusNotification.req with status InvalidSignature and a SecurityEventNotification.req with the security event InvalidFirmwareSignature.<br>6. If the installation is successful, the Charge Point sends a SignedFirmwareStatusNotification.req with status Installed.<br>Otherwise, it sends a SignedFirmwareStatusNotification.req with status InstallationFailed. |
+| 5 | Prerequisite(s) | The Charge Point Manufacturer provided a firmware update, signing certificate and signature. |
+| 6 | Postcondition(s) | **Successful postcondition:**<br>The firmware is updated and the Charge Point is in *Installed* status.<br>**Failure postconditions:**<br>The certificate is not valid or could not be verified and the Charge Point is in *InvalidCertificate* status. Downloading the firmware failed and the Charge Point is in *DownloadFailed* status.<br>The verification of the firmware’s digital signature failed and the Charge Point is in *InvalidSignature* status.<br>The installation of the firmware is not successful and the Charge Point is in *InstallationFailed* status. |
+| 7 | Error handling | n/a |
+| 8 | Remark(s) | Measures SHOULD be taken to secure the firmware when it is stored on a server or workstation.<br><br>The Charge Point has a required Configuration Key that reports which file transfer protocols it supports: `SupportedFileTransferProtocols`<br><br>The requirements for the Firmware Signing Certificate are described in the: Certificate Properties section.<br><br>The manufacturer SHALL NOT use intermediate certificates for the firmware signing certificate in the Charge Point.<br><br>FTP needs to be able to use Passive FTP, to be able to transverse over as much different typologies as possible. |
+
+```mermaid
+sequenceDiagram
+    participant P1 as Charge Point
+    participant P2 as Central System
+    P2->>P1: SignedUpdateFirmware.req(requestId = 123)
+    P1->>P1: Verify certificate
+    P1-->>P2: SignedUpdateFirmware.conf()
+    Note left of P1: Waiting for retrieveDate...
+    P1->>P2: SignedFirmwareStatusNotification.req(status = Downloading, requestId = 123)
+    P2-->>P1: SignedFirmwareStatusNotification.conf()
+    P1->>P1: Download firmware
+    Note left of P1: Downloading firmware...
+    P1->>P2: SignedFirmwareStatusNotification.req(status = Downloaded, requestId = 123)
+    P2-->>P1: SignedFirmwareStatusNotification.conf()
+    P1->>P1: Verify signature
+    P1->>P2: SignedFirmwareStatusNotification.req(status = SignatureVerified, requestId = 123)
+    P2-->>P1: SignedFirmwareStatusNotification.conf()
+    Note left of P1: Waiting for transactions to finish...
+    alt reboot required before installing firmware
+        Note right of P2: It is not fixed in what order the<br/>SignedFirmwareStatusNotification.req<br/>messages are sent and in what order<br/>rebooting takes place.
+        P1->>P2: SignedFirmwareStatusNotification.req(status = InstallRebooting, requestId = 123)
+        P2-->>P1: SignedFirmwareStatusNotification.conf()
+        opt
+            P2->>P1: Reset.req(Soft)
+            P1-->>P2: Reset.req(Accepted)
+        end
+        P1->>P1: Reboot
+        Note left of P1: Rebooting...
+        P1->>P2: SignedFirmwareStatusNotification.req(status = Installing, requestId = 123)
+        P2-->>P1: SignedFirmwareStatusNotification.conf()
+        P1->>P1: Install firmware
+        Note left of P1: Installing...
+    else no reboot required
+        P1->>P2: SignedFirmwareStatusNotification.req(Status = Installing, requestId = 123)
+        P2-->>P1: SignedFirmwareStatusNotification.conf()
+        P1->>P1: Install firmware
+        Note left of P1: Installing...
+    end
+    P1->>P2: SignedFirmwareStatusNotification.req(status = Installed, requestId = 123)
+    P2-->>P1: SignedFirmwareStatusNotification.conf()
+```
+
+> *Figure 13. Sequence diagram secure firmware upgrade (happy flow)*
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> VerifyingCertificate
+    VerifyingCertificate --> InvalidCertificate: No valid certificate
+    VerifyingCertificate --> Downloading: Valid certificate
+    Downloading --> DownloadFailed: Firmware not downloaded
+    Downloading --> VerifyingSignature: Firmware Downloaded
+    VerifyingSignature --> InvalidSignature: No valid signature
+    VerifyingSignature --> Installing: Valid Firmware Signature
+    Installing --> InstallationFailed: Installation failed
+    Installing --> Installed: Installation successful
+```
+
+> *Figure 14. Firmware update process*
+
+#### L01 - Secure Firmware Update - Requirements
+
+Table 35. L01 - Requirements
+
+| ID | PRECONDITION | REQUIREMENT DEFINITION | NOTE |
+|---|---|---|---|
+| L01.FR.01 | Whenever the Charge Point enters a new state in the firmware update process. | The Charge Point SHALL send a SignedFirmwareStatusNotification.req message to the Central System with this new status. What reason to use is described in the description of FirmwareStatusEnumType. |  |
+| L01.FR.02 | When the Charge Point enters the Invalid Certificate state in the firmware process. | The Charge Point SHALL send a SecurityEventNotification.req message to the Central System with the security event InvalidFirmwareSigningCertificate. |  |
+| L01.FR.03 | When the Charge Point enters the Invalid Signature state. | The Charge Point SHALL send a SecurityEventNotification.req message to the Central System with the security event InvalidFirmwareSignature. |  |
+| L01.FR.04 | When the Charge Point has successfully downloaded the new firmware | The signature SHALL be validated, by calculating the signature over the entire firmware file using the RSA-PSS or ECSchnorr algorithm for signing, and the SHA256 algorithm for calculating hash values. |  |
+| L01.FR.05 | L01.FR.04 AND<br>installDateTime is not set | The Charge Point SHALL install the new firmware as soon as it is able to. |  |
+| L01.FR.06 | L01.FR.05<br>AND<br>The Charge Point has ongoing transactions<br>AND<br>When it is not possible to start installation of firmware while a transaction is ongoing | The Charge Point SHALL wait until all transactions have ended, before commencing installation. |  |
+| L01.FR.07 | L01.FR.06 | The Charge Point SHALL set all connectors that are not in use to UNAVAILABLE while the Charge Point waits for the ongoing transactions to end. Until the firmware is installed, any connector that becomes available SHALL be set to UNAVAILABLE. |  |
+| L01.FR.08 |  | It is RECOMMENDED that the firmware is sent encrypted to the Charge Point. This can either be done by using a secure protocol (such as HTTPS, SFTP, or FTPS) to send the firmware, or by encrypting the firmware itself before sending it. |  |
+| L01.FR.09 |  | Firmware updates SHALL be digitally protected to ensure authenticity and to provide proof of origin. | This protection is achieved by applying a digital signature over the hash value of the firmware image. Ideally, this signature is already computed by the manufacturer. This way proof of origin of the firmware image can be tracked back to the original author of the firmware. |
+| L01.FR.10 |  | Every SignedFirmwareStatusNotification.req that is sent for a specific firmware update SHALL contain the same requestId as the SignedUpdateFirmware.req that started this firmware update. |  |
+| L01.FR.11 |  | For security purposes the Central System SHALL include the Firmware Signing certificate (see Keys used in OCPP) in the SignedUpdateFirmware.req. |  |
+| L01.FR.12 |  | For verifying the certificate (see Certificate Hierarchy) use the rules for X.509 certificates [9]. The Charge Point MUST verify the file’s digital signature using the Firmware Signing certificate. |  |
+| L01.FR.13 | When the Charge Point does not start downloading firmware, because it is busy charging or because *retrieveDateTime* is in the future | The Charge Point SHALL send a SignedFirmwareStatusNotification.req with status DownloadScheduled. |  |
+| L01.FR.14 | When the Charge Point enters the Download Paused state. | The Charge Point SHALL send a SignedFirmwareStatusNotification.req with status DownloadPaused. | For example when the Charge Point has tasks with higher priorities. |
+| L01.FR.15 | When a Charge Point needs to reboot before installing the downloaded firmware. | The Charge Point SHALL send a SignedFirmwareStatusNotification.req with status InstallRebooting, before rebooting. |  |
+| L01.FR.16 | L01.FR.04 AND<br>When installDateTime is set to a future date-time | The Charge Point SHALL send a SignedFirmwareStatusNotification.req with status InstallScheduled and install the firmware at the specified installation time. |  |
+| L01.FR.17 | L01.FR.16 AND<br>current DateTime >= InstallDateTime | The Charge Point SHALL install the new firmware as soon as it is able to. |  |
+| L01.FR.18 | L01.FR.17 AND<br>The Charge Point has ongoing transactions AND<br>It is not possible to continue charging during installation of firmware | The Charge Point SHALL wait until all transactions have ended, before commencing installation. |  |
+| L01.FR.19 | L01.FR.18 | The Charge Point SHALL set all connectors that are not in use to UNAVAILABLE while the Charge Point waits for the ongoing transactions to end. Until the firmware is installed, any connector that becomes available SHALL be set to UNAVAILABLE. |  |
+| L01.FR.20 | When the Charge Point receives a UpdateFirmware.req (the original OCPP 1.6 message) | The Charge Point SHALL respond with a WebSocket RPC CALLERROR NotSupported, and the Charge Point SHALL NOT start the Firmware Update process. |  |
+| L01.FR.21 |  | The field requestId in SignedFirmwareStatusNotification.req is mandatory, unless *status* = `Idle`. |  |
+| L01.FR.22 | When the Charge Point needs to reboot during a firmware update AND<br>the bootloader is unable to send OCPP messages | The Charge Point MAY omit the SignedFirmwareStatusNotification.req (status=Installing) message. |  |
+| L01.FR.23 | When the Charge Point receives an SignedUpdateFirmware.req | The Charge Point SHALL validate the certificate before accepting the message. |  |
+| L01.FR.24 | L01.FR.23 AND<br>the certificate is invalid | The Charge Point SHALL respond with SignedUpdateFirmware.conf (status=InvalidCertificate). |  |
+| L01.FR.25 | L01.FR.23 AND<br>the certificate is revoked | The Charge Point SHALL respond with SignedUpdateFirmware.conf (status=RevokedCertificate). |  |
+| L01.FR.26 | When a Charge Point is installing new Firmware OR is going to install new Firmware, but has received an SignedUpdateFirmware.req command to install it at a later time AND the Charge Point receives a new SignedUpdateFirmware.req | The Charge Point SHOULD cancel the ongoing firmware update AND respond with status *AcceptedCanceled*. | The Charge Point SHOULD NOT first check if the new firmware file exists, this way the Central System will be able to cancel an ongoing firmware update without starting a new one.<br>The Charge Point may send a SignedFirmwareStatusNotification.req with *status* `DownloadFailed` or `InstallationFailed` for the firmware update that has now been canceled. |
+| L01.FR.27 | L01.FR.26 AND<br>the Charge Point is unable to cancel the installation | The Charge Point MAY respond with status *Rejected*. |  |
+| L01.FR.28 | Charge Point receives a ExtendedTriggerMessage.req for `FirmwareStatusNotification` AND<br>last sent SignedFirmwareStatusNotification.req had *status* = `Installed` | Charge Point SHALL return a SignedFirmwareStatusNotification.req with *status* = `Idle`. |  |
+| L01.FR.29 | Charge Point receives a ExtendedTriggerMessage.req for `FirmwareStatusNotification` AND<br>last sent SignedFirmwareStatusNotification.req had *status* <> `Installed` | Charge Point SHALL return a SignedFirmwareStatusNotification.req with the last sent *status*. |  |
+| L01.FR.30 | If the verification of the new firmware (e.g. using a checksum or some other means) fails | The Charge Point SHALL send a SignedFirmwareStatusNotification.req with status `InstallVerificationFailed` |  |
+| L01.FR.31 | When the Charge Point has failed all retry attempts to download the firmware. | The Charge Point SHALL send a SignedFirmwareStatusNotification.req with status `DownloadFailed`. | A Charge Point MAY send a new `Downloading` status upon each retry attempt. |
+| L01.FR.32 | When the Charge Point has successfully installed and activated the new firmware | The Charge Point SHALL send a SignedFirmwareStatusNotification.req with status `Installed`. | Activation of the new firmware may involve a reboot. |
+| L01.FR.33 | L01.FR.32 | The Charge Point SHALL send a SecurityEventNotification.req message with *type* = `FirmwareUpdated`. |  |
+| L01.FR.34 | When a Charge Point has successfully installed the new firmware AND<br>the Charge Point needs to reboot before activating the new firmware | The Charge Point SHALL either:<br>(a) send an optional SignedFirmwareStatusNotification.req with *status* = `InstallRebooting` before rebooting and send a mandatory SignedFirmwareStatusNotification.req with *status* = `Installed` by the newly activated firmware, or<br>(b) only send a SignedFirmwareStatusNotification.req with status set to `Installed` without reporting the reboot and activation of the new firmware. | Option (a) is preferred, because it notifies Central System of an upcoming reboot of the Charge Point, and the final *status* = `Installed` is sent by the new firmware image, so that Central System can be sure that the new firmware is active. This is not guaranteed by option (b) when rebooting of the new firmware should fail. |
+| L01.FR.35 | L01.FR.05<br>AND<br>The Charge Point has ongoing transactions<br>AND<br>a reboot is needed to activate the installed firmware | The Charge Point SHALL wait until all transactions have ended, before activating the installed firmware. | E.g. in case of A/B firmware updates.<br><br>To notify the CSMS when the new firmware is active it is recommended to follow the flow of option (a) in L01.FR.34. |
+| L01.FR.36 | L01.FR.04 AND<br>*installDateTime* is not set AND Charge Point is waiting for a transaction to finish | The Charge Point MAY send a SignedFirmwareStatusNotification.req with status InstallScheduled. | The case where *installDateTime* is set is covered by L01.FR.16. |
+
+## 5. Messages
+
+To add the functionality needed for this WhitePaper, a couple of messages have been added from OCPP 2.0.1. Most have
+their original name from OCPP 2.0.1. Others have a modified name, because they have been modified between 1.6 and 2.0.1.
+The messages that have been renamed, are marked as such.
+
+### 5.1. CertificateSigned.req
+
+This contains the field definition of the CertificateSigned.req PDU sent by the Central System to the Charge Point.
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| certificateChain | string[0..10000] | 1..1 | Required. The signed PEM encoded X.509 certificates. This can also contain the necessary sub CA certificates. The maximum size of this field is be limited by the configuration key: `CertificateSignedMaxSize`. |
+
+### 5.2. CertificateSigned.conf
+
+This contains the field definition of the CertificateSigned.conf PDU sent by the Charge Point to the Central System in
+response to a CertificateSigned.req.
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| status | CertificateSignedStatusEnumType | 1..1 | Required. Returns whether certificate signing has been accepted, otherwise rejected. |
+
+### 5.3. DeleteCertificate.req
+
+Used by the Central System to request deletion of an installed certificate on a Charge Point.
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| certificateHashData | CertificateHashDataType | 1..1 | Required. Indicates the certificate of which deletion is requested. |
+
+### 5.4. DeleteCertificate.conf
+
+Response to a DeleteCertificate.req.
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| status | DeleteCertificateStatusEnumType | 1..1 | Required. Charge Point indicates if it can process the request. |
+
+### 5.5. ExtendedTriggerMessage.req
+
+This contains the field definition of the ExtendedTriggerMessage.req PDU sent by the Central System to the Charge Point.
+
+This message is based on the OCPP 2.0.1 TriggerMessageRequest, it has been renamed to: ExtendedTriggerMessage.req,
+because the original name conflicts with the TriggerMessage.req from OCPP 1.6.
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| requestedMessage | MessageTriggerEnumType | 1..1 | Required. Type of the message to be triggered. |
+| connectorId | integer<br>connectorId > 0 | 0..1 | Optional. Only filled in when request applies to a specific connector. |
+
+### 5.6. ExtendedTriggerMessage.conf
+
+This contains the field definition of the ExtendedTriggerMessage.conf PDU sent by the Charge Point to the Central System
+in response to ExtendedTriggerMessage.req.
+
+This message is based on the OCPP 2.0.1 TriggerMessageResponse, it has been renamed to: ExtendedTriggerMessage.conf,
+because the original name conflicts with the TriggerMessage.conf from OCPP 1.6.
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| status | TriggerMessageStatusEnumType | 1..1 | Required. Indicates whether the Charge Point will send the requested notification or not. |
+
+### 5.7. GetInstalledCertificateIds.req
+
+Used by the Central System to request an overview of the installed certificates on a Charge Point.
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| certificateType | CertificateUseEnumType | 1..1 | Required. Indicates the type of certificates requested. |
+
+### 5.8. GetInstalledCertificateIds.conf
+
+Response to a GetInstalledCertificateIDs.req.
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| status | GetInstalledCertificateStatusEnumType | 1..1 | Required. Charge Point indicates if it can process the request. |
+| certificateHashData | CertificateHashDataType | 0..\* | Optional. The Charge Point includes the Certificate information for each available certificate. |
+
+### 5.9. GetLog.req
+
+This contains the field definition of the GetLog.req PDU sent by the Central System to the Charge Point.
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| logType | LogEnumType | 1..1 | Required. This contains the type of log file that the Charge Point should send. |
+| requestId | integer | 1..1 | Required. The Id of this request |
+| retries | integer | 0..1 | Optional. This specifies how many times the Charge Point must try to upload the log before giving up. If this field is not present, it is left to Charge Point to decide how many times it wants to retry. |
+| retryInterval | integer | 0..1 | Optional. The interval in seconds after which a retry may be attempted. If this field is not present, it is left to Charge Point to decide how long to wait between attempts. |
+| log | LogParametersType | 1..1 | Required. This field specifies the requested log and the location to which the log should be sent. |
+
+### 5.10. GetLog.conf
+
+This contains the field definition of the GetLog.conf PDU sent by the Charge Point to the Central System in response to
+a GetLog.req.
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| status | LogStatusEnumType | 1..1 | Required. This field indicates whether the Charge Point was able to accept the request. |
+| filename | string[0..255] | 0..1 | Optional. This contains the name of the log file that will be uploaded. This field is not present when no logging information is available. |
+
+### 5.11. InstallCertificate.req
+
+Used by the Central System to request installation of a certificate on a Charge Point.
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| certificateType | CertificateUseEnumType | 1..1 | Required. Indicates the certificate type that is sent. |
+| certificate | string[0..5500] | 1..1 | Required. An PEM encoded X.509 certificate. |
+
+### 5.12. InstallCertificate.conf
+
+The response to a InstallCertificate.req, sent by the Charge Point to the Central System.
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| status | CertificateStatusEnumType | 1..1 | Required. Charge Point indicates if installation was successful. |
+
+### 5.13. LogStatusNotification.req
+
+This contains the field definition of the LogStatusNotification.req PDU sent by the Charge Point to the Central System.
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| status | UploadLogStatusEnumType | 1..1 | Required. This contains the status of the log upload. |
+| requestId | integer | 0..1 | Optional. The request id that was provided in the GetLog.req that started this log upload. |
+
+### 5.14. LogStatusNotification.conf
+
+This contains the field definition of the LogStatusNotification.conf PDU sent by the Central System to the Charge Point
+in response to LogStatusNotification.req.
+
+No fields are defined.
+
+### 5.15. SecurityEventNotification.req
+
+Sent by the Charge Point to the Central System in case of a security event.
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| type | string[50] | 1..1 | Required. Type of the security event (See list of currently known security events) |
+| timestamp | dateTime | 1..1 | Required. Date and time at which the event occurred. |
+| techInfo | string[0..255] | 0..1 | Additional information about the occurred security event. |
+
+### 5.16. SecurityEventNotification.conf
+
+Sent by the Central System to the Charge Point to confirm the receipt of a SecurityEventNotification.req message.
+
+No fields are defined.
+
+### 5.17. SignCertificate.req
+
+Sent by the Charge Point to the Central System to request that the Certificate Authority signs the public key into a
+certificate.
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| csr | string[0..5500] | 1..1 | Required. The Charge Point SHALL send the public key in form of a Certificate Signing Request (CSR) as described in RFC 2986 [14] and then PEM encoded, using the SignCertificate.req message. |
+
+### 5.18. SignCertificate.conf
+
+Sent by the Central System to the Charge Point in response to the SignCertificate.req message.
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| status | GenericStatusEnumType | 1..1 | Required. Specifies whether the Central System can process the request. |
+
+### 5.19. SignedFirmwareStatusNotification.req
+
+This contains the field definition of the SignedFirmwareStatusNotification.req PDU sent by the Charge Point to the
+Central System.
+
+This is the OCPP 2.0.1 FirmwareStatusNotificationRequest, it has been renamed to SignedFirmwareStatusNotification.req,
+because the original name conflicts with the FirmwareStatusNotification.req from OCPP 1.6.
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| status | FirmwareStatusEnumType | 1..1 | Required. This contains the progress status of the firmware installation. |
+| requestId | integer | 0..1 | Optional. The request id that was provided in the SignedUpdateFirmware.req that started this firmware update. This field is mandatory, unless the message was triggered by a TriggerMessage.req or the ExtendedTriggerMessage.req AND there is no firmware update ongoing. |
+
+### 5.20. SignedFirmwareStatusNotification.conf
+
+This contains the field definition of the SignedFirmwareStatusNotification.conf PDU sent by the Central System to the
+Charge Point in response to a SignedFirmwareStatusNotification.req.
+
+This is the OCPP 2.0.1 FirmwareStatusNotificationResponse, it is renamed to: SignedFirmwareStatusNotification.conf,
+because the original name conflicts with the FirmwareStatusNotification.conf from OCPP 1.6.
+
+No fields are defined.
+
+### 5.21. SignedUpdateFirmware.req
+
+This contains the field definition of the SignedUpdateFirmware.req PDU sent by the Central System to the Charge Point.
+
+This is the OCPP 2.0.1 UpdateFirmwareRequest, it is renamed to SignedUpdateFirmware.req, it is renamed because the
+original name conflicts with the UpdateFirmware.req from OCPP 1.6.
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| retries | integer | 0..1 | Optional. This specifies how many times Charge Point must try to download the firmware before giving up. If this field is not present, it is left to Charge Point to decide how many times it wants to retry. |
+| retryInterval | integer | 0..1 | Optional. The interval in seconds after which a retry may be attempted. If this field is not present, it is left to Charge Point to decide how long to wait between attempts. |
+| requestId | integer | 1..1 | Required. The Id of this request |
+| firmware | FirmwareType | 1..1 | Required. Specifies the firmware to be updated on the Charge Point. |
+
+### 5.22. SignedUpdateFirmware.conf
+
+This contains the field definition of the SignedUpdateFirmware.conf PDU sent by the Charge Point to the Central System
+in response to an SignedUpdateFirmware.req.
+
+This is the OCPP 2.0.1 UpdateFirmwareResponse, it is renamed to SignedUpdateFirmware.conf, it is renamed because the
+original name conflicts with the UpdateFirmware.req from OCPP 1.6.
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| status | UpdateFirmwareStatusEnumType | 1..1 | Required. This field indicates whether the Charge Point was able to accept the request. |
+
+## 6. Datatypes
+
+### 6.1. CertificateHashDataType
+
+Class
+
+CertificateHashDataType is used by: DeleteCertificate.req, GetInstalledCertificateIds.conf
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| hashAlgorithm | HashAlgorithmEnumType | 1..1 | Required. Used algorithms for the hashes provided. |
+| issuerNameHash | CiString128Type | 1..1 | Required. The hash of the issuer’s distinguished name (DN), that must be calculated over the DER encoding of the issuer’s name field in the certificate being checked. The hash is represented in hexbinary format (i.e. each byte is represented by 2 hexadecimal digits).<br><br>Please refer to the OCSP specification: RFC6960 [15]. |
+| issuerKeyHash | CiString128Type | 1..1 | Required. The hash of the DER encoded public key: the value (excluding tag and length) of the subject public key field in the issuer’s certificate. The hash is represented in hexbinary format (i.e. each byte is represented by 2 hexadecimal digits).<br><br>Please refer to the OCSP specification: RFC6960 [15]. |
+| serialNumber | CiString40Type | 1..1 | Required. The serial number as a hexadecimal string without leading zeroes (and *without* the prefix *0x*).<br>For example: the serial number with decimal value 4095 will be represented as “FFF”.<br><br>Please note: The serial number of a certificate is a non-negative integer of at most 20 bytes. Since this is too large to be handled as a number in many system, it is represented as a string that contains the hexadecimal representation of this number. The string shall not have any leading zeroes. |
+
+### 6.2. CertificateSignedStatusEnumType
+
+Enumeration
+
+CertificateSignedStatusEnumType is used by: CertificateSigned.conf
+
+| VALUE | DESCRIPTION |
+|---|---|
+| Accepted | Signed certificate is valid. |
+| Rejected | Signed certificate is invalid. |
+
+### 6.3. CertificateStatusEnumType
+
+Enumeration
+
+Status of the certificate.
+
+CertificateStatusEnumType is used by: InstallCertificate.conf
+
+| VALUE | DESCRIPTION |
+|---|---|
+| Accepted | The installation of the certificate succeeded. |
+| Failed | The certificate is valid and correct, but there is another reason the installation did not succeed. |
+| Rejected | The certificate is invalid and/or incorrect OR the CPO tries to install more certificates than allowed. |
+
+### 6.4. CertificateUseEnumType
+
+Enumeration
+
+CertificateUseEnumType is used by: GetInstalledCertificateIds.req, InstallCertificate.req
+
+| VALUE | DESCRIPTION |
+|---|---|
+| CentralSystemRootCertificate | Root certificate, used by the CA to sign the Central System and Charge Point certificate. |
+| ManufacturerRootCertificate | Root certificate for verification of the Manufacturer certificate. |
+
+### 6.5. CiString40Type
+
+Type
+
+Generic case insensitive string of 40 characters.
+
+| FIELD TYPE | DESCRIPTION |
+|---|---|
+| CiString[40] | String is case insensitive. |
+
+### 6.6. CiString128Type
+
+Type
+
+Generic case insensitive string of 128 characters.
+
+| FIELD TYPE | DESCRIPTION |
+|---|---|
+| CiString[128] | String is case insensitive. |
+
+### 6.7. DeleteCertificateStatusEnumType
+
+Enumeration
+
+DeleteCertificateStatusEnumType is used by: DeleteCertificate.conf
+
+| VALUE | DESCRIPTION |
+|---|---|
+| Accepted | Normal successful completion (no errors). |
+| Failed | Processing failure. |
+| NotFound | Requested resource not found. |
+
+### 6.8. FirmwareStatusEnumType
+
+Enumeration
+
+Status of a firmware download.
+
+A value with "Intermediate state" in the description, is an intermediate state, update process is not finished.
+
+A value with "Failure end state" in the description, is an end state, update process has stopped, update failed.
+
+A value with "Successful end state" in the description, is an end state, update process has stopped, update successful.
+
+FirmwareStatusEnumType is used by: SignedFirmwareStatusNotification.req
+
+| VALUE | DESCRIPTION |
+|---|---|
+| Downloaded | Intermediate state. New firmware has been downloaded by Charge Point. |
+| DownloadFailed | Failure end state. Charge Point failed to download firmware. |
+| Downloading | Intermediate state. Firmware is being downloaded. |
+| DownloadScheduled | Intermediate state. Downloading of new firmware has been scheduled. |
+| DownloadPaused | Intermediate state. Downloading has been paused. |
+| Idle | Charge Point is not performing firmware update related tasks. Status Idle SHALL only be used as in a SignedFirmwareStatusNotification.req that was triggered by ExtendedTriggerMessage.req. |
+| InstallationFailed | Failure end state. Installation of new firmware has failed. |
+| Installing | Intermediate state. Firmware is being installed. |
+| Installed | Successful end state. New firmware has successfully been installed in Charge Point. |
+| InstallRebooting | Intermediate state. Charge Point is about to reboot to activate new firmware. This status MAY be omitted if a reboot is an integral part of the installation and cannot be reported separately. |
+| InstallScheduled | Intermediate state. Installation of the downloaded firmware is scheduled to take place on installDateTime given in SignedUpdateFirmware.req. |
+| InstallVerificationFailed | Failure end state. Verification of the new firmware (e.g. using a checksum or some other means) has failed and installation will not proceed. (Final failure state) |
+| InvalidSignature | Failure end state. The firmware signature is not valid. |
+| SignatureVerified | Intermediate state. Provide signature successfully verified. |
+
+### 6.9. FirmwareType
+
+Class
+
+Represents a copy of the firmware that can be loaded/updated on the Charge Point.
+
+FirmwareType is used by: SignedUpdateFirmware.req
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| location | string[0..512] | 1..1 | Required. URI defining the origin of the firmware. |
+| retrieveDateTime | dateTime | 1..1 | Required. Date and time at which the firmware shall be retrieved. |
+| installDateTime | dateTime | 0..1 | Optional. Date and time at which the firmware shall be installed. |
+| signingCertificate | string[0..5500] | 1..1 | Required. Certificate with which the firmware was signed. PEM encoded X.509 certificate. |
+| signature | string[0..800] | 1..1 | Required. Base64 encoded firmware signature. |
+
+### 6.10. GenericStatusEnumType
+
+Enumeration
+
+Generic message response status
+
+| VALUE | DESCRIPTION |
+|---|---|
+| Accepted | Request has been accepted and will be executed. |
+| Rejected | Request has not been accepted and will not be executed. |
+
+### 6.11. GetInstalledCertificateStatusEnumType
+
+Enumeration
+
+GetInstalledCertificateStatusEnumType is used by: GetInstalledCertificateIds.conf
+
+| VALUE | DESCRIPTION |
+|---|---|
+| Accepted | Normal successful completion (no errors). |
+| NotFound | Requested certificate not found. |
+
+### 6.12. HashAlgorithmEnumType
+
+Enumeration
+
+HashAlgorithmEnumType is used by: CertificateHashDataType
+
+| VALUE | DESCRIPTION |
+|---|---|
+| SHA256 | SHA-256 hash algorithm. |
+| SHA384 | SHA-384 hash algorithm. |
+| SHA512 | SHA-512 hash algorithm. |
+
+### 6.13. LogEnumType
+
+Enumeration
+
+LogEnumType is used by: GetLog.req
+
+| VALUE | DESCRIPTION |
+|---|---|
+| DiagnosticsLog | This contains the field definition of a diagnostics log file |
+| SecurityLog | Sent by the Central System to the Charge Point to request that the Charge Point uploads the security log. |
+
+### 6.14. LogParametersType
+
+Class
+
+Class for detailed information the retrieval of logging entries.
+
+LogParametersType is used by: GetLog.req
+
+| FIELD NAME | FIELD TYPE | CARD. | DESCRIPTION |
+|---|---|---|---|
+| remoteLocation | string[0..512] | 1..1 | Required. The URL of the location at the remote system where the log should be stored. |
+| oldestTimestamp | dateTime | 0..1 | Optional. This contains the date and time of the oldest logging information to include in the diagnostics. |
+| latestTimestamp | dateTime | 0..1 | Optional. This contains the date and time of the latest logging information to include in the diagnostics. |
+
+### 6.15. LogStatusEnumType
+
+Enumeration
+
+LogStatusEnumType is used by: GetLog.conf
+
+| VALUE | DESCRIPTION |
+|---|---|
+| Accepted | Accepted this log upload. This does not mean the log file is uploaded is successfully, the Charge Point will now start the log file upload. |
+| Rejected | Log update request rejected. |
+| AcceptedCanceled | Accepted this log upload, but in doing this has canceled an ongoing log file upload. |
+
+### 6.16. MessageTriggerEnumType
+
+Enumeration
+
+Type of request to be triggered by trigger messages.
+
+MessageTriggerEnumType is used by: ExtendedTriggerMessage.req
+
+| VALUE | DESCRIPTION |
+|---|---|
+| BootNotification | To trigger BootNotification.req. |
+| LogStatusNotification | To trigger LogStatusNotification.req. |
+| FirmwareStatusNotification | To trigger SignedFirmwareStatusNotification.req (So the status of the secure firmware update introduced in this document). |
+| Heartbeat | To trigger Heartbeat.req. |
+| MeterValues | To trigger MeterValues.req. |
+| SignChargePointCertificate | To trigger a SignCertificate.req with certificateType: ChargePointCertificate. |
+| StatusNotification | To trigger SatusNotification.req. |
+
+### 6.17. TriggerMessageStatusEnumType
+
+Enumeration
+
+TriggerMessageStatusEnumType is used by: ExtendedTriggerMessage.conf
+
+| VALUE | DESCRIPTION |
+|---|---|
+| Accepted | Requested message will be sent. |
+| Rejected | Requested message will not be sent. |
+| NotImplemented | Requested message cannot be sent because it is either not implemented or unknown. |
+
+### 6.18. UpdateFirmwareStatusEnumType
+
+Enumeration
+
+UpdateFirmwareStatusEnumType is used by: SignedUpdateFirmware.conf
+
+| VALUE | DESCRIPTION |
+|---|---|
+| Accepted | Accepted this firmware update request. This does not mean the firmware update is successful, the Charge Point will now start the firmware update process. |
+| Rejected | Firmware update request rejected. |
+| AcceptedCanceled | Accepted this firmware update request, but in doing this has canceled an ongoing firmware update. |
+| InvalidCertificate | The certificate is invalid. |
+| RevokedCertificate | Failure end state. The Firmware Signing certificate has been revoked. |
+
+### 6.19. UploadLogStatusEnumType
+
+Enumeration
+
+UploadLogStatusEnumType is used by: LogStatusNotification.req
+
+| VALUE | DESCRIPTION |
+|---|---|
+| BadMessage | A badly formatted packet or other protocol incompatibility was detected. |
+| Idle | The Charge Point is not uploading a log file. Idle SHALL only be used when the message was triggered by a ExtendedTriggerMessage.req. |
+| NotSupportedOperation | The server does not support the operation |
+| PermissionDenied | Insufficient permissions to perform the operation. |
+| Uploaded | File has been uploaded successfully. |
+| UploadFailure | Failed to upload the requested file. |
+| Uploading | File is being uploaded. |
+
+## 7. Configuration Keys
+
+### 7.1. AdditionalRootCertificateCheck
+
+| Required/optional | optional |
+|---|---|
+| Accessibility | R |
+| Type | boolean |
+| Description | When set to true, only one certificate (plus a temporarily fallback certificate) of certificateType CentralSystemRootCertificate is allowed to be installed at a time. When installing a new Central System Root certificate, the new certificate SHALL replace the old one AND the new Central System Root Certificate MUST be signed by the old Central System Root Certificate it is replacing. This configuration key is required unless only "security profile 1 - Unsecured Transport with Basic Authentication" is implemented. Please note that security profile 1 SHOULD only be used in trusted networks.<br><br>*Note: When using this additional security mechanism please be aware that the Charge Point needs to perform a full certificate chain verification when the new Central System Root certificate is being installed. However, once the old Central System Root certificate is set* *as the fallback certificate, the Charge Point needs to perform a partial certificate chain verification when verifying the server certificate during the TLS handshake. Otherwise the verification will fail once the old Central System Root (fallback) certificate is either expired or* *removed.* |
+
+### 7.2. AuthorizationKey
+
+| Required/optional | optional |
+|---|---|
+| Accessibility | W |
+| Type | String |
+| Description | The basic authentication password is used for HTTP Basic Authentication, minimal length: 16 bytes.<br>It is strongly advised to be randomly generated binary to get maximal entropy. Hexadecimal represented (20 bytes maximum, represented as a string of up to 40 hexadecimal digits).<br>This configuration key is write-only, so that it cannot be accidentally stored in plaintext by the Central System when it reads out all configuration keys.<br>This configuration key is required unless only "security profile 3 - TLS with client side certificates" is implemented. |
+
+### 7.3. CertificateSignedMaxChainSize
+
+| Required/optional | optional |
+|---|---|
+| Accessibility | R |
+| Type | integer |
+| Description | This configuration key can be used to limit the size of the 'certificateChain' field from the CertificateSigned.req PDU. The value of this configuration key has a maximum limit of 10.000 characters. |
+
+### 7.4. CertificateStoreMaxLength
+
+| Required/optional | optional |
+|---|---|
+| Accessibility | R |
+| Type | integer |
+| Description | Maximum number of Root/CA certificates that can be installed in the Charge Point. |
+
+### 7.5. CpoName
+
+| Required/optional | optional |
+|---|---|
+| Accessibility | RW |
+| Type | String |
+| Description | This configuration key contains CPO name (or an organization trusted by the CPO) as used in the Charge Point Certificate. This is the CPO name that is to be used in a CSR send via: SignCertificate.req. It is used to set the O (*organizationName*) RDN in the subject field of the client certificate. See also A00.FR.509. |
+
+### 7.6. SecurityProfile
+
+| Required/optional | optional |
+|---|---|
+| Accessibility | RW |
+| Type | integer |
+| Description | This configuration key is used to set the security profile used by the Charge Point.<br><br>Before accepting the new value, the Charge Point SHALL check if all the prerequisites for the new Security Profile are met, if not, the Charge Point SHALL Rejected the ChangeConfiguration.req.<br><br>After the security profile was successfully changed, the Charge Point disconnects from the Central System and SHALL reconnect using the new configured Security Profile.<br><br>Default, when no security profile is yet configured: 0. |
+
+### 7.7. AllowCentralSystemTLSWildcards
+
+| Required/optional | optional |
+|---|---|
+| Accessibility | RW |
+| Type | boolean |
+| Description | This configuration key allows a Charge Point to support non-compliant OCPP behavior and connect to a Central System that uses a wildcard TLS server certificate for the OCPP connection.<br>If this configuration key is present it SHALL be ReadWrite. If this configuration key is not implemented or has value false, the OCPP-compliant behavior is that a Charge Point rejects a connection from a Central System that presents a wildcard certificate. It is highly RECOMMENDED to NOT allow wildcard certificates. |
+
+### 7.8. AllowSecurityProfileDowngrade
+
+| Required/optional | optional |
+|---|---|
+| Accessibility | RW |
+| Type | boolean |
+| Description | The Charge Point only allows downgrading to lower the security profile if the configuration key AllowSecurityProfileDowngrade is implemented and set to *true*. In that case, the Charge Point allows to downgrade from profile 3 to profile 2. The Charge Point does not allow to downgrade from profile 2 or profile 3 to profile 1 using the OCPP protocol. |
+
+### 7.9. CertSigningWaitMinimum
+
+| Required/optional | optional |
+|---|---|
+| Accessibility | RW |
+| Type | integer |
+| Description | Unit in seconds.<br>This configuration key defines how long the Charge Point has to wait before generating another CSR, in the case the Central System accepts the SignCertificate.req, but never returns the signed certificate back. This value will be doubled after every attempt. The amount of attempts is configured at CertSigningRepeatTimes If the certificate signing process is slow, this setting allows the Central System to tell the Charge Point to allow more time. |
+
+### 7.10. CertSigningRepeatTimes
+
+| Required/optional | optional |
+|---|---|
+| Accessibility | RW |
+| Type | integer |
+| Description | This configuration key can be used to configure the amount of times the Charge Point SHALL double the previous back-off time, starting with the number of seconds configured at CertSigningWaitMinimum, every time the back-off time expires without having received the CertificateSigned.req containing the from the CSR generated signed certificate. When the maximum number of increments is reached, the Charge Point SHALL stop resending the SignCertificate.req, until it is requested by the Central System using an ExtendedTriggerMessage.req. |
+
+## 8. Security Events
+
+The table below provides a list of security events. Security events that are critical should be pushed to the Central
+System.
+
+| SECURITY EVENT | DESCRIPTION | CRITICAL |
+|---|---|---|
+| FirmwareUpdated | The Charge Point firmware is updated | Yes |
+| FailedToAuthenticateAtCentralSystem | The authentication credentials provided by the Charge Point were rejected by the Central System | No |
+| CentralSystemFailedToAuthenticate | The authentication credentials provided by the Central System were rejected by the Charge Point | No |
+| SettingSystemTime | The system time on the Charge Point was changed | Yes |
+| StartupOfTheDevice | The Charge Point has booted | Yes |
+| ResetOrReboot | The Charge Point was rebooted or reset | Yes |
+| SecurityLogWasCleared | The security log was cleared | Yes |
+| ReconfigurationOfSecurityParameters | Security parameters, such as keys or the security profile used, were changed | No |
+| MemoryExhaustion | The Flash or RAM memory of the Charge Point is getting full | Yes |
+| InvalidMessages | The Charge Point has received messages that are not valid OCPP messages, if signed messages, signage invalid/incorrect | No |
+| AttemptedReplayAttacks | The Charge Point has received a replayed message (other than the Central System trying to resend a message because it there was for example a network problem) | No |
+| TamperDetectionActivated | The physical tamper detection sensor was triggered | Yes |
+| InvalidFirmwareSignature | The firmware signature is not valid | No |
+| InvalidFirmwareSigningCertificate | The certificate used to verify the firmware signature is not valid | Yes |
+| InvalidCentralSystemCertificate | The certificate that the Central System uses was not valid or could not be verified | Yes |
+| InvalidChargePointCertificate | The certificate sent to the Charge Point using the SignCertificate.conf message is not a valid certificate | Yes |
+| InvalidTLSVersion | The TLS version used by the Central System is lower than 1.2 and is not allowed by the security specification | Yes |
+| InvalidTLSCipherSuite | The Central System did only allow connections using TLS cipher suites that are not allowed by the security specification | Yes |
+| MaintenanceLoginAccepted | Successful login to the local maintenance interface. It is recommended to include information like the user identification and the origin of the login attempt, which can be an ip-address or a touch screen for example, to the techInfo field. For this the following format is strongly recommended: "{\\"user\\": \\"…\\", \\"origin\\": \\"…\\"}" | Yes |
+| MaintenanceLoginFailed | Failed login attempt to the local maintenance interface. It is recommended to include information like the user identification and the origin of the login attempt, which can be an ip-address or a touch screen for example, to the techInfo field. For this the following format is strongly recommended: "{\\"user\\": \\"…\\", \\"origin\\": \\"…\\"}" | Yes |
+| DiscardedRenewedClientCertificate | The Charge Point discarded the renewed client certificate, because it was unable to successfully establish a connection using it. | Yes |
+
+## 9. Changelog Edition 2
+
+| SECTION / USE CASE | CHANGE |
+|---|---|
+| 2.3. Unsecured Transport with Basic Authentication Profile | Basic auth example added to remarks. |
+| 2.4.1. TLS with Basic Authentication Profile | A00.FR.308 changed. "URL or IP address" changed to "FQDN". |
+| 2.4.1. TLS with Basic Authentication Profile | A00.FR.317 changed. Added a note. |
+| 2.5.1. TLS with Client Side Certificates Profile | A00.FR.405 changed. "unique identifier" changed to "unique serial number". |
+| 2.5.1. TLS with Client Side Certificates Profile | A00.FR.412 changed. "URL" changed to "FQDN". |
+| 2.5.1. TLS with Client Side Certificates Profile | A00.FR.429 added. |
+| 2.6.1. Certificate Properties | A00.FR.507 changed. Encoding changed from DER, followed by Base64 encoding to PEM. |
+| 2.6.1. Certificate Properties | A00.FR.510 changed. "full URL of the endpoint" changed to "FQDN". |
+| 2.6.2. Certificate Hierarchy | A00.FR.604, A00.FR.605 removed. |
+| A02/A03 | Prerequisite added. "The configuration variable `CpoName` MUST be set." |
+| A02/A03 | Error handling added. |
+| A02/A03 | A02.FR.03/A03.FR.03 changed. PEM encoding included. |
+| A02/A03 | A02.FR.04/A03.FR.04 changed. The dedicated authority server MAY be operated by the CPO. |
+| A05 | Error handling and requirements; A05.FR.08, A05.FR.09 added. |
+| L01 | Added requirements; L01.FR.21, L01.FR.22, L01.FR.23, L01.FR.24, L01.FR.25, L01.FR.26, L01.FR.27, L01.FR.28, L01.FR.29. |
+| M04 | M04.FR.07 added. |
+| M05 | M05.FR.05, M05.FR.06, M05.FR.07, M05.FR.08, M05.FR.09 added in v1.1.<br>M05.FR.05, M05.FR.07 removed in v1.2<br>M05.FR.08, M05.FR.09 changed in v1.2<br>M05.FR.10, M05.FR.11, M05.FR.12, M05.FR.13 added in v1.2 |
+| N01 | N01.FR.11, N01.FR.12 added. |
+| 5.1. CertificateSigned.req | Changes in 'cert' field. Field name changed from 'cert' to 'certificateChain'. Field type changed from string[0..5500] to string[0..10000]. Cardinality changed from 1..\* to 1..1. Encoding changed from DER, then Hex encoded into a case insensitive string to PEM. |
+| 5.7. GetInstalledCertificateIds.req | 'typeOfCertificate' field renamed to 'certificateType'. |
+| 5.11. InstallCertificate.req | 'certificate' field encoding changed from DER, then Hex encoded into a case insensitive string to PEM. |
+| 5.17. SignCertificate.req | 'csr' field encoding changed from DER to PEM. |
+| 5.13. LogStatusNotification.req | 'requestId' field cardinality changed from 1..1 to 0..1 |
+| 5.15. SecurityEventNotification.req | 'techInfo' field added. |
+| 5.19. SignedFirmwareStatusNotification.req | 'requestId' field cardinality changed from 1..1 to 0..1 |
+| 6.1. CertificateHashDataType | 'issuerKeyHash' field type changed from string[0..128] to identifierString[0..128]. |
+| 6.1. CertificateHashDataType | 'serialNumber' field type changed from string[0..20] to string[0..40]. |
+| 6.6. FirmwareStatusEnumType | Enum values 'InvalidCertificate', 'RevokedCertificate', 'CertificateVerified' removed. |
+| 6.7. FirmwareType | 'signingCertificate' field encoding changed from DER, then Hex encoded into a case insensitive string to PEM. |
+| 6.16. UpdateFirmwareStatusEnumType | Enum values 'InvalidCertificate', 'RevokedCertificate' added. |
+| 7. Configuration Keys | Configuration key 'CertificateSignedMaxChain' removed. |
+| 7. Configuration Keys | Configuration key 'CertificateSignedMaxChainSize' added. |
+| 7. Configuration Keys | Configuration key 'AdditionalRootCertificateCheck' added. |
+| 8. Security Events | 'FailedToAuthenticateAtCentral System' changed to: 'FailedToAuthenticateAtCentralSystem' removed incorrect whitespace. |
+| 8. Security Events | 'Central SystemFailedToAuthenticate' changed to: 'CentralSystemFailedToAuthenticate' removed incorrect whitespace. |
+
+## 10. Changelog Edition 3
+
+| SECTION / USE CASE | CHANGE |
+|---|---|
+| 6.1. CertificateHashDataType | Updated descriptions of the fields of this type, clarifying that the contents of these fields must follow the OCSP specification. Corrected the type of the fields to CiStrings. |
+
+## 11. Changelog Edition 4
+
+| SECTION / USE CASE | CHANGE |
+|---|---|
+| A00.FR.312 & A00.FR.318 & A00.FR.324 & A00.FR.416 & A00.FR.422 & A00.FR.428 | Removed support for TLS v1.0/1.1: TLS_RSA_WITH_AES_128_CBC_SHA |
+| Security profiles | Added note for time synchronization with regard to server certificate validation |
+| A00 | REMOVED A00.FR.003, because the Charge Point always initiates the connection |
+| A05 | Added mechanism for being able to lower the security profile from 3 to 2 |
+| A00 | New requirements for Central System basic auth validation |
+| A00.FR.315 & A00.FR.419 | Critical security event in case of TLS 1.1 or lower |
+| A00.FR.318 & A00.FR.422 | Added note regarding Forward-secrecy |
+| A00.FR.321 & A00.FR.322 | Updated incorrect preconditions |
+| A00.FR.407 & A00.FR.408 & A00.FR.429 & A00.FR.807 | Added/updated requirements about being able to renew expired client certificates on a Charge Point |
+| A00 | Added a warning regarding the use of CA bundles |
+| A00.FR.308 | Update A00 commonName requirements |
+| A02/A03 | Updated error handling |
+| A02/A03 | Added/updated requirements to prohibit client certificates with a future validity date |
+| A02/A03 | Added a retry mechanism |
+| A02/A03 | Updated prerequisite certSigningRepeatTimes |
+| L01.FR.26 | Updated requirement and use case description to clarify retrieveDateTime and installDateTime behaviour |
+| L01 | Added/updated requirements to clarify the different firmware update flows and the use of InstallRebooting |
+| L01.FR.30 | Added requirement for missing behaviour on InstallVerificationFailed status |
+| L01.FR.31 | Added requirement to clarify retry attempts behaviour |
+| L01.FR.32 & L01.FR.33 | Added requirements regarding needing to send a SecurityEvent.req with type FirmwareUpdated, after a successful firmware update |
+| M04 | Updated DeleteCertificate requirements to allow the Charge Point to reject in case there is only one Root certificate installed |
+| M04 | Clarified requirement regarding that is not allowed to remove client certificates with M04 |
+| M04 | Updated requirement to ensure that the Central System uses a hashAlgorithm that is supported by the Charge Point |
+| M05.FR.14 | Added requirement that clarifies the Charge Point behaviour in case the Root certificate provided at an InstallCertificate.req is already installed |
+| N01 | Added requirements to improve interoperability and security of the upload security log mechanism |
+| Configuration keys | Improved description of configuration key CpoName |
+| Configuration keys | Add configuration key to allow wildcards at the server certificate commonName |
+| Security events | Upgraded a number of security events from non-critical to critical |
+| Security events | Added security events for MaintenanceLogin |
