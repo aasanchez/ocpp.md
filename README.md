@@ -26,6 +26,7 @@ hidden for 24 hours. The files are:
 - `site/links.lua`: shows the text, but no link, for targets known to be unsafe.
 - `site/assets/`: the favicon and the social preview image.
 - `site/whitepapers.md`: the list of white papers (`whitepapers.html`).
+- `site/certification.md`: the list of certification documents (`certification.html`).
 
 ## White papers
 
@@ -35,3 +36,12 @@ charts. Photos, maps and data charts are images cut from the PDF files, in
 `whitepapers/img/<paper>/`. The site builds one
 page per file under `whitepapers/`. The Improved security for OCPP 1.6-J white
 paper is not in this folder: it is the last part of `OCPP16.md`.
+
+## Certification
+
+`certification/` holds the OCPP Certification Program documents from
+`spec.d/1.6/test/` and `spec.d/2.0.1/test/` as Markdown, one file per
+document: the test plans for OCPP 1.6 and 2.0.1 and the OCTT test case
+document for OCPP 1.6. Figures are Mermaid charts. The site builds one page per
+file under `certification/`. The OCPP 2.0.1 and 2.1 test cases are not in this
+folder: they are Part 6 of `OCPP201.md` and `OCPP21.md`.

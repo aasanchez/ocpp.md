@@ -12,3 +12,4 @@ jobs:
           *.md
           site/*.md
           whitepapers/*.md
+          certification/*.md
