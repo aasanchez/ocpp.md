@@ -5,3 +5,15 @@ MD013:
   code_blocks: false
 MD024:
   siblings_only: true
+# The specs use these HTML elements: <br> for line breaks inside table cells,
+# and <b>, <i>, <sup> and <pre> where Markdown has no equivalent.
+MD033:
+  allowed_elements: [br, b, i, sup, pre]
+# The specs keep the source layout: bold paragraph titles that are not
+# numbered headings, notes split across blank lines, and headings that end
+# with punctuation.
+MD026: false
+MD028: false
+MD036: false
+# Spec tables have long cells; aligning their pipes adds noise to every diff.
+MD060: false

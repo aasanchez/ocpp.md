@@ -9,4 +9,5 @@ jobs:
       with:
         config: .markdownlint.yaml
         globs: |
-          OCPP.md
+          *.md
+          site/*.md

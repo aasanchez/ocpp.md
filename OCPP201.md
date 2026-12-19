@@ -13580,7 +13580,7 @@ Class
 | Field Name | Field Type | Card. | Description |
 | ---------- | ---------- | ----- | ----------- |
 | status | [Iso15118EVCertificateStatusEnumType](#346-iso15118evcertificatestatusenumtype) | 1..1 | Required. Indicates whether the message was processed properly. |
-| exiResponse | [string[0..5600]](#214-primitive-datatypes) | 1..1 | Required. Raw CertificateInstallationRes response for the EV, Base64 encoded. The Charging Station can let the CSMS know it supports a higher field size by reporting this using the device model as OCPPCommCtrlr.FieldLength["Get15118EVCertificateRes ponse.exiResponse"] = <New max length> |
+| exiResponse | [string[0..5600]](#214-primitive-datatypes) | 1..1 | Required. Raw CertificateInstallationRes response for the EV, Base64 encoded. The Charging Station can let the CSMS know it supports a higher field size by reporting this using the device model as OCPPCommCtrlr.FieldLength["Get15118EVCertificateRes ponse.exiResponse"] = &lt;New max length&gt; |
 | statusInfo | [StatusInfoType](#247-statusinfotype) | 0..1 | Optional. Detailed status information. |
 
 ##### 1.17. GetBaseReport
@@ -15646,10 +15646,10 @@ AuthorizeCertificateStatusEnumType is used by: authorize:AuthorizeResponse
 | Value | Description |
 | ----- | ----------- |
 | Accepted | Positive response |
-| SignatureError | <not used> |
+| SignatureError | &lt;not used&gt; |
 | CertificateExpired | If the contract certificate in the AuthorizeRequest is expired. |
 | CertificateRevoked | If the Charging Station or CSMS determine (via a CRL or OCSP response) that the contract certificate in the AuthorizeRequest is marked as revoked. |
-| NoCertificateAvailable | <not used> |
+| NoCertificateAvailable | &lt;not used&gt; |
 | CertChainError | If the contract certificate contained in the AuthorizeRequest message is not valid. |
 | ContractCancelled | If the EMAID provided by EVCC is invalid, unknown, expired or blocked. |
 
