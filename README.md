@@ -25,3 +25,12 @@ hidden for 24 hours. The files are:
 - `site/notice.js`: shows the notice banner again 24 hours after it was hidden.
 - `site/links.lua`: shows the text, but no link, for targets known to be unsafe.
 - `site/assets/`: the favicon and the social preview image.
+- `site/whitepapers.md`: the list of white papers (`whitepapers.html`).
+
+## White papers
+
+`whitepapers/` holds the Open Charge Alliance white papers from
+`spec.d/whitepapers/` as Markdown, one file per paper. The figures are images
+cut from the PDF files, in `whitepapers/img/<paper>/`. The site builds one
+page per file under `whitepapers/`. The Improved security for OCPP 1.6-J white
+paper is not in this folder: it is the last part of `OCPP16.md`.

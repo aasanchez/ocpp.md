@@ -17,5 +17,8 @@ Open a specification:
 | [OCPP 2.0.1](ocpp201.html) | OCPP 2.0.1 Edition 4, Parts 0 to 6 |
 | [OCPP 2.1](ocpp21.html) | OCPP 2.1 Edition 2, Parts 0 to 6 |
 
+The Open Charge Alliance also publishes white papers and application notes
+about OCPP. Read them one by one on the [white papers](whitepapers.html) page.
+
 License: Creative Commons Attribution-NoDerivatives 4.0 International. See
-[LICENSE.txt](https://github.com/aasanchez/ocpp.md/blob/master/LICENSE.txt).
+[LICENSE.txt](https://github.com/aasanchez/ocpp.md/blob/main/LICENSE.txt).

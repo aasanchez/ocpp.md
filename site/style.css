@@ -269,3 +269,11 @@ th {
     text-decoration: none;
   }
 }
+
+/* White paper figures are images cut from the PDF files. */
+main img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.5rem 0;
+}
