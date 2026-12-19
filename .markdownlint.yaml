@@ -17,3 +17,5 @@ MD028: false
 MD036: false
 # Spec tables have long cells; aligning their pipes adds noise to every diff.
 MD060: false
+# The white papers keep their link text, such as "here", as published.
+MD059: false

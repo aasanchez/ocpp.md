@@ -11,3 +11,4 @@ jobs:
         globs: |
           *.md
           site/*.md
+          whitepapers/*.md

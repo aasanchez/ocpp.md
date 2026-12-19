@@ -31,7 +31,7 @@ page() { # page <source.md> <output.html> <title> <description>
     --variable description="$4" \
     --variable siteurl="$SITE_URL" \
     --variable canonical="$SITE_URL$2" \
-    --variable source="$repo_url/blob/master/$1" \
+    --variable source="$repo_url/blob/main/$1" \
     --output "$out/$2" "$root/$1"
   pages+=("$SITE_URL$2")
 }
@@ -45,6 +45,36 @@ page OCPP201.md ocpp201.html \
 page OCPP21.md ocpp21.html \
   "OCPP 2.1 specification (Edition 2), Parts 0 to 6" \
   "Unofficial copy of the Open Charge Point Protocol 2.1 Edition 2 specification, Parts 0 to 6, as one plain HTML page, with errata as marked notes."
+
+# White papers: one page per Markdown file in whitepapers/, under
+# whitepapers/ on the site, plus the list page whitepapers.html.
+mkdir -p "$out/whitepapers"
+if [ -d "$root/whitepapers/img" ]; then
+  cp -R "$root/whitepapers/img" "$out/whitepapers/img"
+fi
+for md in "$root"/whitepapers/*.md; do
+  name="$(basename "$md" .md)"
+  title="$(sed -n 's/^# //p' "$md" | head -n 1)"
+  pandoc --from gfm --to html5 --standalone --section-divs --wrap=none --lua-filter "$site/links.lua" \
+    --template "$site/template.html" \
+    --metadata pagetitle="$title - OCA white paper" \
+    --variable description="Unofficial copy of the Open Charge Alliance white paper \"$title\" as plain HTML." \
+    --variable siteurl="$SITE_URL" \
+    --variable canonical="${SITE_URL}whitepapers/$name.html" \
+    --variable source="$repo_url/blob/main/whitepapers/$name.md" \
+    --variable base="../" \
+    --output "$out/whitepapers/$name.html" "$md"
+  pages+=("${SITE_URL}whitepapers/$name.html")
+done
+
+pandoc --from gfm --to html5 --standalone --section-divs --wrap=none --lua-filter "$site/links.lua" \
+  --template "$site/template.html" \
+  --metadata pagetitle="OCA white papers about OCPP as plain HTML" \
+  --variable description="Unofficial copy of the Open Charge Alliance white papers and application notes about OCPP as plain, searchable HTML. The Open Charge Alliance owns all copyrights." \
+  --variable siteurl="$SITE_URL" \
+  --variable canonical="${SITE_URL}whitepapers.html" \
+  --output "$out/whitepapers.html" "$site/whitepapers.md"
+pages+=("${SITE_URL}whitepapers.html")
 
 pandoc --from gfm --to html5 --standalone --section-divs --wrap=none --lua-filter "$site/links.lua" \
   --template "$site/template.html" \
