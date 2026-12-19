@@ -13,7 +13,7 @@ Open a specification:
 
 | Specification | Contents |
 | --- | --- |
-| [OCPP 1.6](ocpp16.html) | OCPP 1.6 Edition 2 and OCPP-J 1.6 |
+| [OCPP 1.6](ocpp16.html) | OCPP 1.6 Edition 2, OCPP-J 1.6 and Improved security for OCPP 1.6-J (edition 4) |
 | [OCPP 2.0.1](ocpp201.html) | OCPP 2.0.1 Edition 4, Parts 0 to 6 |
 | [OCPP 2.1](ocpp21.html) | OCPP 2.1 Edition 2, Parts 0 to 6 |
 
