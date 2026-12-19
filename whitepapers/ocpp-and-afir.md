@@ -386,7 +386,6 @@ terminals, displays or cost.
 
 OCPP 2.0.1 adds features to control a display on the charging station and to get session cost from CSMS. It still
 assumes, though, that CSMS is in charge of cost calculation. Local cost calculation can be achieved with the CTEP
-
 customization for OCPP 2.0.1. After OCPP 2.1 is released, OCA will publish a customization for OCPP 2.0.1 to enable it
 to support the same ad hoc payment flow as in OCPP 2.1.
 

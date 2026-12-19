@@ -30,7 +30,8 @@ hidden for 24 hours. The files are:
 ## White papers
 
 `whitepapers/` holds the Open Charge Alliance white papers from
-`spec.d/whitepapers/` as Markdown, one file per paper. The figures are images
-cut from the PDF files, in `whitepapers/img/<paper>/`. The site builds one
+`spec.d/whitepapers/` as Markdown, one file per paper. Diagrams are Mermaid
+charts. Photos, maps and data charts are images cut from the PDF files, in
+`whitepapers/img/<paper>/`. The site builds one
 page per file under `whitepapers/`. The Improved security for OCPP 1.6-J white
 paper is not in this folder: it is the last part of `OCPP16.md`.
