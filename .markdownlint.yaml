@@ -15,3 +15,5 @@ MD033:
 MD026: false
 MD028: false
 MD036: false
+# Spec tables have long cells; aligning their pipes adds noise to every diff.
+MD060: false
