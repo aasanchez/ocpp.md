@@ -20,5 +20,8 @@ Open a specification:
 The Open Charge Alliance also publishes white papers and application notes
 about OCPP. Read them one by one on the [white papers](whitepapers.html) page.
 
+The [certification](certification.html) page lists the OCPP Certification
+Program documents: the test procedures, test plans and test cases.
+
 License: Creative Commons Attribution-NoDerivatives 4.0 International. See
 [LICENSE.txt](https://github.com/aasanchez/ocpp.md/blob/main/LICENSE.txt).

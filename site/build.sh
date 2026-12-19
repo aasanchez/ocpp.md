@@ -76,6 +76,33 @@ pandoc --from gfm --to html5 --standalone --section-divs --wrap=none --lua-filte
   --output "$out/whitepapers.html" "$site/whitepapers.md"
 pages+=("${SITE_URL}whitepapers.html")
 
+# Certification documents: one page per Markdown file in certification/,
+# under certification/ on the site, plus the list page certification.html.
+mkdir -p "$out/certification"
+for md in "$root"/certification/*.md; do
+  name="$(basename "$md" .md)"
+  title="$(sed -n 's/^# //p' "$md" | head -n 1)"
+  pandoc --from gfm --to html5 --standalone --section-divs --wrap=none --lua-filter "$site/links.lua" \
+    --template "$site/template.html" \
+    --metadata pagetitle="$title - OCPP certification" \
+    --variable description="Unofficial copy of the Open Charge Alliance OCPP certification document \"$title\" as plain HTML." \
+    --variable siteurl="$SITE_URL" \
+    --variable canonical="${SITE_URL}certification/$name.html" \
+    --variable source="$repo_url/blob/main/certification/$name.md" \
+    --variable base="../" \
+    --output "$out/certification/$name.html" "$md"
+  pages+=("${SITE_URL}certification/$name.html")
+done
+
+pandoc --from gfm --to html5 --standalone --section-divs --wrap=none --lua-filter "$site/links.lua" \
+  --template "$site/template.html" \
+  --metadata pagetitle="OCPP certification test plans and test cases as plain HTML" \
+  --variable description="Unofficial copy of the Open Charge Alliance OCPP certification documents (test procedures, test plans and test cases) as plain, searchable HTML. The Open Charge Alliance owns all copyrights." \
+  --variable siteurl="$SITE_URL" \
+  --variable canonical="${SITE_URL}certification.html" \
+  --output "$out/certification.html" "$site/certification.md"
+pages+=("${SITE_URL}certification.html")
+
 pandoc --from gfm --to html5 --standalone --section-divs --wrap=none --lua-filter "$site/links.lua" \
   --template "$site/template.html" \
   --metadata pagetitle="OCPP specifications: OCPP 1.6, 2.0.1 and 2.1 as plain HTML" \
