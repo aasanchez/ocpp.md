@@ -1,0 +1,271 @@
+/* Plain look, close to the RFC Editor HTML pages. */
+html {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 15px;
+  line-height: 1.35;
+  color: #000;
+  background: #fff;
+}
+
+body {
+  margin: 0 auto;
+  padding: 1rem 1.5rem 4rem;
+  max-width: 90ch;
+}
+
+nav {
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #000;
+}
+
+nav .source {
+  float: right;
+}
+
+a {
+  color: #00e;
+}
+
+/* The banner at the bottom of every page: this is not the official
+   source. "I understand" hides it for 24 hours (see notice.js). */
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 2ch;
+  padding: 0.75rem 1.5ch;
+  background: #fff;
+  border-top: 3px solid #000;
+  font-size: 1.05rem;
+}
+
+.notice p {
+  flex: 0 1 80ch;
+  min-width: 0;
+  margin: 0;
+}
+
+.notice button {
+  display: none;
+  font: inherit;
+  font-weight: bold;
+  padding: 0.3em 1.5ch;
+  color: #fff;
+  background: #000;
+  border: 2px solid #000;
+  cursor: pointer;
+}
+
+.notice button:focus-visible {
+  outline: 3px solid #00e;
+  outline-offset: 2px;
+}
+
+/* Without JavaScript the banner cannot be hidden, so it stays at the end
+   of the page, in normal flow. With JavaScript it is fixed at the bottom
+   of the screen and has a button. */
+@media screen {
+  html.js .notice {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+  }
+}
+
+html.js .notice button {
+  display: block;
+}
+
+html.notice-hidden .notice {
+  display: none;
+}
+
+/* Keep the end of the page readable above the banner. notice.js sets
+   --notice-height to the banner's real height. */
+@media screen {
+  html.js:not(.notice-hidden) body {
+    padding-bottom: calc(var(--notice-height, 10rem) + 1rem);
+  }
+}
+
+a:visited {
+  color: #551a8b;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: 1rem;
+  font-weight: bold;
+  margin: 1.6em 0 0.6em;
+}
+
+h1 {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+h2 {
+  margin-top: 2.5em;
+}
+
+p,
+li {
+  margin: 0.5em 0;
+}
+
+/* Long names and URLs break instead of widening the page on phones. */
+p,
+li,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: anywhere;
+}
+
+ul,
+ol {
+  padding-left: 3ch;
+}
+
+/* The table of contents at the top of each page. */
+section.level1 > h1 + ul ul {
+  margin: 0;
+}
+
+section.level1 > h1 + ul li {
+  margin: 0;
+}
+
+
+/* The browser skips layout of third-level sections far off screen. This
+   keeps the large pages fast. Links to sections and find in page still
+   work. Do not add this to nested section levels: Chrome then misplaces
+   sections after a jump to a link target. */
+section.level3 {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1500px;
+}
+
+blockquote {
+  margin: 1em 0;
+  padding: 0 0 0 2ch;
+  border-left: 1px solid #000;
+}
+
+pre {
+  margin: 1em 0;
+  padding: 0;
+  overflow-x: auto;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+code {
+  font-family: inherit;
+}
+
+/* Wide tables scroll inside the column. */
+table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.85rem;
+}
+
+th,
+td {
+  border: 1px solid #000;
+  padding: 0.2em 0.6ch;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  font-weight: bold;
+}
+
+/* Mermaid diagrams: source text until drawn, then an SVG. */
+.mermaid {
+  overflow-x: auto;
+  text-align: center;
+  margin: 1.5em 0;
+  white-space: pre;
+}
+
+.mermaid[data-processed="true"] {
+  white-space: normal;
+}
+
+/* A clicked diagram shows at full size and scrolls inside the column. */
+.mermaid[data-processed="true"] {
+  cursor: zoom-in;
+}
+
+.mermaid.full {
+  cursor: zoom-out;
+  text-align: left;
+}
+
+@media (max-width: 600px) {
+  html {
+    font-size: 14px;
+  }
+
+  body {
+    padding: 0.75rem 0.75rem 3rem;
+  }
+
+  .notice {
+    font-size: 0.95rem;
+    padding: 0.6rem 0.75rem;
+  }
+
+  nav .source {
+    float: none;
+    display: block;
+    margin-top: 0.3rem;
+  }
+
+  ul,
+  ol {
+    padding-left: 2ch;
+  }
+}
+
+@media print {
+  .notice,
+  html.notice-hidden .notice {
+    display: block;
+    position: static;
+    border: 1px solid #000;
+    font-size: 1rem;
+  }
+
+  .notice button {
+    display: none !important;
+  }
+  section.level3 {
+    content-visibility: visible;
+  }
+
+  nav {
+    display: none;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+}
