@@ -19,6 +19,9 @@ browser stores the time of the click in `localStorage`, so the banner stays
 hidden for 24 hours. The files are:
 
 - `site/build.sh`: builds the pages, `sitemap.xml`, `robots.txt` and `404.html`.
+- `site/build.bats`: the tests of `site/build.sh`. Run them with `bats site`
+  (needs [bats](https://github.com/bats-core/bats-core)); the `Script tests`
+  workflow runs them on each push and pull request.
 - `site/template.html`: the page layout, with the search and social preview tags.
 - `site/style.css`: the RFC-like style.
 - `site/diagrams.js`: draws the Mermaid diagrams as they come into view.
